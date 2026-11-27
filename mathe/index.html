@@ -1,0 +1,2773 @@
+
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mathe-Übungen: Größen im Alltag (Lambacher Schweizer 5)</title>
+<style>
+  :root {
+    --accent: #1f5fa0; --accent-dark: #14487e; --bg: #f1f5fb; --card: #fff;
+    --muted: #5b6a7f; --border: #d6e2f2;
+    --ok: #1e8e3e; --ok-bg: #e6f4ea; --bad: #c5221f; --bad-bg: #fce8e6;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: #232a35; margin: 0; padding: 14px; }
+  header { max-width: 880px; margin: 0 auto 12px; text-align: center; }
+  header h1 { color: var(--accent-dark); margin: 0 0 6px; font-size: 1.35rem; }
+  header p { color: var(--muted); margin: 0 0 10px; font-size: 0.9rem; }
+  .meta-line { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .meta-line input { border: none; border-bottom: 1.5px dotted #9db4c9; background: var(--card); border-radius: 6px 6px 0 0; padding: 4px 8px; font-size: 0.85rem; width: 140px; text-align: center; }
+  .action-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { border: none; border-radius: 999px; padding: 10px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--accent-dark); color: #fff; box-shadow: 0 3px 10px rgba(20,72,126,0.25); }
+  .btn-secondary { background: #e8f0fb; color: var(--accent-dark); }
+  .btn:active { transform: scale(0.97); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 880px; margin: 14px auto; }
+  .tab { border: 2px solid var(--border); background: var(--card); color: var(--accent-dark); border-radius: 999px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+  .tab.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+  .sheet { display: none; max-width: 880px; margin: 0 auto; }
+  .sheet.active { display: block; }
+  .card { background: var(--card); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(20,72,126,0.08); }
+  h2 { color: var(--accent-dark); margin: 0 0 4px; font-size: 1.15rem; }
+  .lead { color: var(--muted); margin: 0 0 12px; font-size: 0.88rem; }
+  .task { border-left: 4px solid var(--accent); background: #f7fafd; border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+  .task-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .task-num { font-weight: 800; color: var(--accent-dark); }
+  .stars { font-size: 0.78rem; color: var(--muted); }
+  .task p { margin: 6px 0; font-size: 0.93rem; line-height: 1.55; }
+  .blank { display: inline-flex; align-items: center; gap: 4px; margin: 2px 2px; }
+  .blank input { border: none; border-bottom: 1.5px dotted #6f8fb0; background: transparent; padding: 3px 4px; font-size: 0.93rem; min-width: 120px; text-align: center; border-radius: 4px; }
+  .blank input:focus { outline: 2px solid var(--accent); background: #fff; }
+  input.ok, select.ok, textarea.ok { background: var(--ok-bg); border-color: var(--ok); }
+  input.bad, select.bad, textarea.bad { background: var(--bad-bg); border-color: var(--bad); }
+  .bank { background: #e8f0fb; border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; margin: 6px 0; }
+  .bank b { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; margin: 2px; display: inline-block; }
+  .options { list-style: none; padding-left: 4px; margin: 8px 0; }
+  .options li { margin: 6px 0; font-size: 0.93rem; }
+  .options label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+  .options label:active { background: #e8f0fb; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; font-size: 0.89rem; text-align: left; vertical-align: top; }
+  th { background: #e8f0fb; color: var(--accent-dark); }
+  td input { width: 100%; border: 1.5px solid #cddff0; border-radius: 6px; padding: 5px 7px; font-size: 0.9rem; min-width: 60px; }
+  select { border: 1.5px solid #cddff0; border-radius: 6px; padding: 5px 7px; font-size: 0.9rem; max-width: 100%; }
+  textarea { width: 100%; min-height: 74px; border: 1.5px solid #cddff0; border-radius: 8px; padding: 8px; font-size: 0.92rem; font-family: inherit; }
+  .hint { background: #e8f0fb; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; color: #275078; margin: 8px 0; }
+  .sheet-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+  .result { font-weight: 700; color: var(--accent-dark); font-size: 0.9rem; padding: 4px 0; display: none; }
+  .sol { display: none; border-left: 4px solid #b8860b; background: #fdf8ec; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.9rem; line-height: 1.5; }
+  .sol .task-num { color: #8a6208; }
+  body.show-sol .sol { display: block !important; }
+  #btn-sol.on { background: #fdf8ec; color: #8a6208; border: 1px solid #b8860b; }
+  .diff-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .diff-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .diff-btn.on { background: #e8f0fb; color: var(--accent-dark); border: 1px solid var(--accent); font-weight: 700; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; cursor: pointer; background: #fff; }
+  .check-item .box { min-width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem; margin-top: 1px; }
+  .check-item.done .box { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .check-item.done .text { text-decoration: line-through; color: var(--muted); }
+  .new-badge { display: inline-block; background: #fdf8ec; border: 1px solid #b8860b; color: #8a6208; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 18px 0 6px; }
+  #errbox { display: none; position: fixed; left: 10px; right: 10px; bottom: 10px; background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; z-index: 999; }
+  /* Handy: 16px verhindert das automatische Reinzoomen beim Antippen (iOS) */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+    .blank input, td input { padding: 5px 6px; }
+    .options label { padding: 8px 6px; }
+    body { padding: 10px; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; padding: 0; }
+    .tabs, .btn, .sheet-bar, .diff-bar, .no-print, .result, #errbox, #ueberblick { display: none !important; }
+    .sheet { display: block !important; page-break-after: always; max-width: 100%; }
+    .sheet:last-of-type { page-break-after: auto; } /* keine Leerseite hinter dem letzten Blatt */
+    footer { display: none !important; } /* Fusszeile gehoert nicht aufs Arbeitsblatt */
+    .card { box-shadow: none; border: 1px solid #bbb; }
+    /* Eine Aufgabe bleibt immer im Verbund auf einer A4-Seite.
+       Nur wenn eine Aufgabe allein hoeher als eine Seite ist,
+       darf der Browser sie trotzdem umbrechen (nicht vermeidbar). */
+    .task, .task table { break-inside: avoid; page-break-inside: avoid; }
+    .card h2 { break-after: avoid; page-break-after: avoid; }
+    /* Loesungen nur im Lernmodus (💡 zeigen) aufs Papier */
+    body.show-sol .sol { display: block !important; }
+    /* Schreiblinien statt Eingabefelder */
+    .blank input, td input { border: none; border-bottom: 1px solid #555; border-radius: 0; min-width: 90px; background: #fff; }
+    .blank input { display: inline-block; width: 90px; }
+    textarea { border: 1px solid #999; min-height: 90px; }
+    .meta-line input { border: none; border-bottom: 1px solid #555; border-radius: 0; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚖️ Mathe-Übungen: Größen im Alltag</h1>
+  <p>Lambacher Schweizer Mathematik für Gymnasien (Hessen, G9) · 5. Schuljahr · Längen, Gewichte, Zeit, Geld, Runden und Maßstab</p>
+  <div class="meta-line no-print">
+    <input id="meta-name" placeholder="Name" />
+    <input id="meta-klasse" placeholder="Klasse" style="width:80px" />
+    <input id="meta-datum" placeholder="Datum" />
+  </div>
+  <div class="action-bar no-print">
+    <button class="btn btn-primary" id="btn-new">🎲 Neue Aufgaben</button>
+    <button class="btn btn-secondary" id="btn-sol">💡 Lösungen zeigen</button>
+    <button class="btn btn-secondary" id="btn-reset">🧹 Eingaben löschen</button>
+    <button class="btn btn-secondary" id="btn-print">🖨️ Drucken</button>
+  </div>
+  <div class="diff-bar no-print" id="diff-bar">
+    <span class="diff-label">Schwierigkeit:</span>
+    <button class="btn btn-secondary diff-btn" data-diff="normal">🌱 Normal</button>
+    <button class="btn btn-secondary diff-btn" data-diff="mittel">🌤️ Mittelschwer</button>
+    <button class="btn btn-secondary diff-btn" data-diff="schwer">🔥 Schwer</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-target="ueberblick">📋 Überblick</button>
+  <button class="tab" data-target="uebungA">📏 Übung A · Längen</button>
+  <button class="tab" data-target="uebungB">⚖️ Übung B · Gewichte</button>
+  <button class="tab" data-target="uebungC">🕐 Übung C · Zeit</button>
+  <button class="tab" data-target="uebungD">💶 Übung D · Geld</button>
+  <button class="tab" data-target="uebungE">🎯 Übung E · Runden</button>
+  <button class="tab" data-target="uebungF">🗺️ Übung F · Maßstab</button>
+  <button class="tab" data-target="uebungG">🎲 Übung G · Test-Mix</button>
+</nav>
+
+<section class="sheet active" id="ueberblick">
+  <div class="card">
+    <h2>🎲 Wie die Übungen entstehen</h2>
+    <p class="lead">Jedes Mal, wenn du oben auf <b>🎲 Neue Aufgaben</b> tippst, stellt die App ein Übungsblatt aus einem Fundus von 66 Aufgabensorten frisch zusammen:</p>
+    <ul style="font-size:0.92rem; line-height:1.6">
+      <li><b>Andere Auswahl:</b> Pro Blatt wird aus einem großen Vorrat eine neue Mischung zusammengestellt - es kommen also nicht immer dieselben Aufgabentypen.</li>
+      <li><b>Andere Zahlen:</b> Längen, Gewichte, Uhrzeiten, Preise und Namen werden jedes Mal neu ausgewürfelt.</li>
+      <li><b>Andere Antwortmöglichkeiten:</b> Auch Multiple-Choice-Aufgaben werden jedes Mal neu gemischt.</li>
+      <li><b>Lösungen passen automatisch:</b> Weil die App die Lösungen aus denselben Zahlen berechnet, sind sie immer korrekt - auch wenn du 100-mal neue Aufgaben erstellst.</li>
+    </ul>
+    <p><span class="new-badge">Neu</span> Oben kannst du die <b>Schwierigkeit</b> einstellen: <b>🌱 Normal</b> übt vorwiegend ⭐-Basisaufgaben, <b>🌤️ Mittelschwer</b> ist der Standard-Mix, <b>🔥 Schwer</b> nimmt mehr ⭐⭐-Anwenden- und 🔥-Transfer-Aufgaben. Beim Umschalten gibt es sofort ein neues Blatt in der gewählten Stärke.</p>
+    <p><span class="new-badge">🖨️ Drucken</span> Mit <b>🖨️ Drucken</b> bekommst du ein sauberes Arbeitsblatt: alle Übungen A bis G, jede auf einer eigenen Seite, mit Schreiblinien zum Ausfüllen auf Papier. Die Lösungen stehen <b>nur</b> mit auf dem Blatt, wenn du vorher <b>💡 Lösungen zeigen</b> einschaltest.</p>
+    <p><span class="new-badge">Tipp</span> Dieselben Aufgaben bleiben gespeichert, bis du „Neue Aufgaben“ drückst. Mit <b>🧹 Eingaben löschen</b> übst du genau diese Aufgaben noch einmal von vorn.</p>
+  </div>
+  <div class="card">
+    <h2>📋 Was übst du hier?</h2>
+    <p class="lead">Klick dich durch die Übungen A bis G. Hake ab, was du sicher kannst.</p>
+    <div id="checklist">
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann Längen umrechnen: mm, cm, dm, m, km.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann Gewichte umrechnen: mg, g, kg und t.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann Längen und Gewichte der Größe nach ordnen (mit &gt; und &lt;).</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann vergleichen, welche Angabe mehr ist (z. B. 2,5 m oder 240 cm).</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann Zeitspannen umrechnen: Minuten, Stunden, Tage, Wochen.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann mit Uhrzeiten rechnen: Beginn, Dauer und Ende.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann mit Euro und Cent rechnen: Preise, Summen und Wechselgeld.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann schätzen: Wie lang, wie schwer, wie teuer ist etwas ungefähr?</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann auf Zehner, Hunderter, Tausender und ganze Euro-Beträge runden.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann sinnvoll runden und begründen, warum die Rundung passt.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann mit Maßstäben rechnen: Karte, Wirklichkeit und Maßstab bestimmen.</span></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><span class="box">✓</span><span class="text">Ich kann Sachaufgaben in mehreren Schritten lösen (Übung G).</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>So funktioniert die App</h2>
+    <ul style="font-size:0.92rem; line-height:1.6">
+      <li><b>Aufgaben lösen:</b> Tippe oder schreibe direkt am Bildschirm - auch auf dem Handy. Bei Zahlen reicht die Zahl allein (Komma mit Komma schreiben, z. B. 2,5).</li>
+      <li><b>💡 Lösungen zeigen:</b> Mit dem Knopf oben wählst du den Modus. Lernmodus = die Lösung steht sofort unter jeder Aufgabe. Testmodus = die Lösung erscheint erst nach dem Prüfen. Die Einstellung bleibt gespeichert.</li>
+      <li><b>✅ Prüfen:</b> Unten auf jedem Übungsblatt. Die App zählt deine richtigen Antworten und markiert sie grün oder rot.</li>
+      <li><b>Speichern:</b> Alles bleibt gespeichert, auch wenn du die App schließt.</li>
+      <li><b>Drucken:</b> Browser-Druckfunktion - alle Blätter mit deinen Eingaben, Lösungen erscheinen im Ausdruck.</li>
+      <li>⭐ = Basisaufgabe · ⭐⭐ = Anwenden · 🔥 = Transfer/Knobelaufgabe</li>
+    </ul>
+    <p class="lead">Quelle zum Nachlesen: Lambacher Schweizer Mathematik für Gymnasien, Hessen (G9), 5. Schuljahr, Klett - Kapitel „Größen und Einheiten“.</p>
+  </div>
+</section>
+
+<section class="sheet" id="uebungA">
+  <div class="card">
+    <h2>📏 Übung A: Längen messen und umrechnen</h2>
+    <p class="lead">Millimeter, Zentimeter, Dezimeter, Meter und Kilometer - jede Runde mit neuen Zahlen und Objekten.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="A">✅ Prüfen</button>
+      <span class="result" id="result-A"></span>
+    </div>
+    <div id="tasksA"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungB">
+  <div class="card">
+    <h2>⚖️ Übung B: Gewichte umrechnen und abwiegen</h2>
+    <p class="lead">Gramm, Kilogramm und Tonnen - mit jedes Mal neuen Werten und Sachaufgaben.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="B">✅ Prüfen</button>
+      <span class="result" id="result-B"></span>
+    </div>
+    <div id="tasksB"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungC">
+  <div class="card">
+    <h2>🕐 Übung C: Zeit umrechnen und Uhrzeiten rechnen</h2>
+    <p class="lead">Minuten, Stunden, Tage und Wochen - plus Uhrzeiten mit Beginn, Dauer und Ende.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="C">✅ Prüfen</button>
+      <span class="result" id="result-C"></span>
+    </div>
+    <div id="tasksC"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungD">
+  <div class="card">
+    <h2>💶 Übung D: Mit Euro und Cent rechnen</h2>
+    <p class="lead">Preise lesen, Summen bilden, Wechselgeld - jede Runde neue Preise und Angebote.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="D">✅ Prüfen</button>
+      <span class="result" id="result-D"></span>
+    </div>
+    <div id="tasksD"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungE">
+  <div class="card">
+    <h2>🎯 Übung E: Runden und überschlagen</h2>
+    <p class="lead">Auf Zehner, Hunderter, Tausender und ganze Euro - und sinnvoll runden mit Begründung.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="E">✅ Prüfen</button>
+      <span class="result" id="result-E"></span>
+    </div>
+    <div id="tasksE"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungF">
+  <div class="card">
+    <h2>🗺️ Übung F: Mit Maßstäben rechnen</h2>
+    <p class="lead">Karte und Wirklichkeit: den Maßstab erklären, bestimmen und damit rechnen.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="F">✅ Prüfen</button>
+      <span class="result" id="result-F"></span>
+    </div>
+    <div id="tasksF"></div>
+  </div>
+</section>
+
+<section class="sheet" id="uebungG">
+  <div class="card">
+    <h2>🎲 Übung G: Test-Mix über alle Größen</h2>
+    <p class="lead">Länge, Gewicht, Zeit und Geld gemischt - 10 Aufgaben pro Runde: zwei pro Gebiet plus zwei Knobelaufgaben, alles mit neuen Zahlen.</p>
+    <div class="sheet-bar">
+      <button class="btn btn-primary" data-check="G">✅ Prüfen</button>
+      <span class="result" id="result-G"></span>
+    </div>
+    <div id="tasksG"></div>
+  </div>
+</section>
+
+<footer>Mathe-Übungen · Größen &amp; Sachaufgaben nach Lambacher Schweizer Mathematik für Gymnasien, Hessen/G9 (Klett), 5. Schuljahr · Stand: 27.11.2026</footer>
+<div id="errbox"></div>
+
+<script>
+/* ===================== PURE LOGIC (fuer Tests getrennt lauffaehig) ===================== */
+function _rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function _pick(arr) { return arr[_rnd(0, arr.length - 1)]; }
+function _shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = _rnd(0, i); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function _norm(s) { return String(s).toLowerCase().trim().replace(/[.,;:!?"'()]/g, "").replace(/\s+/g, " "); }
+function _deNum(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+/* Zahl aus Eingabe lesen: "2,5 kg" -> 2.5 ; "8:15" bleibt Uhrzeit-Sonderfall */
+function _parseNum(s) { const m = String(s).replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+function _numIn(userText, nums) {
+  const x = _parseNum(userText);
+  return x !== null && nums.some(function (n) { return Math.abs(x - n) < 1e-9; });
+}
+function _p2(n) { return (n < 10 ? "0" : "") + n; }
+function _clk(h, m) { return _p2(h) + ":" + _p2(m) + " Uhr"; }
+/* Uhrzeiten pruefen: "16:05", "16.05 Uhr" oder "1605" - Vorstunde mit/ohne fuehrende 0 */
+function _clkGood(userText, h, m) {
+  const d = String(userText).replace(/\D/g, "");
+  return d === String(h * 100 + m) || d === _p2(h) + _p2(m);
+}
+function _addMin(h, m, add) { const t = h * 60 + m + add; const e = ((t % 1440) + 1440) % 1440; return [Math.floor(e / 60), e % 60]; }
+function _eur(c) { return _deNum(c / 100) + " €"; }
+function _u(x) { return x.toLocaleString("de-DE"); }
+/* ===================== ENDE PURE LOGIC ===================== */
+
+const STORE_KEY = "mathe-groessen-v2";
+const SOL_KEY = "mathe-groessen-sol";
+let STORE = null;
+const STARS = { 1: "⭐ Basisaufgabe", 2: "⭐⭐ Anwenden", 3: "🔥 Transfer" };
+
+/* ---------- kleine DOM-Helfer ---------- */
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+function taskShell(num, lvl) {
+  const t = el("div", "task");
+  const head = el("div", "task-head");
+  head.appendChild(el("span", "task-num", num));
+  head.appendChild(el("span", "stars", STARS[lvl]));
+  t.appendChild(head);
+  return t;
+}
+function blankInput(id, width) {
+  const wrap = el("span", "blank");
+  const inp = document.createElement("input");
+  inp.id = id; inp.placeholder = "…"; if (width) inp.style.minWidth = width;
+  wrap.appendChild(inp);
+  return wrap;
+}
+function solBox(t, html) {
+  const s = el("div", "sol", "<span class='task-num'>Lösung:</span> " + html);
+  t.appendChild(s);
+  return s;
+}
+function val(id) { const e = document.getElementById(id); return e ? e.value : ""; }
+function markOk(id, ok) {
+  const e = document.getElementById(id); if (!e) return 0;
+  e.classList.remove("ok", "bad");
+  e.classList.add(ok ? "ok" : "bad");
+  return ok ? 1 : 0;
+}
+function answered(id) { const v = val(id).trim(); return v.length > 0; }
+function selOptions(id, options) {
+  const sel = document.createElement("select");
+  sel.id = id;
+  options.forEach(function (opt) {
+    const o = document.createElement("option");
+    o.value = opt.v; o.textContent = opt.t;
+    sel.appendChild(o);
+  });
+  return sel;
+}
+function mcOptions(uniqueName, opts) {
+  const ul = el("ul", "options");
+  let correctPos = -1;
+  opts.forEach(function (o, pos) {
+    const li = document.createElement("li");
+    const lab = el("label");
+    const r = document.createElement("input");
+    r.type = "radio"; r.name = uniqueName; r.id = uniqueName + "-" + pos;
+    lab.appendChild(r);
+    lab.appendChild(el("span", "", String.fromCharCode(65 + pos) + ") " + o.txt));
+    li.appendChild(lab); ul.appendChild(li);
+    if (o.ok) correctPos = pos;
+  });
+  return { ul: ul, data: { name: uniqueName, correctPos: correctPos } };
+}
+function wordBank(words) {
+  return el("div", "bank", "Wortbank: " + words.map(function (w) { return "<b>" + w + "</b>"; }).join(" "));
+}
+
+/* ===================== AUFGABEN-GENERATOREN =====================
+   WICHTIG (Nutzerregel): Alle Aufgaben sind Generatoren nach dem
+   roll()/build()-Muster: roll() wuerfelt alle Zufallswerte einmal pro
+   Runde aus und speichert sie in p. build(p, num) baut daraus die
+   Aufgabe - komplett deterministisch (kein _rnd/_shuffle in build).
+   Loesungen werden aus denselben p-Werten berechnet und landen in
+   dataset.autoc (Wort-/Auswahlantworten), dataset.numc (Zahlen),
+   dataset.clock (Uhrzeiten) oder dataset.mc (Multiple Choice). */
+const GENS = { A: [], B: [], C: [], D: [], E: [], F: [], G: [] };
+function addGen(sheet, g) { g.sheet = sheet; GENS[sheet].push(g); }
+
+/* ---------------- UEBUNG A: LAENGEN ---------------- */
+
+/* A: Welche Einheit passt? */
+const POOL_EINH_A = [
+  ["die Länge einer Ameise", "mm"], ["die Länge eines Bleistifts", "cm"], ["die Dicke eines Mathebuches", "cm"],
+  ["die Höhe einer Tür", "m"], ["die Breite eines Fußballtores", "m"],
+  ["die Entfernung von Frankfurt nach Kassel", "km"], ["die Länge eines Wanderwegs für eine Tageswanderung", "km"],
+  ["die Länge deiner Handspanne", "dm"], ["die Breite deines Schreibtischs", "dm"]
+];
+addGen("A", {
+  id: "a-einheit", lvl: 1,
+  roll: function () { return { order: _shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 4) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Welche Einheit passt am besten? Wähle für jede Zeile aus."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Diese Länge …</th><th style='width:130px'>Einheit</th></tr>";
+    const autoc = [];
+    p.order.forEach(function (ai, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = POOL_EINH_A[ai][0];
+      const td2 = document.createElement("td");
+      td2.appendChild(selOptions("ae-" + i, [
+        { v: "", t: "– auswählen –" }, { v: "mm", t: "mm" }, { v: "cm", t: "cm" }, { v: "dm", t: "dm" }, { v: "m", t: "m" }, { v: "km", t: "km" }
+      ]));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      autoc.push({ id: "ae-" + i, ok: [POOL_EINH_A[ai][1]] });
+    });
+    t.appendChild(tbl);
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.order.map(function (ai) { return POOL_EINH_A[ai][0] + " → <b>" + POOL_EINH_A[ai][1] + "</b>"; }).join(" · "));
+    return t;
+  }
+});
+
+/* A: Umrechnungstabelle (km/m/dm/cm/mm) */
+const A_UMR = [
+  { fu: "km", tu: "m", f: 1000 }, { fu: "m", tu: "cm", f: 100 },
+  { fu: "cm", tu: "mm", f: 10 }, { fu: "m", tu: "mm", f: 1000 },
+  { fu: "m", tu: "dm", f: 10 }, { fu: "dm", tu: "cm", f: 10 }
+];
+addGen("A", {
+  id: "a-umrechnen", lvl: 1,
+  roll: function () {
+    const rows = [];
+    _shuffle([0, 1, 2, 3, 4, 5]).slice(0, 3).forEach(function (vi) {
+      const v = A_UMR[vi];
+      const x = v.f === 10 ? _rnd(15, 95) : _pick([_rnd(2, 9), _rnd(2, 9) + 0.5]);
+      rows.push({ vi: vi, x: x, corr: x * v.f });
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Rechne um. Trage nur die Zahl ein - die Einheit steht schon dahinter."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Gegeben</th><th>Gesucht</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const v = A_UMR[r.vi];
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _deNum(r.x) + " " + v.fu + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(blankInput("au-" + i));
+      td2.appendChild(el("span", "", "&nbsp;" + v.tu));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      numc.push({ id: "au-" + i, ok: [r.corr] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.rows.map(function (r) { const v = A_UMR[r.vi]; return _deNum(r.x) + " " + v.fu + " = <b>" + _deNum(r.corr) + " " + v.tu + "</b> (1 " + v.fu + " = " + v.f + " " + v.tu + ")"; }).join(" · "));
+    return t;
+  }
+});
+/* A: Grundwissen-Lueckentext zu Längen-Einheiten */
+addGen("A", {
+  id: "a-begriffe", lvl: 1,
+  roll: function () { return { bank: _shuffle(["Meter", "Zentimeter", "Dezimeter", "Kilometer"]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Setze das richtige Wort aus der Wortbank ein."));
+    t.appendChild(wordBank(p.bank));
+    const facts = [
+      { txt: "100 Zentimeter sind 1 ", ok: ["meter", "m"], sol: "Meter" },
+      { txt: "1000 Meter sind 1 ", ok: ["kilometer", "km"], sol: "Kilometer" },
+      { txt: "10 Millimeter sind 1 ", ok: ["zentimeter", "cm"], sol: "Zentimeter" },
+      { txt: "10 Zentimeter sind 1 ", ok: ["dezimeter", "dm"], sol: "Dezimeter" }
+    ];
+    const autoc = [];
+    facts.forEach(function (f, i) {
+      const pe = document.createElement("p");
+      pe.appendChild(document.createTextNode(f.txt));
+      pe.appendChild(blankInput("ab-" + i, "110px"));
+      pe.appendChild(document.createTextNode("."));
+      t.appendChild(pe);
+      autoc.push({ id: "ab-" + i, ok: f.ok });
+    });
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, facts.map(function (f) { return f.sol; }).join(" · ") + " - Tipp: 1000 m = 1 km, 100 cm = 1 m, 10 cm = 1 dm, 10 mm = 1 cm.");
+    return t;
+  }
+});
+
+/* A: Vergleichen mit > < = */
+addGen("A", {
+  id: "a-vergleich", lvl: 2,
+  roll: function () {
+    const cats = _shuffle([{ su: "mm", bu: "cm", f: 10 }, { su: "cm", bu: "m", f: 100 }, { su: "m", bu: "km", f: 1000 }]);
+    const xs = _shuffle([2, 3, 4, 5, 6, 7, 8]).slice(0, 3);
+    const rows = _shuffle(["=", ">", "<"]).map(function (rel, i) {
+      const c = cats[i];
+      const x = xs[i];
+      const big = rel === "=" ? x : (rel === ">" ? x - 0.5 : x + 0.5);
+      return { su: c.su, bu: c.bu, f: c.f, small: Math.round(x * c.f), big: big, rel: rel };
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Setze das richtige Zeichen ein: <b>&gt;</b> (mehr), <b>&lt;</b> (weniger) oder <b>=</b> (gleich)."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Angabe 1</th><th style='width:120px'>Zeichen</th><th>Angabe 2</th></tr>";
+    const autoc = [];
+    p.rows.forEach(function (r, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + r.small + " " + r.su + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(selOptions("av-" + i, [
+        { v: "", t: "– wählen –" }, { v: ">", t: "&gt; (mehr)" }, { v: "<", t: "&lt; (weniger)" }, { v: "=", t: "= (gleich)" }
+      ]));
+      const td3 = document.createElement("td"); td3.innerHTML = "<b>" + _deNum(r.big) + " " + r.bu + "</b>";
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbl.appendChild(tr);
+      autoc.push({ id: "av-" + i, ok: [r.rel] });
+    });
+    t.appendChild(tbl);
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.rows.map(function (r) {
+      return r.small + " " + r.su + " <b>" + r.rel + "</b> " + _deNum(r.big) + " " + r.bu +
+        " (denn " + _deNum(r.big) + " " + r.bu + " = " + _deNum(r.big * r.f) + " " + r.su + ")";
+    }).join(" · "));
+    return t;
+  }
+});
+
+/* A: Schaetzen (Längen) als Multiple Choice */
+const POOL_SCH_A = [
+  { t: "Wie lang ist ein Bleistift ungefähr?", a: "etwa 17,5 cm", w: ["etwa 17,5 mm", "etwa 4,5 cm", "etwa 45 cm"], why: "Ein Lineal ist 30 cm lang - ein Bleistift ist etwas mehr als halb so lang." },
+  { t: "Wie hoch ist eine Zimmertür ungefähr?", a: "etwa 2 m", w: ["etwa 12 m", "etwa 20 cm", "etwa 2 km"], why: "Ein Erwachsener ist etwa 1,80 m groß - eine Tür ist etwas größer." },
+  { t: "Wie lang ist ein Fußballfeld ungefähr?", a: "etwa 100 m", w: ["etwa 10 m", "etwa 1 km", "etwa 100 km"], why: "100 Meter sind ein Hundertmeterlauf - ein Fußballfeld ist etwa so lang." },
+  { t: "Wie dick ist ein Smartphone ungefähr?", a: "etwa 8 mm", w: ["etwa 8 cm", "etwa 8 m", "etwa 8 km"], why: "Etwa so dick wie zwei Bleistifte nebeneinander." },
+  { t: "Wie lang ist eine Runde auf der Laufbahn im Stadion ungefähr?", a: "etwa 400 m", w: ["etwa 40 m", "etwa 4 km", "etwa 40 km"], why: "Eine Standard-Laufbahn im Stadion ist 400 Meter lang." }
+];
+addGen("A", {
+  id: "a-schaetzen", lvl: 2,
+  roll: function () { return { idx: _rnd(0, POOL_SCH_A.length - 1), optOrder: _shuffle([0, 1, 2, 3]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const it = POOL_SCH_A[p.idx];
+    const all = [it.a].concat(it.w);
+    const opts = p.optOrder.map(function (oi) { return { txt: all[oi], ok: oi === 0 }; });
+    t.appendChild(el("p", "", it.t));
+    const mc = mcOptions("as", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Richtig ist <b>" + it.a + "</b>. " + it.why);
+    return t;
+  }
+});
+
+/* A: Strecken-Sachaufgabe (Runden auf der Laufbahn) */
+addGen("A", {
+  id: "a-strecke", lvl: 2,
+  roll: function () { const n = _rnd(2, 6), len = _pick([200, 250, 400]); return { n: n, len: len, total: n * len }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Lena joggt <b>" + p.n + " Runden</b> auf der Laufbahn im Stadion. Eine Runde ist <b>" + p.len + " m</b> lang."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter läuft sie insgesamt? "));
+    p1.appendChild(blankInput("as1", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Kilometer sind das? (mit Komma, z. B. 1,5) "));
+    p2.appendChild(blankInput("as2", "90px"));
+    p2.appendChild(document.createTextNode(" km"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "as1", ok: [p.total] }, { id: "as2", ok: [p.total / 1000] }]);
+    solBox(t, "a) " + p.n + " mal " + p.len + " m = <b>" + p.total + " m</b> · b) " + _deNum(p.total) + " m = <b>" + _deNum(p.total / 1000) + " km</b> (1000 m = 1 km).");
+    return t;
+  }
+});
+
+/* A: Umrechnungskette (fires Transfer) */
+addGen("A", {
+  id: "a-kette", lvl: 3,
+  roll: function () {
+    if (_pick([0, 1]) === 0) return { v: 0, x: _pick([_rnd(2, 9), _rnd(2, 9) + 0.5]) };
+    return { v: 1, x: _rnd(2, 6) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const p1 = document.createElement("p");
+    const numc = [];
+    if (p.v === 0) {
+      const m = p.x * 1000, cm = p.x * 100000;
+      p1.appendChild(document.createTextNode("Die Wanderstrecke ist " + _deNum(p.x) + " km lang. Fülle die Kette aus: " + _deNum(p.x) + " km = "));
+      p1.appendChild(blankInput("ak-0", "90px"));
+      p1.appendChild(document.createTextNode(" m = "));
+      p1.appendChild(blankInput("ak-1", "100px"));
+      p1.appendChild(document.createTextNode(" cm"));
+      numc.push({ id: "ak-0", ok: [m] }, { id: "ak-1", ok: [cm] });
+      solBox(t, "1 km = 1000 m und 1 m = 100 cm - also " + _deNum(p.x) + " km = <b>" + _deNum(m) + " m</b> = <b>" + _deNum(cm) + " cm</b>.");
+    } else {
+      const cm = p.x * 100, mm = p.x * 1000;
+      p1.appendChild(document.createTextNode("Fülle die Kette aus: " + p.x + " m = "));
+      p1.appendChild(blankInput("ak-0", "90px"));
+      p1.appendChild(document.createTextNode(" cm = "));
+      p1.appendChild(blankInput("ak-1", "100px"));
+      p1.appendChild(document.createTextNode(" mm"));
+      numc.push({ id: "ak-0", ok: [cm] }, { id: "ak-1", ok: [mm] });
+      solBox(t, "1 m = 100 cm und 1 cm = 10 mm - also " + p.x + " m = <b>" + cm + " cm</b> = <b>" + mm + " mm</b>.");
+    }
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify(numc);
+    return t;
+  }
+});
+
+/* A: Tempo-Rechnung (pro Minute) */
+addGen("A", {
+  id: "a-schritt", lvl: 3,
+  roll: function () { const tn = _pick([10, 15, 20]), v = _rnd(16, 28) * 5; return { t: tn, v: v, d: tn * v }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Tim läuft in <b>" + p.t + " Minuten</b> genau <b>" + _u(p.d) + " m</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie weit läuft er in einer Minute? "));
+    p1.appendChild(blankInput("ap-0", "80px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie weit läuft er in einer halben Stunde? "));
+    p2.appendChild(blankInput("ap-1", "90px"));
+    p2.appendChild(document.createTextNode(" m"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ap-0", ok: [p.v] }, { id: "ap-1", ok: [p.v * 30] }]);
+    solBox(t, "a) " + _u(p.d) + " m geteilt durch " + p.t + " Minuten = <b>" + p.v + " m</b> pro Minute · b) eine halbe Stunde = 30 Minuten: 30 mal " + p.v + " m = <b>" + _u(p.v * 30) + " m</b>.");
+    return t;
+  }
+});
+
+/* A: Längen der Größe nach ordnen (mit >) */
+addGen("A", {
+  id: "a-ordnen", lvl: 2,
+  roll: function () {
+    const base = _rnd(2, 9);
+    const lo = base * 1000;
+    const used = [];
+    function take(pool) {
+      const free = pool.filter(function (v) { return used.indexOf(v) === -1; });
+      const v = free[_rnd(0, free.length - 1)];
+      used.push(v);
+      return v;
+    }
+    const dmP = []; for (let d = 0; d <= 8; d++) dmP.push(lo + d * 100);
+    const tenP = []; for (let d = 0; d <= 89; d++) tenP.push(lo + d * 10);
+    const mixP = tenP.filter(function (v) { return v % 1000 !== 0; });
+    const order = _shuffle(["dm", "komma", "mix", "cm"]);
+    const xs = [];
+    order.forEach(function (k) {
+      if (k === "dm") xs.push(take(dmP));
+      else if (k === "mix") xs.push(take(mixP));
+      else xs.push(take(tenP));
+    });
+    return { order: order, xs: xs };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    function dispOf(x, k) {
+      if (k === "dm") return (x / 100) + " dm";
+      if (k === "komma") return _deNum(x / 1000) + " m";
+      if (k === "mix") return Math.floor(x / 1000) + " m " + ((x % 1000) / 10) + " cm";
+      return (x / 10) + " cm";
+    }
+    t.appendChild(el("p", "", "Ordne die Längen der Größe nach. Schreibe die Buchstaben von der <b>größten</b> zur <b>kleinsten</b> Länge - mit <b>&gt;</b> dazwischen (z. B. B &gt; D &gt; A &gt; C)."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th style='width:100px'>Buchstabe</th><th>Länge</th></tr>";
+    p.xs.forEach(function (x, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + String.fromCharCode(65 + i) + ")</b>";
+      const td2 = document.createElement("td"); td2.innerHTML = "<b>" + dispOf(x, p.order[i]) + "</b>";
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+    });
+    t.appendChild(tbl);
+    const pe = document.createElement("p");
+    pe.appendChild(document.createTextNode("Reihenfolge: "));
+    pe.appendChild(blankInput("ao-0", "180px"));
+    t.appendChild(pe);
+    const idx = p.xs.map(function (x, i) { return i; }).sort(function (a, b) { return p.xs[b] - p.xs[a]; });
+    const letters = idx.map(function (i) { return String.fromCharCode(97 + i); });
+    t.dataset.autoc = JSON.stringify([{ id: "ao-0", ok: [letters.join(" > "), letters.join(">")] }]);
+    solBox(t, "Alles in Millimeter umrechnen: " + p.xs.map(function (x, i) {
+      return String.fromCharCode(65 + i) + ") " + dispOf(x, p.order[i]) + " = " + _u(x) + " mm";
+    }).join(" · ") + " - am größten zuerst: <b>" + letters.map(function (l) { return l.toUpperCase(); }).join(" > ") + "</b>.");
+    return t;
+  }
+});
+
+/* ---------------- UEBUNG B: GEWICHTE ---------------- */
+
+/* B: Welche Einheit passt? */
+const POOL_EINH_B = [
+  ["ein Apfel", "g"], ["ein Smartphone", "g"], ["ein Becher Joghurt", "g"],
+  ["ein ausgewachsener Mensch", "kg"], ["ein Schulranzen voller Bücher", "kg"], ["ein Fahrrad", "kg"],
+  ["ein Pkw", "t"], ["ein ausgewachsener Elefant", "t"],
+  ["ein einzelnes Reiskorn", "mg"], ["ein Tropfen aus einer Pipette", "mg"]
+];
+addGen("B", {
+  id: "b-einheit", lvl: 1,
+  roll: function () { return { order: _shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Welche Einheit passt am besten für das Gewicht?"));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Diese Dinge …</th><th style='width:130px'>Einheit</th></tr>";
+    const autoc = [];
+    p.order.forEach(function (ai, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = POOL_EINH_B[ai][0];
+      const td2 = document.createElement("td");
+      td2.appendChild(selOptions("be-" + i, [
+        { v: "", t: "– auswählen –" }, { v: "mg", t: "mg" }, { v: "g", t: "g" }, { v: "kg", t: "kg" }, { v: "t", t: "t" }
+      ]));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      autoc.push({ id: "be-" + i, ok: [POOL_EINH_B[ai][1]] });
+    });
+    t.appendChild(tbl);
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.order.map(function (ai) { return POOL_EINH_B[ai][0] + " → <b>" + POOL_EINH_B[ai][1] + "</b>"; }).join(" · ") + " (Winziges misst man in mg, Leichtes in g, Menschen und Rucksäcke in kg, Autos in t.)");
+    return t;
+  }
+});
+
+/* B: Umrechnungstabelle (mg/g/kg/t, auch rückwärts mit Komma) */
+const B_UMR = [
+  { fu: "t", tu: "kg", f: 1000, rev: false }, { fu: "kg", tu: "g", f: 1000, rev: false },
+  { fu: "kg", tu: "t", f: 1000, rev: true }, { fu: "g", tu: "kg", f: 1000, rev: true },
+  { fu: "g", tu: "mg", f: 1000, rev: false }, { fu: "mg", tu: "g", f: 1000, rev: true }
+];
+addGen("B", {
+  id: "b-umrechnen", lvl: 1,
+  roll: function () {
+    const rows = [];
+    _shuffle([0, 1, 2, 3, 4, 5]).slice(0, 3).forEach(function (vi) {
+      const v = B_UMR[vi];
+      if (v.rev) { const n = _pick([_rnd(1, 9), _rnd(1, 9) + 0.5]); rows.push({ vi: vi, x: n * v.f, corr: n }); }
+      else { const x = _pick([_rnd(2, 9), _rnd(2, 9) + 0.5]); rows.push({ vi: vi, x: x, corr: x * v.f }); }
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Rechne um. Trage nur die Zahl ein (mit Komma, wenn nötig)."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Gegeben</th><th>Gesucht</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const v = B_UMR[r.vi];
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _u(r.x) + " " + v.fu + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(blankInput("bu-" + i));
+      td2.appendChild(el("span", "", "&nbsp;" + v.tu));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      numc.push({ id: "bu-" + i, ok: [r.corr] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.rows.map(function (r) { const v = B_UMR[r.vi]; return _u(r.x) + " " + v.fu + " = <b>" + _deNum(r.corr) + " " + v.tu + "</b>"; }).join(" · ") + " (1 g = 1000 mg, 1 kg = 1000 g, 1 t = 1000 kg - beim Rückwärts-Rechnen entsteht ein Komma.)");
+    return t;
+  }
+});
+
+/* B: Grundwissen-Lueckentext zu Gewichts-Einheiten */
+addGen("B", {
+  id: "b-begriffe", lvl: 1,
+  roll: function () { return { bank: _shuffle(["Gramm", "Kilogramm", "Tonne", "Milligramm"]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Setze das richtige Wort ein."));
+    t.appendChild(wordBank(p.bank));
+    const facts = [
+      { txt: "1000 Gramm sind 1 ", ok: ["kilogramm", "kg"], sol: "Kilogramm" },
+      { txt: "1000 Kilogramm sind 1 ", ok: ["tonne", "t"], sol: "Tonne" },
+      { txt: "1000 Milligramm sind 1 ", ok: ["gramm", "g"], sol: "Gramm" },
+      { txt: "Ein Smartphone wiegt etwa 200 ", ok: ["gramm", "g"], sol: "Gramm" }
+    ];
+    const autoc = [];
+    facts.forEach(function (f, i) {
+      const pe = document.createElement("p");
+      pe.appendChild(document.createTextNode(f.txt));
+      pe.appendChild(blankInput("bb-" + i, "110px"));
+      pe.appendChild(document.createTextNode("."));
+      t.appendChild(pe);
+      autoc.push({ id: "bb-" + i, ok: f.ok });
+    });
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, facts.map(function (f) { return f.sol; }).join(" · ") + " - Merke: Kilo heißt 1000, und 1000 mg sind 1 g.");
+    return t;
+  }
+});
+
+/* B: Vergleichen mit > < = */
+addGen("B", {
+  id: "b-vergleich", lvl: 2,
+  roll: function () {
+    const cats = _shuffle([{ su: "g", bu: "kg", f: 1000 }, { su: "kg", bu: "t", f: 1000 }]);
+    const xs = _shuffle([2, 3, 4, 5, 6, 7, 8]).slice(0, 3);
+    const rows = _shuffle(["=", ">", "<"]).map(function (rel, i) {
+      const c = cats[i % cats.length];
+      const x = xs[i];
+      const big = rel === "=" ? x : (rel === ">" ? x - 0.5 : x + 0.5);
+      return { su: c.su, bu: c.bu, f: c.f, small: Math.round(x * c.f), big: big, rel: rel };
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Setze das richtige Zeichen ein: <b>&gt;</b>, <b>&lt;</b> oder <b>=</b>."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Angabe 1</th><th style='width:120px'>Zeichen</th><th>Angabe 2</th></tr>";
+    const autoc = [];
+    p.rows.forEach(function (r, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _u(r.small) + " " + r.su + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(selOptions("bv-" + i, [
+        { v: "", t: "– wählen –" }, { v: ">", t: "&gt; (mehr)" }, { v: "<", t: "&lt; (weniger)" }, { v: "=", t: "= (gleich)" }
+      ]));
+      const td3 = document.createElement("td"); td3.innerHTML = "<b>" + _deNum(r.big) + " " + r.bu + "</b>";
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbl.appendChild(tr);
+      autoc.push({ id: "bv-" + i, ok: [r.rel] });
+    });
+    t.appendChild(tbl);
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.rows.map(function (r) {
+      return _u(r.small) + " " + r.su + " <b>" + r.rel + "</b> " + _deNum(r.big) + " " + r.bu +
+        " (denn " + _deNum(r.big) + " " + r.bu + " = " + _u(r.big * r.f) + " " + r.su + ")";
+    }).join(" · "));
+    return t;
+  }
+});
+
+/* B: Kuchenteig-Sachaufgabe */
+addGen("B", {
+  id: "b-rezept", lvl: 2,
+  roll: function () {
+    const needKg = _rnd(1, 3) + _pick([0, 0.5]);
+    const needG = needKg * 1000;
+    const cand = [];
+    for (let g = 250; g <= needG - 250; g += 250) cand.push(g);
+    const haveG = _pick(cand);
+    return { needKg: needKg, needG: needG, haveG: haveG, fehl: needG - haveG };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Für einen Kuchenteig braucht es <b>" + _deNum(p.needKg) + " kg Mehl</b>. Im Vorratsschrank sind noch <b>" + _u(p.haveG) + " g Mehl</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viele Gramm Mehl fehlen noch? "));
+    p1.appendChild(blankInput("br-0", "90px"));
+    p1.appendChild(document.createTextNode(" g"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "br-0", ok: [p.fehl] }]);
+    solBox(t, "Erst alles in Gramm: " + _deNum(p.needKg) + " kg = " + _u(p.needG) + " g. Dann abziehen: " + _u(p.needG) + " - " + _u(p.haveG) + " = <b>" + _u(p.fehl) + " g</b>.");
+    return t;
+  }
+});
+
+/* B: Schaetzen (Gewichte) als Multiple Choice */
+const POOL_SCH_B = [
+  { t: "Wie schwer ist ein Apfel ungefähr?", a: "etwa 150 g", w: ["etwa 15 g", "etwa 1,5 kg", "etwa 150 kg"], why: "Ein kleiner Joghurtbecher wiegt etwa 150 g - so viel wie ein Apfel." },
+  { t: "Wie schwer ist ein Schulranzen voller Bücher ungefähr?", a: "etwa 6 kg", w: ["etwa 600 g", "etwa 60 kg", "etwa 600 kg"], why: "Ein voller Ranzen ist schwer - aber du kannst ihn noch heben. Das sind etwa 6 kg." },
+  { t: "Wie schwer ist ein ausgewachsener Elefant ungefähr?", a: "etwa 4 t", w: ["etwa 400 kg", "etwa 40 kg", "etwa 40 t"], why: "Ein Auto wiegt etwa 1,5 t - ein Elefant wiegt fast 3 Autos, also 4 t." },
+  { t: "Wie schwer ist ein Erwachsener ungefähr?", a: "etwa 75 kg", w: ["etwa 750 kg", "etwa 7,5 kg", "etwa 750 g"], why: "Deine Eltern wiegen etwa 75 kg - also das Gleiche wie 75 Pakete Mehl à 1 kg." },
+  { t: "Wie schwer ist ein Mathebuch ungefähr?", a: "etwa 500 g", w: ["etwa 5 kg", "etwa 50 g", "etwa 50 kg"], why: "Zwei Mathebücher wiegen ungefähr so viel wie ein 1-kg-Paket Mehl." }
+];
+addGen("B", {
+  id: "b-schaetzen", lvl: 2,
+  roll: function () { return { idx: _rnd(0, POOL_SCH_B.length - 1), optOrder: _shuffle([0, 1, 2, 3]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const it = POOL_SCH_B[p.idx];
+    const all = [it.a].concat(it.w);
+    const opts = p.optOrder.map(function (oi) { return { txt: all[oi], ok: oi === 0 }; });
+    t.appendChild(el("p", "", it.t));
+    const mc = mcOptions("bs", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Richtig ist <b>" + it.a + "</b>. " + it.why);
+    return t;
+  }
+});
+
+/* B: Umrechnungskette t - kg - g */
+addGen("B", {
+  id: "b-kette", lvl: 3,
+  roll: function () {
+    if (_pick([0, 1]) === 0) return { v: 0, x: _pick([_rnd(2, 9), _rnd(2, 9) + 0.5]) };
+    return { v: 1, n: _rnd(2, 8) + 0.5 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const par = document.createElement("p");
+    const numc = [];
+    if (p.v === 0) {
+      const kg = p.x * 1000, g = p.x * 1000000;
+      par.appendChild(document.createTextNode("Ein Kleinlaster ist " + _deNum(p.x) + " t schwer. Fülle die Kette aus: " + _deNum(p.x) + " t = "));
+      par.appendChild(blankInput("bk-0", "100px"));
+      par.appendChild(document.createTextNode(" kg = "));
+      par.appendChild(blankInput("bk-1", "110px"));
+      par.appendChild(document.createTextNode(" g"));
+      numc.push({ id: "bk-0", ok: [kg] }, { id: "bk-1", ok: [g] });
+      solBox(t, "1 t = 1000 kg und 1 kg = 1000 g - also " + _deNum(p.x) + " t = <b>" + _u(kg) + " kg</b> = <b>" + _u(g) + " g</b>.");
+    } else {
+      const g = p.n * 1000000, kg = p.n * 1000;
+      par.appendChild(document.createTextNode("Fülle die Kette aus: " + _u(g) + " g = "));
+      par.appendChild(blankInput("bk-0", "100px"));
+      par.appendChild(document.createTextNode(" kg = "));
+      par.appendChild(blankInput("bk-1", "90px"));
+      par.appendChild(document.createTextNode(" t"));
+      numc.push({ id: "bk-0", ok: [kg] }, { id: "bk-1", ok: [p.n] });
+      solBox(t, "1000 g = 1 kg und 1000 kg = 1 t - also " + _u(g) + " g = <b>" + _u(kg) + " kg</b> = <b>" + _deNum(p.n) + " t</b>.");
+    }
+    t.appendChild(par);
+    t.dataset.numc = JSON.stringify(numc);
+    return t;
+  }
+});
+
+/* B: Rezept auf mehr Personen umrechnen */
+addGen("B", {
+  id: "b-portion", lvl: 3,
+  roll: function () {
+    const base = _pick([600, 800, 1200]);
+    const pers = _pick([2, 6, 8, 10]);
+    return { base: base, pers: pers, corr: base * pers / 4 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Ein Rezept für <b>4 Personen</b> braucht <b>" + _u(p.base) + " g Mehl</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viele Gramm Mehl brauchst du für <b>" + p.pers + " Personen</b>? "));
+    p1.appendChild(blankInput("bp-0", "90px"));
+    p1.appendChild(document.createTextNode(" g"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "bp-0", ok: [p.corr] }]);
+    solBox(t, "1 Person braucht " + (p.base / 4) + " g (geteilt durch 4). Für " + p.pers + " Personen: " + (p.base / 4) + " mal " + p.pers + " = <b>" + _u(p.corr) + " g</b>.");
+    return t;
+  }
+});
+
+/* B: Gewichte der Größe nach ordnen (mit <) */
+addGen("B", {
+  id: "b-ordnen", lvl: 2,
+  roll: function () {
+    const base = _rnd(1, 9);
+    const lo = base * 1000; /* Fenster: base t bis base,89 t (Werte in kg) */
+    const used = [];
+    function take(pool) {
+      const free = pool.filter(function (v) { return used.indexOf(v) === -1; });
+      const v = free[_rnd(0, free.length - 1)];
+      used.push(v);
+      return v;
+    }
+    const tenP = []; for (let d = 0; d <= 89; d++) tenP.push(lo + d * 10);
+    const mixP = tenP.filter(function (v) { return v % 1000 !== 0; });
+    const order = _shuffle(["kg", "t", "mix", "kg2"]);
+    const xs = [];
+    order.forEach(function (k) {
+      if (k === "mix") xs.push(take(mixP));
+      else xs.push(take(tenP));
+    });
+    return { order: order, xs: xs };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    function dispOf(x, k) {
+      if (k === "kg" || k === "kg2") return _u(x) + " kg";
+      if (k === "t") return _deNum(x / 1000) + " t";
+      return Math.floor(x / 1000) + " t " + (x % 1000) + " kg";
+    }
+    t.appendChild(el("p", "", "Ordne die Gewichte der Größe nach. Schreibe die Buchstaben vom <b>kleinsten</b> zum <b>größten</b> Gewicht - mit <b>&lt;</b> dazwischen (z. B. A &lt; C &lt; D &lt; B)."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th style='width:100px'>Buchstabe</th><th>Gewicht</th></tr>";
+    p.xs.forEach(function (x, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + String.fromCharCode(65 + i) + ")</b>";
+      const td2 = document.createElement("td"); td2.innerHTML = "<b>" + dispOf(x, p.order[i]) + "</b>";
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+    });
+    t.appendChild(tbl);
+    const pe = document.createElement("p");
+    pe.appendChild(document.createTextNode("Reihenfolge: "));
+    pe.appendChild(blankInput("bo-0", "180px"));
+    t.appendChild(pe);
+    const idx = p.xs.map(function (x, i) { return i; }).sort(function (a, b) { return p.xs[a] - p.xs[b]; });
+    const letters = idx.map(function (i) { return String.fromCharCode(97 + i); });
+    t.dataset.autoc = JSON.stringify([{ id: "bo-0", ok: [letters.join(" < "), letters.join("<")] }]);
+    solBox(t, "Alles in Kilogramm umrechnen: " + p.xs.map(function (x, i) {
+      return String.fromCharCode(65 + i) + ") " + dispOf(x, p.order[i]) + " = " + _u(x) + " kg";
+    }).join(" · ") + " - am kleinsten zuerst: <b>" + letters.map(function (l) { return l.toUpperCase(); }).join(" < ") + "</b>.");
+    return t;
+  }
+});
+/* ---------------- UEBUNG C: ZEIT ---------------- */
+
+/* C: Welche Einheit passt? */
+const POOL_EINH_C = [
+  ["die Dauer des Zähneputzens", "Minuten"], ["die Dauer einer Schulstunde", "Minuten"],
+  ["die Dauer eines Fußballspiels", "Minuten"], ["die Dauer eines Liedes", "Minuten"],
+  ["die Dauer eines Schultages", "Stunden"], ["die Sommerferien in Hessen", "Wochen"],
+  ["die Dauer eines ganzen Jahres", "Monate"], ["die Dauer eines ganzen Monats", "Tage"],
+  ["die Dauer einer Woche", "Tage"]
+];
+addGen("C", {
+  id: "c-einheit", lvl: 1,
+  roll: function () { return { order: _shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 4) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Welche Einheit passt am besten? Wähle für jede Zeile aus."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Diese Zeitspanne …</th><th style='width:130px'>Einheit</th></tr>";
+    const autoc = [];
+    p.order.forEach(function (ai, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = POOL_EINH_C[ai][0];
+      const td2 = document.createElement("td");
+      td2.appendChild(selOptions("ce-" + i, [
+        { v: "", t: "– auswählen –" }, { v: "Sekunden", t: "Sekunden" }, { v: "Minuten", t: "Minuten" },
+        { v: "Stunden", t: "Stunden" }, { v: "Tage", t: "Tage" }, { v: "Wochen", t: "Wochen" }, { v: "Monate", t: "Monate" }
+      ]));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      autoc.push({ id: "ce-" + i, ok: [POOL_EINH_C[ai][1].toLowerCase()] });
+    });
+    t.appendChild(tbl);
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.order.map(function (ai) { return POOL_EINH_C[ai][0] + " → <b>" + POOL_EINH_C[ai][1] + "</b>"; }).join(" · ") + " (kurz = Sekunden/Minuten, lang = Stunden, länger = Tage/Wochen/Monate.)");
+    return t;
+  }
+});
+
+/* C: Umrechnungstabelle (Zeit-Einheiten) */
+addGen("C", {
+  id: "c-umrechnen", lvl: 1,
+  roll: function () {
+    const V = [
+      { fu: "Stunden", tu: "Minuten", f: 60, half: true },
+      { fu: "Minuten", tu: "Sekunden", f: 60, half: false },
+      { fu: "Tage", tu: "Stunden", f: 24, half: false },
+      { fu: "Wochen", tu: "Tage", f: 7, half: false }
+    ];
+    const rows = [];
+    _shuffle([0, 1, 2, 3]).slice(0, 3).forEach(function (vi) {
+      const v = V[vi];
+      const x = v.half ? _pick([_rnd(2, 9), _rnd(2, 9) + 0.5]) : _rnd(2, 9);
+      rows.push({ vi: vi, x: x, corr: x * v.f });
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const V2 = [
+      { fu: "Stunden", tu: "Minuten", f: 60 }, { fu: "Minuten", tu: "Sekunden", f: 60 },
+      { fu: "Tage", tu: "Stunden", f: 24 }, { fu: "Wochen", tu: "Tage", f: 7 }
+    ];
+    t.appendChild(el("p", "", "Rechne um. Trage nur die Zahl ein."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Gegeben</th><th>Gesucht</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const v = V2[r.vi];
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _deNum(r.x) + " " + v.fu + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(blankInput("cu-" + i));
+      td2.appendChild(el("span", "", "&nbsp;" + v.tu));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      numc.push({ id: "cu-" + i, ok: [r.corr] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.rows.map(function (r) { const v = V2[r.vi]; return _deNum(r.x) + " " + v.fu + " = <b>" + r.corr + " " + v.tu + "</b> (1 " + v.fu + " = " + v.f + " " + v.tu + ")"; }).join(" · "));
+    return t;
+  }
+});
+
+/* C: Grundwissen-Lueckentext zu Zeit-Einheiten */
+addGen("C", {
+  id: "c-begriffe", lvl: 1,
+  roll: function () { return { bank: _shuffle(["Minuten", "Sekunden", "Stunden", "Tage", "Monate"]), pick: _shuffle([0, 1, 2, 3, 4]).slice(0, 4) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Setze das richtige Wort aus der Wortbank ein."));
+    t.appendChild(wordBank(p.bank));
+    const facts = [
+      { txt: "1 Stunde hat 60 ", ok: ["minuten", "min"], sol: "Minuten" },
+      { txt: "1 Minute hat 60 ", ok: ["sekunden", "s"], sol: "Sekunden" },
+      { txt: "1 Tag hat 24 ", ok: ["stunden", "h"], sol: "Stunden" },
+      { txt: "1 Woche hat 7 ", ok: ["tage"], sol: "Tage" },
+      { txt: "1 Jahr hat 12 ", ok: ["monate"], sol: "Monate" }
+    ];
+    const autoc = [];
+    p.pick.forEach(function (fi, i) {
+      const f = facts[fi];
+      const pe = document.createElement("p");
+      pe.appendChild(document.createTextNode(f.txt));
+      pe.appendChild(blankInput("cb-" + i, "110px"));
+      pe.appendChild(document.createTextNode("."));
+      t.appendChild(pe);
+      autoc.push({ id: "cb-" + i, ok: f.ok });
+    });
+    t.dataset.autoc = JSON.stringify(autoc);
+    solBox(t, p.pick.map(function (fi) { return facts[fi].sol; }).join(" · ") + " - nur die Wochen: 1 Woche = 7 Tage.");
+    return t;
+  }
+});
+
+/* C: Wann ist der Unterricht zu Ende? (Uhrzeit + Dauer) */
+addGen("C", {
+  id: "c-schule", lvl: 2,
+  roll: function () {
+    const s = { h: _rnd(8, 11), m: _pick([0, 15, 30, 45]), H: _rnd(1, 4), M: _pick([0, 15, 30, 45]) };
+    const end = _addMin(s.h, s.m, s.H * 60 + s.M);
+    s.eh = end[0]; s.em = end[1];
+    return s;
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const dauerTxt = p.H + " Stunde" + (p.H > 1 ? "n" : "") + (p.M > 0 ? " " + p.M + " Minuten" : "");
+    t.appendChild(el("p", "", "Der Unterricht beginnt um <b>" + _clk(p.h, p.m) + "</b> und dauert <b>" + dauerTxt + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wann ist er zu Ende? Trage die Uhrzeit so ein: "));
+    p1.appendChild(blankInput("cs-0", "100px"));
+    p1.appendChild(document.createTextNode(" (z. B. 14:35)"));
+    t.appendChild(p1);
+    t.dataset.clock = JSON.stringify([{ id: "cs-0", h: p.eh, m: p.em }]);
+    let solTxt;
+    if (p.m === 0) {
+      solTxt = "Minuten und Stunden direkt dazuzählen: " + _clk(p.h, p.m) + " plus " + dauerTxt + " = <b>" + _clk(p.eh, p.em) + "</b>.";
+    } else {
+      const bisVoll = 60 - p.m;
+      solTxt = "Erst " + bisVoll + " min bis " + _p2(p.h + 1) + ":00, dann noch " + (p.H * 60 + p.M - bisVoll) + " min: <b>" + _clk(p.eh, p.em) + "</b>.";
+    }
+    solBox(t, solTxt);
+    return t;
+  }
+});
+
+/* C: Wie lange dauert die Busfahrt? */
+addGen("C", {
+  id: "c-dauer", lvl: 2,
+  roll: function () {
+    const d = _rnd(4, 34) * 5;
+    const h = _rnd(7, 9), m = _rnd(0, 11) * 5;
+    const end = _addMin(h, m, d);
+    return { d: d, h: h, m: m, eh: end[0], em: end[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Der Bus fährt von <b>" + _clk(p.h, p.m) + "</b> bis <b>" + _clk(p.eh, p.em) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viele Minuten dauert die Fahrt? "));
+    p1.appendChild(blankInput("cd-0", "90px"));
+    p1.appendChild(document.createTextNode(" Minuten"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "cd-0", ok: [p.d] }]);
+    const bisVoll = p.m === 0 ? 0 : 60 - p.m;
+    let solTxt;
+    if (bisVoll === 0 || p.d <= bisVoll) {
+      solTxt = "Die Minuten direkt dazuzählen: " + _clk(p.h, p.m) + " plus " + p.d + " min = <b>" + _clk(p.eh, p.em) + "</b>, also <b>" + p.d + " Minuten</b>.";
+    } else {
+      solTxt = "Erst " + bisVoll + " min bis " + _p2(p.h + 1) + ":00, dann noch " + (p.d - bisVoll) + " min bis " + _clk(p.eh, p.em) + ". Zusammen: " + bisVoll + " + " + (p.d - bisVoll) + " = <b>" + p.d + " Minuten</b>.";
+    }
+    solBox(t, solTxt);
+    return t;
+  }
+});
+
+/* C: Wochen und Resttage */
+addGen("C", {
+  id: "c-kalender", lvl: 2,
+  roll: function () {
+    let N = _rnd(15, 60);
+    while (N % 7 === 0) N++;
+    return { N: N, W: Math.floor(N / 7), R: N % 7 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Rechne um: <b>" + p.N + " Tage</b> - wie viele ganze Wochen sind das, und wie viele Tage bleiben übrig?"));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele ganze Wochen sind das? "));
+    p1.appendChild(blankInput("ck-0", "70px"));
+    p1.appendChild(document.createTextNode(" Wochen"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Und wie viele Tage bleiben dann noch übrig? "));
+    p2.appendChild(blankInput("ck-1", "70px"));
+    p2.appendChild(document.createTextNode(" Tage"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ck-0", ok: [p.W] }, { id: "ck-1", ok: [p.R] }]);
+    solBox(t, "Eine Woche = 7 Tage. " + p.N + " geteilt durch 7: Das ergibt <b>" + p.W + " Wochen</b> und <b>" + p.R + " Tage</b> Rest (Kontrolle: " + p.W + " mal 7 + " + p.R + " = " + p.N + ").");
+    return t;
+  }
+});
+
+/* C: Dezimalstunden (Transfer) */
+addGen("C", {
+  id: "c-dezimal", lvl: 3,
+  roll: function () {
+    if (_pick([0, 1]) === 0) return { v: 0, x: _rnd(2, 5) + _pick([0.25, 0.5, 0.75]) };
+    return { v: 1, H: _rnd(1, 5), M: _pick([15, 30, 45]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const p1 = document.createElement("p");
+    if (p.v === 0) {
+      const corr = Math.round(p.x * 60);
+      p1.appendChild(document.createTextNode("Wie viele Minuten sind " + _deNum(p.x) + " Stunden? "));
+      p1.appendChild(blankInput("cdz-0", "90px"));
+      p1.appendChild(document.createTextNode(" Minuten"));
+      t.appendChild(p1);
+      t.dataset.numc = JSON.stringify([{ id: "cdz-0", ok: [corr] }]);
+      solBox(t, "Merke: 0,25 Stunden = 15 min, 0,5 Stunden = 30 min, 0,75 Stunden = 45 min. Also " + _deNum(p.x) + " mal 60 = <b>" + corr + " Minuten</b>.");
+    } else {
+      const corr = p.H + p.M / 60;
+      p1.appendChild(document.createTextNode("Wie viele Stunden sind " + p.H + " Stunden " + p.M + " Minuten? Schreibe als Kommazahl (z. B. 2,5): "));
+      p1.appendChild(blankInput("cdz-0", "80px"));
+      p1.appendChild(document.createTextNode(" Stunden"));
+      t.appendChild(p1);
+      t.dataset.numc = JSON.stringify([{ id: "cdz-0", ok: [corr] }]);
+      solBox(t, p.M + " Minuten sind " + _deNum(p.M) + " geteilt durch 60 = " + _deNum(p.M / 60) + " Stunden. Also <b>" + _deNum(corr) + " Stunden</b> (" + p.H + " + " + _deNum(p.M / 60) + ").");
+    }
+    return t;
+  }
+});
+
+/* C: Zeitspanne zwischen zwei Uhrzeiten (Transfer) */
+addGen("C", {
+  id: "c-spanne", lvl: 3,
+  roll: function () {
+    const d = _rnd(17, 55) * 5;
+    const h = _rnd(7, 19), m = _rnd(0, 11) * 5;
+    const end = _addMin(h, m, d);
+    return { d: d, h: h, m: m, eh: end[0], em: end[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Zwischen <b>" + _clk(p.h, p.m) + "</b> und <b>" + _clk(p.eh, p.em) + "</b> beginnt das Sommerfest."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viele Minuten liegen dazwischen? "));
+    p1.appendChild(blankInput("csp-0", "90px"));
+    p1.appendChild(document.createTextNode(" Minuten"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "csp-0", ok: [p.d] }]);
+    solBox(t, "In zwei Schritten: Erst bis zur nächsten vollen Stunde (" + (60 - p.m) + " min bis " + _p2(p.h + 1) + ":00), dann weiter bis " + _clk(p.eh, p.em) + " (" + (p.d - (60 - p.m)) + " min). Zusammen <b>" + p.d + " Minuten</b>.");
+    return t;
+  }
+});
+/* ---------------- UEBUNG D: GELD ---------------- */
+
+/* D: Euro und Cent umrechnen */
+addGen("D", {
+  id: "d-eurocent", lvl: 1,
+  roll: function () {
+    const rows = [];
+    let gDe = 0;
+    while (rows.length < 3 && gDe < 80) {
+      gDe++;
+      const fwd = _pick([0, 1]) === 0;
+      const c = fwd ? (_rnd(2, 12) + _pick([0, 0.25, 0.5, 0.75])) * 100 : _rnd(1, 19) * 100 + _pick([0, 25, 50, 75]);
+      if (rows.some(function (r2) { return r2.fwd === fwd && r2.c === c; })) continue;
+      rows.push({ fwd: fwd, c: c });
+    }
+    while (rows.length < 3) rows.push({ fwd: true, c: 1300 + rows.length * 150 });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Rechne um. Trage nur die Zahl ein."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Gegeben</th><th>Gesucht</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + (r.fwd ? _eur(r.c) : r.c + " Cent") + "</b>";
+      const td2 = document.createElement("td");
+      td2.appendChild(blankInput("de-" + i));
+      td2.appendChild(el("span", "", r.fwd ? "&nbsp;Cent" : "&nbsp;€"));
+      tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr);
+      numc.push({ id: "de-" + i, ok: r.fwd ? [r.c] : [r.c / 100] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, "1 € = 100 Cent. Nach dem Komma stehen die Cent: 3,50 € = 350 Cent - und 275 Cent = 2,75 €.");
+    return t;
+  }
+});
+
+/* D: Preisschild lesen (Euro und Cent Anteile) */
+addGen("D", {
+  id: "d-preise", lvl: 1,
+  roll: function () { const c = _rnd(2, 19) * 100 + _pick([0, 25, 50, 75]); return { c: c }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Auf dem Preisschild steht <b>" + _eur(p.c) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele ganze Euro sind das? "));
+    p1.appendChild(blankInput("dp-0", "70px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Cent dazu? "));
+    p2.appendChild(blankInput("dp-1", "70px"));
+    p2.appendChild(document.createTextNode(" Cent"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "dp-0", ok: [Math.floor(p.c / 100)] }, { id: "dp-1", ok: [p.c % 100] }]);
+    solBox(t, "Vor dem Komma stehen die Euro (" + Math.floor(p.c / 100) + " €), hinter dem Komma die Cent (" + (p.c % 100) + " Cent).");
+    return t;
+  }
+});
+
+/* D: Preise schaetzen */
+const POOL_SCH_D = [
+  { t: "Was kostet ein Brötchen beim Bäcker ungefähr?", a: "etwa 0,50 €", w: ["etwa 5 €", "etwa 0,05 €", "etwa 50 €"], why: "Ein Brötchen kostet rund 50 Cent - ein Brot dagegen 3 bis 5 €." },
+  { t: "Was kostet ein Kinoticket ungefähr?", a: "etwa 12 €", w: ["etwa 1,20 €", "etwa 120 €", "etwa 2 €"], why: "Ein Kinoticket für Kinder kostet etwa 10 bis 12 €." },
+  { t: "Was kostet ein Liter Milch ungefähr?", a: "etwa 1,20 €", w: ["etwa 12 €", "etwa 0,12 €", "etwa 10 €"], why: "Ein Liter Milch kostet etwa 1,20 € - kaufst du vieles davon? Nein: zwei Liter kosten dann 2,40 €." },
+  { t: "Was kostet ein Schulheft ungefähr?", a: "etwa 1,50 €", w: ["etwa 15 €", "etwa 0,15 €", "etwa 5 €"], why: "Ein Din-A5-Heft kostet etwa 1,50 €." },
+  { t: "Was kostet ein neues Fahrrad ungefähr?", a: "etwa 400 €", w: ["etwa 40 €", "etwa 4.000 €", "etwa 100 €"], why: "Ein solides neues Fahrrad liegt bei etwa 400 €, ein Gebrauchtes oft bei 100 €." }
+];
+addGen("D", {
+  id: "d-schaetzen", lvl: 1,
+  roll: function () { return { idx: _rnd(0, POOL_SCH_D.length - 1), optOrder: _shuffle([0, 1, 2, 3]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const it = POOL_SCH_D[p.idx];
+    const all = [it.a].concat(it.w);
+    t.appendChild(el("p", "", it.t));
+    const mc = mcOptions("ds", p.optOrder.map(function (oi) { return { txt: all[oi], ok: oi === 0 }; }));
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Richtig ist <b>" + it.a + "</b>. " + it.why);
+    return t;
+  }
+});
+
+/* D: Wechselgeld */
+addGen("D", {
+  id: "d-wechsel", lvl: 2,
+  roll: function () {
+    const s = _pick([1000, 2000, 2000, 5000]);
+    const price = _rnd(4, s / 25 - 8) * 25;
+    return { s: s, price: price, chg: s - price };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Mia kauft <b>für " + _eur(p.price) + "</b> ein und zahlt mit einem <b>" + (p.s / 100) + "-Euro-Schein</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viel Wechselgeld bekommt sie zurück? (in Euro, z. B. 6,25) "));
+    p1.appendChild(blankInput("dw-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "dw-0", ok: [p.chg / 100] }]);
+    solBox(t, (p.s / 100) + " € = " + p.s + " Cent. Rechnung: " + p.s + " - " + p.price + " = " + p.chg + " Cent, das sind <b>" + _eur(p.chg) + "</b>.");
+    return t;
+  }
+});
+
+/* D: Einkaufssumme */
+addGen("D", {
+  id: "d-summe", lvl: 2,
+  roll: function () {
+    const pool = [["ein Croissant", 250], ["eine Flasche Saft", 150], ["ein Apfel", 75], ["eine Brezel", 125], ["eine Tafel Schokolade", 175], ["eine Laugenstange", 100]];
+    const warestück = _shuffle(pool).slice(0, 3).map(function (it) { return [it[0], Math.max(25, it[1] + _rnd(-2, 2) * 25)]; });
+    for (let i = 1; i < warestück.length; i++) {
+      let gDs = 0;
+      while (gDs < 24 && warestück.some(function (w2, j) { return j < i && w2[1] === warestück[i][1]; })) { warestück[i][1] += 25; gDs++; }
+    }
+    let sum = 0;
+    warestück.forEach(function (it) { sum += it[1]; });
+    return { items: warestück, sum: sum };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Am Kiosk kauft Lena " + p.items.map(function (it, i) { return (i > 0 ? ", " : "") + "<b>" + it[0] + " (" + _eur(it[1]) + ")</b>"; }) + "."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Was zahlt sie insgesamt? (in Euro) "));
+    p1.appendChild(blankInput("dm-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "dm-0", ok: [p.sum / 100] }]);
+    solBox(t, "Alle Centbeträge zusammenzählen: " + p.items.map(function (it) { return it[1]; }).join(" + ") + " = " + p.sum + " Cent = <b>" + _eur(p.sum) + "</b>.");
+    return t;
+  }
+});
+
+/* D: Welches Angebot ist pro Kilo günstiger? */
+addGen("D", {
+  id: "d-vergl", lvl: 2,
+  roll: function () {
+    const prod = _pick(["Äpfel", "Birnen", "Kartoffeln", "Mehl"]);
+    const pA = _rnd(200, 350);
+    const delta = _pick([-1, 1]) * _rnd(15, 120);
+    return { prod: prod, pA: pA, pB: pA * 2 + delta, delta: delta, order: _shuffle([0, 1, 2]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const textA = "1 kg für " + _eur(p.pA), textB = "2 kg für " + _eur(p.pB);
+    const corrTxt = p.delta < 0 ? textB : textA;
+    const dv_cand = [
+      { txt: corrTxt, ok: true },
+      { txt: corrTxt === textA ? textB : textA, ok: false },
+      { txt: "Am besten nimmt man einfach immer das große Paket", ok: false }
+    ];
+    const flat = p.order.map(function (oi) { return dv_cand[oi]; });
+    t.appendChild(el("p", "", p.prod + " gibt es in zwei Angeboten: <b>" + textA + "</b> oder <b>" + textB + "</b>. Welches kostet <b>pro Kilo</b> weniger?"));
+    const mc = mcOptions("dv", flat);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Preis pro Kilo vergleichen: Angebot A kostet " + _eur(p.pA) + " pro kg. Angebot B kostet " + _eur(p.pB) + " für 2 kg, also " + _eur(p.pB / 2) + " pro kg. Günstiger: <b>" + corrTxt + "</b>.");
+    return t;
+  }
+});
+
+/* D: Budget - wie viel bleibt übrig? */
+addGen("D", {
+  id: "d-budget", lvl: 3,
+  roll: function () {
+    const budget = _pick([2000, 3000, 5000]);
+    const pool = [["ein Brot", 300], ["ein Stück Käse", 450], ["ein Saft", 125], ["eine Banane", 50], ["ein Joghurt", 90], ["eine Tafel Schokolade", 175], ["eine Zeitung", 200], ["eine Butterbrezel", 150]];
+    const mkBudgetItems = function () {
+      const its = _shuffle(pool).slice(0, 3).map(function (it) { return [it[0], Math.max(50, it[1] + _rnd(-1, 1) * 25)]; });
+      for (let i = 1; i < its.length; i++) {
+        let gDb = 0;
+        while (gDb < 24 && its.some(function (w2, j) { return j < i && w2[1] === its[i][1]; })) { its[i][1] += 25; gDb++; }
+      }
+      return its;
+    };
+    let items = mkBudgetItems();
+    let sum = items[0][1] + items[1][1] + items[2][1];
+    let guard = 0;
+    while (sum > budget - 150 && guard < 20) {
+      items = mkBudgetItems();
+      sum = items[0][1] + items[1][1] + items[2][1];
+      guard++;
+    }
+    return { budget: budget, items: items, sum: sum, rest: budget - sum };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Du hast <b>" + _eur(p.budget) + "</b> dabei und kaufst " + p.items.map(function (it, i) { return (i > 0 ? ", " : "") + "<b>" + it[0] + " (" + _eur(it[1]) + ")</b>"; }) + "."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viele Euro bleiben dir noch? (mit Komma) "));
+    p1.appendChild(blankInput("db-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "db-0", ok: [p.rest / 100] }]);
+    solBox(t, "Erst alles zusammenzählen: " + p.items.map(function (it) { return it[1]; }).join(" + ") + " = " + p.sum + " Cent. Dann vom Geld abziehen: " + p.budget + " - " + p.sum + " = <b>" + p.rest + " Cent = " + _eur(p.rest) + "</b>.");
+    return t;
+  }
+});
+
+/* D: Paket oder einzeln kaufen? */
+addGen("D", {
+  id: "d-angebot", lvl: 3,
+  roll: function () {
+    const single = _pick([50, 60, 80, 90, 95]);
+    const n = _pick([3, 4, 5]);
+    const delta = _pick([-25, -15, -10, 10, 15, 20, 25]);
+    return { single: single, n: n, pack: single * n + delta, order: _shuffle([0, 1, 2]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const packPer = p.pack / p.n;
+    const packBesser = packPer < p.single - 1e-9;
+    t.appendChild(el("p", "", "Schokoriegel: Das <b>" + p.n + "-er-Paket</b> kostet <b>" + _eur(p.pack) + "</b>. Ein einzelner Riegel kostet <b>" + _eur(p.single) + "</b>."));
+    const opt1 = { txt: "Das " + p.n + "-er-Paket ist günstiger", ok: packBesser };
+    const opt2 = { txt: "Die einzeln gekauften Riegel sind günstiger", ok: !packBesser };
+    const opt3 = { txt: "Beide kosten genau gleich viel", ok: false };
+    const mc = mcOptions("da", p.order.map(function (oi) { return [opt1, opt2, opt3][oi]; }));
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Preis pro Riegel vergleichen: Das Paket kostet " + _eur(p.pack) + " geteilt durch " + p.n + " = " + _deNum(packPer) + " € pro Riegel. Einzeln kostet einer " + _eur(p.single) + ". Also ist <b>" + (packBesser ? "das Paket" : "der einzelne Kauf") + "</b> günstiger.");
+    return t;
+  }
+});
+/* ---------------- UEBUNG G: TEST-MIX ----------------
+   Jede Runde: zwei Aufgaben pro Größen-Gebiet (Länge, Gewicht,
+   Zeit, Geld) plus zwei gemischte Knobelaufgaben = 10 Aufgaben. */
+
+/* G: Schulweg hin und zurück (Länge) */
+addGen("G", {
+  id: "e-schulweg", lvl: 2, topic: "laenge",
+  roll: function () { const k = _rnd(3, 18) * 50; return { k: k }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Der Schulweg von Ida ist <b>" + p.k + " m</b> lang. Sie geht morgens hin und nachmittags wieder zurück."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter geht sie an einem Tag insgesamt? "));
+    p1.appendChild(blankInput("es-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Kilometer sind das? (mit Komma) "));
+    p2.appendChild(blankInput("es-1", "80px"));
+    p2.appendChild(document.createTextNode(" km"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "es-0", ok: [p.k * 2] }, { id: "es-1", ok: [p.k * 2 / 1000] }]);
+    solBox(t, "a) Hin und zurück: " + p.k + " + " + p.k + " = <b>" + (p.k * 2) + " m</b> · b) 1000 m = 1 km, also <b>" + _deNum(p.k * 2 / 1000) + " km</b>.");
+    return t;
+  }
+});
+
+/* G: Sporttasche zusammenrechnen (Gewicht) */
+addGen("G", {
+  id: "e-tasche", lvl: 2, topic: "gewicht",
+  roll: function () {
+    const g1 = _rnd(2, 8) * 50;
+    let g2 = _rnd(2, 8) * 50;
+    while (g2 === g1) g2 = _rnd(2, 8) * 50;
+    const kg = _rnd(1, 4) + _pick([0, 0.5]);
+    return { g1: g1, g2: g2, kg: kg, total: g1 + g2 + kg * 1000 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "In der Sporttasche liegen: ein Handtuch (<b>" + _u(p.g1) + " g</b>), eine Trinkflasche (<b>" + _u(p.g2) + " g</b>) und Turnschuhe (<b>" + _deNum(p.kg) + " kg</b>)."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie schwer ist die Tasche in Gramm zusammen? "));
+    p1.appendChild(blankInput("et-0", "100px"));
+    p1.appendChild(document.createTextNode(" g"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "et-0", ok: [p.total] }]);
+    solBox(t, "Erst die Kilogramm in Gramm: " + _deNum(p.kg) + " kg = " + _u(p.kg * 1000) + " g. Dann alles zusammen: " + _u(p.g1) + " + " + _u(p.g2) + " + " + _u(p.kg * 1000) + " = <b>" + _u(p.total) + " g</b>.");
+    return t;
+  }
+});
+
+/* G: Wann ist der Film zu Ende? (Zeit) */
+addGen("G", {
+  id: "e-film", lvl: 2, topic: "zeit",
+  roll: function () {
+    const h = _rnd(14, 20), m = _pick([0, 10, 20, 30, 40, 50]);
+    const d = _pick([95, 100, 105, 110, 115, 125, 130]);
+    const e = _addMin(h, m, d);
+    return { h: h, m: m, d: d, eh: e[0], em: e[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Der Film beginnt um <b>" + _clk(p.h, p.m) + "</b> und dauert <b>" + p.d + " Minuten</b> (mit Vorschau)."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wann ist er zu Ende? "));
+    p1.appendChild(blankInput("ef-0", "100px"));
+    p1.appendChild(document.createTextNode(" (z. B. 16:35)"));
+    t.appendChild(p1);
+    t.dataset.clock = JSON.stringify([{ id: "ef-0", h: p.eh, m: p.em }]);
+    solBox(t, "Erst bis zur nächsten vollen Stunde: " + (60 - p.m) + " min bis " + _p2(p.h + 1) + ":00. Dann noch " + (p.d - (60 - p.m)) + " min. Ergebnis: <b>" + _clk(p.eh, p.em) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Kinokasse (Geld) */
+addGen("G", {
+  id: "e-kasse", lvl: 2, topic: "geld",
+  roll: function () {
+    const i1 = _rnd(4, 16) * 25;
+    let i2 = _rnd(4, 16) * 25;
+    while (i2 === i1) i2 = _rnd(4, 16) * 25;
+    const s = _pick([1000, 2000, 5000]);
+    if (i1 + i2 > s - 100) return this.roll();
+    return { i1: i1, i2: i2, s: s, chg: s - i1 - i2 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Opa kauft zwei Kinokarten für <b>" + _eur(p.i1) + "</b> und <b>" + _eur(p.i2) + "</b> und zahlt mit <b>" + _eur(p.s) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie viel Wechselgeld (in Euro) "));
+    p1.appendChild(blankInput("ek-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "ek-0", ok: [p.chg / 100] }]);
+    solBox(t, "Erst die Tickets zusammen: " + p.i1 + " + " + p.i2 + " = " + (p.i1 + p.i2) + " Cent. Dann vom Geld abziehen: " + p.s + " - " + (p.i1 + p.i2) + " = " + p.chg + " Cent = <b>" + _eur(p.chg) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Klassenfahrt (Zeit + Geld gemischt) */
+addGen("G", {
+  id: "e-ausflug", lvl: 3, topic: "mix",
+  roll: function () {
+    const h = _rnd(7, 9), m = _pick([0, 15, 30, 45]);
+    const H = _rnd(1, 3), M = _pick([15, 30, 45]);
+    const e = _addMin(h, m, H * 60 + M);
+    const kinder = _pick([3, 4, 5, 6]);
+    const ticket = _rnd(4, 12) * 50;
+    return { h: h, m: m, H: H, M: M, eh: e[0], em: e[1], kinder: kinder, ticket: ticket };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Die Klasse fährt zum Museum: Der Bus fährt um <b>" + _clk(p.h, p.m) + "</b> ab und ist <b>" + p.H + " Stunde" + (p.H > 1 ? "n" : "") + " " + p.M + " Minuten</b> unterwegs. Das Ticket kostet für jedes der <b>" + p.kinder + " Kinder</b> <b>" + _eur(p.ticket) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wann kommt der Bus am Museum an? "));
+    p1.appendChild(blankInput("ea-0", "100px"));
+    p1.appendChild(document.createTextNode(" (z. B. 9:45)"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Was kosten alle Tickets zusammen? "));
+    p2.appendChild(blankInput("ea-1", "90px"));
+    p2.appendChild(document.createTextNode(" €"));
+    t.appendChild(p2);
+    t.dataset.clock = JSON.stringify([{ id: "ea-0", h: p.eh, m: p.em }]);
+    t.dataset.numc = JSON.stringify([{ id: "ea-1", ok: [p.kinder * p.ticket / 100] }]);
+    solBox(t, "a) Erst " + (60 - p.m) + " min bis " + _p2(p.h + 1) + ":00, dann noch " + (p.H * 60 + p.M - (60 - p.m)) + " min: Ankunft <b>" + _clk(p.eh, p.em) + "</b> · b) " + p.kinder + " mal " + _eur(p.ticket) + " = <b>" + _eur(p.kinder * p.ticket) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Kuchenbacken (Zeit + Gewicht gemischt) */
+addGen("G", {
+  id: "e-kuchen", lvl: 3, topic: "mix",
+  roll: function () {
+    const h = _rnd(14, 18), m = _pick([0, 10, 20, 30, 40, 50]);
+    const back = _rnd(4, 7) * 10;
+    const e = _addMin(h, m, back);
+    const a = _rnd(2, 6) * 50;
+    let b = _rnd(2, 6) * 50;
+    while (b === a) b = _rnd(2, 6) * 50;
+    return { h: h, m: m, back: back, eh: e[0], em: e[1], a: a, b: b };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Mama schiebt den Kuchen um <b>" + _clk(p.h, p.m) + "</b> in den Backofen - er muss <b>" + p.back + " Minuten</b> backen. Der Teig besteht aus <b>" + _u(p.a) + " g Mehl</b> und <b>" + _u(p.b) + " g Zucker</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wann ist der Kuchen fertig? "));
+    p1.appendChild(blankInput("ec-0", "100px"));
+    p1.appendChild(document.createTextNode(" (z. B. 15:30)"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viel Gramm sind Mehl und Zucker zusammen? "));
+    p2.appendChild(blankInput("ec-1", "90px"));
+    p2.appendChild(document.createTextNode(" g"));
+    t.appendChild(p2);
+    t.dataset.clock = JSON.stringify([{ id: "ec-0", h: p.eh, m: p.em }]);
+    t.dataset.numc = JSON.stringify([{ id: "ec-1", ok: [p.a + p.b] }]);
+    solBox(t, "a) " + _clk(p.h, p.m) + " plus " + p.back + " min = <b>" + _clk(p.eh, p.em) + "</b> · b) " + _u(p.a) + " + " + _u(p.b) + " = <b>" + _u(p.a + p.b) + " g</b>.");
+    return t;
+  }
+});
+
+/* G: Crosslauf - Waldstrecke auf 400-m-Runden umrechnen (Länge) */
+addGen("G", {
+  id: "e-crosslauf", lvl: 2, topic: "laenge",
+  roll: function () {
+    const n = _rnd(2, 6);
+    const len = _pick([800, 1200]);
+    return { n: n, len: len, total: n * len, runden: n * len / 400 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Beim Crosslauf läuft Johanna <b>" + p.n + " Runden</b> auf der Waldstrecke. Eine Runde ist <b>" + p.len + " m</b> lang."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter läuft sie insgesamt? "));
+    p1.appendChild(blankInput("ex-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Auf dem Sportplatz ist eine Runde 400 m lang. Wie viele Runden muss sie dort laufen, um dieselbe Strecke zu schaffen? "));
+    p2.appendChild(blankInput("ex-1", "90px"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ex-0", ok: [p.total] }, { id: "ex-1", ok: [p.runden] }]);
+    solBox(t, "a) " + p.n + " mal " + p.len + " m = <b>" + _u(p.total) + " m</b> · b) " + _u(p.total) + " m : 400 m = <b>" + p.runden + " Runden</b>.");
+    return t;
+  }
+});
+
+/* G: Apfelkorb - Brutto/Netto und Portionen (Gewicht) */
+addGen("G", {
+  id: "e-kiste", lvl: 2, topic: "gewicht",
+  roll: function () {
+    const leer = _rnd(1, 3) * 100;
+    const k = _rnd(4, 20);
+    const voll = leer + k * 250;
+    return { leer: leer, voll: voll, k: k, apfel: k * 250 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Ein Apfelkorb wiegt leer <b>" + p.leer + " g</b>. Voll mit Äpfeln wiegt er <b>" + _u(p.voll) + " g</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viel Gramm wiegen die Äpfel? "));
+    p1.appendChild(blankInput("eq-0", "90px"));
+    p1.appendChild(document.createTextNode(" g"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Die Äpfel werden in Tüten à 250 g gefüllt. Wie viele Tüten werden es? "));
+    p2.appendChild(blankInput("eq-1", "90px"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "eq-0", ok: [p.apfel] }, { id: "eq-1", ok: [p.k] }]);
+    solBox(t, "a) " + _u(p.voll) + " g - " + p.leer + " g = <b>" + _u(p.apfel) + " g</b> Äpfel · b) " + _u(p.apfel) + " g : 250 g = <b>" + p.k + " Tüten</b>.");
+    return t;
+  }
+});
+
+/* G: Bus mit Verspätung (Zeit) */
+addGen("G", {
+  id: "e-bus", lvl: 2, topic: "zeit",
+  roll: function () {
+    const h = _rnd(8, 16), m = _pick([0, 10, 20, 30, 40, 50]);
+    const v = _pick([5, 10, 15, 20]);
+    const fahrt = _rnd(6, 24) * 5;
+    const ank = _addMin(h, m, v + fahrt);
+    return { h: h, m: m, v: v, fahrt: fahrt, ah: ank[0], am: ank[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Der Bus nach Marburg sollte um <b>" + _clk(p.h, p.m) + "</b> abfahren - er hat aber <b>" + p.v + " Minuten Verspätung</b> und kommt um <b>" + _clk(p.ah, p.am) + "</b> an."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Wie lange ist der Bus wirklich unterwegs? (in Minuten) "));
+    p1.appendChild(blankInput("eb-0", "90px"));
+    p1.appendChild(document.createTextNode(" min"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "eb-0", ok: [p.fahrt] }]);
+    const ab = _addMin(p.h, p.m, p.v);
+    solBox(t, "Wirkliche Abfahrt: " + _clk(p.h, p.m) + " plus " + p.v + " min = " + _clk(ab[0], ab[1]) + ". Dann bis zur Ankunft: <b>" + p.fahrt + " Minuten</b>.");
+    return t;
+  }
+});
+
+/* G: Sparziel - nach wie vielen Wochen reicht es? (Geld, Ersparnisse) */
+addGen("G", {
+  id: "e-sparen", lvl: 3, topic: "geld",
+  roll: function () {
+    const weekly = _pick([100, 150, 200, 250, 300]);
+    const have = _rnd(1, 5) * 500;
+    const k = _rnd(3, 9);
+    const rest = _rnd(1, weekly - 1);
+    const ziel = have + weekly * k + rest;
+    return { weekly: weekly, have: have, ziel: ziel, wochen: k + 1 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Mia spart jede Woche <b>" + _eur(p.weekly) + "</b> für ein neues Spiel. Sie hat schon <b>" + _eur(p.have) + "</b> gespart - das Spiel kostet <b>" + _eur(p.ziel) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Nach wie vielen Wochen hat Mia genug gespart? "));
+    p1.appendChild(blankInput("ep-0", "90px"));
+    p1.appendChild(document.createTextNode(" Wochen"));
+    t.appendChild(p1);
+    t.dataset.numc = JSON.stringify([{ id: "ep-0", ok: [p.wochen] }]);
+    const fehlt = p.ziel - p.have;
+    const k = Math.floor(fehlt / p.weekly);
+    solBox(t, "Es fehlen noch " + _eur(p.ziel) + " - " + _eur(p.have) + " = " + _eur(fehlt) + ". " + _eur(fehlt) + " : " + _eur(p.weekly) + " = " + k + " Wochen mit Rest - der Rest reicht noch nicht, also braucht sie eine Woche mehr: <b>" + p.wochen + " Wochen</b>.");
+    return t;
+  }
+});
+
+/* G: Einkauf für die Klassenfahrt (Gewicht + Geld gemischt) */
+addGen("G", {
+  id: "e-einkauf", lvl: 3, topic: "mix",
+  roll: function () {
+    const n = _rnd(3, 8);
+    const g = _pick([250, 500]);
+    const pr = _rnd(2, 6) * 100 + _pick([0, 50]);
+    return { n: n, g: g, pr: pr, kg: n * g / 1000, kosten: n * pr / 100 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Für die Klassenfahrt kauft Herr Berger <b>" + p.n + " Packungen Tee</b> à <b>" + p.g + " g</b>. Eine Packung kostet <b>" + _eur(p.pr) + "</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viel Kilogramm Tee sind das? (mit Komma) "));
+    p1.appendChild(blankInput("ee-0", "90px"));
+    p1.appendChild(document.createTextNode(" kg"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Was kosten alle Packungen zusammen? "));
+    p2.appendChild(blankInput("ee-1", "90px"));
+    p2.appendChild(document.createTextNode(" €"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ee-0", ok: [p.kg] }, { id: "ee-1", ok: [p.kosten] }]);
+    solBox(t, "a) " + p.n + " mal " + p.g + " g = " + _u(p.n * p.g) + " g = <b>" + _deNum(p.kg) + " kg</b> (1000 g = 1 kg) · b) " + p.n + " mal " + _eur(p.pr) + " = <b>" + _eur(p.n * p.pr) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Wanderung - Reststrecke in m und km (Länge) */
+addGen("G", {
+  id: "e-wanderung", lvl: 2, topic: "laenge",
+  roll: function () {
+    const km = _rnd(2, 9);
+    const doneM = _rnd(2, 16) * 100;
+    return { km: km, doneM: doneM, restM: km * 1000 - doneM, restKm: km - doneM / 1000 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Auf der Wanderung sind die Brands heute insgesamt <b>" + p.km + " km</b> geplant. Nach der Mittagspause haben sie schon <b>" + _u(p.doneM) + " m</b> geschafft."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter gehen sie noch? "));
+    p1.appendChild(blankInput("ew-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Kilometer sind das noch? (mit Komma) "));
+    p2.appendChild(blankInput("ew-1", "90px"));
+    p2.appendChild(document.createTextNode(" km"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ew-0", ok: [p.restM] }, { id: "ew-1", ok: [p.restKm] }]);
+    solBox(t, "a) Erst alles in Meter: " + p.km + " km = " + _u(p.km * 1000) + " m. Rest: " + _u(p.km * 1000) + " - " + _u(p.doneM) + " = <b>" + _u(p.restM) + " m</b> · b) " + _u(p.restM) + " m : 1000 = <b>" + _deNum(p.restKm) + " km</b>.");
+    return t;
+  }
+});
+
+/* G: Staffellauf - Strecke pro Läufer (Länge) */
+addGen("G", {
+  id: "e-staffel", lvl: 3, topic: "laenge",
+  roll: function () {
+    const x = _rnd(2, 9);
+    return { x: x, m: x * 250, km: x / 4 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Beim Staffellauf der Klasse 5a laufen vier Kinder zusammen eine Strecke von <b>" + p.x + " km</b>. Jedes Kind läuft genau so weit wie die anderen."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter läuft jedes Kind? "));
+    p1.appendChild(blankInput("esf-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Kilometer ist das pro Kind? (mit Komma) "));
+    p2.appendChild(blankInput("esf-1", "90px"));
+    p2.appendChild(document.createTextNode(" km"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "esf-0", ok: [p.m] }, { id: "esf-1", ok: [p.km] }]);
+    solBox(t, "a) " + p.x + " km = " + _u(p.x * 1000) + " m, geteilt auf 4 Kinder: " + _u(p.x * 1000) + " : 4 = <b>" + _u(p.m) + " m</b> · b) " + _u(p.m) + " m : 1000 = <b>" + _deNum(p.km) + " km</b>.");
+    return t;
+  }
+});
+
+/* G: Müsli mischen - Gramm summieren, in kg (Gewicht) */
+addGen("G", {
+  id: "e-muesli", lvl: 2, topic: "gewicht",
+  roll: function () {
+    const a = _rnd(2, 9) * 50;
+    let b = _rnd(2, 9) * 50;
+    while (b === a) b = _rnd(2, 9) * 50;
+    let c = _rnd(2, 9) * 50;
+    while (c === a || c === b) c = _rnd(2, 9) * 50;
+    const sum = a + b + c;
+    return { a: a, b: b, c: c, sum: sum, kg: sum / 1000 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Für ihr Müsli mischt Lea <b>" + _u(p.a) + " g Haferflocken</b>, <b>" + _u(p.b) + " g Nüsse</b> und <b>" + _u(p.c) + " g Rosinen</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viel Gramm ist das zusammen? "));
+    p1.appendChild(blankInput("em-0", "90px"));
+    p1.appendChild(document.createTextNode(" g"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Kilogramm wiegt das Müsli? (mit Komma) "));
+    p2.appendChild(blankInput("em-1", "90px"));
+    p2.appendChild(document.createTextNode(" kg"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "em-0", ok: [p.sum] }, { id: "em-1", ok: [p.kg] }]);
+    solBox(t, "a) " + _u(p.a) + " + " + _u(p.b) + " + " + _u(p.c) + " = <b>" + _u(p.sum) + " g</b> · b) 1000 g = 1 kg, also " + _u(p.sum) + " g = <b>" + _deNum(p.kg) + " kg</b>.");
+    return t;
+  }
+});
+
+/* G: Traktor und Anhänger - t und kg zusammen (Gewicht) */
+addGen("G", {
+  id: "e-traktor", lvl: 3, topic: "gewicht",
+  roll: function () {
+    const t = _rnd(2, 6);
+    const kg = _rnd(1, 9) * 100;
+    return { t: t, kg: kg, gKg: t * 1000 + kg, tSum: t + kg / 1000 };
+  },
+  build: function (p, num) {
+    const t2 = taskShell(num, this.lvl);
+    t2.appendChild(el("p", "", "Auf dem Bauernhof wiegt der Traktor <b>" + p.t + " t</b> und der Anhänger <b>" + _u(p.kg) + " kg</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Kilogramm wiegen beide zusammen? "));
+    p1.appendChild(blankInput("etr-0", "110px"));
+    p1.appendChild(document.createTextNode(" kg"));
+    t2.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Tonnen sind das zusammen? (mit Komma) "));
+    p2.appendChild(blankInput("etr-1", "90px"));
+    p2.appendChild(document.createTextNode(" t"));
+    t2.appendChild(p2);
+    t2.dataset.numc = JSON.stringify([{ id: "etr-0", ok: [p.gKg] }, { id: "etr-1", ok: [p.tSum] }]);
+    solBox(t2, "a) Erst Tonnen in Kilogramm: " + p.t + " t = " + _u(p.t * 1000) + " kg. Zusammen: " + _u(p.t * 1000) + " + " + _u(p.kg) + " = <b>" + _u(p.gKg) + " kg</b> · b) " + _u(p.kg) + " kg = " + _deNum(p.kg / 1000) + " t, also <b>" + _deNum(p.tSum) + " t</b>.");
+    return t2;
+  }
+});
+
+/* G: Fußballspiel mit Halbzeitpause (Zeit) */
+addGen("G", {
+  id: "e-fussball", lvl: 2, topic: "zeit",
+  roll: function () {
+    const h = _rnd(15, 18), m = _pick([0, 10, 20, 30, 40, 50]);
+    const pause = _pick([10, 15, 20]);
+    const e = _addMin(h, m, 90 + pause);
+    return { h: h, m: m, pause: pause, eh: e[0], em: e[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Das Fußballspiel beginnt um <b>" + _clk(p.h, p.m) + "</b>. Es dauert <b>90 Minuten</b>, dazu gibt es eine Halbzeitpause von <b>" + p.pause + " Minuten</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("Um wie viel Uhr ist das Spiel zu Ende? "));
+    p1.appendChild(blankInput("efu-0", "100px"));
+    p1.appendChild(document.createTextNode(" (z. B. 17:25)"));
+    t.appendChild(p1);
+    t.dataset.clock = JSON.stringify([{ id: "efu-0", h: p.eh, m: p.em }]);
+    solBox(t, "Spieldauer plus Pause: 90 + " + p.pause + " = " + (90 + p.pause) + " Minuten. " + _clk(p.h, p.m) + " plus " + (90 + p.pause) + " min = <b>" + _clk(p.eh, p.em) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Seriennachmittag - Dauer und Endezeit (Zeit) */
+addGen("G", {
+  id: "e-serie", lvl: 3, topic: "zeit",
+  roll: function () {
+    const n = _rnd(2, 4);
+    const f = _pick([20, 25, 30]);
+    const w = _pick([5, 10, 15, 20]);
+    const h = _rnd(15, 18), m = _pick([0, 10, 20, 30, 40, 50]);
+    const total = n * f + w;
+    const e = _addMin(h, m, total);
+    return { n: n, f: f, w: w, total: total, h: h, m: m, eh: e[0], em: e[1] };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Finn schaut nach der Schule <b>" + p.n + " Folgen</b> seiner Lieblingsserie à <b>" + p.f + " Minuten</b>. Dazu kommen <b>" + p.w + " Minuten</b> Werbung. Er fängt um <b>" + _clk(p.h, p.m) + "</b> an."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Minuten schaut er insgesamt? "));
+    p1.appendChild(blankInput("esr-0", "90px"));
+    p1.appendChild(document.createTextNode(" min"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wann ist er fertig? "));
+    p2.appendChild(blankInput("esr-1", "100px"));
+    p2.appendChild(document.createTextNode(" (z. B. 16:40)"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "esr-0", ok: [p.total] }]);
+    t.dataset.clock = JSON.stringify([{ id: "esr-1", h: p.eh, m: p.em }]);
+    solBox(t, "a) " + p.n + " mal " + p.f + " min = " + (p.n * p.f) + " min, plus " + p.w + " min Werbung = <b>" + p.total + " Minuten</b> · b) " + _clk(p.h, p.m) + " plus " + p.total + " min = <b>" + _clk(p.eh, p.em) + "</b>.");
+    return t;
+  }
+});
+
+/* G: Zoo-Familienkarte - Eintritt und Ersparnis (Geld) */
+addGen("G", {
+  id: "e-zoo", lvl: 2, topic: "geld",
+  roll: function () {
+    const a = _rnd(6, 15) * 100;
+    const b = _rnd(4, 19) * 50;
+    const k = _rnd(2, 4);
+    const total = 2 * a + k * b;
+    const spar = _rnd(2, 8) * 100 + _pick([0, 50]);
+    if (spar >= total - 100) return this.roll();
+    return { a: a, b: b, k: k, total: total, spar: spar, totalE: total / 100, familienE: (total - spar) / 100, sparE: spar / 100 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Im Zoo kostet ein Erwachsenenticket <b>" + _eur(p.a) + "</b> und ein Kinderticket <b>" + _eur(p.b) + "</b>. Familie Weber kommt mit <b>2 Erwachsenen und " + p.k + " Kindern</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Was kostet der Eintritt zusammen? (mit Komma) "));
+    p1.appendChild(blankInput("ez-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Mit der Familienkarte zahlen sie nur <b>" + _deNum(p.familienE) + " €</b>. Wie viel Euro sparen sie damit? (mit Komma) "));
+    p2.appendChild(blankInput("ez-1", "90px"));
+    p2.appendChild(document.createTextNode(" €"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ez-0", ok: [p.totalE] }, { id: "ez-1", ok: [p.sparE] }]);
+    solBox(t, "a) 2 mal " + _eur(p.a) + " = " + _eur(2 * p.a) + ", " + p.k + " mal " + _eur(p.b) + " = " + _eur(p.k * p.b) + ", zusammen <b>" + _deNum(p.totalE) + " €</b> · b) " + _deNum(p.totalE) + " € - " + _deNum(p.familienE) + " € = <b>" + _deNum(p.sparE) + " €</b> gespart.");
+    return t;
+  }
+});
+
+/* G: Zeitschriften-Abo - Preis pro Heft und Ersparnis (Geld) */
+addGen("G", {
+  id: "e-abo", lvl: 3, topic: "geld",
+  roll: function () {
+    const j = _rnd(8, 20) * 3;
+    const perC = j * 100 / 12;
+    const eC = perC + _pick([50, 100, 150, 200, 250]);
+    const sparC = 12 * eC - j * 100;
+    return { j: j, perC: perC, eC: eC, sparC: sparC, perE: perC / 100, eE: eC / 100, sparE: sparC / 100 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Die Jugendzeitschrift „Compass“ kostet im Zeitschriftenladen <b>" + _deNum(p.eE) + " €</b> pro Heft. Ein Jahresabo liefert <b>12 Hefte</b> und kostet insgesamt <b>" + _deNum(p.j) + " €</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viel Euro kostet ein Heft im Abo? (mit Komma) "));
+    p1.appendChild(blankInput("eab-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viel Euro spart das Abo gegenüber 12 einzelnen Heften? (mit Komma) "));
+    p2.appendChild(blankInput("eab-1", "90px"));
+    p2.appendChild(document.createTextNode(" €"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "eab-0", ok: [p.perE] }, { id: "eab-1", ok: [p.sparE] }]);
+    solBox(t, "a) " + _deNum(p.j) + " € : 12 = <b>" + _deNum(p.perE) + " €</b> pro Heft · b) 12 Hefte einzeln: 12 mal " + _deNum(p.eE) + " € = " + _deNum(12 * p.eE) + " €. Das spart " + _deNum(12 * p.eE) + " - " + _deNum(p.j) + " = <b>" + _deNum(p.sparE) + " €</b>.");
+    return t;
+  }
+});
+
+/* G: Schwimmkurs - Bahnen und Zeit (Länge + Zeit gemischt) */
+addGen("G", {
+  id: "e-schwimmen", lvl: 2, topic: "mix",
+  roll: function () {
+    const n = _pick([4, 8, 12, 16]);
+    const l = _pick([25, 50]);
+    const s = _pick([30, 45, 60, 75]);
+    return { n: n, l: l, s: s, m: n * l, min: n * s / 60 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Beim Schwimmkurs schwimmt Paul <b>" + p.n + " Bahnen</b> à <b>" + p.l + " m</b>. Für eine Bahn braucht er immer <b>" + p.s + " Sekunden</b>."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie viele Meter schwimmt er insgesamt? "));
+    p1.appendChild(blankInput("esw-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viele Minuten ist er unterwegs? "));
+    p2.appendChild(blankInput("esw-1", "90px"));
+    p2.appendChild(document.createTextNode(" min"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "esw-0", ok: [p.m] }, { id: "esw-1", ok: [p.min] }]);
+    solBox(t, "a) " + p.n + " mal " + p.l + " m = <b>" + _u(p.m) + " m</b> · b) " + p.n + " mal " + p.s + " s = " + (p.n * p.s) + " s. 60 s = 1 min, also " + (p.n * p.s) + " : 60 = <b>" + _deNum(p.min) + " Minuten</b>.");
+    return t;
+  }
+});
+
+/* G: Zeltplatz oder Bauernhof - Preise vergleichen (Geld, mehrschrittig) */
+addGen("G", {
+  id: "e-zeltplatz", lvl: 3, topic: "mix",
+  roll: function () {
+    const z = _rnd(4, 12) * 100;
+    const pp = _rnd(1, 4) * 100;
+    const k = _rnd(2, 5);
+    const n = _rnd(2, 7);
+    const perNight = z + k * pp;
+    const d = perNight + _rnd(1, 4) * 50;
+    const total = perNight * n;
+    const spar = (d - perNight) * n;
+    return { z: z, pp: pp, k: k, n: n, perNight: perNight, d: d, total: total, spar: spar, totalE: total / 100, dE: d / 100, sparE: spar / 100 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Auf dem Zeltplatz kostet eine Nacht mit dem Zelt <b>" + _deNum(p.z / 100) + " €</b> und jede Person zahlt dazu <b>" + _deNum(p.pp / 100) + " €</b> pro Nacht. Familie Sommer bleibt <b>" + p.n + " Nächte</b> mit <b>" + p.k + " Personen</b>. Der Bauernhof daneben kostet <b>" + _deNum(p.dE) + " €</b> pro Nacht für die ganze Familie."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Was kostet der Zeltplatz-Aufenthalt zusammen? (mit Komma) "));
+    p1.appendChild(blankInput("ezp-0", "90px"));
+    p1.appendChild(document.createTextNode(" €"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie viel Euro spart die Familie, weil sie nicht auf den Bauernhof geht? (mit Komma) "));
+    p2.appendChild(blankInput("ezp-1", "90px"));
+    p2.appendChild(document.createTextNode(" €"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "ezp-0", ok: [p.totalE] }, { id: "ezp-1", ok: [p.sparE] }]);
+    solBox(t, "a) Eine Nacht: " + _deNum(p.z / 100) + " € + " + p.k + " mal " + _deNum(p.pp / 100) + " € = " + _deNum(p.perNight / 100) + " €. Für " + p.n + " Nächte: " + p.n + " mal " + _deNum(p.perNight / 100) + " = <b>" + _deNum(p.totalE) + " €</b> · b) Pro Nacht spart die Familie " + _deNum(p.dE) + " - " + _deNum(p.perNight / 100) + " = " + _deNum((p.d - p.perNight) / 100) + " €, in " + p.n + " Nächten <b>" + _deNum(p.sparE) + " €</b>.");
+    return t;
+  }
+});
+/* ---------------- UEBUNG E: RUNDEN ---------------- */
+
+/* E: Geldbeträge runden (auf 1 €, 10 €, 100 €) */
+addGen("E", {
+  id: "f-geld", lvl: 1,
+  roll: function () {
+    const rows = [];
+    _shuffle([0, 1, 2, _rnd(0, 2)]).forEach(function (ti) {
+      let c;
+      if (ti === 0) { c = _rnd(101, 9975); if (c % 100 === 0) c += 1; rows.push({ ti: ti, c: c, ans: Math.round(c / 100) }); }
+      else if (ti === 1) { c = _rnd(105, 9975) * 10; if (c % 1000 === 0) c += 10; rows.push({ ti: ti, c: c, ans: Math.round(c / 1000) * 10 }); }
+      else { c = _rnd(105, 9997) * 100; if (c % 10000 === 0) c += 100; rows.push({ ti: ti, c: c, ans: Math.round(c / 10000) * 100 }); }
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Runde den Geldbetrag. Trage nur die Zahl ein - die Einheit steht schon dahinter."));
+    const labels = ["1 €", "10 €", "100 €"];
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Betrag</th><th>Runde auf</th><th>gerundeter Betrag</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _eur(r.c) + "</b>";
+      const td2 = document.createElement("td"); td2.innerHTML = "<b>" + labels[r.ti] + "</b>";
+      const td3 = document.createElement("td");
+      td3.appendChild(blankInput("fg-" + i));
+      td3.appendChild(el("span", "", "&nbsp;€"));
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbl.appendChild(tr);
+      numc.push({ id: "fg-" + i, ok: [r.ans] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.rows.map(function (r, i) { return _eur(r.c) + " auf " + labels[r.ti] + " gerundet: <b>" + _eur(r.ans) + "</b>"; }).join(" · ") + " - Schau auf die Ziffer direkt hinter der Rundungsstelle: ab 5 wird aufgerundet.");
+    return t;
+  }
+});
+
+/* E: Zahlen auf Zehner/Hunderter/Tausender runden */
+addGen("E", {
+  id: "f-zahlen", lvl: 1,
+  roll: function () {
+    const rows = [];
+    _shuffle([0, 1, 2, _rnd(0, 2)]).forEach(function (ti) {
+      let x;
+      if (ti === 0) { x = _rnd(101, 9999); if (x % 10 === 0) x += 1; rows.push({ ti: ti, x: x, ans: Math.round(x / 10) * 10 }); }
+      else if (ti === 1) { x = _rnd(1001, 99999); if (x % 100 === 0) x += 1; rows.push({ ti: ti, x: x, ans: Math.round(x / 100) * 100 }); }
+      else { x = _rnd(10001, 999999); if (x % 1000 === 0) x += 1; rows.push({ ti: ti, x: x, ans: Math.round(x / 1000) * 1000 }); }
+    });
+    return { rows: rows };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Runde auf die angegebene Stelle."));
+    const labels = ["Zehner", "Hunderter", "Tausender"];
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Zahl</th><th>Runde auf</th><th>Ergebnis</th></tr>";
+    const numc = [];
+    p.rows.forEach(function (r, i) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _u(r.x) + "</b>";
+      const td2 = document.createElement("td"); td2.innerHTML = "<b>" + labels[r.ti] + "</b>";
+      const td3 = document.createElement("td");
+      td3.appendChild(blankInput("fz-" + i));
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbl.appendChild(tr);
+      numc.push({ id: "fz-" + i, ok: [r.ans] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.rows.map(function (r, i) { return _u(r.x) + " auf " + labels[r.ti] + ": <b>" + _u(r.ans) + "</b>"; }).join(" · ") + " - Merke: Die Ziffer hinter der Rundungsstelle entscheidet (ab 5 aufrunden, die folgenden Ziffern werden Null).");
+    return t;
+  }
+});
+
+/* E: Größen auf eine Einheit runden (eine Stelle nach dem Komma) */
+addGen("E", {
+  id: "f-groesse", lvl: 2,
+  roll: function () {
+    const rows = [];
+    /* m auf km / cm auf m / g auf kg / kg auf t - immer auf eine Stelle nach dem Komma */
+    const m = _rnd(15, 999) * 100 + _rnd(1, 99);
+    rows.push({ u: "m", zu: "km", x: m, ans: Math.round(m / 100) * 100 / 1000 });
+    const cm = _rnd(105, 9995);
+    rows.push({ u: "cm", zu: "m", x: cm, ans: Math.round(cm / 10) * 10 / 100 });
+    const g = _rnd(105, 9995) * 10;
+    rows.push({ u: "g", zu: "kg", x: g, ans: Math.round(g / 100) * 100 / 1000 });
+    const kg = _rnd(105, 9995) * 10;
+    rows.push({ u: "kg", zu: "t", x: kg, ans: Math.round(kg / 100) * 100 / 1000 });
+    return { rows: rows, order: _shuffle([0, 1, 2, 3]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Runde die Größe auf die angegebene Einheit - mit <b>einer Stelle nach dem Komma</b> (z. B. 4368 m ≈ 4,4 km)."));
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<tr><th>Größe</th><th>Runde auf</th><th>Ergebnis</th></tr>";
+    const numc = [];
+    p.order.forEach(function (ri, i) {
+      const r = p.rows[ri];
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.innerHTML = "<b>" + _u(r.x) + " " + r.u + "</b>";
+      const td2 = document.createElement("td"); td2.innerHTML = "<b>" + r.zu + "</b>";
+      const td3 = document.createElement("td");
+      td3.appendChild(blankInput("fgr-" + i));
+      td3.appendChild(el("span", "", "&nbsp;" + r.zu));
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbl.appendChild(tr);
+      numc.push({ id: "fgr-" + i, ok: [r.ans] });
+    });
+    t.appendChild(tbl);
+    t.dataset.numc = JSON.stringify(numc);
+    solBox(t, p.order.map(function (ri) {
+      const r = p.rows[ri];
+      return _u(r.x) + " " + r.u + " ≈ <b>" + _deNum(r.ans) + " " + r.zu + "</b>";
+    }).join(" · ") + " - Erst auf die passende Stelle runden (z. B. auf 100 m), dann in der neuen Einheit mit Komma schreiben.");
+    return t;
+  }
+});
+
+/* E: Sinnvoll runden und begründen (Multiple Choice) */
+const F_SINN = [
+  {
+    stadt: true,
+    frage: function (d, a, b) { return "Die Luftlinie zwischen " + a + " und " + b + " beträgt " + _u(d) + " m."; },
+    roll: function () { return { d: _rnd(1100, 9900) * 1000, ctx: [_pick(["Frankfurt", "Berlin", "Kassel", "Stuttgart"]), _pick(["München", "Hamburg", "Rostock", "Leipzig"])] }; },
+    rund: function (d) { return Math.round(d / 100000) * 100; },
+    unit: "km"
+  },
+  {
+    fluss: true,
+    frage: function (d, name) { return "Der Fluss " + name + " ist " + _u(d) + " m lang."; },
+    roll: function () {
+      const fl = _pick([{ n: "Rhein", lo: 1200, hi: 1400 }, { n: "Elbe", lo: 1000, hi: 1200 }, { n: "Donau", lo: 2600, hi: 2900 }]);
+      return { d: _rnd(fl.lo * 10, fl.hi * 10 - 1) * 100, ctx: [fl.n] };
+    },
+    rund: function (d) { return Math.round(d / 100000) * 100; },
+    unit: "km"
+  },
+  {
+    frage: function (d, name) { return "Das Stadion in " + name + " fasst " + _u(d) + " Zuschauer."; },
+    roll: function () { return { d: _rnd(640, 890) * 100 + _rnd(1, 9) * 10, ctx: [_pick(["Berlin", "München", "Dortmund", "Hannover"])] }; },
+    rund: function (d) { return Math.round(d / 1000) * 1000; },
+    unit: "Zuschauer"
+  },
+  {
+    frage: function (d) { return "Die Klasse 5c hat ausgerechnet, dass man den Klassenraum mit " + _u(d) + " kleinen Lego-Steinen ganz füllen könnte."; },
+    roll: function () { return { d: _rnd(11, 99) * 1000000 + _rnd(0, 9) * 100000, ctx: [] }; },
+    rund: function (d) { return Math.round(d / 1000000) * 1000000; },
+    unit: "Lego-Steine"
+  }
+];
+addGen("E", {
+  id: "f-sinnvoll", lvl: 2,
+  roll: function () {
+    const si = _rnd(0, F_SINN.length - 1);
+    const s = F_SINN[si];
+    const base = s.roll();
+    const r = s.rund(base.d);
+    return { si: si, base: base, r: r, optOrder: _shuffle([0, 1, 2]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const s = F_SINN[p.si];
+    const unit = s.unit;
+    const rTxt = "ungefähr " + _u(p.r) + (unit === "km" ? " km" : " " + unit);
+    const upTxt = "ungefähr " + _u(p.r * 10) + (unit === "km" ? " km" : " " + unit);
+    const downTxt = "ungefähr " + _u(p.r / 10) + (unit === "km" ? " km" : " " + unit);
+    t.appendChild(el("p", "", s.frage(p.base.d, p.base.ctx[0], p.base.ctx[1]) + " Welche Angabe ist <b>sinnvoll gerundet</b>?"));
+    const all = [{ txt: rTxt, ok: true }, { txt: upTxt, ok: false }, { txt: downTxt, ok: false }];
+    const opts = p.optOrder.map(function (oi) { return all[oi]; });
+    const mc = mcOptions("fs", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Richtig ist <b>" + rTxt + "</b>. Begründung: Für eine Aussage im Alltag reicht eine grobe Zahl - " + _u(p.base.d) + " passt am besten zu „ungefähr " + _u(p.r) + " " + (unit === "km" ? "km" : unit) + "“. Die anderen Angaben sind um das Zehnfache zu groß oder zu klein.");
+    return t;
+  }
+});
+
+/* E: Schrittweises Runden (erst Zehner, dann Hunderter) */
+addGen("E", {
+  id: "f-schritt", lvl: 3,
+  roll: function () {
+    const a = _rnd(1, 9), b = _rnd(0, 9), c = _rnd(0, 9);
+    const x = a * 100 + b * 10 + c;
+    const z = Math.round(x / 10) * 10;
+    const h2 = Math.round(z / 100) * 100;
+    const dir = Math.round(x / 100) * 100;
+    return { x: x, z: z, h2: h2, dir: dir, same: h2 === dir };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    t.appendChild(el("p", "", "Runde <b>" + _u(p.x) + "</b> schrittweise: erst auf Zehner, dann das Zwischenergebnis auf Hunderter. Vergleiche mit dem direkten Runden."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) " + _u(p.x) + " auf Zehner gerundet: "));
+    p1.appendChild(blankInput("fsp-0", "90px"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Dein Ergebnis aus a) auf Hunderter gerundet: "));
+    p2.appendChild(blankInput("fsp-1", "90px"));
+    t.appendChild(p2);
+    const p3 = document.createElement("p");
+    p3.appendChild(document.createTextNode("c) " + _u(p.x) + " direkt auf Hunderter gerundet: "));
+    p3.appendChild(blankInput("fsp-2", "90px"));
+    t.appendChild(p3);
+    t.appendChild(el("p", "", "d) Behauptung: „Schrittweises Runden (erst Zehner, dann Hunderter) führt immer zum gleichen Ergebnis wie direktes Runden.“ Was stimmt?"));
+    const opts = [
+      { txt: "Die Behauptung stimmt - hier und immer", ok: p.same },
+      { txt: "Die Behauptung stimmt nicht - hier ist ein Gegenbeispiel", ok: !p.same }
+    ];
+    const mc = mcOptions("fsb", opts);
+    t.appendChild(mc.ul);
+    t.dataset.numc = JSON.stringify([{ id: "fsp-0", ok: [p.z] }, { id: "fsp-1", ok: [p.h2] }, { id: "fsp-2", ok: [p.dir] }]);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "a) " + _u(p.x) + " → <b>" + _u(p.z) + "</b> (Zehner) · b) " + _u(p.z) + " → <b>" + _u(p.h2) + "</b> (Hunderter) · c) direkt: <b>" + _u(p.dir) + "</b>. " +
+      (p.same ? "Hier stimmen beide Wege überein - das ist aber kein Zufall garantiert: Bei 649 ergibt schrittweises Runden 650 → 700, direkt aber nur 600." :
+        "Schrittweises und direktes Runden weichen hier ab! Beim ersten Runden kann eine neue 5 entstehen (oder wegfallen) - deshalb führt schrittweises Runden nicht immer zum gleichen Ergebnis."));
+    return t;
+  }
+});
+
+/* ---------------- UEBUNG F: MASSSTAB ---------------- */
+
+/* F: Was bedeutet der Maßstab? (Multiple Choice) */
+const G_SCALES = [5000, 25000, 50000, 100000, 200000];
+addGen("F", {
+  id: "g-erklaeren", lvl: 1,
+  roll: function () { return { s: _pick(G_SCALES), optOrder: _shuffle([0, 1, 2]) }; },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const s = p.s;
+    const m = s / 100;
+    const realTxt = m >= 1000 ? _deNum(m / 1000) + " km" : _u(m) + " m";
+    t.appendChild(el("p", "", "Ein Plan hat den Maßstab <b>1 : " + s + "</b>. Was bedeutet das?"));
+    const all = [
+      { txt: "1 cm auf dem Plan entspricht " + realTxt + " in der Wirklichkeit.", ok: true },
+      { txt: "1 cm in der Wirklichkeit entspricht " + _u(s) + " cm auf dem Plan.", ok: false },
+      { txt: "Alles auf dem Plan ist " + _u(s) + "-mal so groß wie in der Wirklichkeit.", ok: false }
+    ];
+    const opts = p.optOrder.map(function (oi) { return all[oi]; });
+    const mc = mcOptions("ge", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Richtig ist: <b>1 cm auf dem Plan entspricht " + realTxt + ".</b> Denn 1 : " + s + " heißt: Die Wirklichkeit ist " + _u(s) + "-mal so groß wie der Plan. 1 cm mal " + _u(s) + " = " + _u(s) + " cm = " + realTxt + ".");
+    return t;
+  }
+});
+
+/* F: Von der Karte in die Wirklichkeit rechnen */
+const G_KR = [
+  { s: 5000, m: 50 }, { s: 10000, m: 100 }, { s: 25000, m: 250 }, { s: 50000, m: 500 }
+];
+const G_KR_CTX = [
+  ["Tim", "von seinem Haus zur Schule"], ["Lena", "vom Bahnhof zum Schwimmbad"],
+  ["Ida", "vom Sportplatz zur Bibliothek"], ["Max", "von seiner Wohnung zum Stadion"],
+  ["Nele", "vom Rathaus zum Park"]
+];
+addGen("F", {
+  id: "g-karte-real", lvl: 1,
+  roll: function () {
+    const sc = _pick(G_KR);
+    const s = _pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 25]);
+    const totalCm = s * sc.s;
+    const mTotal = totalCm / 100;
+    const km = mTotal >= 1000;
+    const ans = km ? mTotal / 1000 : mTotal;
+    return { si: sc.s, m1: sc.m, s: s, totalCm: totalCm, mTotal: mTotal, km: km, ans: ans, ci: _rnd(0, G_KR_CTX.length - 1) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const ctx = G_KR_CTX[p.ci];
+    const realTxt = p.m1 >= 1000 ? _deNum(p.m1 / 1000) + " km" : p.m1 + " m";
+    t.appendChild(el("p", "", "Auf dem Stadtplan im Maßstab <b>1 : " + p.si + "</b> misst " + ctx[0] + " die Strecke " + ctx[1] + ": <b>" + p.s + " cm</b>."));
+    const pe = document.createElement("p");
+    pe.appendChild(document.createTextNode("Wie weit ist die Strecke in Wirklichkeit? (in " + (p.km ? "km" : "m") + ", mit Komma falls nötig) "));
+    pe.appendChild(blankInput("gk-0", "100px"));
+    t.appendChild(pe);
+    t.dataset.numc = JSON.stringify([{ id: "gk-0", ok: [p.ans] }]);
+    solBox(t, "1 : " + p.si + " heißt: 1 cm auf dem Plan = " + _u(p.si) + " cm = " + realTxt + " in der Wirklichkeit. Also " + p.s + " cm · " + _u(p.si) + " = " + _u(p.totalCm) + " cm = " + _u(p.mTotal) + " m = <b>" + _deNum(p.ans) + (p.km ? " km" : " m") + "</b>.");
+    return t;
+  }
+});
+
+/* F: Von der Wirklichkeit auf die Karte rechnen */
+const G_RK = [
+  { s: 25000, perKm: 4 }, { s: 50000, perKm: 2 }, { s: 100000, perKm: 1 }, { s: 200000, perKm: 0.5 }
+];
+const G_RK_CTX = [["Wetzlar", "Dillenburg"], ["Marburg", "Gießen"], ["Fulda", "Kassel"], ["Kassel", "Frankfurt"], ["Wiesbaden", "Mainz"]];
+addGen("F", {
+  id: "g-real-karte", lvl: 2,
+  roll: function () {
+    const si = _rnd(0, G_RK.length - 1);
+    const ci = _rnd(0, G_RK_CTX.length - 1);
+    const d = _rnd(2, 12);
+    return { si: si, ci: ci, d: d, ans: d * G_RK[si].perKm };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const sc = G_RK[p.si];
+    const ctx = G_RK_CTX[p.ci];
+    t.appendChild(el("p", "", "Die Entfernung zwischen " + ctx[0] + " und " + ctx[1] + " beträgt ungefähr <b>" + p.d + " km</b>. Wie lang ist diese Strecke auf einer Karte im Maßstab <b>1 : " + sc.s + "</b>?"));
+    const pe = document.createElement("p");
+    pe.appendChild(document.createTextNode("Länge auf der Karte (in cm, mit Komma falls nötig): "));
+    pe.appendChild(blankInput("gr-0", "100px"));
+    pe.appendChild(document.createTextNode(" cm"));
+    t.appendChild(pe);
+    t.dataset.numc = JSON.stringify([{ id: "gr-0", ok: [p.ans] }]);
+    solBox(t, "Erst in cm umrechnen: " + p.d + " km = " + _u(p.d * 100000) + " cm. Dann durch den Maßstab teilen: " + _u(p.d * 100000) + " cm : " + _u(sc.s) + " = <b>" + _deNum(p.ans) + " cm</b>. Auf der Karte sind die Städte also " + _deNum(p.ans) + " cm auseinander.");
+    return t;
+  }
+});
+
+/* F: Maßstab bestimmen (Multiple Choice) */
+const G_MS = [
+  { z: "5 cm", zmm: 50, realTxt: "5 km", realmm: 5000000, m: 100000 },
+  { z: "6 cm", zmm: 60, realTxt: "3 km", realmm: 3000000, m: 50000 },
+  { z: "12 cm", zmm: 120, realTxt: "24 km", realmm: 24000000, m: 200000 },
+  { z: "15 mm", zmm: 15, realTxt: "45 m", realmm: 45000, m: 3000 },
+  { z: "4 cm", zmm: 40, realTxt: "2 km", realmm: 2000000, m: 50000 },
+  { z: "10 cm", zmm: 100, realTxt: "1 km", realmm: 1000000, m: 10000 },
+  { z: "2 cm", zmm: 20, realTxt: "10 km", realmm: 10000000, m: 500000 },
+  { z: "3 cm", zmm: 30, realTxt: "6 km", realmm: 6000000, m: 200000 },
+  { z: "25 cm", zmm: 250, realTxt: "5 km", realmm: 5000000, m: 20000 },
+  { z: "8 cm", zmm: 80, realTxt: "40 km", realmm: 40000000, m: 500000 }
+];
+addGen("F", {
+  id: "g-massstab", lvl: 2,
+  roll: function () {
+    const mi = _rnd(0, G_MS.length - 1);
+    const m = G_MS[mi].m;
+    const wrong = [m * 10, m / 10, m * 5];
+    return { mi: mi, optOrder: _shuffle([0, 1, 2, 3]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const it = G_MS[p.mi];
+    const all = [
+      { txt: "1 : " + it.m, ok: true },
+      { txt: "1 : " + it.m * 10, ok: false },
+      { txt: "1 : " + it.m / 10, ok: false },
+      { txt: "1 : " + it.m * 5, ok: false }
+    ];
+    const opts = p.optOrder.map(function (oi) { return all[oi]; });
+    t.appendChild(el("p", "", "Auf einer Karte ist eine Strecke <b>" + it.z + "</b> lang. In der Wirklichkeit sind es <b>" + it.realTxt + "</b>. Welcher Maßstab passt zur Karte?"));
+    const mc = mcOptions("gm", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Alles in Millimeter umrechnen: " + it.realTxt + " = " + _u(it.realmm) + " mm und " + it.z + " = " + it.zmm + " mm. Dann " + _u(it.realmm) + " mm : " + it.zmm + " mm = " + _u(it.m) + " - der Maßstab ist <b>1 : " + it.m + "</b>.");
+    return t;
+  }
+});
+
+/* F: Sinnvollen Maßstab wählen (Multiple Choice) */
+addGen("F", {
+  id: "g-sinnvoll", lvl: 2,
+  roll: function () {
+    const L = _rnd(2, 9) * 10;
+    const B = _pick([20, 30, 40]);
+    const ratio = L * 100 / B;
+    const corr = ratio <= 100 ? 100 : 1000;
+    return { L: L, B: B, corr: corr, thing: _pick(["Sporthalle", "Schwimmbecken", "Fußballplatz", "Parkplatz", "Turnhalle"]), optOrder: _shuffle([0, 1, 2]) };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const realCm = p.L * 100;
+    t.appendChild(el("p", "", "Du sollst die " + p.thing + " (<b>" + p.L + " m</b> lang) auf ein Blatt zeichnen, das <b>" + p.B + " cm</b> breit ist. Welcher Maßstab passt <b>am besten</b>, wenn die Zeichnung möglichst groß werden soll?"));
+    const all = [
+      { txt: "1 : " + p.corr, ok: true },
+      { txt: "1 : " + p.corr / 10, ok: false },
+      { txt: "1 : " + p.corr * 10, ok: false }
+    ];
+    const opts = p.optOrder.map(function (oi) { return all[oi]; });
+    const mc = mcOptions("gs", opts);
+    t.appendChild(mc.ul);
+    t.dataset.mc = JSON.stringify(mc.data);
+    solBox(t, "Rechnung: " + p.L + " m = " + _u(realCm) + " cm. Beim Maßstab 1 : " + p.corr / 10 + " wäre die Zeichnung " + _u(realCm / (p.corr / 10)) + " cm lang - das passt nicht aufs Blatt. Bei 1 : " + p.corr * 10 + " wäre sie nur " + _deNum(realCm / (p.corr * 10)) + " cm - viel zu klein. Am besten: <b>1 : " + p.corr + "</b>, die Zeichnung wird " + _u(realCm / p.corr) + " cm lang und passt genau aufs Blatt.");
+    return t;
+  }
+});
+
+/* F: Modellrechnung (Spielzeugauto im Maßstab) */
+const G_MOD = [
+  { s: 50, s2: 100, lMin: 4, lMax: 12, step: 2 },
+  { s: 100, s2: 50, lMin: 4, lMax: 12, step: 1 },
+  { s: 25, s2: 100, lMin: 4, lMax: 12, step: 4 },
+  { s: 20, s2: 100, lMin: 5, lMax: 10, step: 5 },
+  { s: 100, s2: 25, lMin: 4, lMax: 9, step: 1 }
+];
+addGen("F", {
+  id: "g-modell", lvl: 3,
+  roll: function () {
+    const ti = _rnd(0, G_MOD.length - 1);
+    const m = G_MOD[ti];
+    const l = m.lMin + m.step * _rnd(0, Math.floor((m.lMax - m.lMin) / m.step));
+    return { ti: ti, l: l, real: l * m.s / 100, mod2: l * m.s / m.s2 };
+  },
+  build: function (p, num) {
+    const t = taskShell(num, this.lvl);
+    const m = G_MOD[p.ti];
+    t.appendChild(el("p", "", "Das Modellauto im Spielzeugladen ist im Maßstab <b>1 : " + m.s + "</b> gebaut. Auf der Schachtel ist das Auto <b>" + _deNum(p.l) + " cm</b> lang."));
+    const p1 = document.createElement("p");
+    p1.appendChild(document.createTextNode("a) Wie lang ist das echte Auto? (in m) "));
+    p1.appendChild(blankInput("gmt-0", "90px"));
+    p1.appendChild(document.createTextNode(" m"));
+    t.appendChild(p1);
+    const p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("b) Wie lang wäre ein Modell im Maßstab 1 : " + m.s2 + "? (in cm) "));
+    p2.appendChild(blankInput("gmt-1", "90px"));
+    p2.appendChild(document.createTextNode(" cm"));
+    t.appendChild(p2);
+    t.dataset.numc = JSON.stringify([{ id: "gmt-0", ok: [p.real] }, { id: "gmt-1", ok: [p.mod2] }]);
+    solBox(t, "a) 1 : " + m.s + " heißt: Das echte Auto ist " + m.s + "-mal so lang wie das Modell. " + _deNum(p.l) + " cm · " + m.s + " = " + _u(p.l * m.s) + " cm = <b>" + _deNum(p.real) + " m</b>. · b) Für 1 : " + m.s2 + ": " + _u(p.l * m.s) + " cm : " + m.s2 + " = <b>" + _deNum(p.mod2) + " cm</b>.");
+    return t;
+  }
+});
+
+/* ===================== RUNDEN & SPEICHERN ===================== */
+const GENS_BY_ID = {};
+["A", "B", "C", "D", "E", "F", "G"].forEach(function (sheet) { GENS[sheet].forEach(function (g) { GENS_BY_ID[g.id] = g; }); });
+
+// pro Blatt: [Anzahl Sterne-Aufgaben, Anzahl Sterne Sterne-Aufgaben, Anzahl Transfer]
+const ROUND_PICKS = { A: [2, 3, 1], B: [2, 3, 1], C: [2, 3, 1], D: [2, 3, 1], E: [2, 2, 1], F: [2, 3, 1] };
+const E_TOPICS = ["laenge", "gewicht", "zeit", "geld"];
+
+/* Schwierigkeitsgrade: Das Kind stellt selbst ein, wie schwer die Runde
+   sein soll. "mittel" entspricht dem bisherigen Standard-Mix; "normal"
+   greift bevorzugt ⭐-Aufgaben, "schwer" bevorzugt 🔥-/⭐⭐-Aufgaben. */
+const DIFF_LABELS = { normal: "🌱 Normal", mittel: "🌤️ Mittelschwer", schwer: "🔥 Schwer" };
+const DIFF_PREF = { normal: [1, 2, 3], mittel: [2, 1, 3], schwer: [3, 2, 1] };
+function _pickCounts(sheet, diff) {
+  if (!diff || diff === "mittel") return ROUND_PICKS[sheet].slice();
+  const pool = [1, 2, 3].map(function (l) { return GENS[sheet].filter(function (g) { return g.lvl === l; }).length; });
+  const total = ROUND_PICKS[sheet][0] + ROUND_PICKS[sheet][1] + ROUND_PICKS[sheet][2];
+  const counts = [0, 0, 0];
+  let rest = total;
+  DIFF_PREF[diff || "mittel"].forEach(function (lvl) {
+    counts[lvl - 1] = Math.min(pool[lvl - 1], rest);
+    rest -= counts[lvl - 1];
+  });
+  return counts;
+}
+function _prefPick2(pool, diff) {
+  if (!pool || !pool.length) return [];
+  const pref = DIFF_PREF[diff || "mittel"];
+  /* Erst mischen, dann nach Stufen-Präferenz sortieren (sort ist stabil):
+     Die Stufe bleibt bevorzugt, aber WELCHE zwei Aufgaben der Stufe drankommen,
+     wechselt von Runde zu Runde. */
+  const sorted = _shuffle(pool).sort(function (a, b) { return pref.indexOf(a.lvl) - pref.indexOf(b.lvl); });
+  return sorted.slice(0, 2);
+}
+
+/* Keine Wiederholungen: Jede Aufgabe einer neuen Runde wird mit der
+   gleichartigen Aufgabe der Vorherrunde verglichen - bei identischen
+   Werten wird so lange neu gewürfelt, bis alle Zahlen anders sind. */
+function _sigOf(p) { return JSON.stringify(p); }
+function _freshItem(gid, prevByGen) {
+  const g = GENS_BY_ID[gid];
+  if (!g) return { g: gid, p: {} };
+  const bad = prevByGen[gid] || [];
+  let p = g.roll(), tries = 0;
+  while (bad.indexOf(_sigOf(p)) !== -1 && tries < 25) { p = g.roll(); tries++; }
+  return { g: gid, p: p };
+}
+
+function makeRound(prev, diff) {
+  const prevByGen = {};
+  if (prev) ["A", "B", "C", "D", "E", "F", "G"].forEach(function (s) {
+    (prev[s] || []).forEach(function (it) { (prevByGen[it.g] = prevByGen[it.g] || []).push(_sigOf(it.p)); });
+  });
+  const round = {};
+  ["A", "B", "C", "D", "E", "F"].forEach(function (sheet) {
+    const byLvl = { 1: [], 2: [], 3: [] };
+    GENS[sheet].forEach(function (g) { byLvl[g.lvl].push(g); });
+    const pct = _pickCounts(sheet, diff);
+    const items = [];
+    [1, 2, 3].forEach(function (lvl) {
+      _shuffle(byLvl[lvl]).slice(0, pct[lvl - 1]).forEach(function (g) {
+        items.push(_freshItem(g.id, prevByGen));
+      });
+    });
+    round[sheet] = _shuffle(items);
+  });
+  /* Übung G (Test-Mix): zwei Aufgaben pro Größen-Gebiet plus zwei
+     gemischte Knobelaufgaben = 10 Aufgaben, alles jedes Mal frisch.
+     Bei "normal"/"schwer" werden die Aufgaben der passenden Stufe
+     bevorzugt (Fallback: nächste verfügbare Stufe). */
+  const gPool = {};
+  GENS.G.forEach(function (g) { (gPool[g.topic] = gPool[g.topic] || []).push(g); });
+  const gItems = [];
+  E_TOPICS.forEach(function (tp) {
+    _prefPick2(gPool[tp] || [], diff).forEach(function (g) {
+      gItems.push(_freshItem(g.id, prevByGen));
+    });
+  });
+  _prefPick2(gPool["mix"] || [], diff).forEach(function (g) {
+    gItems.push(_freshItem(g.id, prevByGen));
+  });
+  round.G = _shuffle(gItems);
+  return round;
+}
+
+function validRound(r) {
+  if (!r || typeof r !== "object") return false;
+  const sheets = ["A", "B", "C", "D", "E", "F", "G"];
+  for (let i = 0; i < sheets.length; i++) {
+    const list = r[sheets[i]];
+    if (!Array.isArray(list) || list.length === 0) return false;
+    for (let j = 0; j < list.length; j++) {
+      const it = list[j];
+      if (!it || !GENS_BY_ID[it.g]) return false;
+    }
+  }
+  return true;
+}
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && validRound(s.round)) {
+        if (!s.inputs) s.inputs = {};
+        if (!s.checked) s.checked = {};
+        if (!s.diff || !DIFF_LABELS[s.diff]) s.diff = "mittel";
+        return s;
+      }
+    }
+  } catch (e) { /* Speicher nicht verfügbar: einfach neu */ }
+  return { round: makeRound(null, "mittel"), inputs: {}, checked: {}, diff: "mittel" };
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) { /* offline ohne Speicher: ignorieren */ }
+}
+
+/* ===================== RENDERN & PRUEFEN ===================== */
+function buildItem(item, num) {
+  const g = GENS_BY_ID[item.g];
+  return g.build(item.p, num);
+}
+function renderSheet(sheet) {
+  const host = document.getElementById("tasks" + sheet);
+  while (host.firstChild) host.removeChild(host.firstChild);
+  STORE.round[sheet].forEach(function (item, i) {
+    host.appendChild(buildItem(item, sheet + (i + 1)));
+  });
+  if (STORE.checked[sheet]) checkSheet(sheet, false);
+}
+
+function checkSheet(sheet, showResult) {
+  let checkedCount = 0, okCount = 0, openCount = 0;
+  document.querySelectorAll("#tasks" + sheet + " .task").forEach(function (task) {
+    if (task.dataset.autoc) {
+      JSON.parse(task.dataset.autoc).forEach(function (c) {
+        checkedCount++;
+        const u = _norm(val(c.id));
+        const good = c.ok.indexOf(u) !== -1;
+        if (!answered(c.id)) { openCount++; }
+        okCount += markOk(c.id, good);
+      });
+    }
+    if (task.dataset.numc) {
+      JSON.parse(task.dataset.numc).forEach(function (c) {
+        checkedCount++;
+        const good = _numIn(val(c.id), c.ok);
+        if (!answered(c.id)) { openCount++; }
+        okCount += markOk(c.id, good);
+      });
+    }
+    if (task.dataset.clock) {
+      JSON.parse(task.dataset.clock).forEach(function (c) {
+        checkedCount++;
+        const good = _clkGood(val(c.id), c.h, c.m);
+        if (!answered(c.id)) { openCount++; }
+        okCount += markOk(c.id, good);
+      });
+    }
+    if (task.dataset.mc) {
+      const mc = JSON.parse(task.dataset.mc);
+      checkedCount++;
+      let good = false;
+      if (mc.correctPos !== null && mc.correctPos !== undefined) {
+        const r = document.getElementById(mc.name + "-" + mc.correctPos);
+        good = r && r.checked;
+      }
+      let anyChecked = false;
+      document.querySelectorAll("input[name=" + mc.name + "]").forEach(function (r) { if (r.checked) anyChecked = true; });
+      if (!anyChecked) openCount++;
+      document.querySelectorAll("input[name=" + mc.name + "]").forEach(function (r) {
+        r.parentElement.classList.remove("ok", "bad");
+        if (r.checked) r.parentElement.classList.add(good ? "ok" : "bad");
+      });
+      if (good) okCount++;
+    }
+    const sol = task.querySelector(".sol");
+    if (sol) sol.style.display = "block";
+  });
+  STORE.checked[sheet] = true;
+  saveStore();
+  if (showResult !== false) {
+    const res = document.getElementById("result-" + sheet);
+    res.style.display = "inline";
+    let txt = okCount + " von " + checkedCount + " geprüften Antworten richtig";
+    if (openCount > 0) txt += " · " + openCount + (openCount === 1 ? " Antwort ist noch offen" : " Antworten sind noch offen");
+    res.textContent = txt + ". Die Lösungen mit Rechenweg stehen unter den Aufgaben. 💪";
+  }
+}
+
+/* ===================== START ===================== */
+function renderAll() {
+  ["A", "B", "C", "D", "E", "F", "G"].forEach(function (s) { renderSheet(s); });
+  document.querySelectorAll(".result").forEach(function (r) { r.style.display = "none"; });
+}
+function restoreInputs() {
+  Object.keys(STORE.inputs).forEach(function (id) {
+    const e = document.getElementById(id);
+    const v = STORE.inputs[id];
+    if (e && v) { if (e.type === "radio") e.checked = true; else e.value = v; }
+  });
+  ["meta-name", "meta-klasse", "meta-datum"].forEach(function (id) {
+    const e = document.getElementById(id);
+    if (e && STORE.inputs[id]) e.value = STORE.inputs[id];
+  });
+}
+
+function init() {
+  STORE = loadStore();
+  document.querySelectorAll(".tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".sheet").forEach(function (s) { s.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.target).classList.add("active");
+    });
+  });
+  document.querySelectorAll("[data-check]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      checkSheet(btn.dataset.check, true);
+      const res = document.getElementById("result-" + btn.dataset.check);
+      if (res && res.scrollIntoView) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+  // Neue Aufgaben: komplett neue Runde (neue Auswahl, neue Zahlen, neue Lösungen)
+  document.getElementById("btn-new").addEventListener("click", function () {
+    STORE = { round: makeRound(STORE.round, STORE.diff), inputs: {}, checked: {}, diff: STORE.diff };
+    saveStore();
+    renderAll();
+    restoreInputs();
+    this.textContent = "✨ Neue Aufgaben erstellt!";
+    var b = this;
+    setTimeout(function () { b.textContent = "🎲 Neue Aufgaben"; }, 1600);
+  });
+  // Eingaben löschen (Aufgaben bleiben gleich - zum erneuten Üben)
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    STORE.inputs = {}; STORE.checked = {};
+    saveStore(); renderAll();
+  });
+  // Drucken: sauberes Arbeitsblatt auf Papier - alle Übungen A-E, keine
+  // Loesungen (nur im Lernmodus mit), Schreiblinien zum Ausfuellen.
+  document.getElementById("btn-print").addEventListener("click", function () {
+    if (typeof window !== "undefined" && typeof window.print === "function") window.print();
+  });
+  // Schwierigkeitsgrade: Normal / Mittelschwer / Schwer. Beim Umschalten
+  // wird sofort eine neue Runde in der gewählten Mischung erstellt.
+  function setDiff(d, silent) {
+    if (!DIFF_LABELS[d]) d = "mittel";
+    STORE.diff = d;
+    saveStore();
+    document.querySelectorAll(".diff-btn").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.diff === d);
+    });
+    if (!silent) {
+      STORE = { round: makeRound(STORE.round, d), inputs: {}, checked: {}, diff: d };
+      saveStore();
+      renderAll();
+    }
+  }
+  document.querySelectorAll(".diff-btn").forEach(function (b) {
+    b.addEventListener("click", function () { if (STORE.diff !== b.dataset.diff) setDiff(b.dataset.diff); });
+  });
+  setDiff(STORE.diff, true);
+  // Lösungen-Modus: sofort sichtbar (Lernmodus) oder erst nach Prüfen (Testmodus)
+  const solBtn = document.getElementById("btn-sol");
+  function applySolMode(on) {
+    document.body.classList.toggle("show-sol", on);
+    solBtn.classList.toggle("on", on);
+    solBtn.textContent = on ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+    try { localStorage.setItem(SOL_KEY, on ? "1" : "0"); } catch (e) { /* offline ohne Speicher: ignorieren */ }
+  }
+  solBtn.addEventListener("click", function () {
+    applySolMode(!solBtn.classList.contains("on"));
+  });
+  try { applySolMode(localStorage.getItem(SOL_KEY) === "1"); } catch (e) { applySolMode(false); }
+  renderAll();
+  restoreInputs();
+  ["A", "B", "C", "D", "E", "F", "G"].forEach(function (s) { if (STORE.checked[s]) checkSheet(s, false); });
+  // Eingaben mitschreiben
+  document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (t && t.id && t.type !== "checkbox" && t.type !== "radio") {
+      STORE.inputs[t.id] = t.value;
+      saveStore();
+    }
+  });
+  document.addEventListener("change", function (e) {
+    const t = e.target;
+    if (t && t.id && (t.type === "radio" || t.tagName === "SELECT")) {
+      STORE.inputs[t.id] = t.tagName === "SELECT" ? t.value : (t.checked ? "1" : "");
+      if (t.type === "radio") {
+        document.querySelectorAll("input[name=" + t.name + "]").forEach(function (r) { if (r !== t) delete STORE.inputs[r.id]; });
+      }
+      saveStore();
+    }
+    if (t && t.id && (t.id === "meta-name" || t.id === "meta-klasse" || t.id === "meta-datum")) {
+      STORE.inputs[t.id] = t.value; saveStore();
+    }
+  });
+}
+
+window.addEventListener("error", function (e) {
+  const box = document.getElementById("errbox");
+  if (box) { box.style.display = "block"; box.textContent = "Ein Fehler ist aufgetreten: " + e.message; }
+});
+
+init();
+
+</script>
+
+</body>
+</html>
