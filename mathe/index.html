@@ -107,10 +107,19 @@
        Bildschirm-Chip nicht mit aufs Papier */
     .round-chip { display: none !important; }
     /* Explizite Druck-Modi: pmode-nosol = Arbeitsblatt OHNE Lösungen,
-       pmode-sol = separates Lösungsblatt MIT allen Rechenwegen */
+       pmode-sol = kompaktes Lösungsblatt: NUR Aufgabennummer + Lösung */
     body.pmode-nosol .sol { display: none !important; }
-    body.pmode-sol .sol { display: block !important; }
     body.pmode-sol .sol-banner { display: block !important; }
+    /* Kompakt-Lösungsblatt: Aufgabentexte, Tabellen, Sterne und
+       Eingabefelder weg - nur "Nummer. Lösung" je Zeile,
+       so passen alle Lösungen auf wenig Papier */
+    body.pmode-sol .task > *:not(.task-head):not(.sol) { display: none !important; }
+    body.pmode-sol .task-head .stars { display: none !important; }
+    body.pmode-sol .sol .task-num { display: none; }
+    body.pmode-sol .task-head { display: inline !important; }
+    body.pmode-sol .task-head::after { content: ". "; font-weight: 800; }
+    body.pmode-sol .sol { display: inline !important; border: none; background: none; padding: 0; margin: 0; font-size: 0.95rem; }
+    body.pmode-sol .task { border: none; background: none; padding: 0; margin: 0 0 5px 0; break-inside: auto; page-break-inside: auto; }
   }
 </style>
 </head>
@@ -2778,15 +2787,18 @@ function init() {
       return;
     }
     /* Druck-Modus nur für den Ausdruck setzen: pmode-nosol = Arbeitsblatt
-       ohne Lösungen, pmode-sol = Lösungsblatt mit allen Rechenwegen.
-       Danach sofort wieder entfernen (iOS druckt teils asynchron). */
+       ohne Lösungen, pmode-sol = kompaktes Lösungsblatt (Nummer + Lösung).
+       WICHTIG: Die Klasse darf NICHT sofort nach window.print() entfernt
+       werden - iOS/Safari bauen den Ausdruck ASYNCHRON, erst während das
+       Druck-Panel offen ist. Entfernen deshalb erst bei afterprint (Panel
+       geschlossen) plus Fallback-Timer. Auf dem Bildschirm haben die
+       Klassen keine Wirkung (nur @media print), Warten ist also harmlos. */
     const cls = withSolutions ? "pmode-sol" : "pmode-nosol";
     document.body.classList.add(cls);
-    window.print();
-    document.body.classList.remove(cls);
     const cleanup = function () { document.body.classList.remove(cls); };
-    if (typeof setTimeout === "function") setTimeout(cleanup, 2000);
     if (window.addEventListener) window.addEventListener("afterprint", cleanup, { once: true });
+    window.print();
+    if (typeof setTimeout === "function") setTimeout(cleanup, 8000);
   }
   // Schwierigkeitsgrade: Normal / Mittelschwer / Schwer. Beim Umschalten
   // wird sofort eine neue Runde in der gewählten Mischung erstellt.
