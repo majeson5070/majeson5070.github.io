@@ -83,6 +83,8 @@
     .pArea .pein .ptask { margin:0; }
     .pArea .pfrage { flex:1; }
     .pArea .popts { display:flex; flex-wrap:wrap; gap:5px 18px; margin:4px 0 0 1.9em; }
+    .pArea .pkompakt { columns:2; column-gap:24px; }
+    .pArea .pzeile { break-inside:avoid; margin:0 0 4px; }
   }
 </style>
 </head>
@@ -181,8 +183,19 @@ window.onerror = function (m, s, l) {
     <button class="btn ghost" id="sBSol">💡 Lösungen zeigen</button>
     <button class="btn ghost" id="sBPrint">🖨️ Blatt drucken</button>
     <button class="btn ghost" id="sBLoes">🧾 Lösungen drucken</button>
+    <button class="btn ghost" id="bCode">🔑 Lösungen mit Code</button>
   </div>
 </header>
+
+<div id="codeBox" style="display:none;max-width:760px;margin:0 auto 12px;background:#fff;border:2px dashed #ea580c;border-radius:14px;padding:10px 12px">
+  <p style="margin:0 0 4px;font-weight:700">🧾 Lösungsblatt nach Code drucken</p>
+  <p style="margin:0 0 8px;font-size:.85rem;color:#475569">Code vom Aufgabenblatt eingeben. Gleicher Code = gleiche Aufgaben. Die Stufe vom Blattkopf kommt aus dem Verlauf.</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <input id="codeIn" placeholder="z. B. K7MP" style="flex:1 1 110px;font-size:1.15rem;padding:8px 10px;border:2px solid #cbd5e1;border-radius:10px;text-transform:uppercase;letter-spacing:2px">
+    <button class="btn ghost" id="bCodeDruck">🖨️ Drucken</button>
+    <button class="btn ghost" id="bCodeZu">✖ Schließen</button>
+  </div>
+</div>
 
 <nav class="tabs" id="sTabs"></nav>
 <main>
@@ -682,7 +695,7 @@ if (typeof window !== 'undefined') window.MK2 = MK2;
     });
     p.innerHTML = zeilen.join('');
   }
-  window.addEventListener('beforeprint', fuelleDruck);
+  window.onbeforeprint = fuelleDruck;
 
   baueTabs(); alleRunden(); render();
 })();
@@ -1319,14 +1332,15 @@ if (typeof window !== 'undefined') window.DK2 = DK2;
     });
     p.innerHTML = zeilen.join('');
   }
-  window.addEventListener('beforeprint', fuelleDruck);
+  window.onbeforeprint = fuelleDruck;
 
   baueTabs(); alleRunden(); render();
 })();
 </script>
 <script>
 const SKL2 = (function () {
-  const rnd = n => Math.floor(Math.random() * n);
+  let RNG = Math.random; // fuer Code-Runden auf festen Zufallsgenerator umschaltbar
+  const rnd = n => Math.floor(RNG() * n);
   const pick = arr => arr[rnd(arr.length)];
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
@@ -1683,7 +1697,18 @@ const SKL2 = (function () {
     return { sheet: sheetId, lvl: lvl, tasks: tasks };
   }
 
-  return { SHEETS: SHEETS, S_MAP: S_MAP2, buildRound: buildRound, validateTask: validateTask,
+  // ---------- Code-Runden: gleicher Code = gleiche Aufgaben (fuer Loesungsdruck nach Code) ----------
+  function hashStr(s) { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function rundeAusCode(sheetId, lvl, code) {
+    const alt = RNG;
+    RNG = mulberry32(hashStr(String(code) + '|' + sheetId + '|' + lvl));
+    let r = null;
+    try { r = buildRound(sheetId, lvl, []); } finally { RNG = alt; }
+    return r;
+  }
+
+  return { SHEETS: SHEETS, S_MAP: S_MAP2, buildRound: buildRound, validateTask: validateTask, rundeAusCode: rundeAusCode,
            ER_GUT: ER_GUT, ER_WENIG: ER_WENIG, ER_ZUCKER: ER_ZUCKER, ER_ORT: ER_ORT, ER_WISSEN: ER_WISSEN,
            PYRA: PYRA, PY_ST: PY_ST, PY_MAP: PY_MAP, STATIONEN: STATIONEN, STATION_DAT: STATION_DAT, WEG_FUNK: WEG_FUNK,
            HAND_EINS: HAND_EINS, HAND_ZWEI: HAND_ZWEI, FAM: FAM, PY_FARB: PY_FARB, PY_FARB_EBENE: PY_FARB_EBENE, ITEM_IMG: ITEM_IMG, HAND_IMG: HAND_IMG, FARBE_IMG: FARBE_IMG,
@@ -1700,27 +1725,53 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
   } catch (e) {}
   const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   function makeRoundCode() { let c = ''; for (let i = 0; i < 4; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return c; }
-  function neuerCode() {
-    STORE.roundcode = makeRoundCode();
-    try { localStorage.setItem('sk2-code', STORE.roundcode); } catch (e) {}
-  }
   try {
     const c = localStorage.getItem('sk2-code'); if (c && /^[A-Z2-9]{4}$/.test(c)) STORE.roundcode = c;
   } catch (e) {}
-  if (!STORE.roundcode) neuerCode();
-  let prevKeys = {};
-  try { const p = localStorage.getItem('sk2-prev'); if (p) prevKeys = JSON.parse(p); } catch (e) {}
 
-  function prefKeyFor(sid) { return sid + '|' + STORE.diff; }
-  function neueRunde(sid) {
-    const pk = prevKeys[prefKeyFor(sid)] || [];
-    const r = SKL2.buildRound(sid, STORE.diff, pk);
-    STORE.rounds[sid] = r;
-    prevKeys[prefKeyFor(sid)] = r.tasks.map(t => t.key).slice(-4);
-    try { localStorage.setItem('sk2-prev', JSON.stringify(prevKeys)); } catch (e) {}
-  }
   function alleSheets() { return SKL2.SHEETS; }
-  function alleRunden() { alleSheets().forEach(s => { if (!STORE.rounds[s.id]) neueRunde(s.id); }); }
+  // Gleicher Code = gleiche Aufgaben: alle Runden werden aus dem Runde-Code abgeleitet
+  function rundenAusCode(code, diff) {
+    const runden = {};
+    alleSheets().forEach(s => { runden[s.id] = SKL2.rundeAusCode(s.id, diff, code); });
+    return runden;
+  }
+  function merkeCode(code) {
+    try { localStorage.setItem('sk2-code', code); } catch (e) {}
+    try {
+      const h = JSON.parse(localStorage.getItem('sk2-codes') || '{}');
+      h[code] = STORE.diff;
+      const codes = Object.keys(h);
+      while (codes.length > 40) { delete h[codes[0]]; codes.shift(); }
+      localStorage.setItem('sk2-codes', JSON.stringify(h));
+    } catch (e) {}
+  }
+  function stufeZuCode(code) {
+    try { const h = JSON.parse(localStorage.getItem('sk2-codes') || '{}'); if (h[code]) return Math.min(3, Math.max(1, Number(h[code]) || 1)); } catch (e) {}
+    return STORE.diff;
+  }
+  function neueRunden() {
+    for (let versuch = 0; versuch < 60; versuch++) {
+      const code = makeRoundCode();
+      const neu = rundenAusCode(code, STORE.diff);
+      const sauber = alleSheets().every(s => {
+        const alt = STORE.rounds[s.id];
+        return !alt || neu[s.id].tasks.every(t => !alt.tasks.some(u => u.key === t.key));
+      });
+      if (sauber || versuch === 59) {
+        STORE.roundcode = code;
+        merkeCode(code);
+        STORE.rounds = neu;
+        return;
+      }
+    }
+  }
+  function alleRunden() {
+    if (STORE.roundcode) {
+      try { STORE.rounds = rundenAusCode(STORE.roundcode, STORE.diff); return; } catch (e) {}
+    }
+    neueRunden();
+  }
 
   const tabs = document.getElementById('sTabs');
   function baueTabs() {
@@ -1739,21 +1790,33 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
     b.onclick = () => {
       STORE.diff = Number(b.dataset.lvl);
       try { localStorage.setItem('sk2-diff', String(STORE.diff)); } catch (e) {}
-      STORE.rounds = {};
-      neuerCode();
-      alleRunden(); render();
+      neueRunden(); render();
     };
   });
 
-  document.getElementById('sBNew').onclick = () => { neueRunde(STORE.sheet); neuerCode(); render(); };
+  document.getElementById('sBNew').onclick = () => { neueRunden(); render(); };
   const bSol = document.getElementById('sBSol');
   bSol.onclick = () => {
     const on = document.getElementById('sSec').classList.toggle('sols');
     bSol.textContent = on ? '🙈 Lösungen verbergen' : '💡 Lösungen zeigen';
   };
-    let druckModus = 'nosol';
-  document.getElementById('sBPrint').onclick = () => { druckModus = 'nosol'; document.body.setAttribute('data-p','s'); fuelleDruck(); window.print(); };
-  document.getElementById('sBLoes').onclick = () => { druckModus = 'sol'; document.body.setAttribute('data-p','s'); fuelleDruck(); window.print(); };
+  let druckModus = 'blatt';
+  const STUFEN_NAME = { 1: '🌱 Normal', 2: '🌤️ Mittelschwer', 3: '🔥 Schwer' };
+  document.getElementById('sBPrint').onclick = () => { druckModus = 'blatt'; document.body.setAttribute('data-p','s'); fuelleDruck(); window.print(); };
+  document.getElementById('sBLoes').onclick = () => { druckModus = 'fertig'; document.body.setAttribute('data-p','s'); fuelleKompakt(STORE.rounds, STORE.roundcode, STORE.diff); window.print(); };
+  const codeBox = document.getElementById('codeBox');
+  document.getElementById('bCode').onclick = () => { codeBox.style.display = codeBox.style.display === 'none' ? 'block' : 'none'; };
+  document.getElementById('bCodeZu').onclick = () => { codeBox.style.display = 'none'; };
+  document.getElementById('bCodeDruck').onclick = () => {
+    const inp = document.getElementById('codeIn');
+    const code = String(inp.value || '').trim().toUpperCase();
+    if (!/^[A-Z2-9]{4}$/.test(code)) { inp.style.border = '2px solid #ef4444'; return; }
+    inp.style.border = '2px solid #cbd5e1';
+    const stufe = stufeZuCode(code);
+    const runden = rundenAusCode(code, stufe);
+    druckModus = 'fertig';
+    document.body.setAttribute('data-p','s'); fuelleKompakt(runden, code, stufe); window.print();
+  };
 
   function solvedCount(r) { return r.stats.filter(Boolean).length; }
 
@@ -1821,18 +1884,15 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
 
   function fuelleDruck() {
     const p = document.getElementById('sPrintArea');
-    const solAn = druckModus === 'sol';
     const code = STORE.roundcode;
-    const zeilen = ['<p class="kopf">Name: ______________________ &nbsp;&nbsp; Datum: ______________ &nbsp;&nbsp; Runde-Code: <b>' + code + '</b></p>'];
-    if (solAn) zeilen.push('<div class="pcode">🧾 Lösungsblatt · Runde-Code: ' + code + '</div>');
+    const zeilen = ['<p class="kopf">Name: ______________________ &nbsp;&nbsp; Datum: ______________ &nbsp;&nbsp; Stufe: ' + STUFEN_NAME[STORE.diff] + ' &nbsp;&nbsp; Runde-Code: <b>' + code + '</b></p>'];
     alleSheets().forEach(s => {
       const r = STORE.rounds[s.id]; if (!r) return;
       zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
       zeilen.push('<p>' + s.tipp + '</p>');
       r.tasks.forEach((t, i) => {
         const kasten = t.opts.map(function (o, oi) {
-          const richtig = solAn && oi === t.sol;
-          return '<span class="popt' + (richtig ? ' prichtig' : '') + '">' + (richtig ? '☑ ' : '☐ ') + (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o + '</span>';
+          return '<span class="popt">' + 'abcd'[oi] + ') ☐ ' + (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o + '</span>';
         }).join('');
         zeilen.push('<div class="pein"><div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span class="pfrage">' + t.text + '</span></div><div class="popts">' + kasten + '</div></div>');
       });
@@ -1840,7 +1900,21 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
     });
     p.innerHTML = zeilen.join('');
   }
-  window.addEventListener('beforeprint', fuelleDruck);
+  function fuelleKompakt(runden, code, stufe) {
+    const p = document.getElementById('sPrintArea');
+    const zeilen = ['<p class="kopf">Lösungsblatt &nbsp;&nbsp; Runde-Code: <b>' + code + '</b> &nbsp;&nbsp; Stufe: ' + STUFEN_NAME[stufe] + '</p>'];
+    zeilen.push('<div class="pcode">🧾 Lösungen · Runde-Code: ' + code + '</div>');
+    alleSheets().forEach(s => {
+      const r = runden[s.id]; if (!r) return;
+      zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div><div class="pkompakt">');
+      r.tasks.forEach((t, i) => {
+        zeilen.push('<div class="pzeile"><span class="pnr">' + (i + 1) + ')</span> <b>' + 'abcd'[t.sol] + ') ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol] + '</b></div>');
+      });
+      zeilen.push('</div></div>');
+    });
+    p.innerHTML = zeilen.join('');
+  }
+  window.addEventListener('beforeprint', function () { if (druckModus === 'blatt') fuelleDruck(); });
 
   baueTabs(); alleRunden(); render();
 })();
