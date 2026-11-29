@@ -151,7 +151,7 @@
   }
 
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; }
-  .d-bar { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  .d-bar { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; gap: 4px; }
   .d-q { font-size: 1.05rem; font-weight: 600; margin: 6px 0 12px 0; line-height: 1.5; }
   .d-answers button { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 10px 14px; }
   .d-answers button.ok { border-color: var(--ok); background: var(--ok-bg); }
@@ -161,7 +161,22 @@
   .sec-bio { --accent: #0e7c86; --accent-dark: #0a5a63; color: #232723; }
   .bio-topic { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
   .bio-topic h4 { margin: 0 0 4px; }
-  .bio-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+
+  .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
+  .qhint { background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  .qprint { display: none; }
+  .qprint .qp-kopf { font-size: 1.05rem; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 10px; }
+  .qprint .qp-nd { margin: 10px 0 14px 0; }
+  .qprint .qp-item { page-break-inside: avoid; margin-bottom: 14px; }
+  .qprint .qp-q { font-weight: 700; margin-bottom: 4px; }
+  .qprint .qp-opt { margin: 3px 0 3px 14px; }
+  .qprint .qp-lz { page-break-inside: avoid; margin-bottom: 10px; }
+  .qprint .qp-info { font-size: 0.85rem; font-style: italic; }
+  @media print {
+    .sec-de.pmode-q .card, .sec-bio.pmode-q .card { display: none !important; }
+    .sec-de.pmode-q .qprint, .sec-bio.pmode-q .qprint { display: block !important; }
+  }
 </style>
 </head>
 <body>
@@ -385,8 +400,18 @@
   <p><button class="btn btn-primary" id="d-start">🚀 Quizrunde starten</button></p>
   <p class="mini" id="d-best"></p>
 </div>
+<div class="card" id="d-paper">
+  <h3>📄 Auf Papier üben</h3>
+  <p class="mini">Wie bei Mathe: Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>. Gleicher Code = gleiche Fragen – das Lösungsblatt passt immer genau zum Blatt.</p>
+  <p>Runde-Code: <b id="d-code">–</b></p>
+  <p><button class="btn btn-secondary" id="d-print-blatt">🖨️ Blatt drucken</button>
+     <button class="btn btn-secondary" id="d-print-loes">🧾 Lösungen drucken</button></p>
+  <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
+     <input class="qcode-in" id="d-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="d-btn-code">🧾 Lösungen holen</button></p>
+  <p class="mini" id="d-code-msg"></p>
+</div>
 <div class="card" id="d-quiz" style="display:none">
-  <div class="d-bar"><b id="d-count"></b><span id="d-score"></span></div>
+  <div class="d-bar"><b id="d-count"></b><span id="d-score"></span><span class="q-chip" id="d-codechip"></span></div>
   <div class="d-q" id="d-q"></div>
   <div class="d-answers" id="d-answers"></div>
   <div class="sol" id="d-info" style="display:none"></div>
@@ -398,6 +423,8 @@
   <p><button class="btn btn-primary" id="d-again">🔄 Neue Runde</button>
      <button class="btn btn-secondary" id="d-topic-btn">↩ Zur Übersicht</button></p>
 </div>
+<div class="qhint" id="d-printhint" style="display:none"></div>
+<div class="qprint" id="d-print-area"></div>
 
 </section>
 <section class="appsec" id="sec-e">
@@ -458,7 +485,7 @@
       <li>📏 <b>Entfernung bestimmen:</b> mit dem Maßstab rechnen, hin und zurück</li>
       <li>🌐 <b>Gradnetz:</b> Breiten- und Längengrade, Äquator, Nullmeridian, Halbkugeln</li>
     </ul>
-    <p class="lead">Bei „🎲 Neue Aufgaben“ werden auch hier jedesmal neue Aufgabentypen, Zahlen, Orte und Städte ausgewürfelt. Der Gradnetz-Block enthält immer zwei Aufgaben - auch die Rückfrage der Prüfung: anhand von Gradangaben (z. B. ca. 40° N, 74° W) die passende Stadt bestimmen.</p>
+    <p class="lead">Bei „🎲 Neue Aufgaben“ werden auch hier jedes Mal neue Aufgabentypen, Zahlen, Orte und Städte ausgewürfelt. Der Gradnetz-Block enthält immer zwei Aufgaben - auch die Rückfrage der Prüfung: anhand von Gradangaben (z. B. ca. 40° N, 74° W) die passende Stadt bestimmen.</p>
   </div>
   <div class="card">
     <h2>📋 Was übst du hier?</h2>
@@ -530,7 +557,7 @@
 <section class="sheet" id="e-uebungD">
   <div class="card">
     <h2>🌌 Übung D: Orientierung im Weltall, bei Tieren &amp; die Lageskizze</h2>
-    <p class="lead">Rotation und Revolution, Tier-Orientierung, GPS - und die übbare Lageskizze.</p>
+    <p class="lead">Rotation und Revolution, Tier-Orientierung, GPS - und die Lageskizze zum Üben.</p>
     <div class="sheet-bar">
       <button class="btn btn-primary" data-check="D">✅ Prüfen</button>
       <span class="result" id="e-result-D"></span>
@@ -570,25 +597,41 @@
   <div class="bio-topic" id="bio-topic-0">
     <h4 id="bio-tname-0"></h4>
     <p class="mini" id="bio-tcount-0"></p>
-    <p><button class="btn btn-primary" id="bio-tstart-0">🚀 Quizrunde starten</button></p>
+    <p><button class="btn btn-primary" id="bio-tstart-0">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="bio-print-blatt-0">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="bio-print-loes-0">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="bio-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="bio-tbest-0"></p>
   </div>
   <div class="bio-topic" id="bio-topic-1">
     <h4 id="bio-tname-1"></h4>
     <p class="mini" id="bio-tcount-1"></p>
-    <p><button class="btn btn-primary" id="bio-tstart-1">🚀 Quizrunde starten</button></p>
+    <p><button class="btn btn-primary" id="bio-tstart-1">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="bio-print-blatt-1">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="bio-print-loes-1">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="bio-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="bio-tbest-1"></p>
   </div>
   <div class="bio-topic" id="bio-topic-2">
     <h4 id="bio-tname-2"></h4>
     <p class="mini" id="bio-tcount-2"></p>
-    <p><button class="btn btn-primary" id="bio-tstart-2">🚀 Quizrunde starten</button></p>
+    <p><button class="btn btn-primary" id="bio-tstart-2">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="bio-print-blatt-2">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="bio-print-loes-2">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="bio-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="bio-tbest-2"></p>
   </div>
   <p class="mini">Pro Runde kommen 10 gemischte Fragen, jede mit Erklärung. Die Antworten stehen jedes Mal in anderer Reihenfolge.</p>
 </div>
+<div class="card" id="bio-paper">
+  <h3>📄 Auf Papier üben</h3>
+  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jedem Thema. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
+  <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
+     <input class="qcode-in" id="bio-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="bio-btn-code">🧾 Lösungen holen</button></p>
+  <p class="mini" id="bio-code-msg"></p>
+</div>
 <div class="card" id="bio-quiz" style="display:none">
-  <div class="d-bar"><b id="bio-count"></b><span id="bio-score"></span><span class="bio-chip" id="bio-topic-chip"></span></div>
+  <div class="d-bar"><b id="bio-count"></b><span id="bio-score"></span><span class="q-chip" id="bio-topic-chip"></span><span class="q-chip" id="bio-codechip"></span></div>
   <div class="d-q" id="bio-q"></div>
   <div class="d-answers" id="bio-answers"></div>
   <div class="sol" id="bio-info" style="display:none"></div>
@@ -600,6 +643,8 @@
   <p><button class="btn btn-primary" id="bio-again">🔄 Neue Runde</button>
      <button class="btn btn-secondary" id="bio-topic-btn">↩ Zur Übersicht</button></p>
 </div>
+<div class="qhint" id="bio-printhint" style="display:none"></div>
+<div class="qprint" id="bio-print-area"></div>
 
 </section>
 <footer class="lzg-foot" id="lzg-version"></footer>
@@ -2804,7 +2849,7 @@ addGen("F", {
 const GENS_BY_ID = {};
 ["A", "B", "C", "D", "E", "F", "G"].forEach(function (sheet) { GENS[sheet].forEach(function (g) { GENS_BY_ID[g.id] = g; }); });
 
-// pro Blatt: [Anzahl Sterne-Aufgaben, Anzahl Sterne Sterne-Aufgaben, Anzahl Transfer]
+// pro Blatt: [Anzahl Sterne-Aufgaben, Anzahl Sterne-Aufgaben, Anzahl Transfer]
 const ROUND_PICKS = { A: [2, 3, 1], B: [2, 3, 1], C: [2, 3, 1], D: [2, 3, 1], E: [2, 2, 1], F: [2, 3, 1] };
 const E_TOPICS = ["laenge", "gewicht", "zeit", "geld"];
 
@@ -3234,7 +3279,142 @@ init();
 
 })();</script>
 <script>
+/* Gemeinsame Werkzeuge fuer die Quiz-Sektionen (Deutsch, Biologie):
+   Runde-Code (gleicher Code = gleiche Fragen, deterministisch aus dem Code
+   abgeleitet), Papier-Druck (Blatt mit Ankreuzkaestchen + Loesungsblatt),
+   iOS-Druck-Hinweis, Code-Archiv fuer "Loesungen nachtraeglich". */
+window.QC = (function () {
+  function hashStr(s) {
+    let h = 2166136261;
+    s = String(s);
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function makeCode() {
+    let c = "";
+    for (let i = 0; i < 4; i++) c += CODE_CHARS.charAt(Math.floor(Math.random() * CODE_CHARS.length));
+    return c;
+  }
+  function rngFor(seed) { return mulberry32(hashStr(seed)); }
+  function shuffledWith(arr, rng) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function store(key, val) {
+    try {
+      if (arguments.length < 2) return JSON.parse(localStorage.getItem(key) || "null");
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { }
+    return null;
+  }
+  const HIST_KEY = "lzg-qhist";
+  function remember(code, sec, topic) {
+    const h = store(HIST_KEY) || [];
+    for (let i = 0; i < h.length; i++) {
+      if (h[i].c === code) { h[i].s = sec; h[i].t = topic; store(HIST_KEY, h); return; }
+    }
+    h.push({ c: code, s: sec, t: topic });
+    while (h.length > 40) h.shift();
+    store(HIST_KEY, h);
+  }
+  function lookup(code) {
+    const h = store(HIST_KEY) || [];
+    for (let i = 0; i < h.length; i++) if (h[i].c === code) return { s: h[i].s, t: h[i].t };
+    return null;
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fillBlatt(area, round, code, titel, themaName) {
+    if (!area) return;
+    let h = '<div class="qp-kopf"><b>' + esc(titel) + '</b> · ' + esc(themaName) + '<br>Runde-Code: <b>' + esc(code) + '</b></div>';
+    h += '<div class="qp-nd">Name: ______________________________ Klasse: ________ Datum: ______________</div>';
+    round.forEach(function (r, i) {
+      h += '<div class="qp-item"><div class="qp-q">' + (i + 1) + '. ' + esc(r.q.q) + '</div>';
+      r.order.forEach(function (ai, p) {
+        h += '<div class="qp-opt">☐ <b>' + "abcd"[p] + ')</b> ' + esc(r.q.answers[ai]) + '</div>';
+      });
+      h += '</div>';
+    });
+    area.innerHTML = h;
+  }
+  function fillLoes(area, round, code, titel, themaName) {
+    if (!area) return;
+    let h = '<div class="qp-kopf"><b>' + esc(titel) + ' – Lösungsblatt</b> · ' + esc(themaName) + '<br>Runde-Code: <b>' + esc(code) + '</b> · passt genau zum Blatt mit demselben Code</div>';
+    round.forEach(function (r, i) {
+      const p = r.order.indexOf(r.q.correct);
+      h += '<div class="qp-lz"><b>' + (i + 1) + '. ' + "abcd"[p] + ') ' + esc(r.q.answers[r.q.correct]) + '</b>';
+      if (r.q.info) h += '<br><span class="qp-info">' + esc(r.q.info) + '</span>';
+      h += '</div>';
+    });
+    area.innerHTML = h;
+  }
+  function showHint(hintId, htmlTxt) {
+    const box = document.getElementById(hintId);
+    if (!box) return;
+    box.innerHTML = htmlTxt;
+    if (!box._qhintInit) {
+      box._qhintInit = true;
+      box.addEventListener("click", function (e) {
+        const t = e && (e.target || e.srcElement);
+        if (t && t.id === hintId + "-open") {
+          const href = (window.location && window.location.href) || "";
+          if (href && typeof window.open === "function") window.open(href, "_blank");
+          return;
+        }
+        box.style.display = "none";
+      });
+    }
+    box.style.display = "block";
+  }
+  function doPrintQ(secId, hintId, fillFn) {
+    const sec = document.getElementById(secId);
+    if (!sec) return;
+    if (typeof window.print !== "function") {
+      showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Seite direkt in Safari oder Chrome und drucke dort.<br>Zum Schließen hier antippen.");
+      return;
+    }
+    let ua = "";
+    try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
+    const iOS = /iPad|iPhone|iPod/.test(ua);
+    let standalone = false;
+    try {
+      standalone = (iOS && window.navigator && window.navigator.standalone === true) ||
+        (iOS && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    } catch (e) { standalone = false; }
+    if (iOS && standalone) {
+      showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Vom Home-Bildschirm aus erlaubt iOS kein Drucken.<br><button class='btn' id='" + hintId + "-open'>🌐 In Safari öffnen und drucken</button><br>Zum Schließen hier antippen.");
+      return;
+    }
+    fillFn();
+    sec.classList.add("pmode-q");
+    let done = false;
+    function finish() { if (done) return; done = true; sec.classList.remove("pmode-q"); }
+    try { if (typeof window.addEventListener === "function") window.addEventListener("afterprint", finish); } catch (e) { }
+    try { window.print(); } catch (e) { }
+    try { if (typeof setTimeout === "function") setTimeout(finish, 8000); } catch (e) { finish(); }
+  }
+  return {
+    rngFor: rngFor, shuffledWith: shuffledWith, makeCode: makeCode, store: store,
+    remember: remember, lookup: lookup, esc: esc,
+    fillBlatt: fillBlatt, fillLoes: fillLoes, doPrintQ: doPrintQ
+  };
+})();
+</script>
+<script>
 (function () {
+  const QC = window.QC;
   const DE = {
  "id": "deutsch",
  "name": "Deutsch",
@@ -3539,8 +3719,9 @@ init();
 };
   const BEST_KEY = "lzg-de-best";
   const topic = DE.topics[0];
-  const qs = document.getElementById("d-topic-name");
-  const qr = document.getElementById("d-topic-refs");
+  function $(id) { return document.getElementById(id); }
+  const qs = $("d-topic-name");
+  const qr = $("d-topic-refs");
   if (qs) qs.textContent = topic.name;
   if (qr && topic.refs) qr.textContent = "Nachschlagen: " + topic.refs.join(" · ");
   function loadBest() {
@@ -3550,55 +3731,68 @@ init();
     const b = loadBest();
     if (el) el.textContent = b ? ("Bestes Ergebnis: " + b.correct + " von " + b.total) : "";
   }
-  showBest(document.getElementById("d-best"));
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
+  showBest($("d-best"));
+  let round = [], pos = 0, correct = 0, answered = false, code = "";
+  function buildRound(c) {
+    const rng = QC.rngFor("de|0|" + c);
+    const pool = QC.shuffledWith(topic.questions, rng);
+    return pool.slice(0, Math.min(10, pool.length)).map(function (q) {
+      const order = QC.shuffledWith([0, 1, 2, 3], rng);
+      return { q: q, order: order };
+    });
   }
-  let round = [], pos = 0, correct = 0, answered = false;
-  function $(id) { return document.getElementById(id); }
+  function lastOf() { const m = QC.store("lzg-qlast") || {}; return m["de|0"] || ""; }
+  function saveLast(c) {
+    const m = QC.store("lzg-qlast") || {};
+    m["de|0"] = c;
+    QC.store("lzg-qlast", m);
+    $("d-code").textContent = c;
+  }
+  code = lastOf();
+  if (code) $("d-code").textContent = code;
   function startRound() {
-    const pool = topic.questions.slice();
-    shuffle(pool);
-    round = pool.slice(0, Math.min(10, pool.length));
+    code = QC.makeCode();
+    QC.remember(code, "de", 0);
+    saveLast(code);
+    round = buildRound(code);
     pos = 0; correct = 0;
     $("d-topic").style.display = "none";
+    $("d-paper").style.display = "none";
     $("d-end").style.display = "none";
     $("d-quiz").style.display = "block";
+    $("d-codechip").textContent = "Code: " + code;
     showQuestion();
   }
   function showQuestion() {
     answered = false;
-    const q = round[pos];
+    const r = round[pos], q = r.q;
     $("d-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
     $("d-score").textContent = "Richtig: " + correct;
     $("d-q").textContent = q.q;
     const box = $("d-answers");
     box.innerHTML = "";
-    const order = shuffle(q.answers.map(function (a, i) { return { txt: a, right: i === q.correct }; }));
-    order.forEach(function (o, i) {
+    const rightPos = r.order.indexOf(q.correct);
+    r.order.forEach(function (ai, p) {
       const b = document.createElement("button");
       b.className = "btn btn-secondary";
-      b.textContent = o.txt;
-      b.addEventListener("click", function () { answer(o, b); });
+      b.textContent = q.answers[ai];
+      b.addEventListener("click", function () { answer(p, rightPos); });
       box.appendChild(b);
     });
     $("d-info").style.display = "none";
     $("d-next").style.display = "none";
   }
-  function answer(o, b) {
+  function answer(p, rightPos) {
     if (answered) return;
     answered = true;
-    const q = round[pos];
+    const q = round[pos].q;
     const btns = $("d-answers").children;
-    for (let i = 0; i < btns.length; i++) {
-      btns[i].disabled = true;
-      if (btns[i].textContent === q.answers[q.correct]) btns[i].classList.add("ok");
-    }
-    if (o.right) { correct++; } else { b.classList.add("bad"); }
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = true;
+    if (btns[rightPos]) btns[rightPos].classList.add("ok");
+    if (p === rightPos) { correct++; } else if (btns[p]) { btns[p].classList.add("bad"); }
     $("d-score").textContent = "Richtig: " + correct;
     const info = $("d-info");
-    info.innerHTML = (o.right ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
+    info.innerHTML = (p === rightPos ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
     info.style.display = "block";
     const nx = $("d-next");
     nx.style.display = "inline-block";
@@ -3619,17 +3813,51 @@ init();
     }
     showBest($("d-end-best"));
   }
+  function druckeBlatt() {
+    if (!code) { code = QC.makeCode(); QC.remember(code, "de", 0); saveLast(code); }
+    const r = buildRound(code);
+    QC.doPrintQ("sec-de", "d-printhint", function () {
+      QC.fillBlatt($("d-print-area"), r, code, "Deutsch-Quiz", topic.name);
+    });
+  }
+  function druckeLoes() {
+    if (!code) {
+      $("d-code-msg").textContent = "Es gibt noch kein Blatt – drucke erst das Blatt.";
+      return;
+    }
+    const r = buildRound(code);
+    QC.doPrintQ("sec-de", "d-printhint", function () {
+      QC.fillLoes($("d-print-area"), r, code, "Deutsch-Quiz", topic.name);
+    });
+  }
   $("d-start").addEventListener("click", startRound);
   $("d-again").addEventListener("click", startRound);
+  $("d-print-blatt").addEventListener("click", druckeBlatt);
+  $("d-print-loes").addEventListener("click", druckeLoes);
+  $("d-btn-code").addEventListener("click", function () {
+    const c = String($("d-code-in").value || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+    const msg = $("d-code-msg");
+    if (c.length !== 4) { msg.textContent = "Bitte einen 4-stelligen Code eingeben."; return; }
+    const hit = QC.lookup(c);
+    if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
+    if (hit.s !== "de") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
+    const r = buildRound(c);
+    msg.textContent = "Lösungsblatt zu Code " + c + " wird gedruckt.";
+    QC.doPrintQ("sec-de", "d-printhint", function () {
+      QC.fillLoes($("d-print-area"), r, c, "Deutsch-Quiz", topic.name);
+    });
+  });
   $("d-topic-btn").addEventListener("click", function () {
     $("d-end").style.display = "none";
     $("d-topic").style.display = "block";
+    $("d-paper").style.display = "block";
     showBest($("d-best"));
   });
 })();
 </script>
 <script>
 (function () {
+  const QC = window.QC;
   const BIO = {
  "topics": [
   {
@@ -3647,7 +3875,7 @@ init();
      "info": "Der Haushund stammt vom Wolf ab. Aus Wolfswelpen wurden über viele Generationen Hauswölfe und schließlich Hunde."
     },
     {
-     "q": "Vor etwa wie vielen Jahren begannen Menschen, Wölfe zu halten?",
+     "q": "Vor wie vielen Jahren begannen die Menschen, Wölfe zu halten?",
      "answers": [
       "vor etwa 10 000 bis 15 000 Jahren (Steinzeit)",
       "vor etwa 100 Jahren",
@@ -3768,7 +3996,7 @@ init();
      "info": "Unterwerfung: sich auf den Rücken legen, Bauch zeigen – Signal „Ich gebe auf, greif mich nicht an“."
     },
     {
-     "q": "Welcher Trieb gehört NICHT zu den Trieben des Hundes?",
+     "q": "Welcher ist KEIN Trieb des Hundes?",
      "answers": [
       "Steuertrieb",
       "Jagdtrieb",
@@ -3790,7 +4018,7 @@ init();
      "info": "Aufgaben des Hundes sind u. a.: Jagd-, Wach-, Hüte-, Spür-, Rettungs-, Führ-, Begleithund und Schlittenhund – insgesamt 9 Aufgaben."
     },
     {
-     "q": "Der deutsche Schäferhund wurde ursprünglich gezüchtet als …",
+     "q": "Der deutsche Schäferhund wurde ursprünglich gezüchtet als …?",
      "answers": [
       "Hütehund für Schafe",
       "Schlittenhund",
@@ -3858,7 +4086,7 @@ init();
       "die Zähne"
      ],
      "correct": 0,
-     "info": "Lefzen = die fleischigen Hänge-Lippen am Fang."
+     "info": "Lefzen = die fleischigen, herabhängenden Lippen am Fang."
     },
     {
      "q": "Wie heißen die Beine des Hundes?",
@@ -4268,10 +4496,6 @@ init();
   const BEST_KEY = "lzg-bio-best";
   const topics = BIO.topics;
   function $(id) { return document.getElementById(id); }
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
   topics.forEach(function (t, i) {
     const n = $("bio-tname-" + i);
     if (n) n.textContent = t.name;
@@ -4290,51 +4514,73 @@ init();
     });
   }
   showBestAll();
-  let cur = 0, round = [], pos = 0, correct = 0, answered = false;
+  let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "";
+  function buildRound(ti, c) {
+    const rng = QC.rngFor("bio|" + ti + "|" + c);
+    const pool = QC.shuffledWith(topics[ti].questions, rng);
+    return pool.slice(0, Math.min(10, pool.length)).map(function (q) {
+      const order = QC.shuffledWith([0, 1, 2, 3], rng);
+      return { q: q, order: order };
+    });
+  }
+  function lastOf(ti) { const m = QC.store("lzg-qlast") || {}; return m["bio|" + ti] || ""; }
+  function saveLast(ti, c) {
+    const m = QC.store("lzg-qlast") || {};
+    m["bio|" + ti] = c;
+    QC.store("lzg-qlast", m);
+    const el = $("bio-tcode-" + ti);
+    if (el) el.textContent = c;
+  }
+  topics.forEach(function (t, i) {
+    const c = lastOf(i);
+    const el = $("bio-tcode-" + i);
+    if (el && c) el.textContent = c;
+  });
   function startRound(i) {
     cur = i;
-    const pool = topics[i].questions.slice();
-    shuffle(pool);
-    round = pool.slice(0, Math.min(10, pool.length));
+    code = QC.makeCode();
+    QC.remember(code, "bio", i);
+    saveLast(i, code);
+    round = buildRound(i, code);
     pos = 0; correct = 0;
     $("bio-topics").style.display = "none";
+    $("bio-paper").style.display = "none";
     $("bio-end").style.display = "none";
     $("bio-quiz").style.display = "block";
     $("bio-topic-chip").textContent = topics[i].name;
+    $("bio-codechip").textContent = "Code: " + code;
     showQuestion();
   }
   function showQuestion() {
     answered = false;
-    const q = round[pos];
+    const r = round[pos], q = r.q;
     $("bio-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
     $("bio-score").textContent = "Richtig: " + correct;
     $("bio-q").textContent = q.q;
     const box = $("bio-answers");
     box.innerHTML = "";
-    const order = shuffle(q.answers.map(function (a, i) { return { txt: a, right: i === q.correct }; }));
-    order.forEach(function (o) {
+    const rightPos = r.order.indexOf(q.correct);
+    r.order.forEach(function (ai, p) {
       const b = document.createElement("button");
       b.className = "btn btn-secondary";
-      b.textContent = o.txt;
-      b.addEventListener("click", function () { answer(o, b); });
+      b.textContent = q.answers[ai];
+      b.addEventListener("click", function () { answer(p, rightPos); });
       box.appendChild(b);
     });
     $("bio-info").style.display = "none";
     $("bio-next").style.display = "none";
   }
-  function answer(o, b) {
+  function answer(p, rightPos) {
     if (answered) return;
     answered = true;
-    const q = round[pos];
+    const q = round[pos].q;
     const btns = $("bio-answers").children;
-    for (let i = 0; i < btns.length; i++) {
-      btns[i].disabled = true;
-      if (btns[i].textContent === q.answers[q.correct]) btns[i].classList.add("ok");
-    }
-    if (o.right) { correct++; } else { b.classList.add("bad"); }
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = true;
+    if (btns[rightPos]) btns[rightPos].classList.add("ok");
+    if (p === rightPos) { correct++; } else if (btns[p]) { btns[p].classList.add("bad"); }
     $("bio-score").textContent = "Richtig: " + correct;
     const info = $("bio-info");
-    info.innerHTML = (o.right ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
+    info.innerHTML = (p === rightPos ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
     info.style.display = "block";
     const nx = $("bio-next");
     nx.style.display = "inline-block";
@@ -4358,15 +4604,52 @@ init();
     const eb = $("bio-end-best");
     if (eb) eb.textContent = fmt(loadBest()[cur]);
   }
+  function druckeBlatt(i) {
+    let c = lastOf(i);
+    if (!c) { c = QC.makeCode(); QC.remember(c, "bio", i); saveLast(i, c); }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-bio", "bio-printhint", function () {
+      QC.fillBlatt($("bio-print-area"), r, c, "Biologie-Quiz", topics[i].name);
+    });
+  }
+  function druckeLoes(i) {
+    const c = lastOf(i);
+    if (!c) {
+      $("bio-code-msg").textContent = "Für dieses Thema gibt es noch kein Blatt – drucke erst das Blatt.";
+      return;
+    }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-bio", "bio-printhint", function () {
+      QC.fillLoes($("bio-print-area"), r, c, "Biologie-Quiz", topics[i].name);
+    });
+  }
   topics.forEach(function (t, i) {
-    const btn = $("bio-tstart-" + i);
-    if (btn) btn.addEventListener("click", function () { startRound(i); });
+    const b = $("bio-tstart-" + i);
+    if (b) b.addEventListener("click", function () { startRound(i); });
+    const pb = $("bio-print-blatt-" + i);
+    if (pb) pb.addEventListener("click", function () { druckeBlatt(i); });
+    const pl = $("bio-print-loes-" + i);
+    if (pl) pl.addEventListener("click", function () { druckeLoes(i); });
+  });
+  $("bio-btn-code").addEventListener("click", function () {
+    const c = String($("bio-code-in").value || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+    const msg = $("bio-code-msg");
+    if (c.length !== 4) { msg.textContent = "Bitte einen 4-stelligen Code eingeben."; return; }
+    const hit = QC.lookup(c);
+    if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
+    if (hit.s !== "bio") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
+    const r = buildRound(hit.t, c);
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    QC.doPrintQ("sec-bio", "bio-printhint", function () {
+      QC.fillLoes($("bio-print-area"), r, c, "Biologie-Quiz", topics[hit.t].name);
+    });
   });
   $("bio-again").addEventListener("click", function () { startRound(cur); });
   $("bio-topic-btn").addEventListener("click", function () {
     $("bio-end").style.display = "none";
     $("bio-quiz").style.display = "none";
     $("bio-topics").style.display = "block";
+    $("bio-paper").style.display = "block";
     showBestAll();
   });
 })();
@@ -6298,7 +6581,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 2 · Stand 29.11.2026 · enthält Mathe-App Version 7 · Biologie: Lernkontrolle 04.12.2026";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 3 · Stand 29.11.2026 · enthält Mathe-App Version 7 · Deutsch & Biologie jetzt mit Blatt-/Lösungs-Druck und Runde-Code · Biologie: Lernkontrolle 04.12.2026";
 })();
 </script>
 </body>
