@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meine Lern-Zentrale</title>
+<style>
+  * { box-sizing:border-box; }
+  :root { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color:#1f2937; }
+  body { margin:0; padding:10px 10px 30px; background:#f0f6ff; }
+  button { font-family:inherit; font-size:1rem; }
+  #mSec { --acc:#2563eb; --accd:#1d4ed8; --accl:#93c5fd; --accbg:#eff6ff; --accsoft:#bfdbfe; }
+  #dSec { --acc:#16a34a; --accd:#15803d; --accl:#86efac; --accbg:#f0fdf4; --accsoft:#bbf7d0; }
+  #sSec { --acc:#ea580c; --accd:#c2410c; --accl:#fdba74; --accbg:#fff7ed; --accsoft:#ffedd5; }
+  #topnav { position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; gap:6px; max-width:760px; margin:0 auto 12px; padding:10px 10px 8px; background:#fff; border-bottom:2px solid #e2e8f0; border-radius:0 0 14px 14px; box-shadow:0 2px 8px rgba(30,41,59,.08); }
+  #topnav button { flex:1 1 auto; border:2px solid #cbd5e1; background:#fff; color:#1f2937; border-radius:12px; padding:10px 8px; cursor:pointer; font-weight:700; font-size:.9rem; }
+  #topnav button.on { background:#1f2937; border-color:#1f2937; color:#fff; }
+  #topnav button:active { transform:scale(.97); }
+  .secwrap { display:none; }
+  .secwrap.aktiv { display:block; }
+  .start h1 { font-size:1.5rem; margin:0 0 2px; text-align:center; }
+  .start .sub { font-size:.95rem; color:#475569; margin:0 0 14px; text-align:center; }
+  .karte { display:block; width:100%; text-align:left; background:#fff; border:2px solid #cbd5e1; border-radius:18px; padding:16px; margin:12px 0; cursor:pointer; font-size:1rem; box-shadow:0 1px 4px rgba(30,41,59,.06); }
+  .karte:active { transform:scale(.98); border-color:#2563eb; }
+  .karte .kt { font-size:1.2rem; font-weight:800; margin:0 0 4px; }
+  .karte .kd { font-size:.92rem; color:#475569; margin:0; line-height:1.45; }
+  .start .hinweis { text-align:center; color:#64748b; font-size:.85rem; margin:16px 0 0; }
+  .appsec header { background:#fff; border:2px solid var(--acc); border-radius:16px; padding:12px; max-width:760px; margin:0 auto 12px; }
+  .appsec h1 { font-size:1.35rem; margin:0 0 2px; }
+  .appsec .sub { font-size:.85rem; color:#475569; margin:0 0 10px; }
+  .appsec .bar { display:flex; flex-wrap:wrap; gap:6px; }
+  .appsec .btn { border:2px solid var(--acc); background:#fff; color:#1f2937; border-radius:12px; padding:10px 12px; cursor:pointer; font-weight:600; }
+  .appsec .btn:active { transform:scale(.97); }
+  .appsec .btn.on { background:var(--acc); color:#fff; }
+  .appsec .btn.ghost { border-color:#94a3b8; }
+  .appsec nav.tabs { display:flex; flex-wrap:wrap; gap:6px; max-width:760px; margin:0 auto 12px; }
+  .appsec nav.tabs .btn { background:#fff; border-color:var(--accl); flex:1 1 auto; text-align:center; font-size:.9rem; }
+  .appsec nav.tabs .btn.on { background:var(--accd); border-color:var(--accd); color:#fff; }
+  .appsec main { max-width:760px; margin:0 auto; }
+  .appsec .intro { background:#fff; border-radius:14px; padding:10px 12px; border:2px solid var(--accsoft); margin-bottom:10px; }
+  .appsec .intro .auf { font-weight:700; }
+  .appsec .score { font-size:.95rem; font-weight:700; color:#166534; margin-top:4px; }
+  .appsec .tipp { background:#fffbeb; border:2px dashed #f59e0b; border-radius:12px; padding:8px 10px; margin:10px 0; font-size:.9rem; }
+  .appsec .tipp b { display:block; margin-bottom:2px; }
+  .appsec .aufg { display:grid; gap:10px; }
+  .appsec .card { background:#fff; border:2px solid #cbd5e1; border-radius:14px; padding:10px 12px; }
+  .appsec .card.ok { border-color:#16a34a; background:#f0fdf4; }
+  .appsec .card .zeile { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .appsec .nr { font-weight:800; color:var(--acc); min-width:1.6em; }
+  .appsec .lead { font-size:.85rem; color:#475569; font-weight:600; }
+  .appsec .eq { font-size:1.9rem; font-weight:800; letter-spacing:1px; }
+  #dSec .eq, #sSec .eq { font-size:1.15rem; font-weight:700; line-height:1.4; letter-spacing:0; }
+  .appsec .opts { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .appsec .opts button { min-width:70px; padding:12px 14px; font-size:1.25rem; font-weight:700; border-radius:12px; border:2px solid var(--acc); background:var(--accbg); cursor:pointer; }
+  #dSec .opts button, #sSec .opts button { font-size:1.05rem; }
+  .appsec .opts button.ok { background:#16a34a; border-color:#16a34a; color:#fff; }
+  .appsec .opts button.no { background:#fee2e2; border-color:#ef4444; color:#b91c1c; animation:shake .3s; }
+  .appsec .opts button:disabled { cursor:default; opacity:.7; }
+  .appsec .opts button.los { outline:3px solid #f59e0b; outline-offset:2px; }
+  .appsec .losung { display:none; font-weight:700; color:#166534; margin-top:6px; }
+  .appsec.sols .losung { display:block; }
+  @keyframes shake { 25%{transform:translateX(-3px);} 75%{transform:translateX(3px);} }
+  .appsec .banner { display:none; background:#dcfce7; border:2px solid #16a34a; color:#14532d; border-radius:14px; padding:10px 12px; font-weight:700; margin:10px 0; }
+  .appsec .banner.zeigen { display:block; }
+  .appsec .hint { color:#64748b; font-size:.85rem; margin:4px 0 0; }
+  #rfoot { max-width:760px; margin:14px auto 0; font-size:.8rem; color:#64748b; text-align:center; }
+  .pArea { display:none; }
+  @media print {
+    body { background:#fff; padding:0; }
+    #topnav, #secStart, #mSec, #dSec, #sSec, #rfoot { display:none !important; }
+    .pArea { display:none !important; }
+    body[data-p="m"] #mPrintArea, body[data-p="d"] #dPrintArea, body[data-p="s"] #sPrintArea { display:block !important; font-size:1.05rem; }
+    .pArea p.kopf { margin:0 0 6px; }
+    .pArea .pblatt { page-break-after:always; }
+    .pArea .ptitel { font-size:1.2rem; font-weight:800; margin:14px 0 6px; border-bottom:2px solid #000; padding-bottom:3px; }
+    .pArea .ptask { margin:8px 0; display:flex; align-items:baseline; gap:6px; }
+    .pArea .pnr { font-weight:700; min-width:1.8em; }
+    .pArea .pans { flex:1; border-bottom:1px solid #000; min-width:140px; display:inline-block; }
+    .pArea .plos { margin-left:10px; font-weight:700; }
+  }
+</style>
+</head>
+<body data-p="m">
+<script>
+window.onerror = function (m, s, l) {
+  var b = document.getElementById('errBox'); if (!b) return;
+  b.style.display = 'block'; b.textContent += 'Fehler: ' + m + ' (Zeile ' + l + ') ';
+};
+</script>
+<div id="errBox" style="display:none; position:fixed; bottom:0; left:0; right:0; background:#b91c1c; color:#fff; padding:8px; font-size:.8rem; z-index:99; max-height:30%; overflow:auto;"></div>
+
+<nav id="topnav">
+  <button data-sec="secStart">🏠 Start</button>
+  <button data-sec="mSec">➕ Mathe</button>
+  <button data-sec="dSec">📖 Deutsch</button>
+  <button data-sec="sSec">🌿 Sachkunde</button>
+</nav>
+
+<section class="secwrap aktiv" id="secStart">
+  <div class="start" style="max-width:760px; margin:0 auto;">
+    <h1>🎒 Meine Lern-Zentrale</h1>
+    <p class="sub">Tippe auf eine Karte. Die Übung öffnet sich sofort.</p>
+    <button class="karte" data-sec="mSec"><p class="kt">➕ Mathe üben</p><p class="kd">Rechnen für Klasse 2 bis 4. Plus, Minus, Mal, Geteilt. Jede Runde neue Aufgaben.</p></button>
+    <button class="karte" data-sec="dSec"><p class="kt">📖 Deutsch üben</p><p class="kd">Wörter und Sätze für Klasse 2 bis 4. Wortarten, Artikel, Gegenteile, Kommas, Schreiben.</p></button>
+    <button class="karte" data-sec="sSec"><p class="kt">🌿 Sachkunde üben</p><p class="kd">Gesunde Ernährung, die Ernährungs-Pyramide und der Weg der Nahrung. Übung für die Lernkontrolle.</p></button>
+    <p class="hinweis">Deine Klasse und Stufe bleiben gespeichert.</p>
+  </div>
+</section>
+
+<section class="secwrap appsec" id="mSec">
+<header>
+  <h1>➕ Mathe-Übungen · Grundschule</h1>
+  <p class="sub">Rechnen üben für die Klassen 2, 3 und 4. Jede Runde neue Aufgaben.</p>
+  <div class="bar" id="mKlassBar">
+    <button class="btn" data-kl="2">🎒 Klasse 2</button>
+    <button class="btn" data-kl="3">🎒 Klasse 3</button>
+    <button class="btn" data-kl="4">🎒 Klasse 4</button>
+  </div>
+  <div class="bar" id="mDiffBar" style="margin-top:6px">
+    <button class="btn" data-lvl="1">🌱 Normal</button>
+    <button class="btn" data-lvl="2">🌤️ Mittelschwer</button>
+    <button class="btn" data-lvl="3">🔥 Schwer</button>
+  </div>
+  <div class="bar" id="mAktBar" style="margin-top:6px">
+    <button class="btn ghost" id="mBNew">🎲 Neue Aufgaben</button>
+    <button class="btn ghost" id="mBSol">💡 Lösungen zeigen</button>
+    <button class="btn ghost" id="mBPrint">🖨️ Blatt drucken</button>
+  </div>
+</header>
+
+<nav class="tabs" id="mTabs"></nav>
+<main>
+  <div id="mBoard"></div>
+</main>
+</section>
+
+<section class="secwrap appsec" id="dSec">
+<header>
+  <h1>📖 Deutsch · Grundschule · Wörter & Sätze</h1>
+  <p class="sub">Für die Klassen 2, 3 und 4: Wortarten, Mehrzahl, Artikel, Silben, Wortfamilien, Gegenteile, Wortzeiten, Subjekt & Kommas.</p>
+  <div class="bar" id="dKlassBar">
+    <button class="btn" data-kl="2">🎒 Klasse 2</button>
+    <button class="btn" data-kl="3">🎒 Klasse 3</button>
+    <button class="btn" data-kl="4">🎒 Klasse 4</button>
+  </div>
+  <div class="bar" id="dDiffBar" style="margin-top:6px">
+    <button class="btn" data-lvl="1">🌱 Normal</button>
+    <button class="btn" data-lvl="2">🌤️ Mittelschwer</button>
+    <button class="btn" data-lvl="3">🔥 Schwer</button>
+  </div>
+  <div class="bar" style="margin-top:6px">
+    <button class="btn ghost" id="dBNew">🎲 Neue Aufgaben</button>
+    <button class="btn ghost" id="dBSol">💡 Lösungen zeigen</button>
+    <button class="btn ghost" id="dBPrint">🖨️ Blatt drucken</button>
+  </div>
+</header>
+
+<nav class="tabs" id="dTabs"></nav>
+<main>
+  <div id="dBoard"></div>
+</main>
+</section>
+
+<section class="secwrap appsec" id="sSec">
+<header>
+  <h1>🌿 Sachkunde · Klasse 2 · Gesunde Ernährung</h1>
+  <p class="sub">Übung für die Lernkontrolle: gesundes Essen, die Ernährungs-Pyramide und der Weg der Nahrung.</p>
+  <div class="bar" id="sDiffBar">
+    <button class="btn" data-lvl="1">🌱 Normal</button>
+    <button class="btn" data-lvl="2">🌤️ Mittelschwer</button>
+    <button class="btn" data-lvl="3">🔥 Schwer</button>
+  </div>
+  <div class="bar" style="margin-top:6px">
+    <button class="btn ghost" id="sBNew">🎲 Neue Aufgaben</button>
+    <button class="btn ghost" id="sBSol">💡 Lösungen zeigen</button>
+    <button class="btn ghost" id="sBPrint">🖨️ Blatt drucken</button>
+    <button class="btn ghost" id="sBLoes">🧾 Lösungen drucken</button>
+  </div>
+</header>
+
+<nav class="tabs" id="sTabs"></nav>
+<main>
+  <div id="sBoard"></div>
+  
+</main>
+</section>
+
+<p id="rfoot">Projekt Lernen · Meine Lern-Zentrale · Stand 29.11.2026 · Auch online: majeson5070.github.io/lernen</p>
+
+<div id="mPrintArea" class="pArea"></div>
+<div id="dPrintArea" class="pArea"></div>
+<div id="sPrintArea" class="pArea"></div>
+
+<script>
+/*PURE-START*/
+const MK2 = (function () {
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = arr => arr[rnd(arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  // MC bauen: richtige Lösung + 3 falsche, gemischt
+  function mkMC(correct, wrongs) {
+    const w = shuffle(wrongs).slice(0, 3);
+    const seen = new Set([correct]);
+    const uniq = [];
+    w.forEach(x => { if (!seen.has(x)) { seen.add(x); uniq.push(x); } });
+    let extra = 1;
+    while (uniq.length < 3) { uniq.push(String(Number(correct) + 6 + extra++)); }
+    const opts = shuffle([correct].concat(uniq));
+    return { opts: opts, sol: opts.indexOf(correct) };
+  }
+  function zahlWrongs(res, max) {
+    const cand = [];
+    const d = [1, -1, 10, -10, 2, -2, 3, -3, 5, -5, 4, -4, 20, -20];
+    d.forEach(dd => { const v = res + dd; const s = String(v); if (v >= 0 && v <= max && !cand.includes(s)) cand.push(s); });
+    return cand.filter(c => c !== String(res));
+  }
+  function arith(a, op, b, leadText, id, max) {
+    const res = op === '+' ? a + b : op === '-' ? a - b : op === ':' ? a / b : a * b;
+    const text = a + ' ' + op + ' ' + b + ' = ?';
+    const mc = mkMC(String(res), zahlWrongs(res, max));
+    return {
+      key: id, lead: leadText, text: text, opts: mc.opts, sol: mc.sol,
+      chk: t => { const v = Number(t.opts[t.sol]); return op === '+' ? v === a + b : op === '-' ? v === a - b : op === ':' ? v === a / b : v === a * b; }
+    };
+  }
+  // Platzhalter-Aufgabe: Text enthält ?, Lösung ist die fehlende Zahl
+  function platzhalter(text, res, chkFn, leadText, id, max) {
+    const mc = mkMC(String(res), zahlWrongs(res, max));
+    return {
+      key: id, lead: leadText, text: text, opts: mc.opts, sol: mc.sol,
+      chk: t => Number(t.opts[t.sol]) === res && chkFn(Number(t.opts[t.sol]))
+    };
+  }
+
+  // ---------- Generatoren ----------
+  // A · Plus & Minus bis 20
+  function gA1() { // ZR 10 ohne Zehnerübergang
+    if (Math.random() < 0.5) { const a = 2 + rnd(7), b = 1 + rnd(9 - a); return arith(a, '+', b, 'Plus:', 'a:'+a+'p'+b, 20); }
+    const m = 3 + rnd(7), s = 1 + rnd(m - 1); return arith(m, '-', s, 'Minus:', 'a:'+m+'m'+s, 20);
+  }
+  function gA2a() { // Plus bis 20 mit Zehnerübergang
+    const a = 2 + rnd(8); const st = Math.max(2, 11 - a), en = Math.min(9, 19 - a);
+    const b = st + rnd(en - st + 1);
+    return arith(a, '+', b, 'Plus:', 'a:'+a+'p'+b, 20);
+  }
+  function gA2b() { // Minus bis 20 mit Zehnerübergang
+    const r = 2 + rnd(8); const u = 1 + rnd(r - 1); const m = 10 + u; const s = u + 10 - r;
+    return arith(m, '-', s, 'Minus:', 'a:'+m+'m'+s, 20);
+  }
+  function gA3p() { // Platzhalter Plus: a + ? = voll
+    const a = 2 + rnd(7); const voll = 11 + rnd(8); // 11..18
+    const res = voll - a; if (res < 2 || res > 9) return gA3p();
+    return platzhalter(a + ' + ? = ' + voll, res, x => a + x === voll, 'Plus:', 'a3:'+a+'p'+voll, 20);
+  }
+  function gA3m() { // Platzhalter Minus: m - ? = r
+    const r = 2 + rnd(8); const u = 1 + rnd(r - 1); const m = 10 + u; const s = m - r;
+    return platzhalter(m + ' - ? = ' + r, s, x => m - x === r, 'Minus:', 'a3:'+m+'m'+r, 20);
+  }
+  // B · Plus & Minus bis 100
+  function gB1a() { // Zehner + Zehner
+    const a = 10 * (1 + rnd(5)); const b = 10 * (1 + rnd(10 - a / 10));
+    return arith(a, '+', b, 'Plus:', 'b:'+a+'p'+b, 100);
+  }
+  function gB1b() { // Zehner - Zehner
+    const a = 10 * (2 + rnd(8)); const b = 10 * (1 + rnd(a / 10 - 1));
+    return arith(a, '-', b, 'Minus:', 'b:'+a+'m'+b, 100);
+  }
+  function gB1c() { // ZH+E ohne Übergang
+    const H = 2 + rnd(8); const u = 1 + rnd(8); const e = 1 + rnd(9 - u);
+    return arith(H * 10 + u, '+', e, 'Plus:', 'b:'+(H*10+u)+'p'+e, 100);
+  }
+  function gB1d() { // ZH-E ohne Übergang
+    const H = 2 + rnd(8); const u = 2 + rnd(7); const e = 1 + rnd(u);
+    return arith(H * 10 + u, '-', e, 'Minus:', 'b:'+(H*10+u)+'m'+e, 100);
+  }
+  function gB2a() { // ZH+E mit Übergang, Ergebnis bleibt unter 100
+    const H = 2 + rnd(7); const u = 2 + rnd(7); const e = (10 - u) + rnd(u);
+    return arith(H * 10 + u, '+', e, 'Plus:', 'b:'+(H*10+u)+'p'+e, 100);
+  }
+  function gB2b() { // ZH-E mit Übergang
+    const H = 2 + rnd(7); const u = 0 + rnd(9); if (u > 8) return gB2b();
+    const e = u + 1 + rnd(9 - u); if (e > 9) return gB2b();
+    return arith(H * 10 + u, '-', e, 'Minus:', 'b:'+(H*10+u)+'m'+e, 100);
+  }
+  function gB3a() { // 2-stellig + 2-stellig mit Übergang
+    let a, b; let guard = 0;
+    do { a = 10 * (2 + rnd(6)) + (1 + rnd(8)); b = 10 * (1 + rnd(4)) + (1 + rnd(8)); guard++; }
+    while (!(a + b <= 100 && (a % 10) + (b % 10) >= 10) && guard < 60);
+    return arith(a, '+', b, 'Plus:', 'b:'+a+'p'+b, 100);
+  }
+  function gB3b() { // 2-stellig - 2-stellig mit Übergang
+    let a, b; let guard = 0;
+    do { a = 10 * (4 + rnd(6)) + rnd(9); b = 10 * (1 + rnd(3)) + (2 + rnd(7)); guard++; }
+    while (!((a % 10) < (b % 10) && a - b >= 1 && b % 10 > 0) && guard < 60);
+    return arith(a, '-', b, 'Minus:', 'b:'+a+'m'+b, 100);
+  }
+  function gB3c() { // Platzhalter bis 100: a + ? = voll
+    const H = 2 + rnd(5); const u = 2 + rnd(7); const a = H * 10 + u;
+    const voll = a + (10 - u) + rnd(u); // mit Übergang
+    const res = voll - a;
+    return platzhalter(a + ' + ? = ' + voll, res, x => a + x === voll, 'Plus:', 'b3:'+a+'p'+voll, 100);
+  }
+  // C · Verdoppeln & Halbieren
+  function gC1d() { const a = 2 + rnd(9); const mc = mkMC(String(2 * a), zahlWrongs(2 * a, 40)); return { key: 'c:d' + a, lead: 'Verdopple:', text: a + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === 2 * a }; }
+  function gC1h() { const h = (2 + rnd(9)) * 2; const mc = mkMC(String(h / 2), zahlWrongs(h / 2, 30)); return { key: 'c:h' + h, lead: 'Halbiere:', text: h + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === h / 2 }; }
+  function gC2d() { const a = 11 + rnd(15); const mc = mkMC(String(2 * a), zahlWrongs(2 * a, 100)); return { key: 'c:d' + a, lead: 'Verdopple:', text: a + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === 2 * a }; }
+  function gC2h() { const h = 22 + 2 * rnd(15); const mc = mkMC(String(h / 2), zahlWrongs(h / 2, 60)); return { key: 'c:h' + h, lead: 'Halbiere:', text: h + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === h / 2 }; }
+  function gC3d() { const a = 26 + rnd(25); const mc = mkMC(String(2 * a), zahlWrongs(2 * a, 120)); return { key: 'c:d' + a, lead: 'Verdopple:', text: a + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === 2 * a }; }
+  function gC3h() { const h = 52 + 2 * rnd(25); const mc = mkMC(String(h / 2), zahlWrongs(h / 2, 80)); return { key: 'c:h' + h, lead: 'Halbiere:', text: h + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === h / 2 }; }
+  // D · Kleines Einmaleins
+  function mal(reihe, b) { return arith(reihe, '×', b, 'Mal:', 'd:'+reihe+'x'+b, 110); }
+  function gD1() { const r = pick([2, 5, 10]); return mal(r, 1 + rnd(10)); }
+  function gD2a() { const r = pick([3, 4]); return mal(r, 1 + rnd(10)); }
+  function gD2b() { const r = pick([6]); return mal(r, 1 + rnd(10)); }
+  function gD3() { const r = pick([7, 8, 9]); return mal(r, 1 + rnd(10)); }
+
+  // ---------- Klasse 3 & 4: Mal & Geteilt ----------
+  function mgMal(r, b) { return arith(r, '×', b, 'Mal:', 'mg:' + r + 'x' + b, 110); }
+  function mgGeteilt(r, b) { return arith(r * b, ':', b, 'Geteilt:', 'mg:' + (r * b) + 'g' + b, 110); }
+  function gMg(reihen, geteilt) {
+    const r = pick(reihen), b = 1 + rnd(10);
+    if (geteilt && Math.random() < 0.5) return mgGeteilt(r, b);
+    return mgMal(r, b);
+  }
+  function gMgPh() { // Platzhalter: 7 × ? = 42 und 42 : ? = 6
+    const r = pick([2, 3, 4, 5, 6, 7, 8, 9, 10]), b = 1 + rnd(10);
+    if (Math.random() < 0.5) {
+      return platzhalter(r + ' × ? = ' + (r * b), b, x => r * x === r * b, 'Mal:', 'mgp:' + r + 'x' + b, 110);
+    }
+    return platzhalter((r * b) + ' : ? = ' + b, r, x => b * x === r * b, 'Geteilt:', 'mgp:' + (r * b) + 'g' + b, 12);
+  }
+
+  // ---------- Klasse 3 & 4: Bis 1000 ----------
+  function gK3a() { // Hunderter + Hunderter
+    const a = 100 * (1 + rnd(6)); const b = 100 * (1 + rnd(Math.max(1, 9 - a / 100)));
+    return arith(a, '+', b, 'Plus:', 'k3:' + a + 'p' + b, 1000);
+  }
+  function gK3b() { // ZH + H mit Übergang, z.B. 350 + 70
+    let a, b, g = 0;
+    do { a = 100 * (1 + rnd(8)) + 10 * (1 + rnd(8)); b = 10 * (1 + rnd(8)); g++; }
+    while (!((a % 100) + b > 100 && a + b <= 999) && g < 60);
+    return arith(a, '+', b, 'Plus:', 'k3:' + a + 'p' + b, 1000);
+  }
+  function gK3c() { // Hunderterzahl - ZH mit Übergang, z.B. 730 - 60
+    let a, b, g = 0;
+    do { a = 100 * (2 + rnd(8)) + 10 * (1 + rnd(8)); b = 10 * (1 + rnd(8)); g++; }
+    while (!((a % 100) < b && a - b >= 100) && g < 60);
+    return arith(a, '-', b, 'Minus:', 'k3:' + a + 'm' + b, 1000);
+  }
+  function gK3d() { // 3-stellig + 3-stellig mit Übergang
+    let a, b, g = 0;
+    do { a = 100 * (1 + rnd(7)) + 10 * (2 + rnd(7)) + (1 + rnd(8)); b = 100 + rnd(6) * 100 + 10 * (1 + rnd(8)) + (1 + rnd(8)); g++; }
+    while (!(a + b <= 999 && (a % 100) + (b % 100) >= 100) && g < 80);
+    return arith(a, '+', b, 'Plus:', 'k3:' + a + 'p' + b, 1000);
+  }
+  function gK3e() { // 3-stellig - 3-stellig mit Übergang
+    let a, b, g = 0;
+    do { a = 100 * (3 + rnd(6)) + 10 * (1 + rnd(8)) + rnd(9); b = 100 * (1 + rnd(4)) + 10 * (2 + rnd(7)) + (2 + rnd(7)); g++; }
+    while (!(a - b >= 1 && (a % 100) < (b % 100)) && g < 80);
+    return arith(a, '-', b, 'Minus:', 'k3:' + a + 'm' + b, 1000);
+  }
+  function gK3f() { // Platzhalter bis 1000: bis zum nächsten Hunderter
+    const h = 1 + rnd(8); const z = 1 + rnd(9);
+    const a = 100 * h + 10 * z; const voll = 100 * (h + 1); const res = voll - a;
+    return platzhalter(a + ' + ? = ' + voll, res, x => a + x === voll, 'Plus:', 'k3p:' + a + 'p' + voll, 1000);
+  }
+
+  // ---------- Klasse 4: Bis 10 000 ----------
+  function gE10a() { // Tausender + Tausender / Tausender + Hunderter
+    if (Math.random() < 0.5) {
+      const a = 1000 * (1 + rnd(6)); const b = 1000 * (1 + rnd(Math.max(1, 9 - a / 1000)));
+      return arith(a, '+', b, 'Plus:', 'e10:' + a + 'p' + b, 10000);
+    }
+    const a = 1000 * (1 + rnd(8)); const b = 100 * (1 + rnd(8));
+    return arith(a, '+', b, 'Plus:', 'e10:' + a + 'p' + b, 10000);
+  }
+  function gE10b() { // Tausender - Tausender oder Tausender - Hunderter
+    if (Math.random() < 0.5) {
+      const a = 1000 * (2 + rnd(8)); const b = 1000 * (1 + rnd(a / 1000 - 1));
+      return arith(a, '-', b, 'Minus:', 'e10:' + a + 'm' + b, 10000);
+    }
+    let a, b, g = 0;
+    do { a = 1000 * (2 + rnd(8)); b = 100 * (1 + rnd(8)); g++; }
+    while (a - b < 100 && g < 60);
+    return arith(a, '-', b, 'Minus:', 'e10:' + a + 'm' + b, 10000);
+  }
+  function gE10c() { // ZH-Zahl + HZ mit Übergang in 4-stellig, z.B. 2600 + 900
+    let a, b, g = 0;
+    do { a = 1000 * (1 + rnd(4)) + 100 * (1 + rnd(8)); b = 100 * (2 + rnd(7)); g++; }
+    while (!((a % 1000) + b > 1000 && a + b <= 9999) && g < 60);
+    return arith(a, '+', b, 'Plus:', 'e10:' + a + 'p' + b, 10000);
+  }
+  function gE10d() { // 4-stellig - HZ mit Übergang
+    let a, b, g = 0;
+    do { a = 1000 * (1 + rnd(8)) + 100 * (2 + rnd(7)); b = 100 * (3 + rnd(6)); g++; }
+    while (!((a % 1000) < b && a - b >= 100) && g < 60);
+    return arith(a, '-', b, 'Minus:', 'e10:' + a + 'm' + b, 10000);
+  }
+  function gE10e() { // 4-stellig + 4-stellig, beide TH+HZ, mit Übergang
+    let a, b, g = 0;
+    do { a = 1000 * (2 + rnd(5)) + 100 * (2 + rnd(7)); b = 1000 * (1 + rnd(3)) + 100 * (2 + rnd(7)); g++; }
+    while (!(a + b <= 9999 && (a % 1000) + (b % 1000) >= 1000) && g < 80);
+    return arith(a, '+', b, 'Plus:', 'e10:' + a + 'p' + b, 10000);
+  }
+  function gE10f() { // Platzhalter: 2500 + ? = 3100
+    const a = 1000 * (1 + rnd(5)); const h = 1 + rnd(8);
+    const voll = a + h * 100; const res = h * 100;
+    return platzhalter(a + ' + ? = ' + voll, res, x => a + x === voll, 'Plus:', 'e10p:' + a + 'p' + voll, 10000);
+  }
+
+  // ---------- Klasse 4: Teilen mit Rest ----------
+  function gDr(dMax, qMax) {
+    const d = 2 + rnd(dMax - 1); const q = 2 + rnd(qMax - 1); const rest = 1 + rnd(d - 1);
+    const a = d * q + rest;
+    const correct = q + ' Rest ' + rest;
+    const kandidaten = [
+      (q + 1) + ' Rest ' + rest,
+      q + ' Rest ' + (rest + 1 < d ? rest + 1 : rest - 1),
+      (q - 1) + ' Rest ' + (rest + d),
+      (q + 2) + ' Rest ' + rest,
+      q + ' Rest ' + (rest > 1 ? rest - 1 : rest + 2)
+    ].filter(x => x !== correct);
+    const uniq = [];
+    kandidaten.forEach(x => { if (!uniq.includes(x)) uniq.push(x); });
+    const opts = shuffle([correct].concat(uniq.slice(0, 3)));
+    return {
+      key: 'dr:' + a + 'g' + d, lead: 'Geteilt:', text: a + ' : ' + d + ' = ?', opts: opts, sol: opts.indexOf(correct),
+      a: a, d: d,
+      chk: t => { const teile = String(t.opts[t.sol]).split(' Rest '); return Number(teile[0]) * d + Number(teile[1]) === a; }
+    };
+  }
+
+  const SHEETS = [
+    { id: 'a20', klasse: [2], icon: '➕', tab: 'Bis 20', title: 'Plus & Minus bis 20',
+      beispiel: 'Beispiel: 8 + 7 → erst 8 + 2 = 10, dann 10 + 5 = 15.',
+      tipp: 'Rechne erst bis zur 10. Dann zähle den Rest dazu.',
+      gens: { 1: [gA1], 2: [gA2a, gA2b], 3: [gA2a, gA2b, gA3p, gA3m] }, size: 8 },
+    { id: 'b100', klasse: [2, 3], icon: '🔢', tab: 'Bis 100', title: 'Plus & Minus bis 100',
+      beispiel: 'Beispiel: 36 + 7 → erst 36 + 4 = 40, dann 40 + 3 = 43.',
+      tipp: 'Rechne erst bis zum nächsten Zehner. Dann den Rest.',
+      gens: { 1: [gB1a, gB1b, gB1c, gB1d], 2: [gB2a, gB2b], 3: [gB2a, gB2b, gB3a, gB3b, gB3c] }, size: 8 },
+    { id: 'dh', klasse: [2, 3], icon: '♾️', tab: 'Doppelt', title: 'Verdoppeln & Halbieren',
+      beispiel: 'Beispiel: doppelt 7 = 14. Die Hälfte von 14 = 7.',
+      tipp: 'Verdoppeln: nimm die Zahl zwei Mal. Halbieren: teile in zwei gleiche Teile.',
+      gens: { 1: [gC1d, gC1h], 2: [gC2d, gC2h], 3: [gC3d, gC3h] }, size: 8 },
+    { id: 'mall', klasse: [2], icon: '✖️', tab: '1×1', title: 'Kleines Einmaleins',
+      beispiel: 'Beispiel: 5 × 3 = 3 × 5. Rechne, was leichter ist.',
+      tipp: 'Dreh-Trick: 7 × 2 ist wie 2 × 7. Rechne, was leichter ist.',
+      gens: { 1: [gD1], 2: [gD2a, gD2b], 3: [gD2a, gD2b, gD3] }, size: 8 },
+    { id: 'c1000', klasse: [3, 4], icon: '🏗️', tab: 'Bis 1000', title: 'Plus & Minus bis 1000',
+      beispiel: 'Beispiel: 350 + 70 → erst 350 + 50 = 400, dann 400 + 20 = 420.',
+      tipp: 'Rechne erst bis zum nächsten Hunderter. Dann den Rest.',
+      gens: { 1: [gK3a, gK3b], 2: [gK3b, gK3c], 3: [gK3d, gK3e, gK3f] }, size: 8 },
+    { id: 'mg', klasse: [3, 4], icon: '✖️', tab: 'Mal & Geteilt', title: 'Malnehmen & Teilen',
+      beispiel: 'Beispiel: 7 × 6 = 42. Und zurück: 42 : 7 = 6.',
+      tipp: 'Mal und Geteilt gehören zusammen. Tausche die Zahlen, wenn es leichter ist.',
+      gens: { 1: [function () { return gMg([2, 5, 10], true); }],
+              2: [function () { return gMg([3, 4, 6, 7], true); }],
+              3: [function () { return gMg([7, 8, 9], true); }, gMgPh] }, size: 8 },
+    { id: 'e10', klasse: [4], icon: '🚀', tab: 'Bis 10 000', title: 'Plus & Minus bis 10 000',
+      beispiel: 'Beispiel: 2600 + 900 → erst 2600 + 400 = 3000, dann 3000 + 500 = 3500.',
+      tipp: 'Rechne erst zum nächsten Tausender. Dann den Rest.',
+      gens: { 1: [gE10a, gE10b], 2: [gE10c, gE10d], 3: [gE10e, gE10f] }, size: 8 },
+    { id: 'dr', klasse: [4], icon: '🍕', tab: 'Mit Rest', title: 'Teilen mit Rest',
+      beispiel: 'Beispiel: 17 : 5 = 3 Rest 2. Denn 3 × 5 = 15. Es bleiben 2 übrig.',
+      tipp: 'Male die Reihe. Der Rest muss kleiner sein als der Teiler.',
+      gens: { 1: [function () { return gDr(5, 4); }],
+              2: [function () { return gDr(9, 9); }],
+              3: [function () { return gDr(10, 10); }] }, size: 8 },
+    { id: 'mix', klasse: [2], icon: '🎯', tab: 'Mix', title: 'Test-Mix (alles)',
+      beispiel: 'Hier kommen alle Themen durcheinander.',
+      tipp: 'Lies erst. Dann rechne. Dann tippe an.',
+      gens: null, size: 10 },
+    { id: 'mix3', klasse: [3], icon: '🎯', tab: 'Mix', title: 'Test-Mix Klasse 3',
+      beispiel: 'Hier kommen alle Themen der 3. Klasse durcheinander.',
+      tipp: 'Lies erst. Dann rechne. Dann tippe an.',
+      gens: null, size: 10 },
+    { id: 'mix4', klasse: [4], icon: '🎯', tab: 'Mix', title: 'Test-Mix Klasse 4',
+      beispiel: 'Hier kommen alle Themen der 4. Klasse durcheinander.',
+      tipp: 'Lies erst. Dann rechne. Dann tippe an.',
+      gens: null, size: 10 }
+  ];
+  const S_MAP = {};
+  SHEETS.forEach(s => S_MAP[s.id] = s);
+  // Mix-Blätter: Generatoren ihrer Klasse je Stufe
+  (function () {
+    const QUELLEN = { mix: ['a20', 'b100', 'dh', 'mall'], mix3: ['b100', 'c1000', 'dh', 'mg'], mix4: ['c1000', 'e10', 'mg', 'dr'] };
+    Object.keys(QUELLEN).forEach(mid => {
+      const ziel = S_MAP[mid];
+      ziel.gens = {};
+      [1, 2, 3].forEach(l => {
+        const g = [];
+        QUELLEN[mid].forEach(q => S_MAP[q].gens[l].forEach(x => g.push(x)));
+        ziel.gens[l] = g;
+      });
+    });
+  })();
+
+  function validateTask(t) {
+    if (!t || typeof t.key !== 'string' || !t.text) throw new Error('Task unvollständig');
+    if (!Array.isArray(t.opts) || t.opts.length < 2 || t.opts.length > 4) throw new Error('opts falsch: ' + t.text);
+    if (new Set(t.opts).size !== t.opts.length) throw new Error('opts doppelt: ' + t.text);
+    if (!Number.isInteger(t.sol) || t.sol < 0 || t.sol >= t.opts.length) throw new Error('sol falsch: ' + t.text);
+    if (!t.chk || t.chk(t) !== true) throw new Error('Spiegelrechnung fehlgeschlagen: ' + t.text);
+    return true;
+  }
+
+  function buildRound(sheetId, lvl, prevKeys) {
+    const s = S_MAP[sheetId];
+    if (!s) throw new Error('unbekanntes Blatt');
+    const gens = s.gens[lvl]; if (!gens || !gens.length) throw new Error('keine Generatoren');
+    const prev = new Set(prevKeys || []);
+    const used = new Set();
+    const tasks = [];
+    let guard = 0;
+    let entspannt = false;
+    while (tasks.length < s.size) {
+      const t = pick(gens)();
+      if (used.has(t.key)) { if (++guard > 2000) throw new Error('Endlosschleife: ' + sheetId); continue; }
+      if (!entspannt && prev.has(t.key)) { if (++guard > 400) entspannt = true; else continue; }
+      validateTask(t);
+      used.add(t.key); tasks.push(t);
+    }
+    return { sheet: sheetId, lvl: lvl, tasks: tasks };
+  }
+
+  return { SHEETS: SHEETS, S_MAP: S_MAP, buildRound: buildRound, validateTask: validateTask };
+})();
+if (typeof window !== 'undefined') window.MK2 = MK2;
+/*PURE-END*/
+
+// ---------- UI ----------
+(function () {
+  const STORE = { diff: 1, klasse: 2, sheet: 'a20', rounds: {} };
+  try {
+    const d = localStorage.getItem('mk2-diff'); if (d) STORE.diff = Math.min(3, Math.max(1, Number(d) || 1));
+    const k = localStorage.getItem('mk2-klasse'); if (k) STORE.klasse = Math.min(4, Math.max(2, Number(k) || 2));
+  } catch (e) {}
+  let prevKeys = {};
+  try { const p = localStorage.getItem('mk2-prev'); if (p) prevKeys = JSON.parse(p); } catch (e) {}
+
+  function prefKeyFor(sid) { return STORE.klasse + '|' + sid + '|' + STORE.diff; }
+  function neueRunde(sid) {
+    const pk = prevKeys[prefKeyFor(sid)] || [];
+    const r = MK2.buildRound(sid, STORE.diff, pk);
+    STORE.rounds[sid] = r;
+    prevKeys[prefKeyFor(sid)] = r.tasks.map(t => t.key).slice(-6);
+    try { localStorage.setItem('mk2-prev', JSON.stringify(prevKeys)); } catch (e) {}
+  }
+  function klassenSheets() { return MK2.SHEETS.filter(s => s.klasse.indexOf(STORE.klasse) !== -1); }
+  function alleRunden() {
+    klassenSheets().forEach(s => { if (!STORE.rounds[s.id]) neueRunde(s.id); });
+  }
+
+  const tabs = document.getElementById('mTabs');
+  function baueTabs() {
+    tabs.innerHTML = '';
+    klassenSheets().forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = s.icon + ' ' + s.tab;
+      b.title = s.title; b.dataset.id = s.id;
+      b.onclick = () => { STORE.sheet = s.id; render(); };
+      tabs.appendChild(b);
+    });
+  }
+
+  const klassBar = document.getElementById('mKlassBar');
+  klassBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const kl = Number(b.dataset.kl);
+      if (kl === STORE.klasse) return;
+      STORE.klasse = kl;
+      try { localStorage.setItem('mk2-klasse', String(kl)); } catch (e) {}
+      STORE.rounds = {};
+      STORE.sheet = klassenSheets()[0].id;
+      baueTabs(); alleRunden(); render();
+    };
+  });
+
+  const diffBar = document.getElementById('mDiffBar');
+  diffBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      STORE.diff = Number(b.dataset.lvl);
+      try { localStorage.setItem('mk2-diff', String(STORE.diff)); } catch (e) {}
+      STORE.rounds = {};
+      alleRunden(); render();
+    };
+  });
+
+  document.getElementById('mBNew').onclick = () => { neueRunde(STORE.sheet); render(); };
+  const bSol = document.getElementById('mBSol');
+  bSol.onclick = () => {
+    const on = document.getElementById('mSec').classList.toggle('sols');
+    bSol.textContent = on ? '🙈 Lösungen verbergen' : '💡 Lösungen zeigen';
+  };
+  document.getElementById('mBPrint').onclick = () => { document.body.setAttribute('data-p','m'); fuelleDruck(); window.print(); };
+
+  function solvedCount(r) { return r.stats.filter(Boolean).length; }
+
+  function render() {
+    klassBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.kl) === STORE.klasse));
+    diffBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.lvl) === STORE.diff));
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === STORE.sheet));
+    const s = MK2.S_MAP[STORE.sheet];
+    const r = STORE.rounds[STORE.sheet];
+    if (!r) return;
+    if (!r.stats) r.stats = r.tasks.map(() => false);
+    const board = document.getElementById('mBoard');
+    const html = [];
+    html.push('<div class="intro">');
+    html.push('<p class="auf">Lies die Aufgabe. Rechne im Kopf. Tippe die richtige Zahl an. ' + s.icon + '</p>');
+    html.push('<p class="score">✓ Gelöst: <span id="mSc">' + solvedCount(r) + '</span> von ' + r.tasks.length + '</p>');
+    html.push('</div>');
+    html.push('<div class="banner" id="mBanner">🎉 Super! Alle Aufgaben geschafft. Würfle neue Aufgaben: 🎲</div>');
+    html.push('<div class="tipp"><b>💡 ' + s.tipp + '</b>' + s.beispiel + '</div>');
+    html.push('<div class="aufg" id="mList"></div>');
+    board.innerHTML = html.join('');
+    const list = document.getElementById('mList');
+    r.tasks.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'card' + (r.stats[i] ? ' ok' : '');
+      const z = document.createElement('div'); z.className = 'zeile';
+      z.innerHTML = '<span class="nr">' + (i + 1) + '.</span><span class="lead">' + t.lead + '</span><span class="eq">' + t.text + '</span>';
+      card.appendChild(z);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      t.opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
+        b.onclick = () => antwort(card, r, i, oi, b);
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + t.opts[t.sol];
+      card.appendChild(lo);
+      if (r.stats[i]) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Richtig! ✓'; card.appendChild(p); }
+      list.appendChild(card);
+    });
+    updateScore(r);
+  }
+
+  function antwort(card, r, i, oi, b) {
+    if (r.stats[i]) return;
+    const t = r.tasks[i];
+    if (oi === t.sol) {
+      r.stats[i] = true;
+      card.classList.add('ok');
+      card.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.textContent === t.opts[t.sol]) x.classList.add('ok'); });
+      const h = card.querySelector('.hint'); if (h) h.textContent = 'Richtig! ✓';
+      updateScore(r);
+    } else {
+      b.classList.add('no');
+      setTimeout(() => b.classList.remove('no'), 500);
+    }
+  }
+
+  function updateScore(r) {
+    const sc = document.getElementById('mSc'); if (sc) sc.textContent = solvedCount(r);
+    const b = document.getElementById('mBanner');
+    if (b) b.classList.toggle('zeigen', solvedCount(r) === r.tasks.length);
+  }
+
+  function fuelleDruck() {
+    const p = document.getElementById('mPrintArea');
+    const solAn = document.getElementById('mSec').classList.contains('sols');
+    const zeilen = ['<p class="kopf">Name: ______________________ &nbsp;&nbsp; Datum: ______________</p>'];
+    klassenSheets().forEach(s => {
+      const r = STORE.rounds[s.id]; if (!r) return;
+      zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
+      zeilen.push('<p>' + s.tipp + ' ' + s.beispiel + '</p>');
+      r.tasks.forEach((t, i) => {
+        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.lead + ' ' + t.text.replace(' = ?', '') + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + t.opts[t.sol] + '</span>' : '') + '</div>');
+      });
+      zeilen.push('</div>');
+    });
+    p.innerHTML = zeilen.join('');
+  }
+  window.addEventListener('beforeprint', fuelleDruck);
+
+  baueTabs(); alleRunden(); render();
+})();
+</script>
+<script>
+/*PURE-START*/
+const DK2 = (function () {
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = arr => arr[rnd(arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  // ---------- Wort-Bestand (Artikel geprüft, Stufen: 1 leicht, 2 mittel, 3 schwer) ----------
+  const ART = [
+    ['Hund','der',1],['Ball','der',1],['Baum','der',1],['Tisch','der',1],['Apfel','der',1],['Mond','der',1],
+    ['Löffel','der',2],['Garten','der',2],['Wald','der',2],['Stern','der',2],['Fisch','der',2],['Zug','der',2],
+    ['Katze','die',1],['Blume','die',1],['Lampe','die',1],['Tasse','die',1],['Sonne','die',1],['Maus','die',1],
+    ['Nase','die',2],['Hand','die',2],['Tafel','die',2],['Schule','die',2],['Milch','die',2],['Banane','die',2],
+    ['Haus','das',1],['Buch','das',1],['Fenster','das',1],['Kind','das',1],['Heft','das',1],['Nest','das',1],
+    ['Bett','das',2],['Messer','das',2],['Kleid','das',2],['Zelt','das',2],['Bein','das',2],['Salz','das',2],
+    ['Mut','der',3],['Hunger','der',3],['Durst','der',3],
+    ['Freude','die',3],['Angst','die',3],['Ruhe','die',3],['Hoffnung','die',3],['Wut','die',3],['Kraft','die',3],
+    ['Stolz','der',3],['Lärm','der',3],['Trauer','die',3],['Langeweile','die',3],
+    ['Glück','das',3]
+  ];
+  const A_MAP = {}; const LVL_MAX = [0, 1, 2, 3];
+  ART.forEach(x => A_MAP[x[0]] = x[1]);
+  const farbe = (w, lvl) => ART.filter(x => x[2] <= lvl && x[0] !== w);
+
+  const VERB = ['laufen','springen','malen','singen','essen','trinken','schwimmen','lesen','schreiben','lachen','weinen','spielen','klettern','rutschen','backen','helfen','schneiden','putzen','hüpfen','träumen'];
+  const ADJ = ['groß','klein','schnell','langsam','laut','leise','warm','kalt','bunt','nass','trocken','hell','dunkel','weich','stark','müde','froh','lecker','mutig','süß'];
+  const V_SET = new Set(VERB), A_SET = new Set(ADJ), N_SET = new Set(ART.map(x => x[0]));
+
+  // Mehrzahl: [Einzahl, Mehrzahl, falsche Formen, Stufe]
+  const PLU = [
+    ['Auto','Autos',['Autoen','Autose','Auton'],1],
+    ['Bild','Bilder',['Bilds','Bilden','Bildes'],1],
+    ['Stern','Sterne',['Sterns','Sternen','Sternes'],1],
+    ['Tisch','Tische',['Tischs','Tischen','Tisches'],1],
+    ['Baum','Bäume',['Baumen','Baums','Bäums'],1],
+    ['Hund','Hunde',['Hunden','Hundes','Hunds'],1],
+    ['Katze','Katzen',['Katzes','Katzis','Katzenn'],1],
+    ['Ball','Bälle',['Ballen','Balls','Bällen'],1],
+    ['Blume','Blumen',['Blumes','Blumens','Blümen'],1],
+    ['Wiese','Wiesen',['Wieses','Wiesens','Wiese'],1],
+    ['Tafel','Tafeln',['Tafels','Tafele','Tafelns'],1],
+    ['Haus','Häuser',['Hausen','Häuses','Häusern'],2],
+    ['Buch','Bücher',['Buchs','Buchen','Büches'],2],
+    ['Kind','Kinder',['Kinds','Kinden','Kindern'],2],
+    ['Maus','Mäuse',['Mausen','Mause','Mäusen'],2],
+    ['Mann','Männer',['Mannen','Manns','Männen'],2],
+    ['Vogel','Vögel',['Vogeln','Vogels','Vögeln'],2],
+    ['Zug','Züge',['Zugen','Zugs','Zügen'],3],
+    ['Apfel','Äpfel',['Apfels','Apfeln','Äpfeln'],3],
+    ['Hut','Hüte',['Huten','Huts','Hüten'],3],
+    ['Frau','Frauen',['Fraus','Fräuen','Frauens'],3],
+    ['Brot','Brote',['Brots','Broten','Brotes'],3]
+  ];
+  const P_MAP = {}; PLU.forEach(x => P_MAP[x[0]] = x[1]);
+
+  // Silben: [Wort, Silbenzahl, Stufe]
+  const SIL = [
+    ['Ball',1,1],['Hund',1,1],['Haus',1,1],['Zug',1,1],
+    ['Apfel',2,1],['Blume',2,1],['Gabel',2,1],['Fenster',2,1],['Sonne',2,1],['Kinder',2,1],['Finger',2,1],['Sommer',2,1],
+    ['Tomate',3,2],['Banane',3,2],['Elefant',3,2],['Melone',3,2],['Kartoffel',3,2],['Gitarre',3,3],
+    ['Schokolade',4,3],['Bibliothek',4,3],['Känguru',3,3]
+  ];
+  const S_MAP = {}; SIL.forEach(x => S_MAP[x[0]] = x[1]);
+
+  // Reim-Gruppen: [Gruppe, Stufe]; reimt sich, wenn gleiche Gruppe
+  const REIME = [
+    [['Maus','Haus','Laus'],1], [['Baum','Traum','Schaum'],1], [['Ball','Fall','Wall'],1], [['Hund','Mund'],1],
+    [['Hand','Wand','Band'],2], [['Buch','Tuch'],2], [['Fisch','Tisch'],2], [['Sonne','Tonne'],2],
+    [['Bein','Stein'],3], [['Katze','Tatze'],3], [['Stern','fern'],3]
+  ];
+  const R_MAP = {}; REIME.forEach((g, gi) => g[0].forEach(w => R_MAP[w] = gi));
+  const FUELL = ['Auto','Schule','Milch','Fenster','Apfel','Katze','Zug','Nest','Blume','Stern','Hand','Ball'];
+
+  // Sätze für Satzzeichen: [Satz ohne Endezeichen, Typ, Stufe]
+  const SAETZE = [
+    ['Der Hund schläft in der Sonne','p',1],['Die Sonne scheint heute','p',1],
+    ['Wir spielen im Garten','p',1],['Das Auto ist schnell','p',1],
+    ['Wo ist der Ball','f',1],['Wann kommst du','f',1],['Was macht die Katze','f',1],['Hast du das Buch gelesen','f',2],
+    ['Hilfe, es regnet','a',2],['Pass auf','a',2],['Ich habe gewonnen','a',2],['Stopp, das Auto','a',2]
+  ];
+  const ZEICHEN = { p: '.', f: '?', a: '!' };
+
+  function mkMC(correct, wrongs) {
+    const uniq = [correct];
+    shuffle(wrongs).forEach(x => { if (!uniq.includes(x)) uniq.push(x); });
+    while (uniq.length > 4) uniq.pop();
+    if (uniq.length < 2) throw new Error('zu wenige Optionen: ' + correct);
+    const opts = shuffle(uniq);
+    return { opts: opts, sol: opts.indexOf(correct) };
+  }
+
+  // ---------- Generatoren ----------
+  // A · Wortarten
+  function gA1() { // Welches Wort ist ein Namenwort / Tuwort / Wiewort?
+    const ziel = pick(['N','V','A']);
+    const lvlName = Math.random() < 0.5 ? 1 : 2;
+    let correct;
+    if (ziel === 'N') correct = pick(ART.filter(x => x[2] === lvlName))[0];
+    else if (ziel === 'V') correct = pick(VERB);
+    else correct = pick(ADJ);
+    const fremd = ziel === 'N' ? VERB.concat(ADJ) : ziel === 'V' ? ART.filter(x => x[2] <= 2).map(x => x[0]).concat(ADJ) : ART.filter(x => x[2] <= 2).map(x => x[0]).concat(VERB);
+    const wrongs = shuffle(fremd).slice(0, 3);
+    const name = ziel === 'N' ? 'Namenwort (Nomen)' : ziel === 'V' ? 'Tuwort (Verb)' : 'Wie-Wort (Adjektiv)';
+    const q = 'Welches Wort ist ein ' + name + '?';
+    const mc = mkMC(correct, wrongs);
+    return { key: 'a:' + correct, text: q, opts: mc.opts, sol: mc.sol,
+      chk: t => (ziel === 'N' ? N_SET : ziel === 'V' ? V_SET : A_SET).has(t.opts[t.sol]) };
+  }
+  function gA2() { // Was für ein Wort ist ... ? (3 Optionen: Namenwort/Tuwort/Wie-Wort)
+    const ziel = pick(['N','V','A']);
+    const lvlName = Math.random() < 0.4 ? 3 : pick([1, 2]);
+    const wort = ziel === 'N' ? pick(ART.filter(x => x[2] === lvlName))[0] : ziel === 'V' ? pick(VERB) : pick(ADJ);
+    const NAME_N = 'Namenwort (Nomen)', NAME_V = 'Tuwort (Verb)', NAME_A = 'Wie-Wort (Adjektiv)';
+    const mc = mkMC(ziel === 'N' ? NAME_N : ziel === 'V' ? NAME_V : NAME_A, [NAME_N, NAME_V, NAME_A]);
+    const textFrage = 'Was ist „' + wort + '“ für ein Wort?';
+    return { key: 'a2:' + wort, text: textFrage, opts: mc.opts, sol: mc.sol,
+      chk: t => (ziel === 'N' ? N_SET.has(wort) : ziel === 'V' ? V_SET.has(wort) : A_SET.has(wort)) &&
+        t.opts[t.sol] === (ziel === 'N' ? NAME_N : ziel === 'V' ? NAME_V : NAME_A) };
+  }
+  // B · Einzahl & Mehrzahl
+  function gB(lvl) {
+    const pool = PLU.filter(x => x[3] <= lvl);
+    const e = pick(pool)[0];
+    const eintrag = PLU.find(x => x[0] === e);
+    const mc = mkMC(eintrag[1], eintrag[2]);
+    return { key: 'b:' + e, text: 'Was ist die Mehrzahl von „' + e + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => P_MAP['' + e] === t.opts[t.sol] };
+  }
+  function gB3r() { // Rückrichtung: Mehrzahl -> Einzahl
+    const e = pick(PLU)[0]; const eintrag = PLU.find(x => x[0] === e);
+    const w = shuffle(PLU.filter(x => x[0] !== e).map(x => x[0])).slice(0, 3);
+    const mc = mkMC(e, w);
+    return { key: 'br:' + e, text: 'Was ist die Einzahl von „' + eintrag[1] + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => P_MAP[t.opts[t.sol]] === eintrag[1] };
+  }
+  // C · der/die/das
+  function gC(lvl) {
+    const e = pick(ART.filter(x => x[2] <= lvl));
+    const mc = mkMC(e[1], ['der','die','das']);
+    return { key: 'c:' + e[0], text: 'Was passt? ___ ' + e[0] + '.', opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] === A_MAP[e[0]] };
+  }
+  // D · Silben & Reime
+  function gDs(lvl) {
+    const e = pick(SIL.filter(x => x[2] <= lvl));
+    const opts = ['1','2','3','4'].map(String);
+    const sol = opts.indexOf(String(e[1]));
+    const o = shuffle(opts);
+    return { key: 'd:' + e[0], text: 'Wie viele Silben hat „' + e[0] + '“? Klatsche mit!', opts: o, sol: o.indexOf(String(e[1])),
+      chk: t => Number(t.opts[t.sol]) === S_MAP[e[0]] };
+  }
+  function gDr(lvl) {
+    const gi = pick(REIME.filter(g => g[1] <= lvl));
+    const gruppe = gi[0];
+    const base = pick(gruppe);
+    const correct = pick(gruppe.filter(w => w !== base));
+    const fremd = FUELL.filter(w => R_MAP[w] === undefined);
+    const wrongs = shuffle(fremd).slice(0, 3);
+    if (wrongs.includes(correct)) return gDr(lvl);
+    const mc = mkMC(correct, wrongs);
+    return { key: 'dr:' + base + ':' + correct, text: 'Welches Wort reimt sich auf „' + base + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] !== base && R_MAP[t.opts[t.sol]] === R_MAP[base] };
+  }
+  // E · Sätze & Zeichen
+  function gE1() {
+    const e = pick(SAETZE);
+    const mc = mkMC(ZEICHEN[e[1]], ['.', '?', '!']);
+    return { key: 'e:' + e[0], text: 'Welches Zeichen passt am Ende? „' + e[0] + ' ___“', opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] === ZEICHEN[e[1]] };
+  }
+  function gE2() { // Welcher Satz ist richtig? (Nomen groß)
+    const paar = pick([['Hund','Haus'],['Ball','Baum'],['Mann','Wald'],['Vogel','Himmel'],['Junge','Garten']]);
+    const richtig = 'Der ' + paar[0] + ' ist neben dem ' + paar[1] + '.';
+    const w1 = 'Der ' + paar[0].toLowerCase() + ' ist neben dem ' + paar[1].toLowerCase() + '.';
+    const w2 = 'der ' + paar[0] + ' ist neben dem ' + paar[1].toLowerCase() + '.';
+    const w3 = 'Der ' + paar[0].toLowerCase() + ' ist neben dem ' + paar[1] + '.';
+    const mc = mkMC(richtig, [w1, w2, w3]);
+    const soll = { Hund:'der', Ball:'der', Mann:'der', Vogel:'der', Junge:'der', Haus:'das', Baum:'der', Wald:'der', Himmel:'der', Garten:'der' };
+    return { key: 'e2:' + paar[0] + paar[1], text: 'Welcher Satz ist richtig?', opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] === 'Der ' + paar[0] + ' ist neben dem ' + paar[1] + '.' &&
+        t.opts[t.sol].indexOf(paar[0]) === 4 };
+  }
+
+  // ---------- Klasse 3 & 4 ----------
+  // Wortfamilien
+  const FAM = [
+    ['fahren', ['Fahrer', 'Fahrt', 'Fahrzeug']],
+    ['laufen', ['Läufer', 'Laufschuh', 'Lauf']],
+    ['malen', ['Maler', 'Malerei', 'Gemälde']],
+    ['schreiben', ['Schreibtisch', 'Schrift', 'Schreibheft']],
+    ['backen', ['Bäcker', 'Bäckerei', 'Backofen']],
+    ['singen', ['Sänger', 'Gesang', 'Sängerin']]
+  ];
+  const FAM_FREMD = ['Fenster', 'Blume', 'Zug', 'Katze', 'Löffel', 'Tafel', 'Nest', 'Salz', 'Milch', 'Garten', 'Wiese', 'Heft'];
+  function gKomp() {
+    const fam = pick(FAM);
+    const base = fam[0];
+    const correct = pick(fam[1].filter(w => w !== base));
+    const wrongs = shuffle(FAM_FREMD).slice(0, 3);
+    const mc = mkMC(correct, wrongs);
+    return { key: 'komp:' + base + ':' + correct, text: 'Welches Wort gehört zur Wortfamilie von „' + base + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => fam[1].indexOf(t.opts[t.sol]) !== -1 && t.opts[t.sol] !== base };
+  }
+  // Gegenteile
+  const ANTI = { 'groß':'klein','klein':'groß','hell':'dunkel','dunkel':'hell','laut':'leise','leise':'laut','warm':'kalt','kalt':'warm','schnell':'langsam','langsam':'schnell','nass':'trocken','trocken':'nass','voll':'leer','leer':'voll','alt':'neu','neu':'alt','oben':'unten','unten':'oben','lang':'kurz','kurz':'lang','stark':'schwach','schwach':'stark','früh':'spät','spät':'früh' };
+  function gAnti(lvl) {
+    const basisPool = lvl === 1
+      ? ['groß','hell','laut','warm','schnell','nass','voll','alt','oben','lang','stark','früh']
+      : Object.keys(ANTI);
+    const base = pick(basisPool);
+    const correct = ANTI[base];
+    const andere = shuffle(Object.keys(ANTI).filter(w => w !== base && ANTI[w] !== base && w !== correct)).slice(0, 3);
+    const mc = mkMC(correct, andere);
+    return { key: 'anti:' + base, text: 'Welches Wort ist das Gegenteil von „' + base + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => ANTI[t.opts[t.sol]] === base };
+  }
+  // Mitvergangenheit (Präteritum)
+  const PRAET = { 'gehen':'ging','kommen':'kam','sehen':'sah','essen':'aß','laufen':'lief','singen':'sang','trinken':'trank','schwimmen':'schwamm','lesen':'las','schreiben':'schrieb','springen':'sprang','nehmen':'nahm','geben':'gab','finden':'fand','fliegen':'flog','bleiben':'blieb' };
+  const PERFEKT = { 'gehen':'gegangen','kommen':'gekommen','sehen':'gesehen','essen':'gegessen','laufen':'gelaufen','singen':'gesungen','trinken':'getrunken','schwimmen':'geschwommen','lesen':'gelesen','schreiben':'geschrieben','springen':'gesprungen','nehmen':'genommen','geben':'gegeben','finden':'gefunden','fliegen':'geflogen','bleiben':'geblieben' };
+  function gZeit(lvl) {
+    const alle = Object.keys(PRAET);
+    const pool = lvl === 1 ? ['gehen','kommen','sehen','essen','laufen','singen','trinken','lesen','schreiben','springen'] : lvl === 2 ? alle.slice(0, 12) : alle;
+    const verb = pick(pool);
+    const correct = PRAET[verb];
+    const andere = shuffle(alle.filter(v => v !== verb)).slice(0, 2).map(v => PRAET[v]);
+    const falsch = lvl === 1 ? [verb, andere[0]] : lvl === 2 ? andere.concat([verb]) : [PERFEKT[verb], andere[0], andere[1]];
+    const mc = mkMC(correct, falsch);
+    return { key: 'zeit:' + verb, text: 'Wie heißt die Mitvergangenheit von „' + verb + '“?', opts: mc.opts, sol: mc.sol,
+      chk: t => PRAET[verb] === t.opts[t.sol] && t.opts[t.sol] !== PERFEKT[verb] && t.opts[t.sol] !== verb };
+  }
+  // Subjekt & Prädikat
+  const SP = [
+    ['Der Hund bellt laut.', 'Der Hund', 'bellt'],
+    ['Die Sonne scheint hell.', 'Die Sonne', 'scheint'],
+    ['Der Junge liest ein Buch.', 'Der Junge', 'liest'],
+    ['Die Katze schläft auf dem Sofa.', 'Die Katze', 'schläft'],
+    ['Die Kinder spielen im Garten.', 'Die Kinder', 'spielen'],
+    ['Der Zug fährt nach Berlin.', 'Der Zug', 'fährt'],
+    ['Der Lehrer schreibt an die Tafel.', 'Der Lehrer', 'schreibt'],
+    ['Die Maus versteckt sich im Loch.', 'Die Maus', 'versteckt']
+  ];
+  function gSubj() {
+    const e = pick(SP);
+    const frageSubjekt = Math.random() < 0.5;
+    const dritter = pick(SP.filter(x => x[0] !== e[0]));
+    const correct = frageSubjekt ? e[1] : e[2];
+    const wrongs = frageSubjekt ? [e[2], dritter[1]] : [e[1], dritter[2]];
+    const mc = mkMC(correct, wrongs);
+    return { key: 'subj:' + (frageSubjekt ? 's' : 'p') + ':' + e[0],
+      text: (frageSubjekt ? 'Was ist das Subjekt? „' : 'Was ist das Prädikat (Tuwort)? „') + e[0] + '“',
+      opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] === (frageSubjekt ? e[1] : e[2]) };
+  }
+  // Komma bei Aufzählungen
+  const LISTEN = [
+    ['Äpfel','Birnen','Bananen'], ['Tomaten','Gurken','Karotten'], ['Hefte','Stifte','Radiergummis'],
+    ['Hunde','Katzen','Pferde'], ['Waffeln','Kekse','Pralinen'], ['Trommeln','Flöten','Gitarren'],
+    ['Mäuse','Hamster','Kaninchen'], ['Socken','Schuhe','Mützen']
+  ];
+  const RAHMEN = ['Im Laden gibt es', 'Ich mag', 'Wir brauchen'];
+
+  // ---------- Blatt „Schreiben“: Wörter vollständig und richtig schreiben ----------
+  // Richtig schreiben: [Wort, [3 falsche Schreibungen], Stufe] – falsche sind keine echten Wörter
+  const SK_R = [
+    ['Ball', ['Bal', 'Bll', 'Bol'], 1], ['Hund', ['Hud', 'Hunt', 'Hnt'], 1],
+    ['Baum', ['Bam', 'Bum', 'Baom'], 1], ['Mond', ['Mon', 'Mod', 'Mnd'], 1],
+    ['Apfel', ['Apfl', 'Apel', 'Afpel'], 1], ['Blume', ['Blum', 'Blme', 'Bluem'], 1],
+    ['Fenster', ['Festr', 'Fenstr', 'Fenester'], 1], ['Katze', ['Kaze', 'Katse', 'Ktze'], 1],
+    ['Sonne', ['Sone', 'Snne', 'Son'], 1], ['Milch', ['Mil', 'Mlch', 'Milchh'], 1],
+    ['Schule', ['Schul', 'Schuel', 'Schol'], 1], ['Haus', ['Has', 'Hus', 'Haos'], 1],
+    ['Straße', ['Strase', 'Stratze', 'Strse'], 2], ['Vogel', ['Fogl', 'Vogl', 'Voggel'], 2],
+    ['Garten', ['Gartn', 'Garen', 'Gartrn'], 2], ['Banane', ['Banan', 'Bnane', 'Banene'], 2],
+    ['Wolke', ['Wolk', 'Wolg', 'Wocke'], 2], ['Finger', ['Fingr', 'Finer', 'Figern'], 2],
+    ['Suppe', ['Supe', 'Supte', 'Supp'], 2], ['Wiese', ['Wise', 'Wese', 'Wisee'], 2],
+    ['Elefant', ['Elifant', 'Elefat', 'Elefan'], 3], ['Schokolade', ['Schokolde', 'Schokolate', 'Schokolat'], 3],
+    ['Bibliothek', ['Bibliotek', 'Biblotehk', 'Bibliothekk'], 3], ['Karotten', ['Karoten', 'Karetten', 'Karroten'], 3],
+    ['Tomate', ['Tomat', 'Tomete', 'Tommate'], 3], ['Gitarre', ['Gitare', 'Gitar', 'Citarre'], 3],
+    ['Känguru', ['Kenguru', 'Kangru', 'Kanguru'], 3], ['Kartoffel', ['Katoffel', 'Kartofel', 'Kartoffl'], 3]
+  ];
+  // Fehlender Buchstabe: [Wort, Index der Lücke, richtiger Buchstabe, [3 falsche], Stufe]
+  const SK_L = [
+    ['Ball', 1, 'a', ['e', 'o', 'i'], 1], ['Hund', 2, 'n', ['m', 'r', 'l'], 1],
+    ['Baum', 2, 'u', ['a', 'o', 'e'], 1], ['Mond', 3, 'd', ['b', 't', 'g'], 1],
+    ['Apfel', 1, 'p', ['b', 't', 'd'], 1], ['Blume', 3, 'm', ['n', 'l', 'r'], 1],
+    ['Fenster', 2, 'n', ['m', 'r', 'l'], 1], ['Katze', 2, 't', ['d', 's', 'z'], 1],
+    ['Sonne', 3, 'n', ['m', 'r', 'l'], 1], ['Maus', 3, 's', ['t', 'r', 'n'], 1],
+    ['Haus', 3, 's', ['r', 't', 'n'], 1], ['Tisch', 2, 's', ['r', 'l', 'n'], 1],
+    ['Vogel', 1, 'o', ['u', 'a', 'e'], 2], ['Wolke', 2, 'l', ['r', 'n', 'm'], 2],
+    ['Banane', 1, 'a', ['e', 'o', 'i'], 2], ['Finger', 3, 'g', ['k', 'n', 'l'], 2],
+    ['Suppe', 2, 'p', ['b', 't', 'd'], 2], ['Garten', 2, 'r', ['l', 'n', 'm'], 2],
+    ['Straße', 2, 'r', ['l', 'n', 'm'], 2], ['Blume', 4, 'e', ['a', 'i', 'o'], 2],
+    ['Elefant', 5, 'n', ['m', 'r', 'l'], 3], ['Schokolade', 6, 'l', ['r', 'n', 'm'], 3],
+    ['Bibliothek', 6, 't', ['d', 'k', 's'], 3], ['Karotten', 4, 't', ['d', 'n', 'g'], 3],
+    ['Gitarre', 5, 'r', ['l', 'n', 'm'], 3], ['Känguru', 6, 'u', ['a', 'o', 'e'], 3],
+    ['Tomate', 3, 'a', ['e', 'o', 'u'], 3], ['Kartoffel', 3, 't', ['d', 'g', 'n'], 3]
+  ];
+  // Wortbausteine: [Teil 1, Teil 2, [3 falsche Ganzwörter], Stufe] – richtig = Teil 1 + Teil 2
+  const SK_B = [
+    ['Sonnen', 'blume', ['Sonblume', 'Sonnenbume', 'Sonnblume'], 1],
+    ['Schnee', 'mann', ['Schnemann', 'Schneeman', 'Schneemman'], 1],
+    ['Bahn', 'hof', ['Banhof', 'Bahof', 'Bahnhoff'], 1],
+    ['Feuer', 'werk', ['Feurwerk', 'Feuerwek', 'Feuerwrk'], 1],
+    ['Tier', 'garten', ['Tergarten', 'Tirgarten', 'Tiergaten'], 1],
+    ['Auto', 'bahn', ['Autbahn', 'Autoban', 'Awtobahn'], 1],
+    ['Fuß', 'ball', ['Fusball', 'Fußbal', 'Fußbll'], 1],
+    ['Hand', 'schuh', ['Handshuh', 'Hadschuh', 'Handshoe'], 1],
+    ['Kinder', 'zimmer', ['Kindzimmer', 'Kinderzimer', 'Kindrzimmer'], 1],
+    ['Blumen', 'topf', ['Blumtopf', 'Blumetopf', 'Blunentopf'], 1],
+    ['Baum', 'haus', ['Baumhas', 'Baumhus', 'Baumhos'], 1],
+    ['Sonnen', 'schein', ['Sonnschein', 'Sonnenshein', 'Sonnenschain'], 1],
+    ['Erd', 'beere', ['Erbeere', 'Erdberre', 'Erdbere'], 2],
+    ['Wolken', 'kratzer', ['Wolkkratzer', 'Wolkenkratse', 'Wolkenkatzer'], 2],
+    ['Zeit', 'ung', ['Zeiung', 'Zeiting', 'Seitung'], 2],
+    ['Licht', 'schalter', ['Lichtshalter', 'Licktschalter', 'Lichtschaler'], 2],
+    ['Vogel', 'haus', ['Vogelhas', 'Vogehaus', 'Vogelhus'], 2],
+    ['Spiel', 'platz', ['Spieplatz', 'Spielplat', 'Spelplatz'], 2],
+    ['Bücher', 'regal', ['Bücheregal', 'Bücherreal', 'Bücherregl'], 3],
+    ['Haus', 'aufgabe', ['Hauaufgabe', 'Hausufgabe', 'Hausaufgab'], 3],
+    ['Klassen', 'zimmer', ['Klasenzimmer', 'Klassezimmer', 'Klassnzimmer'], 3],
+    ['Regen', 'bogen', ['Regnbogen', 'Regebogen', 'Regenboen'], 3],
+    ['Schlüssel', 'bund', ['Schlüsslbund', 'Schlüsselbud', 'Schlüsselbunt'], 3],
+    ['Wasser', 'flasche', ['Wasserflache', 'Wasserflase', 'Wasserflashe'], 3]
+  ];
+  // Silben trennen: [Wort, richtige Sprechsilben-Trennung, [3 falsche Trennungen], Stufe]
+  // Falsche Optionen = gleiche Buchstaben, nur falsch getrennt.
+  const SK_S = [
+    ['Banane', 'Ba-na-ne', ['Bana-ne', 'Ban-ane', 'Ba-nane'], 1],
+    ['Blume', 'Blu-me', ['B-lume', 'Bl-ume', 'Blum-e'], 1],
+    ['Apfel', 'Ap-fel', ['A-pfel', 'Apf-el', 'Apfe-l'], 1],
+    ['Fenster', 'Fen-ster', ['F-enster', 'Fens-ter', 'Fenst-er'], 1],
+    ['Katze', 'Kat-ze', ['K-atze', 'Ka-tze', 'Katz-e'], 1],
+    ['Sonne', 'Son-ne', ['S-onne', 'So-nne', 'Sonn-e'], 1],
+    ['Tomate', 'To-ma-te', ['Tom-ate', 'Toma-te', 'To-mate'], 1],
+    ['Gabel', 'Ga-bel', ['G-abel', 'Gab-el', 'Gabe-l'], 1],
+    ['Messer', 'Mes-ser', ['M-esser', 'Me-sser', 'Mess-er'], 1],
+    ['Schere', 'Sche-re', ['S-chere', 'Sch-ere', 'Scher-e'], 1],
+    ['Nadel', 'Na-del', ['N-adel', 'Nad-el', 'Nade-l'], 1],
+    ['Feder', 'Fe-der', ['F-eder', 'Fed-er', 'Fede-r'], 1],
+    ['Vogel', 'Vo-gel', ['V-ogel', 'Vog-el', 'Voge-l'], 2],
+    ['Elefant', 'E-le-fant', ['El-efant', 'Ele-fant', 'E-lefant'], 2],
+    ['Schokolade', 'Scho-ko-la-de', ['Schok-olade', 'Scho-kolade', 'Schokol-ade'], 2],
+    ['Gitarre', 'Gi-tar-re', ['Git-arre', 'Gita-rre', 'Gi-tarre'], 2],
+    ['Wolke', 'Wol-ke', ['W-olke', 'Wo-lke', 'Wolk-e'], 2],
+    ['Suppe', 'Sup-pe', ['S-uppe', 'Su-ppe', 'Supp-e'], 2],
+    ['Finger', 'Fin-ger', ['F-inger', 'Fi-nger', 'Fing-er'], 2],
+    ['Kartoffel', 'Kar-tof-fel', ['Karto-ffel', 'Ka-rtoffel', 'Kart-offel'], 2],
+    ['Bibliothek', 'Bi-bli-o-thek', ['Bib-liothek', 'Bibli-othek', 'Biblio-thek'], 3],
+    ['Känguru', 'Kän-gu-ru', ['Kä-nguru', 'Kän-guru', 'Kängur-u'], 3],
+    ['Sonnenblume', 'Son-nen-blu-me', ['Sonn-en-blume', 'Sonnen-blume', 'So-nnen-blume'], 3],
+    ['Wasserflasche', 'Was-ser-fla-sche', ['Wass-er-flasche', 'Wasser-flasche', 'Was-serflasche'], 3],
+    ['Schmetterling', 'Schmet-ter-ling', ['Schmetter-ling', 'Schmet-terl-ing', 'Schm-etterling'], 3],
+    ['Erdbeere', 'Erd-bee-re', ['Erdbe-ere', 'Erd-beere', 'Er-dbeere'], 3]
+  ];
+  const SK_SET = new Set(SK_R.map(function (x) { return x[0]; }));
+
+  function gSkR(lvl) {
+    const e = pick(SK_R.filter(function (x) { return x[2] <= lvl; }));
+    const mc = mkMC(e[0], e[1]);
+    return { key: 'skr:' + e[0], text: 'Welches Wort ist richtig geschrieben? Sprich es leise mit.',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return SK_SET.has(t.opts[t.sol]) && t.opts[t.sol] === e[0]; } };
+  }
+  function gSkL(lvl) {
+    const e = pick(SK_L.filter(function (x) { return x[4] <= lvl; }));
+    const anzeige = e[0].slice(0, e[1]) + '_' + e[0].slice(e[1] + 1);
+    const mc = mkMC(e[2], e[3]);
+    return { key: 'skl:' + e[0] + ':' + e[1], text: 'Welcher Buchstabe fehlt? Schau genau hin: „' + anzeige + '“',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return e[0].slice(0, e[1]) + t.opts[t.sol] + e[0].slice(e[1] + 1) === e[0]; } };
+  }
+  function gSkB(lvl) {
+    const e = pick(SK_B.filter(function (x) { return x[3] <= lvl; }));
+    const richtig = e[0] + e[1];
+    const mc = mkMC(richtig, e[2]);
+    return { key: 'skb:' + richtig, text: 'Baue ein Wort aus den Bausteinen: „' + e[0] + ' + ' + e[1] + '“',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === e[0].concat(e[1]); } };
+  }
+  function gSkS(lvl) {
+    const e = pick(SK_S.filter(function (x) { return x[3] <= lvl; }));
+    const mc = mkMC(e[1], e[2]);
+    return { key: 'sks:' + e[0], text: 'Wie zerlegt man „' + e[0] + '“ richtig in Sprechsilben?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol].replace(/-/g, '') === e[0] && t.opts[t.sol] === e[1]; } };
+  }
+  function gKomm() {
+    const items = pick(LISTEN); const rahmen = pick(RAHMEN);
+    const correct = rahmen + ' ' + items[0] + ', ' + items[1] + ' und ' + items[2] + '.';
+    const w1 = rahmen + ' ' + items[0] + ' ' + items[1] + ' und ' + items[2] + '.';
+    const w2 = rahmen + ' ' + items[0] + ', ' + items[1] + ', und ' + items[2] + '.';
+    const w3 = rahmen + ' ' + items[0] + ', ' + items[1] + ' ' + items[2] + '.';
+    const mc = mkMC(correct, [w1, w2, w3]);
+    return { key: 'komm:' + rahmen + ':' + items[0], text: 'Welcher Satz ist richtig?',
+      opts: mc.opts, sol: mc.sol,
+      chk: t => t.opts[t.sol] === correct && t.opts[t.sol].indexOf(', und') === -1 };
+  }
+
+  const SHEETS = [
+    { id: 'wort', klasse: [2, 3], icon: '🟥', tab: 'Wortarten', title: 'Wortarten',
+      beispiel: 'Beispiel: „Hund“ = Namenwort. „laufen“ = Tuwort. „groß“ = Wie-Wort.',
+      tipp: 'Namenwort = Ding oder Person. Tuwort = was man tut. Wie-Wort = wie etwas ist.',
+      gens: null, size: 8 },
+    { id: 'mehr', klasse: [2], icon: '📏', tab: 'Mehrzahl', title: 'Einzahl & Mehrzahl',
+      beispiel: 'Beispiel: ein Baum, zwei Bäume.',
+      tipp: 'Einzahl = eine Sache. Mehrzahl = viele Sachen.',
+      gens: null, size: 6 },
+    { id: 'arti', klasse: [2], icon: '🎯', tab: 'Artikel', title: 'der · die · das',
+      beispiel: 'Beispiel: der Hund, die Katze, das Haus.',
+      tipp: 'Merke den Artikel immer mit dem Wort zusammen.',
+      gens: null, size: 8 },
+    { id: 'silb', klasse: [2], icon: '🔤', tab: 'Silben', title: 'Silben & Reime',
+      beispiel: 'Beispiel: Ba-na-ne = 3 Silben. „Maus“ reimt sich auf „Haus“.',
+      tipp: 'Klatsche das Wort in Silben mit. Dann zähle die Klatschen.',
+      gens: null, size: 8 },
+    { id: 'satz', klasse: [2, 3], icon: '✍️', tab: 'Sätze', title: 'Sätze & Zeichen',
+      beispiel: 'Beispiel: „Wo ist der Ball?“ – Frage = Fragezeichen.',
+      tipp: 'Frage = ?  Ausruf = !  Aussage = Punkt',
+      gens: null, size: 8 },
+    { id: 'komp', klasse: [3, 4], icon: '🧩', tab: 'Wortfamilien', title: 'Wortfamilien',
+      beispiel: 'Beispiel: fahren → Fahrer, Fahrt, Fahrzeug.',
+      tipp: 'Wörter mit demselben Stamm gehören zusammen.',
+      gens: { 1: [function () { return gKomp(); }], 2: [function () { return gKomp(); }], 3: [function () { return gKomp(); }] }, size: 8 },
+    { id: 'anti', klasse: [3, 4], icon: '↔️', tab: 'Gegenteile', title: 'Gegenteile',
+      beispiel: 'Beispiel: Das Gegenteil von „warm“ ist „kalt“.',
+      tipp: 'Denke an die Bedeutung. Such das umgedrehte Wort.',
+      gens: { 1: [function () { return gAnti(1); }], 2: [function () { return gAnti(2); }], 3: [function () { return gAnti(3); }] }, size: 6 },
+    { id: 'zeit', klasse: [3, 4], icon: '⏰', tab: 'Wortzeiten', title: 'Mitvergangenheit',
+      beispiel: 'Beispiel: gehen → ging. trinken → trank.',
+      tipp: 'Das Tuwort bekommt eine eigene Vergangenheits-Form.',
+      gens: { 1: [function () { return gZeit(1); }], 2: [function () { return gZeit(2); }], 3: [function () { return gZeit(3); }] }, size: 6 },
+    { id: 'subj', klasse: [4], icon: '🧑‍🏫', tab: 'Subjekt', title: 'Subjekt & Prädikat',
+      beispiel: 'Beispiel: „Der Hund bellt.“ Subjekt = Der Hund. Prädikat = bellt.',
+      tipp: 'Subjekt = Wer-Teil (wer tut es?). Prädikat = Tuwort-Teil.',
+      gens: { 1: [function () { return gSubj(); }], 2: [function () { return gSubj(); }], 3: [function () { return gSubj(); }] }, size: 8 },
+    { id: 'komm', klasse: [4], icon: '📝', tab: 'Kommas', title: 'Komma bei Aufzählungen',
