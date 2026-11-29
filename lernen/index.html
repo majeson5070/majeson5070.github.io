@@ -1336,7 +1336,7 @@ const SKL2 = (function () {
   // ---------- Blatt „Gesund essen“: Pools ----------
   const ER_GUT = ['Apfel', 'Banane', 'Birne', 'Karotte', 'Gurke', 'Tomate', 'Salat', 'Brokkoli', 'Beeren', 'Paprika',
     'Brot', 'Vollkornbrot', 'Brötchen', 'Nudeln', 'Reis', 'Kartoffeln', 'Müsli', 'Wasser', 'Milch'];
-  const ER_WENIG = ['Schokolade', 'Gummibärchen', 'Kekse', 'Cola', 'Limonade', 'Chips', 'Kuchen', 'Eis', 'Bonbons', 'Pommes', 'Brause', 'Fruchtgummi'];
+  const ER_WENIG = ['Schokolade', 'Gummibärchen', 'Kekse', 'Cola', 'Limonade', 'Chips', 'Kuchen', 'Eis', 'Bonbons', 'Pommes', 'Brause'];
   const ER_ZUCKER = ['Cola', 'Limonade', 'Brause', 'Eistee', 'Fruchtsaft', 'Multivitaminsaft', 'Fruchtnektar', 'Sirup', 'Milchshake', 'Trinkjoghurt'];
   const ER_ORT = ['Wasser', 'Leitungswasser', 'Mineralwasser', 'Kräutertee', 'Milch'];
   // [Frage, richtige Antwort, [3 falsche], Stufe]
@@ -1426,7 +1426,7 @@ const SKL2 = (function () {
   const PY_FARB = { 'Grün': 'Satt essen – davon viel', 'Gelb': 'Maßvoll essen – davon ein bisschen', 'Rot': 'Sparsam essen – nur selten' };
   const PY_FARB_EBENE = { 'Grün': 'ganz unten', 'Gelb': 'in der Mitte', 'Rot': 'ganz oben' };
   const PB_BASIS = ['Vollkornbrot', 'Brot', 'ein Brötchen'];
-  const PB_GEM = ['Gurke', 'Tomate', 'Salat', 'Paprika', 'Karotte', 'Radieschen', 'Gurkenstücke'];
+  const PB_GEM = ['Gurke', 'Tomate', 'Salat', 'Paprika', 'Karotte', 'Zucchini', 'Gurkenstücke'];
   const PB_OBST = ['Apfel', 'Banane', 'Birne', 'Beeren', 'Weintrauben', 'Kirschen', 'Mandarine'];
   const PB_TRINK = ['Wasser', 'Tee'];
   // [Frage, richtige Antwort, [3 falsche], Stufe] – Weg der Luft als Gegenstück zum Weg der Nahrung
@@ -1448,6 +1448,21 @@ const SKL2 = (function () {
   ];
 
   // ---------- Generatoren ----------
+  // ---------- Bilder: ein Symbol je Lebensmittel / Getraenk ----------
+  const ITEM_IMG = {
+    'Apfel': '🍎', 'Banane': '🍌', 'Birne': '🍐', 'Karotte': '🥕', 'Gurke': '🥒', 'Tomate': '🍅', 'Salat': '🥬', 'Brokkoli': '🥦', 'Beeren': '🫐', 'Paprika': '🫑', 'Kartoffeln': '🥔',
+    'Weintrauben': '🍇', 'Kirschen': '🍒', 'Mandarine': '🍊', 'Zucchini': '🥒', 'Gurkenstücke': '🥒', 'Karottensticks': '🥕', 'kleine Tomaten': '🍅',
+    'Brot': '🍞', 'Vollkornbrot': '🍞', 'Brötchen': '🥐', 'Nudeln': '🍝', 'Reis': '🍚', 'Müsli': '🥣', 'eine Scheibe Brot': '🍞', 'ein Brötchen': '🥐',
+    'Milch': '🥛', 'Joghurt': '🍶', 'Käse': '🧀', 'Quark': '🍮', 'Ei': '🥚', 'Butter': '🧈', 'Margarine': '🧈', 'Öl': '🫒', 'ein Glas Milch': '🥛', 'ein Becher Joghurt': '🍶', 'ein Stück Käse': '🧀',
+    'Fleisch': '🥩', 'Wurst': '🌭', 'Fisch': '🐟', 'Linsen': '🫚', 'Erbsen': '🫛', 'Bohnen': '🫚', 'eine Handvoll Nüsse': '🥐',
+    'Wasser': '💧', 'Leitungswasser': '🚰', 'Mineralwasser': '🧊', 'Kräutertee': '🍵', 'Tee': '🍵', 'ein Glas Wasser': '💧',
+    'Cola': '🥤', 'Limonade': '🍋', 'Brause': '🫗', 'Eistee': '🧋', 'Fruchtsaft': '🧃', 'Apfelsaft': '🧃', 'Multivitaminsaft': '🍊', 'Fruchtnektar': '🍑', 'Sirup': '🍯', 'Milchshake': '🧋', 'Trinkjoghurt': '🧃',
+    'Schokolade': '🍫', 'Gummibärchen': '🍬', 'Kekse': '🍪', 'Bonbons': '🍭', 'Chips': '🥨', 'Kuchen': '🍰', 'Eis': '🍨', 'Pommes': '🍟', 'Popcorn': '🍿', 'Honig': '🍯', 'Marmelade': '🍓', 'Ketchup': '🥫'
+  };
+  const HAND_IMG = { 'Eine Hand voll': '✋️', 'Zwei Hände voll': '✋️✋️', 'So viel du willst': '❓' };
+  const FARBE_IMG = { 'Grün': '🟢', 'Gelb': '🟡', 'Rot': '🔴' };
+  function bild(name) { const b = ITEM_IMG[name]; return b ? b + ' ' : ''; }
+
   const SET_GUT = new Set(ER_GUT);
   const SET_WENIG = new Set(ER_WENIG);
 
@@ -1456,7 +1471,7 @@ const SKL2 = (function () {
     const wrongs = shuffle(ER_WENIG).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
     return { key: 'ef:' + richtig, text: 'Was passt auf einen gesunden Teller?',
-      opts: mc.opts, sol: mc.sol,
+      opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return SET_GUT.has(t.opts[t.sol]) && t.opts[t.sol] === richtig; } };
   }
   function gErz() {
@@ -1464,7 +1479,7 @@ const SKL2 = (function () {
     const wrongs = shuffle(ER_ORT.filter(x => x !== richtig)).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
     return { key: 'ez:' + richtig, text: 'In welchem Getränk steckt viel Zucker?',
-      opts: mc.opts, sol: mc.sol,
+      opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return ER_ZUCKER.indexOf(t.opts[t.sol]) !== -1 && t.opts[t.sol] === richtig; } };
   }
   function gErk(lvl) {
@@ -1480,7 +1495,7 @@ const SKL2 = (function () {
     const falsch = [];
     [1, 2, 3].forEach(st => { if (st !== e[1]) falsch.push(PY_ST[st]); });
     const mc = mkMC(richtig, falsch);
-    return { key: 'p1:' + e[0], text: 'Wo steht „' + e[0] + '“ in der Ernährungs-Pyramide?',
+    return { key: 'p1:' + e[0], text: 'Wo steht „' + bild(e[0]) + e[0] + '“ in der Ernährungs-Pyramide?',
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return PY_MAP[t.key.slice(3)] === e[1] && t.opts[t.sol] === richtig; } };
   }
@@ -1493,7 +1508,7 @@ const SKL2 = (function () {
     const wrongs = shuffle(falschPool).slice(0, 3).map(x => x[0]);
     const mc = mkMC(richtig, wrongs);
     return { key: 'p2:' + st + ':' + richtig, text: 'Welches Essen gehört ' + PY_FRAGE[st] + '?',
-      opts: mc.opts, sol: mc.sol,
+      opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return PY_MAP[t.opts[t.sol]] === st && t.opts[t.sol] === richtig; } };
   }
   function gWg1(lvl) {
@@ -1528,8 +1543,8 @@ const SKL2 = (function () {
     const e = pick(HAND_ALL);
     const wrongs = ['Eine Hand voll', 'Zwei Hände voll', 'So viel du willst'].filter(x => x !== e[1]);
     const mc = mkMC(e[1], wrongs);
-    return { key: 'hm:' + e[0], text: 'Wie groß ist eine Portion? Denk an ' + e[0] + '. Nutze dein Handmaß.',
-      opts: mc.opts, sol: mc.sol,
+    return { key: 'hm:' + e[0], text: 'Wie groß ist eine Portion? Denk an ' + bild(e[0]) + e[0] + '. Nutze dein Handmaß.',
+      opts: mc.opts, oimg: mc.opts.map(o => HAND_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return t.opts[t.sol] === e[1] && (HAND_EINS.indexOf(e[0]) !== -1 ? e[1] === 'Eine Hand voll' : e[1] === 'Zwei Hände voll'); } };
   }
   function gFam() {
@@ -1537,7 +1552,7 @@ const SKL2 = (function () {
     const item = pick(FAM[fam]);
     const wrongs = FAM_LISTE.filter(f => f !== fam);
     const mc = mkMC(fam, wrongs);
-    return { key: 'fm:' + item, text: 'Zu welcher Lebensmittel-Familie gehört „' + item + '“?',
+    return { key: 'fm:' + item, text: 'Zu welcher Lebensmittel-Familie gehört „' + bild(item) + item + '“?',
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return FAM[t.opts[t.sol]].indexOf(item) !== -1 && t.opts[t.sol] === fam; } };
   }
@@ -1555,7 +1570,7 @@ const SKL2 = (function () {
       const f = pick(farben);
       const mc = mkMC(f, farben.filter(x => x !== f));
       return { key: 'pf:b:' + f, text: 'Welche Farbe hat die Ebene „' + PY_FARB[f] + '“?',
-        opts: mc.opts, sol: mc.sol,
+        opts: mc.opts, oimg: mc.opts.map(o => FARBE_IMG[o] || ''), sol: mc.sol,
         chk: function (t) { return t.opts[t.sol] === f; } };
     }
     if (art === 2) {
@@ -1563,7 +1578,7 @@ const SKL2 = (function () {
       const stufe = f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3);
       const mc = mkMC(f, farben.filter(x => x !== f));
       return { key: 'pf:d:' + f, text: 'Welche Farbe hat die Ebene „' + PY_ST[stufe] + '“?',
-        opts: mc.opts, sol: mc.sol,
+        opts: mc.opts, oimg: mc.opts.map(o => FARBE_IMG[o] || ''), sol: mc.sol,
         chk: function (t) { return t.opts[t.sol] === f && stufe === (f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3)); } };
     }
     const f = pick(farben);
@@ -1578,7 +1593,7 @@ const SKL2 = (function () {
     const da = obstFehlt ? pick(PB_GEM) : pick(PB_OBST);
     const mc = mkMC(richtig, shuffle(ER_WENIG).slice(0, 3));
     return { key: 'pb:' + (obstFehlt ? 'o:' : 'g:') + richtig, text: 'Das Pausenbrot: ' + pick(PB_BASIS) + ' mit ' + da + ' und ' + pick(PB_TRINK) + '. Was fehlt noch für eine starke Pause?',
-      opts: mc.opts, sol: mc.sol,
+      opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return t.opts[t.sol] === richtig && (obstFehlt ? PB_OBST.indexOf(richtig) !== -1 : PB_GEM.indexOf(richtig) !== -1); } };
   }
   function gWg5(lvl) {
@@ -1626,6 +1641,7 @@ const SKL2 = (function () {
     if (!t || typeof t.key !== 'string' || !t.text) throw new Error('Task unvollständig');
     if (!Array.isArray(t.opts) || t.opts.length < 2 || t.opts.length > 4) throw new Error('opts falsch: ' + t.text);
     if (new Set(t.opts).size !== t.opts.length) throw new Error('opts doppelt: ' + t.text);
+    if (t.oimg && (!Array.isArray(t.oimg) || t.oimg.length !== t.opts.length)) throw new Error('oimg falsch: ' + t.text);
     if (!Number.isInteger(t.sol) || t.sol < 0 || t.sol >= t.opts.length) throw new Error('sol falsch: ' + t.text);
     if (!t.chk || t.chk(t) !== true) throw new Error('Spiegelprüfung fehlgeschlagen: ' + t.text);
     return true;
@@ -1653,7 +1669,7 @@ const SKL2 = (function () {
   return { SHEETS: SHEETS, S_MAP: S_MAP2, buildRound: buildRound, validateTask: validateTask,
            ER_GUT: ER_GUT, ER_WENIG: ER_WENIG, ER_ZUCKER: ER_ZUCKER, ER_ORT: ER_ORT, ER_WISSEN: ER_WISSEN,
            PYRA: PYRA, PY_ST: PY_ST, PY_MAP: PY_MAP, STATIONEN: STATIONEN, STATION_DAT: STATION_DAT, WEG_FUNK: WEG_FUNK,
-           HAND_EINS: HAND_EINS, HAND_ZWEI: HAND_ZWEI, FAM: FAM, PY_FARB: PY_FARB, PY_FARB_EBENE: PY_FARB_EBENE,
+           HAND_EINS: HAND_EINS, HAND_ZWEI: HAND_ZWEI, FAM: FAM, PY_FARB: PY_FARB, PY_FARB_EBENE: PY_FARB_EBENE, ITEM_IMG: ITEM_IMG, HAND_IMG: HAND_IMG, FARBE_IMG: FARBE_IMG,
            PB_OBST: PB_OBST, PB_GEM: PB_GEM, WEG_LUFT: WEG_LUFT };
 })();
 if (typeof window !== 'undefined') window.SKL2 = SKL2;
@@ -1751,13 +1767,13 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       const opts = document.createElement('div'); opts.className = 'opts';
       t.opts.forEach((o, oi) => {
         const b = document.createElement('button');
-        b.textContent = o;
+        b.textContent = (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o;
         if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
         b.onclick = () => antwort(card, r, i, oi, b);
         opts.appendChild(b);
       });
       card.appendChild(opts);
-      const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + t.opts[t.sol];
+      const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol];
       card.appendChild(lo);
       if (r.stats[i]) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Richtig! ✓'; card.appendChild(p); }
       list.appendChild(card);
@@ -1771,7 +1787,7 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
     if (oi === t.sol) {
       r.stats[i] = true;
       card.classList.add('ok');
-      card.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.textContent === t.opts[t.sol]) x.classList.add('ok'); });
+      card.querySelectorAll('.opts button').forEach((x, xi) => { x.disabled = true; if (xi === t.sol) x.classList.add('ok'); });
       const h = card.querySelector('.hint'); if (h) h.textContent = 'Richtig! ✓';
       updateScore(r);
     } else {
@@ -1797,7 +1813,7 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
       zeilen.push('<p>' + s.tipp + ' ' + s.beispiel + '</p>');
       r.tasks.forEach((t, i) => {
-        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + t.opts[t.sol] + '</span>' : '') + '</div>');
+        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol] + '</span>' : '') + '</div>');
       });
       zeilen.push('</div>');
     });
