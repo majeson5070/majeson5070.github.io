@@ -77,6 +77,12 @@
     .pArea .pnr { font-weight:700; min-width:1.8em; }
     .pArea .pans { flex:1; border-bottom:1px solid #000; min-width:140px; display:inline-block; }
     .pArea .plos { margin-left:10px; font-weight:700; }
+    @page { margin:14mm; }
+    body[data-p="s"] #sPrintArea { font-size:1.2rem; line-height:1.6; }
+    .pArea .pein { page-break-inside:avoid; margin:0 0 13px; }
+    .pArea .pein .ptask { margin:0; }
+    .pArea .pfrage { flex:1; }
+    .pArea .popts { display:flex; flex-wrap:wrap; gap:5px 18px; margin:4px 0 0 1.9em; }
   }
 </style>
 </head>
@@ -1824,7 +1830,11 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
       zeilen.push('<p>' + s.tipp + '</p>');
       r.tasks.forEach((t, i) => {
-        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol] + '</span>' : '') + '</div>');
+        const kasten = t.opts.map(function (o, oi) {
+          const richtig = solAn && oi === t.sol;
+          return '<span class="popt' + (richtig ? ' prichtig' : '') + '">' + (richtig ? '☑ ' : '☐ ') + (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o + '</span>';
+        }).join('');
+        zeilen.push('<div class="pein"><div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span class="pfrage">' + t.text + '</span></div><div class="popts">' + kasten + '</div></div>');
       });
       zeilen.push('</div>');
     });
