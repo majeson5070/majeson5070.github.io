@@ -397,11 +397,10 @@
 <header class="sec-head">
   <h2 class="sec-title">📚 Deutsch</h2>
   <p>Wortarten – Vorbereitung auf die Deutsch-Arbeit · aus dem Lernquiz übernommen</p>
-  <p class="mini">Quiz-Version: 1 · Stand: 29.11.2026</p>
+  <p class="mini">Quiz-Version: 2 · Stand: 29.11.2026</p>
 </header>
 <div class="card" id="d-topic">
   <h3 id="d-topic-name"></h3>
-  <p class="mini" id="d-topic-refs"></p>
   <p>100 Fragen gibt es hier nicht – dafür jede mit Erklärung. Pro Runde kommen <b>10 gemischte Fragen</b>, die Antworten stehen jedes Mal in anderer Reihenfolge.</p>
   <p class="mini">Schwierigkeit: <span class="qdiff" id="de-diffbar"></span></p>
   <p><button class="btn btn-primary" id="d-start">🚀 Quizrunde starten</button></p>
@@ -3727,32 +3726,6 @@ window.QC = (function () {
      "info": "Verben werden nominalisiert, wenn sie einen Artikel haben: das Laufen, das Lesen, das Singen. Auch diese Substantivierungen schreibt man groß.",
      "lvl": 3
     }
-   ],
-   "refs": [
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Wortarten: Nomen)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Wortarten: Nomen)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Wortarten: Verb)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Wortarten: Adjektiv)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Genus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Genus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Kasus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Kasus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Kasus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (bestimmter/unbestimmter Artikel)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (bestimmter/unbestimmter Artikel)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Infinitiv, Verbformen)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Person, Numerus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Tempus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Tempus)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (starke/schwache Verben)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (starke/schwache Verben)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Steigerungsformen)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Steigerungsformen)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Adjektivarten)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Adjektivarten)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Adjektivarten)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Substantivierung)",
-    "Deutschbuch S. 164-165, Nr. 1-5; Arbeitsheft S. 38-51; Regelheft (Substantivierung)"
    ]
   }
  ]
@@ -3761,9 +3734,7 @@ window.QC = (function () {
   const topic = DE.topics[0];
   function $(id) { return document.getElementById(id); }
   const qs = $("d-topic-name");
-  const qr = $("d-topic-refs");
   if (qs) qs.textContent = topic.name;
-  if (qr && topic.refs) qr.textContent = "Nachschlagen: " + topic.refs.join(" · ");
   function loadBest() {
     try { return JSON.parse(localStorage.getItem(BEST_KEY) || "null"); } catch (e) { return null; }
   }
@@ -6898,7 +6869,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 4 · Stand 29.11.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 5 · Stand 29.11.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
