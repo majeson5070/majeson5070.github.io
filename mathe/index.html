@@ -19,6 +19,9 @@
   .meta-line { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
   .meta-line input { border: none; border-bottom: 1.5px dotted #9db4c9; background: var(--card); border-radius: 6px 6px 0 0; padding: 4px 8px; font-size: 0.85rem; width: 140px; text-align: center; }
   .action-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .code-line { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 10px 0 14px 0; font-size: 0.9rem; }
+  .code-line input { width: 88px; text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+  #code-msg { color: var(--muted); }
   .round-chip { align-self: center; background: #eef4fb; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; color: var(--accent-dark); }
   .round-chip b { letter-spacing: 1px; }
   .meta-code { align-self: center; font-size: 0.85rem; color: var(--accent-dark); padding: 4px 8px; border-bottom: 1.5px dotted #9db4c9; }
@@ -141,6 +144,12 @@
     <button class="btn btn-secondary" id="btn-reset">🧹 Eingaben löschen</button>
     <button class="btn btn-secondary" id="btn-print">🖨️ Blatt drucken</button>
     <button class="btn btn-secondary" id="btn-print-sol">🧾 Lösungen drucken</button>
+  </div>
+  <div class="code-line no-print">
+    <span class="code-label">🔍 Lösungen nachträglich? Code vom Aufgabenblatt eingeben:</span>
+    <input id="code-in" maxlength="4" placeholder="AB23" autocapitalize="characters" autocomplete="off" />
+    <button class="btn btn-secondary" id="btn-code">🧾 Lösungen holen</button>
+    <span id="code-msg"></span>
   </div>
   <div class="diff-bar no-print" id="diff-bar">
     <span class="diff-label">Schwierigkeit:</span>
@@ -2690,6 +2699,30 @@ function makeRoundCode() {
   for (let i = 0; i < 4; i++) c += CODE_CHARS[_rnd(0, CODE_CHARS.length - 1)];
   return c;
 }
+/* Runden-Archiv: Jede erzeugte Runde wird unter ihrem Code gespeichert
+   (die letzten 12). Vergisst man den Lösungsdruck, gibt man später einfach
+   den Code vom Aufgabenblatt ein und bekommt genau diese Runde zurück. */
+const HIST_KEY = "mathe-groessen-hist";
+const HIST_MAX = 12;
+function loadHist() {
+  try {
+    const h = JSON.parse(localStorage.getItem(HIST_KEY) || "{}");
+    return (h && typeof h === "object" && !Array.isArray(h)) ? h : {};
+  } catch (e) { return {}; }
+}
+function rememberRound() {
+  if (!STORE || !STORE.round || !STORE.roundcode) return;
+  const h = loadHist();
+  h[STORE.roundcode] = STORE.round;
+  const ks = Object.keys(h);
+  for (let i = 0; i < ks.length - HIST_MAX; i++) delete h[ks[i]];
+  try {
+    localStorage.setItem(HIST_KEY, JSON.stringify(h));
+  } catch (e) { /* Speicher voll: aelteste Runde raus und nochmal versuchen */
+    const ks2 = Object.keys(h);
+    if (ks2.length) { delete h[ks2[0]]; try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e2) { } }
+  }
+}
 function updateRoundCodeUI() {
   const c = STORE && STORE.roundcode ? STORE.roundcode : "";
   ["round-chip", "meta-round-code", "sol-round-code"].forEach(function (id) {
@@ -2716,6 +2749,7 @@ function restoreInputs() {
 
 function init() {
   STORE = loadStore();
+  rememberRound(); /* auch die Runde beim App-Start ist per Code auffindbar */
   document.querySelectorAll(".tab").forEach(function (btn) {
     btn.addEventListener("click", function () {
       document.querySelectorAll(".tab").forEach(function (b) { b.classList.remove("active"); });
@@ -2735,6 +2769,7 @@ function init() {
   document.getElementById("btn-new").addEventListener("click", function () {
     STORE = { round: makeRound(STORE.round, STORE.diff), inputs: {}, checked: {}, diff: STORE.diff, roundcode: makeRoundCode() };
     saveStore();
+    rememberRound();
     renderAll();
     restoreInputs();
     this.textContent = "✨ Neue Aufgaben erstellt!";
@@ -2769,6 +2804,29 @@ function init() {
   });
   document.getElementById("btn-print").addEventListener("click", function () { doPrint(false); });
   document.getElementById("btn-print-sol").addEventListener("click", function () { doPrint(true); });
+  // Code-Suche: alte Runde per Code vom Aufgabenblatt wiederherstellen,
+  // dann normal "🧾 Lösungen drücken" tippen. Kleine Buchstaben sind okay.
+  document.getElementById("btn-code").addEventListener("click", function () {
+    const inp = document.getElementById("code-in");
+    const msg = document.getElementById("code-msg");
+    const c = ((inp && inp.value) || "").trim().toUpperCase();
+    if (!/^[A-Z2-9]{4}$/.test(c)) { msg.textContent = "Bitte den 4-stelligen Code vom Aufgabenblatt eingeben."; return; }
+    if (c === STORE.roundcode) { msg.textContent = "Das ist die aktuelle Runde - tippe einfach auf 🧾 Lösungen drucken."; return; }
+    const h = loadHist();
+    if (!h[c] || !validRound(h[c])) {
+      msg.textContent = "Code nicht gefunden. Gespeichert bleiben nur die letzten " + HIST_MAX + " Runden.";
+      return;
+    }
+    STORE = { round: h[c], inputs: {}, checked: {}, diff: STORE.diff, roundcode: c };
+    saveStore();
+    rememberRound();
+    renderAll();
+    restoreInputs();
+    msg.textContent = "✅ Runde " + c + " geladen - tippe jetzt auf 🧾 Lösungen drucken.";
+  });
+  document.getElementById("code-in").addEventListener("keydown", function (e) {
+    if (e && e.key === "Enter") document.getElementById("btn-code").click();
+  });
   function doPrint(withSolutions) {
     let ua = "";
     try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
@@ -2812,6 +2870,7 @@ function init() {
     if (!silent) {
       STORE = { round: makeRound(STORE.round, d), inputs: {}, checked: {}, diff: d, roundcode: makeRoundCode() };
       saveStore();
+      rememberRound();
       renderAll();
     }
   }
