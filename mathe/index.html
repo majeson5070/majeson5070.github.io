@@ -76,6 +76,7 @@
   .check-item.done .text { text-decoration: line-through; color: var(--muted); }
   .new-badge { display: inline-block; background: #fdf8ec; border: 1px solid #b8860b; color: #8a6208; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; }
   footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 18px 0 6px; }
+  .version-line { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 2px 0 10px 0; }
   #errbox { display: none; position: fixed; left: 10px; right: 10px; bottom: 10px; background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; z-index: 999; }
   #printhint { display: none; position: fixed; left: 10px; right: 10px; bottom: 10px; background: #e8f0fb; color: var(--accent-dark); border: 2px solid var(--accent); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; z-index: 998; line-height: 1.45; }
   #printhint .btn { display: inline-block; margin: 6px 0; font-size: 0.85rem; }
@@ -131,6 +132,7 @@
 <header>
   <h1>⚖️ Mathe-Übungen: Größen im Alltag</h1>
   <p>Lambacher Schweizer Mathematik für Gymnasien (Hessen, G9) · 5. Schuljahr · Längen, Gewichte, Zeit, Geld, Runden und Maßstab</p>
+  <p class="version-line no-print">App-Version: <b id="app-version"></b> · Stand: <b id="app-stand"></b></p>
   <div class="meta-line">
     <input id="meta-name" placeholder="Name" />
     <input id="meta-klasse" placeholder="Klasse" style="width:80px" />
@@ -302,7 +304,7 @@
   </div>
 </section>
 
-<footer>Mathe-Übungen · Größen &amp; Sachaufgaben nach Lambacher Schweizer Mathematik für Gymnasien, Hessen/G9 (Klett), 5. Schuljahr · Stand: 29.11.2026</footer>
+<footer id="app-footer"></footer>
 <div id="errbox"></div>
 <div id="printhint"></div>
 
@@ -332,6 +334,11 @@ function _u(x) { return x.toLocaleString("de-DE"); }
 /* ===================== ENDE PURE LOGIC ===================== */
 
 const STORE_KEY = "mathe-groessen-v2";
+/* App-Version: bei jedem App-Update um 1 erhoehen (Konvention, siehe
+   Wissensbasis). Steht oben auf der Seite und im Footer - so sieht man
+   sofort, ob man die neueste Version vor sich hat. */
+const APP_VERSION = 7;
+const APP_STAND = "29.11.2026";
 const SOL_KEY = "mathe-groessen-sol";
 let STORE = null;
 const STARS = { 1: "⭐ Basisaufgabe", 2: "⭐⭐ Anwenden", 3: "🔥 Transfer" };
@@ -2827,6 +2834,10 @@ function init() {
   document.getElementById("code-in").addEventListener("keydown", function (e) {
     if (e && e.key === "Enter") document.getElementById("btn-code").click();
   });
+  // Versions-Anzeige: oben unter dem Titel und im Footer
+  document.getElementById("app-version").textContent = String(APP_VERSION);
+  document.getElementById("app-stand").textContent = APP_STAND;
+  document.getElementById("app-footer").textContent = "Mathe-Übungen · Größen & Sachaufgaben nach Lambacher Schweizer Mathematik für Gymnasien, Hessen/G9 (Klett), 5. Schuljahr · Version " + APP_VERSION + " · Stand: " + APP_STAND;
   function doPrint(withSolutions) {
     let ua = "";
     try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
