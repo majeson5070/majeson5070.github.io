@@ -1337,31 +1337,31 @@ const SKL2 = (function () {
   const ER_GUT = ['Apfel', 'Banane', 'Birne', 'Karotte', 'Gurke', 'Tomate', 'Salat', 'Brokkoli', 'Beeren', 'Paprika',
     'Brot', 'Vollkornbrot', 'Brötchen', 'Nudeln', 'Reis', 'Kartoffeln', 'Müsli', 'Wasser', 'Milch'];
   const ER_WENIG = ['Schokolade', 'Gummibärchen', 'Kekse', 'Cola', 'Limonade', 'Chips', 'Kuchen', 'Eis', 'Bonbons', 'Pommes', 'Brause'];
-  const ER_ZUCKER = ['Cola', 'Limonade', 'Brause', 'Eistee', 'Fruchtsaft', 'Multivitaminsaft', 'Fruchtnektar', 'Sirup', 'Milchshake', 'Trinkjoghurt'];
+  const ER_ZUCKER = ['Cola', 'Limonade', 'Brause', 'Eistee', 'Fruchtsaft', 'Multivitaminsaft', 'Fruchtnektar', 'Sirup', 'Milchshake', 'Trinkjoghurt', 'Kuchen', 'Kekse', 'Schokolade', 'Bonbons', 'Fruchtjoghurt'];
   const ER_ORT = ['Wasser', 'Leitungswasser', 'Mineralwasser', 'Kräutertee', 'Milch'];
   // [Frage, richtige Antwort, [3 falsche], Stufe]
   const ER_WISSEN = [
-    ['Was ist der beste Durstlöscher?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
-    ['Wie oft darf es Süßes geben?', 'Manchmal – ein kleines Stück', ['Nie', 'Jeden Tag viel', 'Nur wenn du weinst'], 1],
-    ['Was gibt dir Kraft für den Schultag?', 'Ein gesundes Frühstück', ['Nichts essen', 'Nur Schokolade', 'Nur Cola'], 1],
-    ['Womit trinkst du am besten zum Essen?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
-    ['Wie oft solltest du Obst essen?', 'Jeden Tag', ['Nur im Sommer', 'Nur am Wochenende', 'Nie'], 1],
-    ['Wie oft solltest du Gemüse essen?', 'Jeden Tag', ['Nie', 'Nur an Feiertagen', 'Nur wenn es regnet'], 1],
-    ['Was gibt deinem Körper Energie zum Lernen?', 'Gesundes Essen und Trinken', ['Nur Videos', 'Nur Süßes', 'Gar nichts'], 1],
-    ['Welches Frühstück gibt viel Kraft?', 'Brot mit Käse und einem Apfel', ['Nur Kekse', 'Nur Cola', 'Nichts'], 1],
-    ['Was gehört zu einem gesunden Pausenbrot?', 'Brot mit Käse und Gurke', ['Nur Schokolade', 'Nur Gummibärchen', 'Nur Cola'], 1],
-    ['Was ist der beste Snack zwischendurch?', 'Ein Apfel', ['Eine Tüte Chips', 'Ein Riegel Schokolade', 'Ein Bonbon'], 1],
-    ['Warum isst du am Morgen ein Frühstück?', 'Damit du Kraft für die Schule hast', ['Damit du müde wirst', 'Nur weil alle es müssen', 'Damit du laut lachen kannst'], 1],
-    ['Was ist Wasser für deinen Körper?', 'Das beste Getränk', ['Ein schlechtes Getränk', 'Nur zum Waschen', 'Nur für Pflanzen'], 1],
-    ['Warum ist Obst gesund?', 'Es hat Vitamine', ['Es hat viel Zucker', 'Es macht dich müde', 'Es ist nur bunt'], 2],
+    ['Was ist das beste Getränk?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
+    ['Wie oft darf es Süßes geben?', 'Manchmal, ein kleines Stück', ['Nie', 'Jeden Tag viel', 'Nur wenn du weinst'], 1],
+    ['Was gibt dir Kraft für die Schule?', 'Ein gesundes Frühstück', ['Nichts essen', 'Nur Schokolade', 'Nur Cola'], 1],
+    ['Was trinkst du am besten zum Essen?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
+    ['Wie oft brauchst du Obst?', 'Jeden Tag', ['Nie', 'Nur am Wochenende', 'Nur im Sommer'], 1],
+    ['Wie oft brauchst du Gemüse?', 'Jeden Tag', ['Nie', 'Nur an Feiertagen', 'Nur wenn es regnet'], 1],
+    ['Was macht dich fit zum Lernen?', 'Gesundes Essen und Trinken', ['Nur Videos', 'Nur Süßes', 'Gar nichts'], 1],
+    ['Welches Frühstück gibt dir Kraft?', 'Brot mit Käse und Apfel', ['Nur Kekse', 'Nur Cola', 'Nichts'], 1],
+    ['Was ist ein gutes Pausenbrot?', 'Brot mit Käse und Gurke', ['Nur Schokolade', 'Nur Gummibärchen', 'Nur Cola'], 1],
+    ['Was ist ein guter Snack?', 'Ein Apfel', ['Eine Tüte Chips', 'Ein Riegel Schokolade', 'Ein Bonbon'], 1],
+    ['Wie viele Portionen Obst und Gemüse am Tag?', '5 Portionen', ['1 Portion', '10 Portionen', 'Gar keine'], 1],
+    ['Warum ist Frühstück wichtig?', 'Es gibt Kraft für die Schule', ['Es macht müde', 'Alle müssen es tun', 'Es ist verboten'], 2],
+    ['Wasser ist für dich ...', 'Das beste Getränk', ['Ein schlechtes Getränk', 'Nur zum Waschen', 'Nur für Pflanzen'], 2],
+    ['Warum ist Obst gesund?', 'Es hat Vitamine', ['Es hat viel Zucker', 'Es macht müde', 'Es ist nur bunt'], 2],
     ['Was macht die Zähne stark?', 'Wenig Süßes und Zähne putzen', ['Viel Bonbons', 'Nichts tun', 'Nur abends essen'], 2],
-    ['Was passiert, wenn du viel Süßes isst?', 'Die Zähne können krank werden', ['Nichts passiert', 'Du wirst sofort groß', 'Es schmeckt noch besser'], 2],
-    ['Wie groß ist eine Portion ungefähr?', 'So viel wie deine Hand', ['So groß wie ein Auto', 'Nur ein Krümelchen', 'So groß wie der Tisch'], 2],
-    ['Warum sollst du gut kauen?', 'Der Bauch kann es dann besser verdauen', ['Es macht lustige Geräusche', 'Die Zähne wachsen schneller', 'Es ist verboten, langsam zu essen'], 2],
-    ['Warum ist Bewegung wichtig?', 'Sie hält dich fit und stark', ['Sie ist nur für Sportler', 'Man darf nicht spielen', 'Sie macht dich klein'], 3],
-    ['Was hilft dem Bauch beim Verdauen?', 'Gut kauen und Wasser trinken', ['Schnell schlingen', 'Nur Cola trinken', 'Im Gehen essen'], 3],
-    ['Wie viele Portionen Obst und Gemüse brauchst du an einem Tag?', '5 Portionen', ['1 Portion', '10 Portionen', 'Gar keine'], 1],
-    ['Warum ist viel pflanzliches Essen gut für die Welt?', 'Es ist gut für Umwelt und Klima', ['Es macht die Küche laut', 'Es ist verboten', 'Es schadet dem Garten'], 3]
+    ['Was passiert bei viel Süßem?', 'Die Zähne können krank werden', ['Nichts passiert', 'Du wirst sofort groß', 'Es schmeckt besser'], 2],
+    ['Wie groß ist eine Portion?', 'So viel wie deine Hand', ['So groß wie ein Auto', 'Nur ein Krümelchen', 'So groß wie der Tisch'], 2],
+    ['Warum sollst du gut kauen?', 'Der Bauch kann es besser verdauen', ['Es macht Geräusche', 'Zähne wachsen schneller', 'Langsam essen ist verboten'], 2],
+    ['Warum ist Bewegung wichtig?', 'Sie hält dich fit und stark', ['Nur für Sportler', 'Man darf nicht spielen', 'Sie macht dich klein'], 3],
+    ['Was hilft deinem Bauch?', 'Gut kauen und Wasser trinken', ['Schnell schlingen', 'Nur Cola trinken', 'Im Gehen essen'], 3],
+    ['Warum ist pflanzliches Essen gut für die Erde?', 'Es hilft der Umwelt', ['Es macht die Küche laut', 'Es ist verboten', 'Es schadet dem Garten'], 3]
   ];
 
   // ---------- Blatt „Pyramide“: Pools ----------
@@ -1376,9 +1376,7 @@ const SKL2 = (function () {
     ['Honig', 3, 3], ['Marmelade', 3, 3], ['Apfelsaft', 3, 3], ['Ketchup', 3, 3], ['Butter', 3, 3]
   ];
   const PY_ST = { 1: 'Ganz unten – davon viel', 2: 'In der Mitte – davon ein bisschen', 3: 'Ganz oben – nur selten' };
-  const PY_FRAGE = { 1: 'ganz nach unten (davon viel)', 2: 'in die Mitte (davon ein bisschen)', 3: 'ganz nach oben (nur selten)' };
   const PY_MAP = {}; PYRA.forEach(x => { PY_MAP[x[0]] = x[1]; });
-  const PY_NAME = { 1: 'ganz unten', 2: 'in der Mitte', 3: 'ganz oben' };
 
   // ---------- Blatt „Weg der Nahrung“: Pools ----------
   const STATIONEN = ['Mund', 'Speiseröhre', 'Magen', 'Dünndarm', 'Dickdarm'];
@@ -1432,16 +1430,16 @@ const SKL2 = (function () {
   // [Frage, richtige Antwort, [3 falsche], Stufe] – Weg der Luft als Gegenstück zum Weg der Nahrung
   const WEG_LUFT = [
     ['Was gehört NICHT zum Weg der Nahrung?', 'Die Lunge', ['Der Magen', 'Der Mund', 'Der Dünndarm'], 2],
-    ['Die Nase und die Lunge gehören zum Weg der ...', 'Luft', ['Nahrung', 'Träume', 'Schule'], 2],
-    ['Wo holt dein Körper die Luft zum Atmen?', 'In der Lunge', ['Im Magen', 'Im Dünndarm', 'Im Mund'], 2],
+    ['Nase und Lunge gehören zum Weg der ...', 'Luft', ['Nahrung', 'Träume', 'Schule'], 2],
+    ['Wo holt dein Körper Luft?', 'In der Lunge', ['Im Magen', 'Im Dünndarm', 'Im Mund'], 2],
     ['Welches Wort passt nicht zum Weg der Nahrung?', 'Luftröhre', ['Magen', 'Speiseröhre', 'Dickdarm'], 2],
     ['Gehört die Lunge zum Weg der Nahrung?', 'Nein, sie gehört zum Weg der Luft', ['Ja, ganz am Ende', 'Ja, ganz am Anfang', 'Ja, in der Mitte'], 2],
-    ['Was passiert in der Lunge?', 'Der Körper holt sich Luft zum Atmen', ['Das Essen wird zerdrückt', 'Das Wasser wird geholt', 'Der Brei wird geknetet'], 3],
-    ['Warum ist der Weg der Luft ein anderer Weg?', 'Weil die Luft nicht in den Bauch soll', ['Weil die Luft zu schwer ist', 'Weil man Luft essen kann', 'Weil die Lunge kauen muss'], 3],
+    ['Was passiert in der Lunge?', 'Der Körper holt Luft zum Atmen', ['Das Essen wird zerdrückt', 'Das Wasser wird geholt', 'Der Brei wird geknetet'], 3],
+    ['Warum ist der Weg der Luft anders?', 'Die Luft soll nicht in den Bauch', ['Die Luft ist zu schwer', 'Man kann Luft essen', 'Die Lunge muss kauen'], 3],
     ['Du schluckst Wasser. Welchen Weg nimmt es NICHT?', 'Die Lunge', ['Die Speiseröhre', 'Den Magen', 'Den Dünndarm'], 3],
-    ['Was macht die Luftröhre?', 'Sie leitet die Luft zur Lunge', ['Sie zerdrückt das Essen', 'Sie holt Wasser heraus', 'Sie macht den Brei weich'], 3],
-    ['Der Mund gehört zu zwei Wegen. Zum Weg der Nahrung und zum Weg der ...', 'Luft', ['Träume', 'Steine', 'Bücher'], 3],
-    ['Welches Organ ist beim Atmen wichtig?', 'Die Lunge', ['Der Magen', 'Der Dünndarm', 'Die Speiseröhre'], 2],
+    ['Was macht die Luftröhre?', 'Sie leitet die Luft zur Lunge', ['Sie zerdrückt das Essen', 'Sie holt Wasser', 'Sie macht den Brei weich'], 3],
+    ['Der Mund gehört zum Weg der Nahrung und zum Weg der ...', 'Luft', ['Träume', 'Steine', 'Bücher'], 3],
+    ['Was ist beim Atmen wichtig?', 'Die Lunge', ['Der Magen', 'Der Dünndarm', 'Die Speiseröhre'], 2],
     ['Du atmest durch die Nase ein. Wohin geht die Luft?', 'Zur Lunge', ['Zum Magen', 'Zum Dünndarm', 'Zum Dickdarm'], 2],
     ['Welches Wort gehört zum Weg der Luft?', 'Luftröhre', ['Speiseröhre', 'Magen', 'Dickdarm'], 2],
     ['Die Luft geht durch die Luftröhre zur ...', 'Lunge', ['Leber', 'Magen', 'Zunge'], 2]
@@ -1456,12 +1454,21 @@ const SKL2 = (function () {
     'Milch': '🥛', 'Joghurt': '🍶', 'Käse': '🧀', 'Quark': '🍮', 'Ei': '🥚', 'Butter': '🧈', 'Margarine': '🧈', 'Öl': '🫒', 'ein Glas Milch': '🥛', 'ein Becher Joghurt': '🍶', 'ein Stück Käse': '🧀',
     'Fleisch': '🥩', 'Wurst': '🌭', 'Fisch': '🐟', 'Linsen': '🫚', 'Erbsen': '🫛', 'Bohnen': '🫚', 'eine Handvoll Nüsse': '🥐',
     'Wasser': '💧', 'Leitungswasser': '🚰', 'Mineralwasser': '🧊', 'Kräutertee': '🍵', 'Tee': '🍵', 'ein Glas Wasser': '💧',
-    'Cola': '🥤', 'Limonade': '🍋', 'Brause': '🫗', 'Eistee': '🧋', 'Fruchtsaft': '🧃', 'Apfelsaft': '🧃', 'Multivitaminsaft': '🍊', 'Fruchtnektar': '🍑', 'Sirup': '🍯', 'Milchshake': '🧋', 'Trinkjoghurt': '🧃',
+    'Cola': '🥤', 'Limonade': '🍋', 'Brause': '🫗', 'Eistee': '🧋', 'Fruchtsaft': '🧃', 'Apfelsaft': '🧃', 'Multivitaminsaft': '🍊', 'Fruchtnektar': '🍑', 'Sirup': '🍯', 'Milchshake': '🧋', 'Trinkjoghurt': '🧃', 'Fruchtjoghurt': '🍮',
     'Schokolade': '🍫', 'Gummibärchen': '🍬', 'Kekse': '🍪', 'Bonbons': '🍭', 'Chips': '🥨', 'Kuchen': '🍰', 'Eis': '🍨', 'Pommes': '🍟', 'Popcorn': '🍿', 'Honig': '🍯', 'Marmelade': '🍓', 'Ketchup': '🥫'
   };
   const HAND_IMG = { 'Eine Hand voll': '✋️', 'Zwei Hände voll': '✋️✋️', 'So viel du willst': '❓' };
   const FARBE_IMG = { 'Grün': '🟢', 'Gelb': '🟡', 'Rot': '🔴' };
   function bild(name) { const b = ITEM_IMG[name]; return b ? b + ' ' : ''; }
+
+  // Fragetext-Varianten: gleiche Idee, andere Worte - keine Eintoenigkeit in der Runde
+  const T_GUT = ['Was passt auf einen gesunden Teller? 🥗', 'Was ist gesund? 🥗', 'Tippe etwas Gesundes an. 🥗'];
+  const T_ZUCKER = ['Wo steckt viel Zucker drin? 🍬', 'Was hat viel Zucker? 🍬', 'Wo ist am meisten Zucker? 🍬'];
+  const T_PY2 = {
+    1: ['Welches Essen gehört ganz nach unten?', 'Tippe ein Essen für ganz unten an.'],
+    2: ['Welches Essen gehört in die Mitte?', 'Tippe ein Essen für die Mitte an.'],
+    3: ['Welches Essen gehört ganz nach oben?', 'Tippe ein Essen für ganz oben an.']
+  };
 
   const SET_GUT = new Set(ER_GUT);
   const SET_WENIG = new Set(ER_WENIG);
@@ -1470,7 +1477,7 @@ const SKL2 = (function () {
     const richtig = pick(ER_GUT);
     const wrongs = shuffle(ER_WENIG).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'ef:' + richtig, text: 'Was passt auf einen gesunden Teller?',
+    return { key: 'ef:' + richtig, text: pick(T_GUT),
       opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return SET_GUT.has(t.opts[t.sol]) && t.opts[t.sol] === richtig; } };
   }
@@ -1478,7 +1485,7 @@ const SKL2 = (function () {
     const richtig = pick(ER_ZUCKER);
     const wrongs = shuffle(ER_ORT.filter(x => x !== richtig)).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'ez:' + richtig, text: 'In welchem Getränk steckt viel Zucker?',
+    return { key: 'ez:' + richtig, text: pick(T_ZUCKER),
       opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return ER_ZUCKER.indexOf(t.opts[t.sol]) !== -1 && t.opts[t.sol] === richtig; } };
   }
@@ -1495,7 +1502,7 @@ const SKL2 = (function () {
     const falsch = [];
     [1, 2, 3].forEach(st => { if (st !== e[1]) falsch.push(PY_ST[st]); });
     const mc = mkMC(richtig, falsch);
-    return { key: 'p1:' + e[0], text: 'Wo steht „' + bild(e[0]) + e[0] + '“ in der Ernährungs-Pyramide?',
+    return { key: 'p1:' + e[0], text: (rnd(2) ? 'Wo steht ' + bild(e[0]) + e[0] + ' in der Pyramide?' : 'Wo gehört ' + bild(e[0]) + e[0] + ' hin?'),
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return PY_MAP[t.key.slice(3)] === e[1] && t.opts[t.sol] === richtig; } };
   }
@@ -1507,7 +1514,7 @@ const SKL2 = (function () {
     const richtig = pick(richtigPool)[0];
     const wrongs = shuffle(falschPool).slice(0, 3).map(x => x[0]);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'p2:' + st + ':' + richtig, text: 'Welches Essen gehört ' + PY_FRAGE[st] + '?',
+    return { key: 'p2:' + st + ':' + richtig, text: pick(T_PY2[st]),
       opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return PY_MAP[t.opts[t.sol]] === st && t.opts[t.sol] === richtig; } };
   }
@@ -1516,7 +1523,7 @@ const SKL2 = (function () {
     const richtig = STATIONEN[i + 1];
     const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'wn:' + i + ':' + mc.opts.join('|'), text: 'Der Weg der Nahrung: Was kommt direkt nach ' + STATION_DAT[i] + '?',
+    return { key: 'wn:' + i + ':' + mc.opts.join('|'), text: (rnd(2) ? 'Was kommt direkt nach ' + STATION_DAT[i] + '?' : 'Was kommt nach ' + STATION_DAT[i] + '?'),
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === i + 1; } };
   }
@@ -1525,7 +1532,7 @@ const SKL2 = (function () {
     const richtig = STATIONEN[i - 1];
     const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'wv:' + i + ':' + mc.opts.join('|'), text: 'Der Weg der Nahrung: Was kommt direkt vor ' + STATION_DAT[i] + '?',
+    return { key: 'wv:' + i + ':' + mc.opts.join('|'), text: (rnd(2) ? 'Was kommt direkt vor ' + STATION_DAT[i] + '?' : 'Was kommt vor ' + STATION_DAT[i] + '?'),
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === i - 1; } };
   }
@@ -1534,7 +1541,7 @@ const SKL2 = (function () {
     const richtig = STATIONEN[e[1]];
     const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
     const mc = mkMC(richtig, wrongs);
-    return { key: 'wf:' + WEG_FUNK.indexOf(e), text: 'Der Weg der Nahrung: Wo passiert das? „' + e[0] + '“',
+    return { key: 'wf:' + WEG_FUNK.indexOf(e), text: 'Wo passiert das? „' + e[0] + '“',
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === e[1]; } };
   }
@@ -1543,7 +1550,7 @@ const SKL2 = (function () {
     const e = pick(HAND_ALL);
     const wrongs = ['Eine Hand voll', 'Zwei Hände voll', 'So viel du willst'].filter(x => x !== e[1]);
     const mc = mkMC(e[1], wrongs);
-    return { key: 'hm:' + e[0], text: 'Wie groß ist eine Portion? Denk an ' + bild(e[0]) + e[0] + '. Nutze dein Handmaß.',
+    return { key: 'hm:' + e[0], text: 'Wie groß ist eine Portion? Denk an ' + bild(e[0]) + e[0] + '.',
       opts: mc.opts, oimg: mc.opts.map(o => HAND_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return t.opts[t.sol] === e[1] && (HAND_EINS.indexOf(e[0]) !== -1 ? e[1] === 'Eine Hand voll' : e[1] === 'Zwei Hände voll'); } };
   }
@@ -1552,47 +1559,43 @@ const SKL2 = (function () {
     const item = pick(FAM[fam]);
     const wrongs = FAM_LISTE.filter(f => f !== fam);
     const mc = mkMC(fam, wrongs);
-    return { key: 'fm:' + item, text: 'Zu welcher Lebensmittel-Familie gehört „' + bild(item) + item + '“?',
+    return { key: 'fm:' + item, text: 'Zu welcher Familie gehört ' + bild(item) + item + '?',
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return FAM[t.opts[t.sol]].indexOf(item) !== -1 && t.opts[t.sol] === fam; } };
   }
   function gPy3() {
     const farben = ['Grün', 'Gelb', 'Rot'];
-    const art = rnd(4);
+    const art = rnd(3);
     if (art === 0) {
       const f = pick(farben);
       const mc = mkMC(PY_FARB[f], farben.map(x => PY_FARB[x]).filter(x => x !== PY_FARB[f]));
-      return { key: 'pf:a:' + f, text: 'Was bedeutet die Farbe ' + f + ' in der Ernährungs-Pyramide?',
+      return { key: 'pf:a:' + f, text: 'Was bedeutet die Farbe ' + FARBE_IMG[f] + ' ' + f + '?',
         opts: mc.opts, sol: mc.sol,
         chk: function (t) { return t.opts[t.sol] === PY_FARB[f]; } };
     }
     if (art === 1) {
       const f = pick(farben);
       const mc = mkMC(f, farben.filter(x => x !== f));
-      return { key: 'pf:b:' + f, text: 'Welche Farbe hat die Ebene „' + PY_FARB[f] + '“?',
+      return { key: 'pf:e:' + f, text: 'Welche Farbe ist ' + PY_FARB_EBENE[f] + ' in der Pyramide?',
         opts: mc.opts, oimg: mc.opts.map(o => FARBE_IMG[o] || ''), sol: mc.sol,
         chk: function (t) { return t.opts[t.sol] === f; } };
     }
-    if (art === 2) {
-      const f = pick(farben);
-      const stufe = f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3);
-      const mc = mkMC(f, farben.filter(x => x !== f));
-      return { key: 'pf:d:' + f, text: 'Welche Farbe hat die Ebene „' + PY_ST[stufe] + '“?',
-        opts: mc.opts, oimg: mc.opts.map(o => FARBE_IMG[o] || ''), sol: mc.sol,
-        chk: function (t) { return t.opts[t.sol] === f && stufe === (f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3)); } };
-    }
     const f = pick(farben);
-    const mc = mkMC(PY_FARB_EBENE[f], farben.map(x => PY_FARB_EBENE[x]).filter(x => x !== PY_FARB_EBENE[f]));
-    return { key: 'pf:c:' + f, text: 'Welche Farbe hat die Ebene ' + PY_FARB_EBENE[f] + ' in der Pyramide?',
+    const stufe = f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3);
+    const orte = ['Ganz unten', 'In der Mitte', 'Ganz oben'];
+    const mc = mkMC(orte[stufe - 1], orte.filter(function (x, i2) { return i2 !== stufe - 1; }));
+    return { key: 'pf:g:' + f, text: 'Wo steht die Farbe ' + FARBE_IMG[f] + ' ' + f + ' in der Pyramide?',
       opts: mc.opts, sol: mc.sol,
-      chk: function (t) { return t.opts[t.sol] === PY_FARB_EBENE[f]; } };
+      chk: function (t) { return t.opts[t.sol] === orte[stufe - 1]; } };
   }
   function gPause() {
     const obstFehlt = rnd(2) === 0;
     const richtig = obstFehlt ? pick(PB_OBST) : pick(PB_GEM);
     const da = obstFehlt ? pick(PB_GEM) : pick(PB_OBST);
+    const basis = pick(PB_BASIS), trink = pick(PB_TRINK);
     const mc = mkMC(richtig, shuffle(ER_WENIG).slice(0, 3));
-    return { key: 'pb:' + (obstFehlt ? 'o:' : 'g:') + richtig, text: 'Das Pausenbrot: ' + pick(PB_BASIS) + ' mit ' + da + ' und ' + pick(PB_TRINK) + '. Was fehlt noch für eine starke Pause?',
+    return { key: 'pb:' + (obstFehlt ? 'o:' : 'g:') + richtig,
+      text: 'Pausenbrot: ' + bild(basis) + basis + ' mit ' + bild(da) + da + ' und ' + bild(trink) + trink + '. Was fehlt noch?',
       opts: mc.opts, oimg: mc.opts.map(o => ITEM_IMG[o] || ''), sol: mc.sol,
       chk: function (t) { return t.opts[t.sol] === richtig && (obstFehlt ? PB_OBST.indexOf(richtig) !== -1 : PB_GEM.indexOf(richtig) !== -1); } };
   }
@@ -1605,32 +1608,32 @@ const SKL2 = (function () {
 
   const SHEETS = [
     { id: 'ern', klasse: [2], icon: '🥗', tab: 'Gesund essen', title: 'Gesunde Ernährung',
-      beispiel: 'Beispiel: Apfel, Brot und Wasser passen auf den gesunden Teller.',
-      tipp: 'Esst viel Obst, Gemüse und Brot. Trinkt viel Wasser. Süßes: manchmal, ein kleines Stück.',
+      beispiel: 'Beispiel: Apfel, Brot und Wasser sind gesund.',
+      tipp: 'Viel Obst und Gemüse. Viel Wasser trinken. Süßes nur manchmal.',
       gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }],
               2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }],
               3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }] }, size: 10 },
     { id: 'pyra', klasse: [2], icon: '🧱', tab: 'Pyramide', title: 'Die Ernährungs-Pyramide',
-      beispiel: 'Beispiel: Brot steht ganz unten. Davon isst du viel. Schokolade steht ganz oben. Davon nur selten.',
+      beispiel: 'Beispiel: Brot steht ganz unten. Schokolade steht ganz oben.',
       tipp: 'Unten = davon viel. Mitte = davon ein bisschen. Oben = nur selten.',
       gens: { 1: [function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }],
               2: [function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }],
               3: [function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }] }, size: 10 },
     { id: 'port', klasse: [2], icon: '🤲', tab: 'Portionen', title: 'Portionen & Familien',
-      beispiel: 'Beispiel: Eine Handvoll Nüsse ist eine Portion. Nudeln sind zwei Hände voll. Milch gehört zu den Milchprodukten.',
-      tipp: 'Eine Hand voll: ein Glas, ein Stück, eine Scheibe. Zwei Hände voll: kleines Obst, Gemüse und Beilagen.',
+      beispiel: 'Beispiel: Nüsse = eine Hand voll. Nudeln = zwei Hände voll.',
+      tipp: 'Eine Hand voll: ein Glas, ein Stück, eine Scheibe. Zwei Hände voll: kleines Obst, Gemüse, Nudeln.',
       gens: { 1: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }],
               2: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }],
               3: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }] }, size: 10 },
     { id: 'weg', klasse: [2], icon: '🫄', tab: 'Weg der Nahrung', title: 'Der Weg der Nahrung',
-      beispiel: 'Beispiel: Erst kaut der Mund. Dann geht der Brei weiter in den Magen.',
+      beispiel: 'Beispiel: Erst kaut der Mund. Dann kommt der Magen.',
       tipp: 'Der Weg: Mund, Speiseröhre, Magen, Dünndarm, Dickdarm.',
       gens: { 1: [function () { return gWg1(1); }, function () { return gWg2(1); }],
               2: [function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
               3: [function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 10 },
     { id: 'mix', klasse: [2], icon: '🎲', tab: 'Mix', title: 'Test-Mix: Lernkontrolle',
-      beispiel: 'Beispiel: Alle Themen gemischt, wie in der Lernkontrolle.',
-      tipp: 'Du kannst schon alles: gesundes Essen, die Pyramide und den Weg der Nahrung.',
+      beispiel: 'Beispiel: Fragen aus allen fünf Blättern.',
+      tipp: 'Alle Themen gemischt. Du kannst das schon alles!',
       gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }, function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(1); }, function () { return gWg2(1); }],
               2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }, function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
               3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }, function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 15 }
@@ -1653,15 +1656,23 @@ const SKL2 = (function () {
     const gens = s.gens[lvl]; if (!gens || !gens.length) throw new Error('keine Generatoren');
     const prev = new Set(prevKeys || []);
     const used = new Set();
+    const textN = {}; // gleicher Fragetext: nie doppelt hintereinander, höchstens 2 mal pro Runde
     const tasks = [];
     let guard = 0;
     let entspannt = false;
+    let textLock = false;
     while (tasks.length < s.size) {
       const t = pick(gens)();
       if (used.has(t.key)) { if (++guard > 2000) throw new Error('Endlosschleife: ' + sheetId); continue; }
       if (!entspannt && prev.has(t.key)) { if (++guard > 400) entspannt = true; else continue; }
+      if (!textLock) {
+        const letzte = tasks.length ? tasks[tasks.length - 1].text : '';
+        if (t.text === letzte || (textN[t.text] || 0) >= 2) { if (++guard > 800) textLock = true; else continue; }
+      }
       validateTask(t);
-      used.add(t.key); tasks.push(t);
+      used.add(t.key);
+      textN[t.text] = (textN[t.text] || 0) + 1;
+      tasks.push(t);
     }
     return { sheet: sheetId, lvl: lvl, tasks: tasks };
   }
@@ -1811,7 +1822,7 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
     alleSheets().forEach(s => {
       const r = STORE.rounds[s.id]; if (!r) return;
       zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
-      zeilen.push('<p>' + s.tipp + ' ' + s.beispiel + '</p>');
+      zeilen.push('<p>' + s.tipp + '</p>');
       r.tasks.forEach((t, i) => {
         zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol] + '</span>' : '') + '</div>');
       });
