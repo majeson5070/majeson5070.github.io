@@ -173,6 +173,11 @@
   .qprint .qp-opt { margin: 3px 0 3px 14px; }
   .qprint .qp-lz { page-break-inside: avoid; margin-bottom: 10px; }
   .qprint .qp-info { font-size: 0.85rem; font-style: italic; }
+  .qdiff { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .qdiff-btn { margin: 2px 4px 2px 0; padding: 5px 10px; font-size: 0.85rem; }
+  .qdiff-btn.on { border-color: var(--accent); font-weight: 700; }
+  .qkan-row { display: flex; align-items: baseline; gap: 8px; margin: 7px 0; }
+  .qkan-row input { flex: none; width: 18px; height: 18px; }
   @media print {
     .sec-de.pmode-q .card, .sec-bio.pmode-q .card { display: none !important; }
     .sec-de.pmode-q .qprint, .sec-bio.pmode-q .qprint { display: block !important; }
@@ -195,9 +200,9 @@
 <section class="appsec active" id="sec-start">
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
-    <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde.</p></div>
+    <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
-    <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 56 Fragen nach deinen Arbeitsblättern.</p></div>
+    <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
 </section>
 
@@ -392,11 +397,13 @@
 <header class="sec-head">
   <h2 class="sec-title">📚 Deutsch</h2>
   <p>Wortarten – Vorbereitung auf die Deutsch-Arbeit · aus dem Lernquiz übernommen</p>
+  <p class="mini">Quiz-Version: 1 · Stand: 29.11.2026</p>
 </header>
 <div class="card" id="d-topic">
   <h3 id="d-topic-name"></h3>
   <p class="mini" id="d-topic-refs"></p>
   <p>100 Fragen gibt es hier nicht – dafür jede mit Erklärung. Pro Runde kommen <b>10 gemischte Fragen</b>, die Antworten stehen jedes Mal in anderer Reihenfolge.</p>
+  <p class="mini">Schwierigkeit: <span class="qdiff" id="de-diffbar"></span></p>
   <p><button class="btn btn-primary" id="d-start">🚀 Quizrunde starten</button></p>
   <p class="mini" id="d-best"></p>
 </div>
@@ -409,6 +416,11 @@
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="d-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="d-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="d-code-msg"></p>
+</div>
+<div class="card" id="d-kanu">
+  <h3>📋 Was übst du hier?</h3>
+  <p class="mini">Klick dich durch und hake ab, was du sicher kannst.</p>
+  <div id="d-kan"></div>
 </div>
 <div class="card" id="d-quiz" style="display:none">
   <div class="d-bar"><b id="d-count"></b><span id="d-score"></span><span class="q-chip" id="d-codechip"></span></div>
@@ -591,9 +603,11 @@
 <header class="sec-head">
   <h2 class="sec-title">🧬 Biologie</h2>
   <p>Vorbereitung auf die Lernkontrolle am 04.12.2026 · nach den Arbeitsblättern vom 29.11.2026</p>
+  <p class="mini">Quiz-Version: 1 · Stand: 29.11.2026</p>
 </header>
 <div class="card" id="bio-topics">
   <h3>Drei Themen – jedes als eigenes Quiz</h3>
+  <p class="mini">Schwierigkeit: <span class="qdiff" id="bio-diffbar"></span></p>
   <div class="bio-topic" id="bio-topic-0">
     <h4 id="bio-tname-0"></h4>
     <p class="mini" id="bio-tcount-0"></p>
@@ -629,6 +643,11 @@
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="bio-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="bio-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="bio-code-msg"></p>
+</div>
+<div class="card" id="bio-kanu">
+  <h3>📋 Was übst du hier? – Lernziele der Lernkontrolle</h3>
+  <p class="mini">Klick dich durch und hake ab, was du sicher kannst.</p>
+  <div id="bio-kan"></div>
 </div>
 <div class="card" id="bio-quiz" style="display:none">
   <div class="d-bar"><b id="bio-count"></b><span id="bio-score"></span><span class="q-chip" id="bio-topic-chip"></span><span class="q-chip" id="bio-codechip"></span></div>
@@ -3416,9 +3435,6 @@ window.QC = (function () {
 (function () {
   const QC = window.QC;
   const DE = {
- "id": "deutsch",
- "name": "Deutsch",
- "emoji": "📚",
  "topics": [
   {
    "name": "Wortarten (Deutsch-Arbeit)",
@@ -3432,7 +3448,8 @@ window.QC = (function () {
       "Adjektiv, Partikel und Numerale"
      ],
      "correct": 0,
-     "info": "Nomen (Substantive), Verben (Zeitwörter) und Adjektive (Eigenschaftswörter) sind die drei Wortarten, deren Merkmale und Formen die Arbeit abfragt."
+     "info": "Nomen (Substantive), Verben (Zeitwörter) und Adjektive (Eigenschaftswörter) sind die drei Wortarten, deren Merkmale und Formen die Arbeit abfragt.",
+     "lvl": 1
     },
     {
      "q": "Woran erkennt man ein Nomen?",
@@ -3443,7 +3460,8 @@ window.QC = (function () {
       "Es beschreibt, wie etwas geschieht"
      ],
      "correct": 0,
-     "info": "Nomen werden großgeschrieben, haben meist einen Artikel (Begleiter) und bezeichnen Lebewesen, Dinge oder Gedachtes. Sie haben Genus, Numerus und Kasus."
+     "info": "Nomen werden großgeschrieben, haben meist einen Artikel (Begleiter) und bezeichnen Lebewesen, Dinge oder Gedachtes. Sie haben Genus, Numerus und Kasus.",
+     "lvl": 1
     },
     {
      "q": "Woran erkennt man ein Verb?",
@@ -3454,7 +3472,8 @@ window.QC = (function () {
       "Es beschreibt eine Eigenschaft wie Farbe oder Größe"
      ],
      "correct": 0,
-     "info": "Verben (Tunwörter) beschreiben Tätigkeiten und Vorgänge. Sie haben Personalformen (1.–3. Person, Sg./Pl.), einen Infinitiv und Zeitformen (Tempus)."
+     "info": "Verben (Tunwörter) beschreiben Tätigkeiten und Vorgänge. Sie haben Personalformen (1.–3. Person, Sg./Pl.), einen Infinitiv und Zeitformen (Tempus).",
+     "lvl": 1
     },
     {
      "q": "Woran erkennt man ein Adjektiv?",
@@ -3465,7 +3484,8 @@ window.QC = (function () {
       "Es kann nur Zeitformen bilden"
      ],
      "correct": 0,
-     "info": "Adjektive (Eigenschaftswörter) beschreiben Eigenschaften. Ihr Merkmal: Sie lassen sich steigern (Positiv, Komparativ, Superlativ) und haben drei Verwendungsarten."
+     "info": "Adjektive (Eigenschaftswörter) beschreiben Eigenschaften. Ihr Merkmal: Sie lassen sich steigern (Positiv, Komparativ, Superlativ) und haben drei Verwendungsarten.",
+     "lvl": 1
     },
     {
      "q": "Welcher Genus passt zu „das Buch“?",
@@ -3476,7 +3496,8 @@ window.QC = (function () {
       "Plural"
      ],
      "correct": 0,
-     "info": "Genus = grammatisches Geschlecht: maskulin (der), feminin (die), neutrum (das). „Das Buch“ ist Neutrum."
+     "info": "Genus = grammatisches Geschlecht: maskulin (der), feminin (die), neutrum (das). „Das Buch“ ist Neutrum.",
+     "lvl": 1
     },
     {
      "q": "Wie heißen die drei Genera der Nomen?",
@@ -3487,7 +3508,8 @@ window.QC = (function () {
       "Positiv, Komparativ, Superlativ"
      ],
      "correct": 0,
-     "info": "Die drei Genera (Geschlechter) sind Maskulinum (der), Femininum (die) und Neutrum (das) – nicht zu verwechseln mit den vier Kasus (Fällen)."
+     "info": "Die drei Genera (Geschlechter) sind Maskulinum (der), Femininum (die) und Neutrum (das) – nicht zu verwechseln mit den vier Kasus (Fällen).",
+     "lvl": 1
     },
     {
      "q": "Mit welcher Frage fragt man nach dem Nominativ?",
@@ -3498,7 +3520,8 @@ window.QC = (function () {
       "Wen oder was?"
      ],
      "correct": 0,
-     "info": "Nominativ: Wer oder was? – Genitiv: Wessen? – Dativ: Wem? – Akkusativ: Wen oder was? (1. bis 4. Fall)."
+     "info": "Nominativ: Wer oder was? – Genitiv: Wessen? – Dativ: Wem? – Akkusativ: Wen oder was? (1. bis 4. Fall).",
+     "lvl": 1
     },
     {
      "q": "Mit welcher Frage fragt man nach dem Dativ?",
@@ -3509,7 +3532,8 @@ window.QC = (function () {
       "Wessen?"
      ],
      "correct": 0,
-     "info": "Der Dativ (3. Fall) antwortet auf „Wem?“ – Beispiel: Ich schenke wem? → meiner Schwester."
+     "info": "Der Dativ (3. Fall) antwortet auf „Wem?“ – Beispiel: Ich schenke wem? → meiner Schwester.",
+     "lvl": 1
     },
     {
      "q": "„Ich schenke meiner Schwester ein Buch.“ In welchem Kasus steht „meiner Schwester“?",
@@ -3520,7 +3544,8 @@ window.QC = (function () {
       "Akkusativ"
      ],
      "correct": 0,
-     "info": "Wem schenke ich ein Buch? → meiner Schwester. Die Frage „Wem?“ zeigt den Dativ (3. Fall) an."
+     "info": "Wem schenke ich ein Buch? → meiner Schwester. Die Frage „Wem?“ zeigt den Dativ (3. Fall) an.",
+     "lvl": 2
     },
     {
      "q": "Wann setzt du den unbestimmten Artikel (ein/eine) ein?",
@@ -3531,7 +3556,8 @@ window.QC = (function () {
       "Nur im Plural"
      ],
      "correct": 0,
-     "info": "Unbestimmter Artikel (ein/eine) = neu oder unbekannt. Bestimmter Artikel (der/die/das) = bekannt, schon erwähnt oder eindeutig (die Sonne)."
+     "info": "Unbestimmter Artikel (ein/eine) = neu oder unbekannt. Bestimmter Artikel (der/die/das) = bekannt, schon erwähnt oder eindeutig (die Sonne).",
+     "lvl": 2
     },
     {
      "q": "„Ein Hund bellt. Der Hund ist riesig.“ Warum steht beim zweiten Mal „der Hund“?",
@@ -3542,7 +3568,8 @@ window.QC = (function () {
       "Weil „ein“ im Präteritum nicht verwendet wird"
      ],
      "correct": 0,
-     "info": "Regel: Erste Nennung unbestimmt (ein Hund), danach bestimmt (der Hund). Im Plural gibt es keine unbestimmten Artikel: Ich habe Bücher gekauft."
+     "info": "Regel: Erste Nennung unbestimmt (ein Hund), danach bestimmt (der Hund). Im Plural gibt es keine unbestimmten Artikel: Ich habe Bücher gekauft.",
+     "lvl": 2
     },
     {
      "q": "Was ist der Infinitiv eines Verbs?",
@@ -3553,7 +3580,8 @@ window.QC = (function () {
       "Die Befehlsform"
      ],
      "correct": 0,
-     "info": "Der Infinitiv ist die unveränderte Grundform (laufen, lesen, singen). Von ihm leitet man alle Personalformen und Zeitformen ab."
+     "info": "Der Infinitiv ist die unveränderte Grundform (laufen, lesen, singen). Von ihm leitet man alle Personalformen und Zeitformen ab.",
+     "lvl": 1
     },
     {
      "q": "„Wir laufen.“ Welche Person und welcher Numerus liegt vor?",
@@ -3564,7 +3592,8 @@ window.QC = (function () {
       "1. Person Singular"
      ],
      "correct": 0,
-     "info": "Verben haben Personalformen: 1. Person (ich/wir), 2. Person (du/ihr), 3. Person (er/sie/es/sie) – jeweils im Singular oder Plural. „Wir“ = 1. Person Plural."
+     "info": "Verben haben Personalformen: 1. Person (ich/wir), 2. Person (du/ihr), 3. Person (er/sie/es/sie) – jeweils im Singular oder Plural. „Wir“ = 1. Person Plural.",
+     "lvl": 2
     },
     {
      "q": "„Ich ging nach Hause.“ In welchem Tempus steht der Satz?",
@@ -3575,7 +3604,8 @@ window.QC = (function () {
       "Perfekt"
      ],
      "correct": 0,
-     "info": "Tempus = Zeitform. Präsens (Gegenwart: ich gehe), Präteritum und Perfekt (Vergangenheit: ich ging / ich bin gegangen), Plusquamperfekt (Vorvergangenheit: ich war gegangen), Futur I (Zukunft: ich werde gehen)."
+     "info": "Tempus = Zeitform. Präsens (Gegenwart: ich gehe), Präteritum und Perfekt (Vergangenheit: ich ging / ich bin gegangen), Plusquamperfekt (Vorvergangenheit: ich war gegangen), Futur I (Zukunft: ich werde gehen).",
+     "lvl": 2
     },
     {
      "q": "„Ich war nach Hause gegangen.“ In welchem Tempus steht der Satz?",
@@ -3586,7 +3616,8 @@ window.QC = (function () {
       "Futur I"
      ],
      "correct": 0,
-     "info": "Das Plusquamperfekt (Vorvergangenheit) besteht aus Präteritum von sein oder haben + Partizip II: ich war gegangen, er hatte gegessen. Es beschreibt, was schon passiert war, bevor etwas anderes Vergangenes geschah."
+     "info": "Das Plusquamperfekt (Vorvergangenheit) besteht aus Präteritum von sein oder haben + Partizip II: ich war gegangen, er hatte gegessen. Es beschreibt, was schon passiert war, bevor etwas anderes Vergangenes geschah.",
+     "lvl": 3
     },
     {
      "q": "Woran erkennst du ein schwaches Verb?",
@@ -3597,7 +3628,8 @@ window.QC = (function () {
       "Es bekommt immer die Endung -en"
      ],
      "correct": 0,
-     "info": "Schwache (regelmäßige) Verben: Präteritum mit -te (ich lernte), Partizip II mit -t (gelernt). Starke (unregelmäßige) Verben wechseln den Stammvokal: singen – sang – gesungen."
+     "info": "Schwache (regelmäßige) Verben: Präteritum mit -te (ich lernte), Partizip II mit -t (gelernt). Starke (unregelmäßige) Verben wechseln den Stammvokal: singen – sang – gesungen.",
+     "lvl": 2
     },
     {
      "q": "„sprechen – sprach – gesprochen“ – was gilt für dieses Verb?",
@@ -3608,7 +3640,8 @@ window.QC = (function () {
       "Es ist kein Verb, sondern eine Wortart für sich"
      ],
      "correct": 0,
-     "info": "sprechen – sprach – gesprochen ist stark (unregelmäßig): Vokalwechsel e→a→o, Partizip II auf -en. Schwache Beispiele: spielen – spielte – gespielt, fragen – fragte – gefragt."
+     "info": "sprechen – sprach – gesprochen ist stark (unregelmäßig): Vokalwechsel e→a→o, Partizip II auf -en. Schwache Beispiele: spielen – spielte – gespielt, fragen – fragte – gefragt.",
+     "lvl": 3
     },
     {
      "q": "Wie lauten die drei Steigerungsformen von „gut“?",
@@ -3619,7 +3652,8 @@ window.QC = (function () {
       "gut – mehr gut – gutstens"
      ],
      "correct": 0,
-     "info": "Positiv: gut – Komparativ: besser – Superlativ: am besten. Weitere unregelmäßige Steigerungen: viel–mehr–am meisten, hoch–höher–am höchsten."
+     "info": "Positiv: gut – Komparativ: besser – Superlativ: am besten. Weitere unregelmäßige Steigerungen: viel–mehr–am meisten, hoch–höher–am höchsten.",
+     "lvl": 3
     },
     {
      "q": "Wie heißt die höchste Steigerungsform des Adjektivs?",
@@ -3630,7 +3664,8 @@ window.QC = (function () {
       "Infinitiv"
      ],
      "correct": 0,
-     "info": "1. Positiv (schnell), 2. Komparativ (schneller), 3. Superlativ (am schnellsten). Der Infinitiv gehört zu den Verben, nicht zum Adjektiv."
+     "info": "1. Positiv (schnell), 2. Komparativ (schneller), 3. Superlativ (am schnellsten). Der Infinitiv gehört zu den Verben, nicht zum Adjektiv.",
+     "lvl": 1
     },
     {
      "q": "„Das schnelle Auto.“ Wie wird das Adjektiv hier verwendet?",
@@ -3641,7 +3676,8 @@ window.QC = (function () {
       "Substantivisch – es ist großgeschrieben"
      ],
      "correct": 0,
-     "info": "Attributiv: das schnelle Auto (mit Endung) – prädikativ: das Auto ist schnell (ohne Endung) – adverbial: das Auto fährt schnell (bezieht sich auf das Verb)."
+     "info": "Attributiv: das schnelle Auto (mit Endung) – prädikativ: das Auto ist schnell (ohne Endung) – adverbial: das Auto fährt schnell (bezieht sich auf das Verb).",
+     "lvl": 3
     },
     {
      "q": "„Das Auto ist schnell.“ Wie wird das Adjektiv hier verwendet?",
@@ -3652,7 +3688,8 @@ window.QC = (function () {
       "Im Superlativ"
      ],
      "correct": 0,
-     "info": "Prädikative Adjektive stehen nach sein, werden oder bleiben und haben keine Endung: das Auto ist schnell."
+     "info": "Prädikative Adjektive stehen nach sein, werden oder bleiben und haben keine Endung: das Auto ist schnell.",
+     "lvl": 3
     },
     {
      "q": "„Er läuft schnell.“ Wie wird das Adjektiv hier verwendet?",
@@ -3663,7 +3700,8 @@ window.QC = (function () {
       "Als Substantivierung"
      ],
      "correct": 0,
-     "info": "Adverbiale Adjektive beziehen sich auf ein Verb und beschreiben, wie etwas getan wird: Er läuft schnell. (Frage: Wie läuft er?)"
+     "info": "Adverbiale Adjektive beziehen sich auf ein Verb und beschreiben, wie etwas getan wird: Er läuft schnell. (Frage: Wie läuft er?)",
+     "lvl": 3
     },
     {
      "q": "„Der Schnelle gewinnt.“ Was ist „Schnelle“ in diesem Satz?",
@@ -3674,7 +3712,8 @@ window.QC = (function () {
       "Ein Nomen ohne jede Besonderheit"
      ],
      "correct": 0,
-     "info": "Adjektive werden zu Nomen (Substantivierung), sobald sie einen Artikel bekommen: der Schnelle, das Gute, die Neue. Substantivierte Adjektive schreibt man groß."
+     "info": "Adjektive werden zu Nomen (Substantivierung), sobald sie einen Artikel bekommen: der Schnelle, das Gute, die Neue. Substantivierte Adjektive schreibt man groß.",
+     "lvl": 3
     },
     {
      "q": "„Das Laufen macht fit.“ Was ist „Laufen“ in diesem Satz?",
@@ -3685,7 +3724,8 @@ window.QC = (function () {
       "Ein Adverb"
      ],
      "correct": 0,
-     "info": "Verben werden nominalisiert, wenn sie einen Artikel haben: das Laufen, das Lesen, das Singen. Auch diese Substantivierungen schreibt man groß."
+     "info": "Verben werden nominalisiert, wenn sie einen Artikel haben: das Laufen, das Lesen, das Singen. Auch diese Substantivierungen schreibt man groß.",
+     "lvl": 3
     }
    ],
    "refs": [
@@ -3732,10 +3772,70 @@ window.QC = (function () {
     if (el) el.textContent = b ? ("Bestes Ergebnis: " + b.correct + " von " + b.total) : "";
   }
   showBest($("d-best"));
+  /* Stufen wie Mathe: 0 = alle, 1 = Normal, 2 = Mittelschwer, 3 = Schwer */
+  const DIFF_KEY = "lzg-de-diff";
+  let diff = 0;
+  try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
+  function renderDiff() {
+    const bar = $("de-diffbar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const defs = [["🎲", "Alle"], ["🌱", "Normal"], ["🌤️", "Mittelschwer"], ["🔥", "Schwer"]];
+    defs.forEach(function (d, i) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+      b.textContent = d[0] + " " + d[1];
+      b.addEventListener("click", function () {
+        diff = i;
+        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+        renderDiff();
+      });
+      bar.appendChild(b);
+    });
+  }
+  renderDiff();
+  /* Ich-kann-Checkliste wie Mathe ("Was übst du hier?") */
+  const KAN = [
+    "Ich kann Nomen, Verben und Adjektive unterscheiden.",
+    "Ich kenne die Merkmale der drei Wortarten (Großschreibung, Begleiter, steigerbar).",
+    "Ich kenne die drei Genera: der, die, das.",
+    "Ich kann die vier Kasus mit ihren Fragen benutzen (Nominativ, Genitiv, Dativ, Akkusativ).",
+    "Ich weiß, wann der bestimmte und wann der unbestimmte Artikel steht.",
+    "Ich kenne den Infinitiv und kann Personalformen bilden.",
+    "Ich kann Zeitformen erkennen: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I.",
+    "Ich kann schwache und starke Verben unterscheiden (-te/-t bzw. Stammvokalwechsel).",
+    "Ich kann Adjektive steigern (Positiv, Komparativ, Superlativ) – auch unregelmäßige.",
+    "Ich kann attributive, prädikative und adverbiale Adjektive unterscheiden.",
+    "Ich kann Adjektive und Verben substantivieren und großschreiben."
+  ];
+  function renderKan() {
+    const box = $("d-kan");
+    if (!box) return;
+    box.innerHTML = "";
+    const st = QC.store("lzg-de-kan") || {};
+    KAN.forEach(function (txt, i) {
+      const lab = document.createElement("label");
+      lab.className = "qkan-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!st[i];
+      cb.addEventListener("click", function () {
+        const s = QC.store("lzg-de-kan") || {};
+        s[i] = cb.checked;
+        QC.store("lzg-de-kan", s);
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + txt));
+      box.appendChild(lab);
+    });
+  }
+  renderKan();
   let round = [], pos = 0, correct = 0, answered = false, code = "";
   function buildRound(c) {
     const rng = QC.rngFor("de|0|" + c);
-    const pool = QC.shuffledWith(topic.questions, rng);
+    let src = topic.questions;
+    if (diff > 0) src = src.filter(function (q) { return q.lvl === diff; });
+    const pool = QC.shuffledWith(src, rng);
     return pool.slice(0, Math.min(10, pool.length)).map(function (q) {
       const order = QC.shuffledWith([0, 1, 2, 3], rng);
       return { q: q, order: order };
@@ -3758,6 +3858,7 @@ window.QC = (function () {
     pos = 0; correct = 0;
     $("d-topic").style.display = "none";
     $("d-paper").style.display = "none";
+    $("d-kanu").style.display = "none";
     $("d-end").style.display = "none";
     $("d-quiz").style.display = "block";
     $("d-codechip").textContent = "Code: " + code;
@@ -3851,6 +3952,7 @@ window.QC = (function () {
     $("d-end").style.display = "none";
     $("d-topic").style.display = "block";
     $("d-paper").style.display = "block";
+    $("d-kanu").style.display = "block";
     showBest($("d-best"));
   });
 })();
@@ -3872,7 +3974,8 @@ window.QC = (function () {
       "Vom Schakal"
      ],
      "correct": 0,
-     "info": "Der Haushund stammt vom Wolf ab. Aus Wolfswelpen wurden über viele Generationen Hauswölfe und schließlich Hunde."
+     "info": "Der Haushund stammt vom Wolf ab. Aus Wolfswelpen wurden über viele Generationen Hauswölfe und schließlich Hunde.",
+     "lvl": 1
     },
     {
      "q": "Vor wie vielen Jahren begannen die Menschen, Wölfe zu halten?",
@@ -3883,7 +3986,8 @@ window.QC = (function () {
       "vor etwa 100 000 Jahren"
      ],
      "correct": 0,
-     "info": "Schon in der Steinzeit hielten Jäger und Sammler Wolfswelpen als Hauswölfe – der Hund ist das älteste Haustier des Menschen."
+     "info": "Schon in der Steinzeit hielten Jäger und Sammler Wolfswelpen als Hauswölfe – der Hund ist das älteste Haustier des Menschen.",
+     "lvl": 1
     },
     {
      "q": "Wie nennt man es, wenn ein wildes Tier über viele Generationen vom Menschen gezähmt und gezüchtet wird?",
@@ -3894,7 +3998,8 @@ window.QC = (function () {
       "Demonstration"
      ],
      "correct": 0,
-     "info": "Domestizierung = zum Haustier machen. So wurde aus dem Wolf der Hund."
+     "info": "Domestizierung = zum Haustier machen. So wurde aus dem Wolf der Hund.",
+     "lvl": 1
     },
     {
      "q": "Seit wann gibt es Nachweise für erste Hunderassen?",
@@ -3905,7 +4010,8 @@ window.QC = (function () {
       "seit etwa 50 000 Jahren"
      ],
      "correct": 0,
-     "info": "Vor etwa 10 000 Jahren entstanden die ersten Rassen – gezüchtet nach Eigenschaften wie Wachsamkeit oder Jagd."
+     "info": "Vor etwa 10 000 Jahren entstanden die ersten Rassen – gezüchtet nach Eigenschaften wie Wachsamkeit oder Jagd.",
+     "lvl": 2
     },
     {
      "q": "Wie viele Hunderassen gibt es heute ungefähr?",
@@ -3916,7 +4022,8 @@ window.QC = (function () {
       "mehrere tausend"
      ],
      "correct": 0,
-     "info": "Aus den ersten Haushunden sind durch Zucht etwa 350 bis über 400 Rassen entstanden. In Deutschland leben etwa 5 Millionen Hunde."
+     "info": "Aus den ersten Haushunden sind durch Zucht etwa 350 bis über 400 Rassen entstanden. In Deutschland leben etwa 5 Millionen Hunde.",
+     "lvl": 2
     },
     {
      "q": "Wie heißt das ranghöchste Leittier in einem Wolfsrudel?",
@@ -3927,7 +4034,8 @@ window.QC = (function () {
       "der Rudelwärter"
      ],
      "correct": 0,
-     "info": "Das Alpha-Tier führt das Rudel und frisst zuerst. Auch im Haushund steckt dieses Rudelverhalten."
+     "info": "Das Alpha-Tier führt das Rudel und frisst zuerst. Auch im Haushund steckt dieses Rudelverhalten.",
+     "lvl": 1
     },
     {
      "q": "Wie viele Tiere gehören meist zu einem Wolfsrudel?",
@@ -3938,7 +4046,8 @@ window.QC = (function () {
       "50 bis 60"
      ],
      "correct": 0,
-     "info": "Ein Rudel besteht meist aus 5 bis 8 Tieren, oft einer Familie."
+     "info": "Ein Rudel besteht meist aus 5 bis 8 Tieren, oft einer Familie.",
+     "lvl": 1
     },
     {
      "q": "Warum muss ein Welpe beim Menschen erzogen werden?",
@@ -3949,7 +4058,8 @@ window.QC = (function () {
       "Damit er keine Milch mehr trinkt"
      ],
      "correct": 0,
-     "info": "Im Rudel lehrt die Mutter die Welpen. Beim Menschen muss der Halter freundlich, aber konsequent erziehen."
+     "info": "Im Rudel lehrt die Mutter die Welpen. Beim Menschen muss der Halter freundlich, aber konsequent erziehen.",
+     "lvl": 2
     },
     {
      "q": "Wie zeigt ein Hund, dass er locker und entspannt ist?",
@@ -3960,7 +4070,8 @@ window.QC = (function () {
       "Er legt sich auf den Rücken"
      ],
      "correct": 0,
-     "info": "Entspannung: aufrecht, lockerer Schwanz, leicht geöffnete Schnauze."
+     "info": "Entspannung: aufrecht, lockerer Schwanz, leicht geöffnete Schnauze.",
+     "lvl": 2
     },
     {
      "q": "Was bedeutet es, wenn ein Hund geduckt läuft und den Schwanz einzieht?",
@@ -3971,7 +4082,8 @@ window.QC = (function () {
       "Er ist müde"
      ],
      "correct": 0,
-     "info": "Angst: geduckte Haltung, Schwanz eingezogen, evtl. Winseln."
+     "info": "Angst: geduckte Haltung, Schwanz eingezogen, evtl. Winseln.",
+     "lvl": 2
     },
     {
      "q": "Wie droht ein Hund?",
@@ -3982,7 +4094,8 @@ window.QC = (function () {
       "Er hat den Schwanz eingeklemmt"
      ],
      "correct": 0,
-     "info": "Drohung: gesträubtes Nackenfell, gebleckte Zähne, Knurren. Dann Abstand halten!"
+     "info": "Drohung: gesträubtes Nackenfell, gebleckte Zähne, Knurren. Dann Abstand halten!",
+     "lvl": 2
     },
     {
      "q": "Wie zeigt ein Hund Unterwerfung an?",
@@ -3993,7 +4106,8 @@ window.QC = (function () {
       "Er stellt sich auf die Hinterläufe"
      ],
      "correct": 0,
-     "info": "Unterwerfung: sich auf den Rücken legen, Bauch zeigen – Signal „Ich gebe auf, greif mich nicht an“."
+     "info": "Unterwerfung: sich auf den Rücken legen, Bauch zeigen – Signal „Ich gebe auf, greif mich nicht an“.",
+     "lvl": 2
     },
     {
      "q": "Welcher ist KEIN Trieb des Hundes?",
@@ -4004,7 +4118,8 @@ window.QC = (function () {
       "Verteidigungstrieb"
      ],
      "correct": 0,
-     "info": "Der Hund hat u. a. Jagdtrieb, Spür- und Stöbertrieb, Bewegungstrieb, Fortpflanzungstrieb und Verteidigungstrieb."
+     "info": "Der Hund hat u. a. Jagdtrieb, Spür- und Stöbertrieb, Bewegungstrieb, Fortpflanzungstrieb und Verteidigungstrieb.",
+     "lvl": 1
     },
     {
      "q": "Wie heißt ein Hund, der blinde Menschen sicher durch den Verkehr führt?",
@@ -4015,7 +4130,8 @@ window.QC = (function () {
       "Wachhund"
      ],
      "correct": 0,
-     "info": "Aufgaben des Hundes sind u. a.: Jagd-, Wach-, Hüte-, Spür-, Rettungs-, Führ-, Begleithund und Schlittenhund – insgesamt 9 Aufgaben."
+     "info": "Aufgaben des Hundes sind u. a.: Jagd-, Wach-, Hüte-, Spür-, Rettungs-, Führ-, Begleithund und Schlittenhund – insgesamt 9 Aufgaben.",
+     "lvl": 1
     },
     {
      "q": "Der deutsche Schäferhund wurde ursprünglich gezüchtet als …?",
@@ -4026,7 +4142,8 @@ window.QC = (function () {
       "Modellhund"
      ],
      "correct": 0,
-     "info": "Der Schäferhund hütete ursprünglich Schafe. Heute arbeitet er oft bei Polizei und Zoll."
+     "info": "Der Schäferhund hütete ursprünglich Schafe. Heute arbeitet er oft bei Polizei und Zoll.",
+     "lvl": 2
     },
     {
      "q": "Wie zeigt ein Spürhund der Polizei, dass er etwas gefunden hat?",
@@ -4037,7 +4154,8 @@ window.QC = (function () {
       "Er gräbt ein Loch"
      ],
      "correct": 0,
-     "info": "Der Spürhund legt sich nieder. Er findet Drogen, Sprengstoff, Waffen, Munition, Vermisste – und Brandbeschleuniger (Brandermittler)."
+     "info": "Der Spürhund legt sich nieder. Er findet Drogen, Sprengstoff, Waffen, Munition, Vermisste – und Brandbeschleuniger (Brandermittler).",
+     "lvl": 2
     },
     {
      "q": "Was braucht ein Hund für ein artgerechtes Leben?",
@@ -4048,7 +4166,44 @@ window.QC = (function () {
       "Jeden Tag neue Spielsachen"
      ],
      "correct": 0,
-     "info": "Tiergerechte Haltung: Bewegung und Auslauf, gutes Futter, frisches Wasser, Pflege (z. B. Bürsten), Tierarzt und viel Zuwendung."
+     "info": "Tiergerechte Haltung: Bewegung und Auslauf, gutes Futter, frisches Wasser, Pflege (z. B. Bürsten), Tierarzt und viel Zuwendung.",
+     "lvl": 1
+    },
+    {
+     "q": "Ein fremder Hund knurrt dich an und sträubt das Nackenfell. Was ist richtig?",
+     "answers": [
+      "Ruhig bleiben und Abstand halten",
+      "Auf ihn zulaufen und streicheln",
+      "Wegrennen und laut schreien",
+      "Ihm Futter hinhalten"
+     ],
+     "correct": 0,
+     "info": "Droh-Signale ernst nehmen: ruhig Abstand gewinnen. Wegrennen kann den Jagdtrieb wecken.",
+     "lvl": 3
+    },
+    {
+     "q": "Dein Welpe zerkaut zu Hause Schuhe. Was sagt dir das meistens?",
+     "answers": [
+      "Er braucht mehr Beschäftigung und Auslauf",
+      "Er ist böse auf dich",
+      "Er hasst Schuhe",
+      "Er ist krank"
+     ],
+     "correct": 0,
+     "info": "Zerstörung zeigt oft Langeweile: Beschäftigung, Spiel und genügend Auslauf helfen.",
+     "lvl": 3
+    },
+    {
+     "q": "Warum hat auch ein gut erzogener Familienhund noch Jagdtrieb?",
+     "answers": [
+      "Weil er vom Wolf abstammt und Triebe angeboren sind",
+      "Weil er zu wenig Futter bekommt",
+      "Weil er nie einen Ball gesehen hat",
+      "Weil er alt geworden ist"
+     ],
+     "correct": 0,
+     "info": "Triebe sind angeboren (vom Wolf). Erziehung kann sie steuern, aber nicht abstellen.",
+     "lvl": 3
     }
    ]
   },
@@ -4064,7 +4219,8 @@ window.QC = (function () {
       "der Ballen"
      ],
      "correct": 0,
-     "info": "Der Fang = Schnauze mit Nase und Maul."
+     "info": "Der Fang = Schnauze mit Nase und Maul.",
+     "lvl": 1
     },
     {
      "q": "Wie nennt man den Schwanz des Hundes?",
@@ -4075,7 +4231,8 @@ window.QC = (function () {
       "die Wamme"
      ],
      "correct": 0,
-     "info": "Die Rute = Schwanz. Sie zeigt auch Stimmung: locker wedeln = Freude."
+     "info": "Die Rute = Schwanz. Sie zeigt auch Stimmung: locker wedeln = Freude.",
+     "lvl": 1
     },
     {
      "q": "Was sind Lefzen?",
@@ -4086,7 +4243,8 @@ window.QC = (function () {
       "die Zähne"
      ],
      "correct": 0,
-     "info": "Lefzen = die fleischigen, herabhängenden Lippen am Fang."
+     "info": "Lefzen = die fleischigen, herabhängenden Lippen am Fang.",
+     "lvl": 1
     },
     {
      "q": "Wie heißen die Beine des Hundes?",
@@ -4097,7 +4255,8 @@ window.QC = (function () {
       "die Ruten"
      ],
      "correct": 0,
-     "info": "Ein Bein heißt „Lauf“ (Vorderlauf, Hinterlauf)."
+     "info": "Ein Bein heißt „Lauf“ (Vorderlauf, Hinterlauf).",
+     "lvl": 1
     },
     {
      "q": "Was machen Welpen beim sogenannten Milchtritt?",
@@ -4108,7 +4267,8 @@ window.QC = (function () {
       "Sie apportieren einen Stock"
      ],
      "correct": 0,
-     "info": "Der Milchtritt ist angeboren: Durch Treten gegen die Zitzen fließt die Milch besser."
+     "info": "Der Milchtritt ist angeboren: Durch Treten gegen die Zitzen fließt die Milch besser.",
+     "lvl": 2
     },
     {
      "q": "Wie nennt man neugeborene Welpen, die nackt und blind im Nest bleiben?",
@@ -4119,7 +4279,8 @@ window.QC = (function () {
       "Zehengänger"
      ],
      "correct": 0,
-     "info": "Nesthocker werden nackt und blind geboren und bleiben im Nest. Nestflüchter (z. B. Küken) laufen sofort herum."
+     "info": "Nesthocker werden nackt und blind geboren und bleiben im Nest. Nestflüchter (z. B. Küken) laufen sofort herum.",
+     "lvl": 2
     },
     {
      "q": "Was bedeutet „apportieren“?",
@@ -4130,7 +4291,8 @@ window.QC = (function () {
       "Lautlos schleichen"
      ],
      "correct": 0,
-     "info": "Apportieren = auf Befehl etwas holen und bringen – eine typische Hundeübung."
+     "info": "Apportieren = auf Befehl etwas holen und bringen – eine typische Hundeübung.",
+     "lvl": 1
     },
     {
      "q": "Wozu dienen die Ballen an den Pfoten?",
@@ -4141,7 +4303,8 @@ window.QC = (function () {
       "Sie helfen beim Schwimmen"
      ],
      "correct": 0,
-     "info": "Die dicken Ballen dämpfen jeden Schritt. Krallen geben zusätzlichen Halt."
+     "info": "Die dicken Ballen dämpfen jeden Schritt. Krallen geben zusätzlichen Halt.",
+     "lvl": 1
     },
     {
      "q": "Warum läuft der Hund nur auf den Zehen?",
@@ -4152,7 +4315,8 @@ window.QC = (function () {
       "Damit er leiser schleichen kann"
      ],
      "correct": 0,
-     "info": "Hunde sind Zehengänger: Sie laufen nur auf Zehen und Ballen – gut für die Hetzjagd."
+     "info": "Hunde sind Zehengänger: Sie laufen nur auf Zehen und Ballen – gut für die Hetzjagd.",
+     "lvl": 2
     },
     {
      "q": "Was macht ein Hetzjäger wie der Hund?",
@@ -4163,7 +4327,8 @@ window.QC = (function () {
       "Er isst nur Aas"
      ],
      "correct": 0,
-     "info": "Hunde hetzen die Beute bis zur Ermüdung – dank Zehengang und Ausdauer."
+     "info": "Hunde hetzen die Beute bis zur Ermüdung – dank Zehengang und Ausdauer.",
+     "lvl": 2
     },
     {
      "q": "Wie jagt eine Katze?",
@@ -4174,7 +4339,8 @@ window.QC = (function () {
       "Sie wartet, bis die Beute einschläft"
      ],
      "correct": 0,
-     "info": "Katzen sind Schleichjäger: Anpirschen, kurz springen. Hunde sind Hetzjäger."
+     "info": "Katzen sind Schleichjäger: Anpirschen, kurz springen. Hunde sind Hetzjäger.",
+     "lvl": 2
     },
     {
      "q": "Welche Zähne dienen zum Ergreifen und Festhalten der Beute?",
@@ -4185,7 +4351,8 @@ window.QC = (function () {
       "die Reißzähne"
      ],
      "correct": 0,
-     "info": "Eckzähne = lange Fangzähne zum Ergreifen und Festhalten."
+     "info": "Eckzähne = lange Fangzähne zum Ergreifen und Festhalten.",
+     "lvl": 2
     },
     {
      "q": "Was macht der Reißzahn?",
@@ -4196,7 +4363,8 @@ window.QC = (function () {
       "Er schleift die Krallen"
      ],
      "correct": 0,
-     "info": "Der Reißzahn ist die große, scharfe Schere aus Ober- und Unterkiefer."
+     "info": "Der Reißzahn ist die große, scharfe Schere aus Ober- und Unterkiefer.",
+     "lvl": 2
     },
     {
      "q": "Wozu dienen die Backenzähne beim Hund?",
@@ -4207,7 +4375,8 @@ window.QC = (function () {
       "Sie zeigen die Stimmung"
      ],
      "correct": 0,
-     "info": "Backenzähne zermalmen Fleisch und Knochen."
+     "info": "Backenzähne zermalmen Fleisch und Knochen.",
+     "lvl": 2
     },
     {
      "q": "Das Gebiss des Hundes nennt man …",
@@ -4218,7 +4387,8 @@ window.QC = (function () {
       "Zahnradgebiss"
      ],
      "correct": 0,
-     "info": "Hunde sind Fleischfresser: scharfe Reißzähne und Fangzähne zum Zerren und Schneiden."
+     "info": "Hunde sind Fleischfresser: scharfe Reißzähne und Fangzähne zum Zerren und Schneiden.",
+     "lvl": 2
     },
     {
      "q": "Was gibt dem Hundekörper Form und Halt?",
@@ -4229,7 +4399,32 @@ window.QC = (function () {
       "die Rute"
      ],
      "correct": 0,
-     "info": "Das Skelett (Innenskelett aus Knochen) stützt den Körper; die Wirbelsäule trägt ihn."
+     "info": "Das Skelett (Innenskelett aus Knochen) stützt den Körper; die Wirbelsäule trägt ihn.",
+     "lvl": 1
+    },
+    {
+     "q": "Ein Hund hetzt ein Kaninchen weit über das Feld. Was macht die lange Hetzjagd möglich?",
+     "answers": [
+      "Der Zehengang – er läuft nur auf Zehen und Ballen und ist so ausdauernd",
+      "Sein Fell macht ihn schneller als jedes Beutetier",
+      "Er kann beim Rennen kurz schlafen",
+      "Er wechselt unterwegs auf zwei Beine"
+     ],
+     "correct": 0,
+     "info": "Zehengänger + Ausdauer: Der Hund kann Beute über lange Strecke hetzen, bis sie ermüdet.",
+     "lvl": 3
+    },
+    {
+     "q": "Warum kann ein Hund harte Knochen zerkauchen, ein Mensch nicht so gut?",
+     "answers": [
+      "Der Hund hat kräftige Backenzähne und Reißzähne zum Zermalmen und Durchtrennen",
+      "Der Mensch hat zu kleine Zungen",
+      "Hunde haben viel mehr Zähne als Menschen",
+      "Hunde kauen mit den Lefzen"
+     ],
+     "correct": 0,
+     "info": "Das Fleischfressergebiss ist zum Zerren, Durchtrennen und Zerdrücken gebaut – Zähne und Kiefermuskeln arbeiten zusammen.",
+     "lvl": 3
     }
    ]
   },
@@ -4245,7 +4440,8 @@ window.QC = (function () {
       "Wale, Haie, Delphine, Robben, Tintenfische"
      ],
      "correct": 0,
-     "info": "Die 5 Wirbeltierklassen: Säugetiere, Vögel, Reptilien (Kriechtiere), Amphibien (Lurche), Fische."
+     "info": "Die 5 Wirbeltierklassen: Säugetiere, Vögel, Reptilien (Kriechtiere), Amphibien (Lurche), Fische.",
+     "lvl": 1
     },
     {
      "q": "Was haben alle Wirbeltiere gemeinsam?",
@@ -4256,7 +4452,8 @@ window.QC = (function () {
       "Kiemen"
      ],
      "correct": 0,
-     "info": "Alle Wirbeltiere haben eine Wirbelsäule, ein gut entwickeltes Gehirn, ein Herz und einen Blutkreislauf."
+     "info": "Alle Wirbeltiere haben eine Wirbelsäule, ein gut entwickeltes Gehirn, ein Herz und einen Blutkreislauf.",
+     "lvl": 1
     },
     {
      "q": "Welche Merkmale haben Säugetiere?",
@@ -4267,7 +4464,8 @@ window.QC = (function () {
       "Feuchte Haut und Laich"
      ],
      "correct": 0,
-     "info": "Säugetiere: Fell, Lunge, lebendgebärend, säugen die Jungen mit Milch, gleichwarm (z. B. Hund, Hase, Fledermaus)."
+     "info": "Säugetiere: Fell, Lunge, lebendgebärend, säugen die Jungen mit Milch, gleichwarm (z. B. Hund, Hase, Fledermaus).",
+     "lvl": 2
     },
     {
      "q": "Welche Merkmale haben Vögel?",
@@ -4278,7 +4476,8 @@ window.QC = (function () {
       "lebendgebärend"
      ],
      "correct": 0,
-     "info": "Vögel: Federn, Flügel, Lunge, Eier mit harter Schale, gleichwarm (z. B. Specht)."
+     "info": "Vögel: Federn, Flügel, Lunge, Eier mit harter Schale, gleichwarm (z. B. Specht).",
+     "lvl": 2
     },
     {
      "q": "Welche Merkmale haben Reptilien (Kriechtiere)?",
@@ -4289,7 +4488,8 @@ window.QC = (function () {
       "Kiemen"
      ],
      "correct": 0,
-     "info": "Reptilien: trockene Hornschuppen, Lunge, Eier mit fester Schale, wechselwarm (z. B. Ringelnatter, Zauneidechse)."
+     "info": "Reptilien: trockene Hornschuppen, Lunge, Eier mit fester Schale, wechselwarm (z. B. Ringelnatter, Zauneidechse).",
+     "lvl": 2
     },
     {
      "q": "Welche Merkmale haben Amphibien (Lurche)?",
@@ -4300,7 +4500,8 @@ window.QC = (function () {
       "Milch für die Jungen"
      ],
      "correct": 0,
-     "info": "Amphibien: feuchte Haut, Eier ohne feste Schale (Laich) im Wasser, Jungtiere (Kaulquappen) atmen mit Kiemen, Erwachsene mit Lunge (z. B. Erdkröte, Frosch)."
+     "info": "Amphibien: feuchte Haut, Eier ohne feste Schale (Laich) im Wasser, Jungtiere (Kaulquappen) atmen mit Kiemen, Erwachsene mit Lunge (z. B. Erdkröte, Frosch).",
+     "lvl": 2
     },
     {
      "q": "Wie atmen Fische?",
@@ -4311,7 +4512,8 @@ window.QC = (function () {
       "gar nicht"
      ],
      "correct": 0,
-     "info": "Fische atmen mit Kiemen Sauerstoff aus dem Wasser."
+     "info": "Fische atmen mit Kiemen Sauerstoff aus dem Wasser.",
+     "lvl": 1
     },
     {
      "q": "Womit ist der Körper eines Fisches bedeckt?",
@@ -4322,7 +4524,8 @@ window.QC = (function () {
       "mit Hornschuppen"
      ],
      "correct": 0,
-     "info": "Fische: Schuppen, Kiemen, Flossen, leben im Wasser (z. B. Lachs)."
+     "info": "Fische: Schuppen, Kiemen, Flossen, leben im Wasser (z. B. Lachs).",
+     "lvl": 1
     },
     {
      "q": "Zu welcher Wirbeltierklasse gehört die Fledermaus?",
@@ -4333,7 +4536,8 @@ window.QC = (function () {
       "Fische"
      ],
      "correct": 0,
-     "info": "Die Fledermaus fliegt, ist aber ein Säugetier: Fell, lebendgebärend, Milch."
+     "info": "Die Fledermaus fliegt, ist aber ein Säugetier: Fell, lebendgebärend, Milch.",
+     "lvl": 2
     },
     {
      "q": "Zu welcher Klasse gehört die Ringelnatter?",
@@ -4344,7 +4548,8 @@ window.QC = (function () {
       "Säugetiere"
      ],
      "correct": 0,
-     "info": "Die Ringelnatter ist ein Reptil: Schuppen, Lunge, wechselwarm."
+     "info": "Die Ringelnatter ist ein Reptil: Schuppen, Lunge, wechselwarm.",
+     "lvl": 1
     },
     {
      "q": "Zu welcher Klasse gehört die Erdkröte?",
@@ -4355,7 +4560,8 @@ window.QC = (function () {
       "Fische"
      ],
      "correct": 0,
-     "info": "Die Erdkröte ist ein Amphibium: feuchte Haut, Laich, erst Kiemen, dann Lunge."
+     "info": "Die Erdkröte ist ein Amphibium: feuchte Haut, Laich, erst Kiemen, dann Lunge.",
+     "lvl": 1
     },
     {
      "q": "Zu welcher Klasse gehört der Specht?",
@@ -4366,7 +4572,8 @@ window.QC = (function () {
       "Amphibien"
      ],
      "correct": 0,
-     "info": "Der Specht ist ein Vogel: Federn, harte Eier, gleichwarm."
+     "info": "Der Specht ist ein Vogel: Federn, harte Eier, gleichwarm.",
+     "lvl": 1
     },
     {
      "q": "Zu welcher Klasse gehört der Hase?",
@@ -4377,7 +4584,8 @@ window.QC = (function () {
       "Reptilien"
      ],
      "correct": 0,
-     "info": "Der Hase ist ein Säugetier: Fell, lebendgebärend, Milch, gleichwarm."
+     "info": "Der Hase ist ein Säugetier: Fell, lebendgebärend, Milch, gleichwarm.",
+     "lvl": 1
     },
     {
      "q": "Was bedeutet „gleichwarm“?",
@@ -4388,7 +4596,8 @@ window.QC = (function () {
       "Das Tier wird nur im Sommer warm"
      ],
      "correct": 0,
-     "info": "Gleichwarm (z. B. Hund, Vogel, Mensch): konstante Körpertemperatur – egal wie kalt es draußen ist."
+     "info": "Gleichwarm (z. B. Hund, Vogel, Mensch): konstante Körpertemperatur – egal wie kalt es draußen ist.",
+     "lvl": 1
     },
     {
      "q": "Was bedeutet „wechselwarm“?",
@@ -4399,7 +4608,8 @@ window.QC = (function () {
       "Das Tier wechselt das Wasser"
      ],
      "correct": 0,
-     "info": "Wechselwarm (z. B. Reptilien, Amphibien, Fische): so warm wie die Umgebung – deshalb sind Echsen morgens träge."
+     "info": "Wechselwarm (z. B. Reptilien, Amphibien, Fische): so warm wie die Umgebung – deshalb sind Echsen morgens träge.",
+     "lvl": 1
     },
     {
      "q": "Wie lautet die Reihenfolge in der Systematik, von groß nach klein?",
@@ -4410,7 +4620,8 @@ window.QC = (function () {
       "Klasse → Reich → Stamm → Art"
      ],
      "correct": 0,
-     "info": "Beispiel Hauskatze: Reich Tiere, Stamm Wirbeltiere, Klasse Säugetiere, Ordnung Raubtiere, Familie Katzen, Gattung Katzen, Art Hauskatze."
+     "info": "Beispiel Hauskatze: Reich Tiere, Stamm Wirbeltiere, Klasse Säugetiere, Ordnung Raubtiere, Familie Katzen, Gattung Katzen, Art Hauskatze.",
+     "lvl": 2
     },
     {
      "q": "Was ist Biologie?",
@@ -4421,7 +4632,8 @@ window.QC = (function () {
       "Die Lehre von der Erde"
      ],
      "correct": 0,
-     "info": "Biologie = Lehre vom Leben: Sie erforscht Pflanzen, Tiere, Menschen und alle Lebewesen."
+     "info": "Biologie = Lehre vom Leben: Sie erforscht Pflanzen, Tiere, Menschen und alle Lebewesen.",
+     "lvl": 1
     },
     {
      "q": "Mit welchen Arbeitsweisen erforschen Biologinnen und Biologen die Natur?",
@@ -4432,7 +4644,8 @@ window.QC = (function () {
       "Nur Messen im Labor"
      ],
      "correct": 0,
-     "info": "Beobachten (genau hinsehen), Beschreiben (festhalten, was man sieht), Experimentieren (Frage planmäßig prüfen)."
+     "info": "Beobachten (genau hinsehen), Beschreiben (festhalten, was man sieht), Experimentieren (Frage planmäßig prüfen).",
+     "lvl": 1
     },
     {
      "q": "Welche 5 Kennzeichen haben alle Lebewesen?",
@@ -4443,7 +4656,8 @@ window.QC = (function () {
       "Lunge, Leber, Milz, Magen, Muskeln"
      ],
      "correct": 0,
-     "info": "Alle Lebewesen: Stoffwechsel (Stoffe aufnehmen/umwandeln/abgeben), Wachstum, Reizbarkeit, Bewegung, Fortpflanzung."
+     "info": "Alle Lebewesen: Stoffwechsel (Stoffe aufnehmen/umwandeln/abgeben), Wachstum, Reizbarkeit, Bewegung, Fortpflanzung.",
+     "lvl": 1
     },
     {
      "q": "Warum ist eine Pflanze ein Lebewesen?",
@@ -4454,7 +4668,8 @@ window.QC = (function () {
       "Weil sie Blüten hat"
      ],
      "correct": 0,
-     "info": "Pflanzen sind Lebewesen: Venusfliegenfalle fängt Insekten (Reizbarkeit), die Mimose faltet Blätter zusammen (Bewegung)."
+     "info": "Pflanzen sind Lebewesen: Venusfliegenfalle fängt Insekten (Reizbarkeit), die Mimose faltet Blätter zusammen (Bewegung).",
+     "lvl": 2
     },
     {
      "q": "Ist ein Roboter ein Lebewesen?",
@@ -4465,7 +4680,8 @@ window.QC = (function () {
       "Nein – weil er aus Plastik ist"
      ],
      "correct": 0,
-     "info": "Bewegung allein genügt nicht: Alle 5 Kennzeichen des Lebens müssen erfüllt sein."
+     "info": "Bewegung allein genügt nicht: Alle 5 Kennzeichen des Lebens müssen erfüllt sein.",
+     "lvl": 2
     },
     {
      "q": "Womit beginnt man beim Mikroskopieren?",
@@ -4476,7 +4692,8 @@ window.QC = (function () {
       "Mit dem Präparat im Okular"
      ],
      "correct": 0,
-     "info": "Erst mit schwacher Vergrößerung einen Überblick holen, dann stärker vergrößern. Oben: Okular (Auge), unten: Objektiv."
+     "info": "Erst mit schwacher Vergrößerung einen Überblick holen, dann stärker vergrößern. Oben: Okular (Auge), unten: Objektiv.",
+     "lvl": 1
     },
     {
      "q": "Aus welchen kleinsten Bausteinen bestehen alle Lebewesen?",
@@ -4487,7 +4704,44 @@ window.QC = (function () {
       "aus Sandkörnern"
      ],
      "correct": 0,
-     "info": "Die Zelle ist der kleinste Baustein aller Lebewesen; viele gleiche Zellen bilden ein Gewebe, Gewebe bilden Organe."
+     "info": "Die Zelle ist der kleinste Baustein aller Lebewesen; viele gleiche Zellen bilden ein Gewebe, Gewebe bilden Organe.",
+     "lvl": 1
+    },
+    {
+     "q": "Ein Tier legt Eier ohne feste Schale ins Wasser, seine Jungen atmen mit Kiemen. Um welche Klasse handelt es sich?",
+     "answers": [
+      "Amphibien",
+      "Fische",
+      "Reptilien",
+      "Säugetiere"
+     ],
+     "correct": 0,
+     "info": "Laich ohne feste Schale + Kiemen im Jungtieralter = Amphibium (z. B. Frosch, Erdkröte).",
+     "lvl": 3
+    },
+    {
+     "q": "Warum ist ein Delfin kein Fisch, obwohl er nur im Wasser lebt?",
+     "answers": [
+      "Er atmet mit Lungen, bringt lebende Junge zur Welt und säugt sie mit Milch",
+      "Er ist mit Schuppen bedeckt",
+      "Er atmet mit Kiemen",
+      "Er legt Eier mit harter Schale"
+     ],
+     "correct": 0,
+     "info": "Der Delfin ist ein Säugetier: Lunge statt Kiemen, lebendgebärend, säugt mit Milch – wie der Wal.",
+     "lvl": 3
+    },
+    {
+     "q": "Warum sitzt eine Echse morgens oft reglos in der Sonne?",
+     "answers": [
+      "Sie ist wechselwarm und braucht die Sonnenwärme, um aktiv zu werden",
+      "Sie schläft immer bis Mittag",
+      "Sie hat Angst vor Vögeln",
+      "Ihre Augen funktionieren nur warm"
+     ],
+     "correct": 0,
+     "info": "Wechselwarm: Die Körpertemperatur passt sich der Umgebung an – Sonnenbaden macht Echsen aktiv.",
+     "lvl": 3
     }
    ]
   }
@@ -4514,10 +4768,71 @@ window.QC = (function () {
     });
   }
   showBestAll();
+  /* Stufen wie Mathe: 0 = alle, 1 = Normal, 2 = Mittelschwer, 3 = Schwer */
+  const DIFF_KEY = "lzg-bio-diff";
+  let diff = 0;
+  try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
+  function renderDiff() {
+    const bar = $("bio-diffbar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const defs = [["🎲", "Alle"], ["🌱", "Normal"], ["🌤️", "Mittelschwer"], ["🔥", "Schwer"]];
+    defs.forEach(function (d, i) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+      b.textContent = d[0] + " " + d[1];
+      b.addEventListener("click", function () {
+        diff = i;
+        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+        renderDiff();
+      });
+      bar.appendChild(b);
+    });
+  }
+  renderDiff();
+  /* Ich-kann-Checkliste = Lernziele der Lernkontrolle (wie Mathe "Was übst du hier?") */
+  const KAN = [
+    "Ich kann erklären, was Biologie ist (Lehre vom Leben).",
+    "Ich kenne die 5 Kennzeichen des Lebens und kann sie auf Tiere und Pflanzen anwenden.",
+    "Ich weiß, aus welchen Bausteinen Lebewesen aufgebaut sind (Zelle → Gewebe → Organ).",
+    "Ich kenne die 5 Wirbeltierklassen und ihre Merkmale.",
+    "Ich kann die Merkmale der Säugetiere nennen und Tiere zuordnen.",
+    "Ich kann erklären, dass der Hund vom Wolf abstammt.",
+    "Ich kenne die Körperteile des Hundes (Fang, Rute, Lefzen, Läufe).",
+    "Ich kenne das Fleischfressergebiss mit seinen Zähnen.",
+    "Ich weiß, wie das Skelett dem Hund Form und Halt gibt.",
+    "Ich kann Hetzjäger/Zehengänger und Schleichjäger erklären.",
+    "Ich weiß, was ein Hund für ein artgerechtes Leben braucht.",
+    "Ich kann die Jagd der Katze von der Jagd des Hundes unterscheiden."
+  ];
+  function renderKan() {
+    const box = $("bio-kan");
+    if (!box) return;
+    box.innerHTML = "";
+    const st = QC.store("lzg-bio-kan") || {};
+    KAN.forEach(function (txt, i) {
+      const lab = document.createElement("label");
+      lab.className = "qkan-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!st[i];
+      cb.addEventListener("click", function () {
+        const s = QC.store("lzg-bio-kan") || {};
+        s[i] = cb.checked;
+        QC.store("lzg-bio-kan", s);
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + txt));
+      box.appendChild(lab);
+    });
+  }
+  renderKan();
   let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "";
   function buildRound(ti, c) {
     const rng = QC.rngFor("bio|" + ti + "|" + c);
-    const pool = QC.shuffledWith(topics[ti].questions, rng);
+    let src = topics[ti].questions;
+    if (diff > 0) src = src.filter(function (q) { return q.lvl === diff; });
+    const pool = QC.shuffledWith(src, rng);
     return pool.slice(0, Math.min(10, pool.length)).map(function (q) {
       const order = QC.shuffledWith([0, 1, 2, 3], rng);
       return { q: q, order: order };
@@ -4545,6 +4860,7 @@ window.QC = (function () {
     pos = 0; correct = 0;
     $("bio-topics").style.display = "none";
     $("bio-paper").style.display = "none";
+    $("bio-kanu").style.display = "none";
     $("bio-end").style.display = "none";
     $("bio-quiz").style.display = "block";
     $("bio-topic-chip").textContent = topics[i].name;
@@ -4650,6 +4966,7 @@ window.QC = (function () {
     $("bio-quiz").style.display = "none";
     $("bio-topics").style.display = "block";
     $("bio-paper").style.display = "block";
+    $("bio-kanu").style.display = "block";
     showBestAll();
   });
 })();
@@ -6581,7 +6898,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 3 · Stand 29.11.2026 · enthält Mathe-App Version 7 · Deutsch & Biologie jetzt mit Blatt-/Lösungs-Druck und Runde-Code · Biologie: Lernkontrolle 04.12.2026";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 4 · Stand 29.11.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
