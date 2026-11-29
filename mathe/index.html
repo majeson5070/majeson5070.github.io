@@ -1291,7 +1291,7 @@ addGen("D", {
     });
     t.appendChild(tbl);
     t.dataset.numc = JSON.stringify(numc);
-    solBox(t, "1 € = 100 Cent. Nach dem Komma stehen die Cent: 3,50 € = 350 Cent - und 275 Cent = 2,75 €.");
+    solBox(t, "1 € = 100 Cent. Nach dem Komma stehen die Cent. Konkret: " + p.rows.map(function (r) { return r.fwd ? _eur(r.c) + " = " + r.c + " Cent" : r.c + " Cent = " + _eur(r.c); }).join(" · "));
     return t;
   }
 });
@@ -2098,7 +2098,7 @@ addGen("E", {
     });
     t.appendChild(tbl);
     t.dataset.numc = JSON.stringify(numc);
-    solBox(t, p.rows.map(function (r, i) { return _eur(r.c) + " auf " + labels[r.ti] + " gerundet: <b>" + _eur(r.ans) + "</b>"; }).join(" · ") + " - Schau auf die Ziffer direkt hinter der Rundungsstelle: ab 5 wird aufgerundet.");
+    solBox(t, p.rows.map(function (r, i) { return _eur(r.c) + " auf " + labels[r.ti] + " gerundet: <b>" + _deNum(r.ans) + " €</b>"; }).join(" · ") + " - Schau auf die Ziffer direkt hinter der Rundungsstelle: ab 5 wird aufgerundet.");
     return t;
   }
 });
