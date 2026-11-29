@@ -63,6 +63,13 @@
   .appsec .banner { display:none; background:#dcfce7; border:2px solid #16a34a; color:#14532d; border-radius:14px; padding:10px 12px; font-weight:700; margin:10px 0; }
   .appsec .banner.zeigen { display:block; }
   .appsec .hint { color:#64748b; font-size:.85rem; margin:4px 0 0; }
+  .pzone { cursor:pointer; }
+  .pzone.aus { pointer-events:none; opacity:.85; }
+  .pzone.zonok { fill:#86efac; stroke:#166534; stroke-width:4; }
+  .pzone.no { animation:shake .3s; }
+  .pztext { font-size:16px; font-weight:700; fill:#1f2937; pointer-events:none; }
+  .pyrmark { font-size:22px; display:none; pointer-events:none; }
+  .pyrmark.an { display:block; }
   #rfoot { max-width:760px; margin:14px auto 0; font-size:.8rem; color:#64748b; text-align:center; }
   .pArea { display:none; }
   @media print {
@@ -1608,6 +1615,13 @@ const SKL2 = (function () {
       opts: mc.opts, sol: mc.sol,
       chk: function (t) { return t.opts[t.sol] === orte[stufe - 1]; } };
   }
+  function gPyK(lvl) {
+    const e = pick(PYRA.filter(function (x) { return x[2] <= lvl; }));
+    return { key: 'pk:' + e[0], pyr: e[0],
+      text: 'In welche Ebene geh\u00f6rt ' + bild(e[0]) + e[0] + '?',
+      opts: ['Viel', 'Ein bisschen', 'Nur selten'], sol: e[1] - 1,
+      chk: function (t) { return t.sol === PY_MAP[t.key.slice(3)] - 1; } };
+  }
   function gPause() {
     const obstFehlt = rnd(2) === 0;
     const richtig = obstFehlt ? pick(PB_OBST) : pick(PB_GEM);
@@ -1636,9 +1650,9 @@ const SKL2 = (function () {
     { id: 'pyra', klasse: [2], icon: '🧱', tab: 'Pyramide', title: 'Die Ernährungs-Pyramide',
       beispiel: 'Beispiel: Brot steht ganz unten. Schokolade steht ganz oben.',
       tipp: 'Unten = davon viel. Mitte = davon ein bisschen. Oben = nur selten.',
-      gens: { 1: [function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }],
-              2: [function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }],
-              3: [function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }] }, size: 10 },
+      gens: { 1: [function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gPyK(1); }],
+              2: [function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gPyK(2); }],
+              3: [function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }, function () { return gPyK(3); }] }, size: 10 },
     { id: 'port', klasse: [2], icon: '🤲', tab: 'Portionen', title: 'Portionen & Familien',
       beispiel: 'Beispiel: Nüsse = eine Hand voll. Nudeln = zwei Hände voll.',
       tipp: 'Eine Hand voll: ein Glas, ein Stück, eine Scheibe. Zwei Hände voll: kleines Obst, Gemüse, Nudeln.',
@@ -1654,9 +1668,9 @@ const SKL2 = (function () {
     { id: 'mix', klasse: [2], icon: '🎲', tab: 'Mix', title: 'Test-Mix: Lernkontrolle',
       beispiel: 'Beispiel: Fragen aus allen fünf Blättern.',
       tipp: 'Alle Themen gemischt. Du kannst das schon alles!',
-      gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }, function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(1); }, function () { return gWg2(1); }],
-              2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }, function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
-              3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }, function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 15 }
+      gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }, function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gPyK(1); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(1); }, function () { return gWg2(1); }],
+              2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }, function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gPyK(2); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
+              3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }, function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }, function () { return gPyK(3); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 15 }
   ];
   const S_MAP2 = {}; SHEETS.forEach(s => S_MAP2[s.id] = s);
 
@@ -1844,21 +1858,45 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       const z = document.createElement('div'); z.className = 'zeile';
       z.innerHTML = '<span class="nr">' + (i + 1) + '.</span><span class="eq">' + t.text + '</span>';
       card.appendChild(z);
-      const opts = document.createElement('div'); opts.className = 'opts';
-      t.opts.forEach((o, oi) => {
-        const b = document.createElement('button');
-        b.textContent = (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o;
-        if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
-        b.onclick = () => antwort(card, r, i, oi, b);
-        opts.appendChild(b);
-      });
-      card.appendChild(opts);
+      if (t.pyr) {
+        const pyr = document.createElement('div'); pyr.className = 'pyr';
+        const emo = SKL2.ITEM_IMG[t.pyr] || '';
+        pyr.innerHTML = '<svg viewBox="0 0 320 200" style="width:100%;max-width:360px;display:block;margin:8px auto 0" role="img" aria-label="Ern\u00e4hrungs-Pyramide">'
+          + '<polygon class="pzone" data-z="2" points="160,6 288,60 32,60" fill="#fecaca" stroke="#ef4444" stroke-width="2"/>'
+          + '<text class="pztext" x="160" y="40" text-anchor="middle">Nur selten</text>'
+          + '<text class="pyrmark" data-z="2" x="248" y="46" text-anchor="middle">' + emo + '</text>'
+          + '<polygon class="pzone" data-z="1" points="30,64 290,64 304,126 16,126" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>'
+          + '<text class="pztext" x="160" y="100" text-anchor="middle">Ein bisschen</text>'
+          + '<text class="pyrmark" data-z="1" x="272" y="106" text-anchor="middle">' + emo + '</text>'
+          + '<polygon class="pzone" data-z="0" points="14,130 306,130 320,192 0,192" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>'
+          + '<text class="pztext" x="160" y="166" text-anchor="middle">Viel</text>'
+          + '<text class="pyrmark" data-z="0" x="286" y="172" text-anchor="middle">' + emo + '</text>'
+          + '</svg>';
+        pyr.querySelectorAll('.pzone').forEach((pz) => { pz.onclick = () => antwort(card, r, i, Number(pz.dataset.z), pz); });
+        if (r.stats[i]) pyrLosung(card, t);
+        card.appendChild(pyr);
+      } else {
+        const opts = document.createElement('div'); opts.className = 'opts';
+        t.opts.forEach((o, oi) => {
+          const b = document.createElement('button');
+          b.textContent = (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o;
+          if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
+          b.onclick = () => antwort(card, r, i, oi, b);
+          opts.appendChild(b);
+        });
+        card.appendChild(opts);
+      }
       const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + (t.oimg && t.oimg[t.sol] ? t.oimg[t.sol] + ' ' : '') + t.opts[t.sol];
       card.appendChild(lo);
       if (r.stats[i]) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Richtig! ✓'; card.appendChild(p); }
       list.appendChild(card);
     });
     updateScore(r);
+  }
+
+  function pyrLosung(card, t) {
+    card.querySelectorAll('.pzone').forEach((x) => { x.classList.add('aus'); if (Number(x.dataset.z) === t.sol) x.classList.add('zonok'); });
+    card.querySelectorAll('.pyrmark').forEach((m) => { if (Number(m.dataset.z) === t.sol) m.classList.add('an'); });
   }
 
   function antwort(card, r, i, oi, b) {
@@ -1868,6 +1906,7 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       r.stats[i] = true;
       card.classList.add('ok');
       card.querySelectorAll('.opts button').forEach((x, xi) => { x.disabled = true; if (xi === t.sol) x.classList.add('ok'); });
+      if (t.pyr) pyrLosung(card, t);
       const h = card.querySelector('.hint'); if (h) h.textContent = 'Richtig! ✓';
       updateScore(r);
     } else {
@@ -1882,6 +1921,15 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
     if (b) b.classList.toggle('zeigen', solvedCount(r) === r.tasks.length);
   }
 
+  const PYR_DRUCK = '<svg viewBox="0 0 320 200" style="width:100%;max-width:300px;display:block;margin:0 auto 4px">'
+    + '<polygon points="160,6 288,60 32,60" fill="#fecaca" stroke="#000" stroke-width="1.5"/>'
+    + '<text x="160" y="40" text-anchor="middle" style="font-size:15px;font-weight:700">Nur selten</text>'
+    + '<polygon points="30,64 290,64 304,126 16,126" fill="#fde68a" stroke="#000" stroke-width="1.5"/>'
+    + '<text x="160" y="100" text-anchor="middle" style="font-size:15px;font-weight:700">Ein bisschen</text>'
+    + '<polygon points="14,130 306,130 320,192 0,192" fill="#bbf7d0" stroke="#000" stroke-width="1.5"/>'
+    + '<text x="160" y="166" text-anchor="middle" style="font-size:15px;font-weight:700">Viel</text>'
+    + '</svg>';
+
   function fuelleDruck() {
     const p = document.getElementById('sPrintArea');
     const code = STORE.roundcode;
@@ -1890,6 +1938,7 @@ if (typeof window !== 'undefined') window.SKL2 = SKL2;
       const r = STORE.rounds[s.id]; if (!r) return;
       zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
       zeilen.push('<p>' + s.tipp + '</p>');
+      if (s.id === 'pyra') zeilen.push('<div class="pgrafik">' + PYR_DRUCK + '</div>');
       r.tasks.forEach((t, i) => {
         const kasten = t.opts.map(function (o, oi) {
           return '<span class="popt">' + 'abcd'[oi] + ') ☐ ' + (t.oimg && t.oimg[oi] ? t.oimg[oi] + ' ' : '') + o + '</span>';
