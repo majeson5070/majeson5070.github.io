@@ -1116,3 +1116,713 @@ const DK2 = (function () {
       tipp: 'Subjekt = Wer-Teil (wer tut es?). Prädikat = Tuwort-Teil.',
       gens: { 1: [function () { return gSubj(); }], 2: [function () { return gSubj(); }], 3: [function () { return gSubj(); }] }, size: 8 },
     { id: 'komm', klasse: [4], icon: '📝', tab: 'Kommas', title: 'Komma bei Aufzählungen',
+      beispiel: 'Beispiel: „Äpfel, Birnen und Bananen.“ – Komma zwischen den Wörtern, nicht vor „und“.',
+      tipp: 'Bei Aufzählungen kommt vor „und“ kein Komma.',
+      gens: { 1: [function () { return gKomm(); }], 2: [function () { return gKomm(); }], 3: [function () { return gKomm(); }] }, size: 8 },
+    { id: 'skel', klasse: [2, 3, 4], icon: '✏️', tab: 'Schreiben', title: 'Wörter richtig schreiben',
+      beispiel: 'Beispiel: „Blume“ – schaue genau hin, alle Buchstaben gehören dazu.',
+      tipp: 'Sprich das Wort leise mit. Schreibe jeden Buchstaben mit.',
+      gens: { 1: [function () { return gSkL(1); }, function () { return gSkR(1); }, function () { return gSkB(1); }, function () { return gSkS(1); }],
+             2: [function () { return gSkL(2); }, function () { return gSkR(2); }, function () { return gSkB(2); }, function () { return gSkS(2); }],
+             3: [function () { return gSkL(3); }, function () { return gSkR(3); }, function () { return gSkB(3); }, function () { return gSkS(3); }] }, size: 6 }
+  ];
+  const S_MAP2 = {}; SHEETS.forEach(s => S_MAP2[s.id] = s);
+  // Generatoren je Stufe festlegen
+  SHEETS[0].gens = { 1: [() => gA1()], 2: [() => gA1(), () => gA2()], 3: [() => gA2(), () => gA1(), () => gA2()] };
+  SHEETS[1].gens = { 1: [() => gB(1)], 2: [() => gB(2)], 3: [() => gB(3), () => gB3r()] };
+  SHEETS[2].gens = { 1: [() => gC(1)], 2: [() => gC(2)], 3: [() => gC(3)] };
+  SHEETS[3].gens = { 1: [() => gDs(1), () => gDr(1)], 2: [() => gDs(2), () => gDr(2)], 3: [() => gDs(3), () => gDr(3)] };
+  SHEETS[4].gens = { 1: [() => gE1()], 2: [() => gE1()], 3: [() => gE1(), () => gE2()] };
+
+  function validateTask(t) {
+    if (!t || typeof t.key !== 'string' || !t.text) throw new Error('Task unvollständig');
+    if (!Array.isArray(t.opts) || t.opts.length < 2 || t.opts.length > 4) throw new Error('opts falsch: ' + t.text);
+    if (new Set(t.opts).size !== t.opts.length) throw new Error('opts doppelt: ' + t.text);
+    if (!Number.isInteger(t.sol) || t.sol < 0 || t.sol >= t.opts.length) throw new Error('sol falsch: ' + t.text);
+    if (!t.chk || t.chk(t) !== true) throw new Error('Spiegelprüfung fehlgeschlagen: ' + t.text);
+    return true;
+  }
+
+  function buildRound(sheetId, lvl, prevKeys) {
+    const s = S_MAP2[sheetId];
+    if (!s) throw new Error('unbekanntes Blatt');
+    const gens = s.gens[lvl]; if (!gens || !gens.length) throw new Error('keine Generatoren');
+    const prev = new Set(prevKeys || []);
+    const used = new Set();
+    const tasks = [];
+    let guard = 0;
+    let entspannt = false;
+    while (tasks.length < s.size) {
+      const t = pick(gens)();
+      if (used.has(t.key)) { if (++guard > 2000) throw new Error('Endlosschleife: ' + sheetId); continue; }
+      if (!entspannt && prev.has(t.key)) { if (++guard > 400) entspannt = true; else continue; }
+      validateTask(t);
+      used.add(t.key); tasks.push(t);
+    }
+    return { sheet: sheetId, lvl: lvl, tasks: tasks };
+  }
+
+  return { SHEETS: SHEETS, S_MAP: S_MAP2, buildRound: buildRound, validateTask: validateTask,
+           A_MAP: A_MAP, P_MAP: P_MAP, SILB_MAP: S_MAP, N_SET: N_SET, V_SET: V_SET, A_SET: A_SET,
+           SK_R: SK_R, SK_L: SK_L, SK_B: SK_B, SK_S: SK_S };
+})();
+if (typeof window !== 'undefined') window.DK2 = DK2;
+/*PURE-END*/
+
+// ---------- UI ----------
+(function () {
+  const STORE = { diff: 1, klasse: 2, sheet: 'wort', rounds: {} };
+  try {
+    const d = localStorage.getItem('dk2-diff'); if (d) STORE.diff = Math.min(3, Math.max(1, Number(d) || 1));
+    const k = localStorage.getItem('dk2-klasse'); if (k) STORE.klasse = Math.min(4, Math.max(2, Number(k) || 2));
+  } catch (e) {}
+  let prevKeys = {};
+  try { const p = localStorage.getItem('dk2-prev'); if (p) prevKeys = JSON.parse(p); } catch (e) {}
+
+  function prefKeyFor(sid) { return STORE.klasse + '|' + sid + '|' + STORE.diff; }
+  function neueRunde(sid) {
+    const pk = prevKeys[prefKeyFor(sid)] || [];
+    const r = DK2.buildRound(sid, STORE.diff, pk);
+    STORE.rounds[sid] = r;
+    prevKeys[prefKeyFor(sid)] = r.tasks.map(t => t.key).slice(-4);
+    try { localStorage.setItem('dk2-prev', JSON.stringify(prevKeys)); } catch (e) {}
+  }
+  function klassenSheets() { return DK2.SHEETS.filter(s => s.klasse.indexOf(STORE.klasse) !== -1); }
+  function alleRunden() { klassenSheets().forEach(s => { if (!STORE.rounds[s.id]) neueRunde(s.id); }); }
+
+  const tabs = document.getElementById('dTabs');
+  function baueTabs() {
+    tabs.innerHTML = '';
+    klassenSheets().forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = s.icon + ' ' + s.tab;
+      b.title = s.title; b.dataset.id = s.id;
+      b.onclick = () => { STORE.sheet = s.id; render(); };
+      tabs.appendChild(b);
+    });
+  }
+
+  const klassBar = document.getElementById('dKlassBar');
+  klassBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const kl = Number(b.dataset.kl);
+      if (kl === STORE.klasse) return;
+      STORE.klasse = kl;
+      try { localStorage.setItem('dk2-klasse', String(kl)); } catch (e) {}
+      STORE.rounds = {};
+      STORE.sheet = klassenSheets()[0].id;
+      baueTabs(); alleRunden(); render();
+    };
+  });
+
+  const diffBar = document.getElementById('dDiffBar');
+  diffBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      STORE.diff = Number(b.dataset.lvl);
+      try { localStorage.setItem('dk2-diff', String(STORE.diff)); } catch (e) {}
+      STORE.rounds = {};
+      alleRunden(); render();
+    };
+  });
+
+  document.getElementById('dBNew').onclick = () => { neueRunde(STORE.sheet); render(); };
+  const bSol = document.getElementById('dBSol');
+  bSol.onclick = () => {
+    const on = document.getElementById('dSec').classList.toggle('sols');
+    bSol.textContent = on ? '🙈 Lösungen verbergen' : '💡 Lösungen zeigen';
+  };
+  document.getElementById('dBPrint').onclick = () => { document.body.setAttribute('data-p','d'); fuelleDruck(); window.print(); };
+
+  function solvedCount(r) { return r.stats.filter(Boolean).length; }
+
+  function render() {
+    klassBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.kl) === STORE.klasse));
+    diffBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.lvl) === STORE.diff));
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === STORE.sheet));
+    const s = DK2.S_MAP[STORE.sheet];
+    const r = STORE.rounds[STORE.sheet];
+    if (!r) return;
+    if (!r.stats) r.stats = r.tasks.map(() => false);
+    const board = document.getElementById('dBoard');
+    const html = [];
+    html.push('<div class="intro">');
+    html.push('<p class="auf">Lies die Frage. Denke nach. Tippe die richtige Antwort an. ' + s.icon + '</p>');
+    html.push('<p class="score">✓ Gelöst: <span id="dSc">' + solvedCount(r) + '</span> von ' + r.tasks.length + '</p>');
+    html.push('</div>');
+    html.push('<div class="banner" id="dBanner">🎉 Super! Alle Aufgaben geschafft. Würfle neue Aufgaben: 🎲</div>');
+    html.push('<div class="tipp"><b>💡 ' + s.tipp + '</b>' + s.beispiel + '</div>');
+    html.push('<div class="aufg" id="dList"></div>');
+    board.innerHTML = html.join('');
+    const list = document.getElementById('dList');
+    r.tasks.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'card' + (r.stats[i] ? ' ok' : '');
+      const z = document.createElement('div'); z.className = 'zeile';
+      z.innerHTML = '<span class="nr">' + (i + 1) + '.</span><span class="eq">' + t.text + '</span>';
+      card.appendChild(z);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      t.opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
+        b.onclick = () => antwort(card, r, i, oi, b);
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + t.opts[t.sol];
+      card.appendChild(lo);
+      if (r.stats[i]) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Richtig! ✓'; card.appendChild(p); }
+      list.appendChild(card);
+    });
+    updateScore(r);
+  }
+
+  function antwort(card, r, i, oi, b) {
+    if (r.stats[i]) return;
+    const t = r.tasks[i];
+    if (oi === t.sol) {
+      r.stats[i] = true;
+      card.classList.add('ok');
+      card.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.textContent === t.opts[t.sol]) x.classList.add('ok'); });
+      const h = card.querySelector('.hint'); if (h) h.textContent = 'Richtig! ✓';
+      updateScore(r);
+    } else {
+      b.classList.add('no');
+      setTimeout(() => b.classList.remove('no'), 500);
+    }
+  }
+
+  function updateScore(r) {
+    const sc = document.getElementById('dSc'); if (sc) sc.textContent = solvedCount(r);
+    const b = document.getElementById('dBanner');
+    if (b) b.classList.toggle('zeigen', solvedCount(r) === r.tasks.length);
+  }
+
+  function fuelleDruck() {
+    const p = document.getElementById('dPrintArea');
+    const solAn = document.getElementById('dSec').classList.contains('sols');
+    const zeilen = ['<p class="kopf">Name: ______________________ &nbsp;&nbsp; Datum: ______________</p>'];
+    klassenSheets().forEach(s => {
+      const r = STORE.rounds[s.id]; if (!r) return;
+      zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
+      zeilen.push('<p>' + s.tipp + ' ' + s.beispiel + '</p>');
+      r.tasks.forEach((t, i) => {
+        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + t.opts[t.sol] + '</span>' : '') + '</div>');
+      });
+      zeilen.push('</div>');
+    });
+    p.innerHTML = zeilen.join('');
+  }
+  window.addEventListener('beforeprint', fuelleDruck);
+
+  baueTabs(); alleRunden(); render();
+})();
+</script>
+<script>
+const SKL2 = (function () {
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = arr => arr[rnd(arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  function mkMC(correct, wrongs) {
+    const uniq = [correct];
+    shuffle(wrongs).forEach(x => { if (!uniq.includes(x)) uniq.push(x); });
+    while (uniq.length > 4) uniq.pop();
+    if (uniq.length < 2) throw new Error('zu wenige Optionen: ' + correct);
+    const opts = shuffle(uniq);
+    return { opts: opts, sol: opts.indexOf(correct) };
+  }
+
+  // ---------- Blatt „Gesund essen“: Pools ----------
+  const ER_GUT = ['Apfel', 'Banane', 'Birne', 'Karotte', 'Gurke', 'Tomate', 'Salat', 'Brokkoli', 'Beeren', 'Paprika',
+    'Brot', 'Vollkornbrot', 'Brötchen', 'Nudeln', 'Reis', 'Kartoffeln', 'Müsli', 'Wasser', 'Milch'];
+  const ER_WENIG = ['Schokolade', 'Gummibärchen', 'Kekse', 'Cola', 'Limonade', 'Chips', 'Kuchen', 'Eis', 'Bonbons', 'Pommes', 'Brause', 'Fruchtgummi'];
+  const ER_ZUCKER = ['Cola', 'Limonade', 'Brause', 'Eistee', 'Fruchtsaft', 'Multivitaminsaft', 'Fruchtnektar', 'Sirup', 'Milchshake', 'Trinkjoghurt'];
+  const ER_ORT = ['Wasser', 'Leitungswasser', 'Mineralwasser', 'Kräutertee', 'Milch'];
+  // [Frage, richtige Antwort, [3 falsche], Stufe]
+  const ER_WISSEN = [
+    ['Was ist der beste Durstlöscher?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
+    ['Wie oft darf es Süßes geben?', 'Manchmal – ein kleines Stück', ['Nie', 'Jeden Tag viel', 'Nur wenn du weinst'], 1],
+    ['Was gibt dir Kraft für den Schultag?', 'Ein gesundes Frühstück', ['Nichts essen', 'Nur Schokolade', 'Nur Cola'], 1],
+    ['Womit trinkst du am besten zum Essen?', 'Wasser', ['Cola', 'Limonade', 'Eistee'], 1],
+    ['Wie oft solltest du Obst essen?', 'Jeden Tag', ['Nur im Sommer', 'Nur am Wochenende', 'Nie'], 1],
+    ['Wie oft solltest du Gemüse essen?', 'Jeden Tag', ['Nie', 'Nur an Feiertagen', 'Nur wenn es regnet'], 1],
+    ['Was gibt deinem Körper Energie zum Lernen?', 'Gesundes Essen und Trinken', ['Nur Videos', 'Nur Süßes', 'Gar nichts'], 1],
+    ['Welches Frühstück gibt viel Kraft?', 'Brot mit Käse und einem Apfel', ['Nur Kekse', 'Nur Cola', 'Nichts'], 1],
+    ['Was gehört zu einem gesunden Pausenbrot?', 'Brot mit Käse und Gurke', ['Nur Schokolade', 'Nur Gummibärchen', 'Nur Cola'], 1],
+    ['Was ist der beste Snack zwischendurch?', 'Ein Apfel', ['Eine Tüte Chips', 'Ein Riegel Schokolade', 'Ein Bonbon'], 1],
+    ['Warum isst du am Morgen ein Frühstück?', 'Damit du Kraft für die Schule hast', ['Damit du müde wirst', 'Nur weil alle es müssen', 'Damit du laut lachen kannst'], 1],
+    ['Was ist Wasser für deinen Körper?', 'Das beste Getränk', ['Ein schlechtes Getränk', 'Nur zum Waschen', 'Nur für Pflanzen'], 1],
+    ['Warum ist Obst gesund?', 'Es hat Vitamine', ['Es hat viel Zucker', 'Es macht dich müde', 'Es ist nur bunt'], 2],
+    ['Was macht die Zähne stark?', 'Wenig Süßes und Zähne putzen', ['Viel Bonbons', 'Nichts tun', 'Nur abends essen'], 2],
+    ['Was passiert, wenn du viel Süßes isst?', 'Die Zähne können krank werden', ['Nichts passiert', 'Du wirst sofort groß', 'Es schmeckt noch besser'], 2],
+    ['Wie groß ist eine Portion ungefähr?', 'So viel wie deine Hand', ['So groß wie ein Auto', 'Nur ein Krümelchen', 'So groß wie der Tisch'], 2],
+    ['Warum sollst du gut kauen?', 'Der Bauch kann es dann besser verdauen', ['Es macht lustige Geräusche', 'Die Zähne wachsen schneller', 'Es ist verboten, langsam zu essen'], 2],
+    ['Warum ist Bewegung wichtig?', 'Sie hält dich fit und stark', ['Sie ist nur für Sportler', 'Man darf nicht spielen', 'Sie macht dich klein'], 3],
+    ['Was hilft dem Bauch beim Verdauen?', 'Gut kauen und Wasser trinken', ['Schnell schlingen', 'Nur Cola trinken', 'Im Gehen essen'], 3],
+    ['Wie viele Portionen Obst und Gemüse brauchst du an einem Tag?', '5 Portionen', ['1 Portion', '10 Portionen', 'Gar keine'], 1],
+    ['Warum ist viel pflanzliches Essen gut für die Welt?', 'Es ist gut für Umwelt und Klima', ['Es macht die Küche laut', 'Es ist verboten', 'Es schadet dem Garten'], 3]
+  ];
+
+  // ---------- Blatt „Pyramide“: Pools ----------
+  // [Essen, Stufe (1 unten/viel, 2 Mitte/ein bisschen, 3 oben/nur selten), Schwierigkeit]
+  const PYRA = [
+    ['Brot', 1, 1], ['Nudeln', 1, 1], ['Reis', 1, 1], ['Müsli', 1, 1], ['Brötchen', 1, 1],
+    ['Apfel', 1, 1], ['Banane', 1, 1], ['Karotte', 1, 1], ['Gurke', 1, 1], ['Tomate', 1, 1], ['Salat', 1, 1],
+    ['Kartoffeln', 1, 2], ['Brokkoli', 1, 2], ['Beeren', 1, 2], ['Paprika', 1, 2],
+    ['Milch', 2, 1], ['Joghurt', 2, 1], ['Käse', 2, 2], ['Ei', 2, 2], ['Fleisch', 2, 2], ['Wurst', 2, 2], ['Quark', 2, 2], ['Fisch', 2, 3],
+    ['Schokolade', 3, 1], ['Gummibärchen', 3, 1], ['Kekse', 3, 1], ['Cola', 3, 1], ['Limonade', 3, 1], ['Chips', 3, 1],
+    ['Kuchen', 3, 2], ['Eis', 3, 2], ['Pommes', 3, 2],
+    ['Honig', 3, 3], ['Marmelade', 3, 3], ['Apfelsaft', 3, 3], ['Ketchup', 3, 3], ['Butter', 3, 3]
+  ];
+  const PY_ST = { 1: 'Ganz unten – davon viel', 2: 'In der Mitte – davon ein bisschen', 3: 'Ganz oben – nur selten' };
+  const PY_FRAGE = { 1: 'ganz nach unten (davon viel)', 2: 'in die Mitte (davon ein bisschen)', 3: 'ganz nach oben (nur selten)' };
+  const PY_MAP = {}; PYRA.forEach(x => { PY_MAP[x[0]] = x[1]; });
+  const PY_NAME = { 1: 'ganz unten', 2: 'in der Mitte', 3: 'ganz oben' };
+
+  // ---------- Blatt „Weg der Nahrung“: Pools ----------
+  const STATIONEN = ['Mund', 'Speiseröhre', 'Magen', 'Dünndarm', 'Dickdarm'];
+  const STATION_DAT = ['dem Mund', 'der Speiseröhre', 'dem Magen', 'dem Dünndarm', 'dem Dickdarm'];
+  // [Was passiert, Index der Station, Schwierigkeit]
+  const WEG_FUNK = [
+    ['Die Zähne zerkleinern das Essen.', 0, 1],
+    ['Hier beginnt der Weg der Nahrung.', 0, 1],
+    ['Der Magensaft zerkleinert den Brei weiter.', 2, 1],
+    ['Der Brei wird hier gespeichert und geknetet.', 2, 1],
+    ['Das Wasser wird aus dem Brei geholt.', 4, 1],
+    ['Die gute Nahrung wandert ins Blut.', 3, 1],
+    ['Der Speichel macht das Essen weich.', 0, 2],
+    ['Der Brei wird durch den Schlauch nach unten geschoben.', 1, 2],
+    ['Die Reste werden zum Schluss fest gemacht.', 4, 2],
+    ['Hier wird der Brei mit Saft vermengt.', 2, 2],
+    ['Der Nahrungsbrei wird weiter zerlegt und aufgesaugt.', 3, 2],
+    ['Der Weg geht hier weiter nach dem Magen.', 3, 2],
+    ['Die Zähne beißen und kauen hier.', 0, 1],
+    ['Hier wird das Essen mit Speichel zu einem Brei.', 0, 1],
+    ['Sie ist ein langer Schlauch im Körper.', 1, 1],
+    ['Sie schiebt den Brei nach unten.', 1, 1],
+    ['Hier wird der Brei geknetet und gemischt.', 2, 1],
+    ['Der Magensaft hilft hier beim Zerkleinern.', 2, 1],
+    ['Hier wandern die guten Stoffe ins Blut.', 3, 1],
+    ['Hier wird der Brei aufgesaugt.', 3, 1],
+    ['Hier wird dem Rest das Wasser entzogen.', 4, 1],
+    ['Am Ende verlassen die Reste den Körper.', 4, 1]
+  ];
+
+  // ---------- Blatt „Portionen & Familien“: Pools ----------
+  const HAND_EINS = ['eine Scheibe Brot', 'ein Brötchen', 'ein Stück Käse', 'ein Glas Wasser', 'ein Glas Milch', 'eine Handvoll Nüsse', 'ein Apfel', 'eine Banane', 'ein Becher Joghurt'];
+  const HAND_ZWEI = ['Beeren', 'Kirschen', 'Weintrauben', 'Karottensticks', 'Gurkenstücke', 'kleine Tomaten', 'Nudeln', 'Reis', 'Salat', 'Müsli', 'Popcorn', 'Erbsen'];
+  const HAND_ALL = HAND_EINS.map(x => [x, 'Eine Hand voll']).concat(HAND_ZWEI.map(x => [x, 'Zwei Hände voll']));
+  const FAM = {
+    'Getränke': ['Wasser', 'Apfelsaft', 'Tee'],
+    'Öl und Fette': ['Butter', 'Öl', 'Margarine'],
+    'Milchprodukte': ['Milch', 'Joghurt', 'Käse', 'Quark'],
+    'Getreideprodukte': ['Brot', 'Brötchen', 'Nudeln', 'Reis', 'Müsli'],
+    'Obst und Gemüse': ['Apfel', 'Banane', 'Karotte', 'Gurke', 'Tomate'],
+    'Süßes und fette Snacks': ['Schokolade', 'Gummibärchen', 'Chips', 'Kekse'],
+    'Fleisch und Hülsenfrüchte': ['Fleisch', 'Wurst', 'Linsen', 'Erbsen', 'Bohnen']
+  };
+  const FAM_LISTE = Object.keys(FAM);
+  const PY_FARB = { 'Grün': 'Satt essen – davon viel', 'Gelb': 'Maßvoll essen – davon ein bisschen', 'Rot': 'Sparsam essen – nur selten' };
+  const PY_FARB_EBENE = { 'Grün': 'ganz unten', 'Gelb': 'in der Mitte', 'Rot': 'ganz oben' };
+  const PB_BASIS = ['Vollkornbrot', 'Brot', 'ein Brötchen'];
+  const PB_GEM = ['Gurke', 'Tomate', 'Salat', 'Paprika', 'Karotte', 'Radieschen', 'Gurkenstücke'];
+  const PB_OBST = ['Apfel', 'Banane', 'Birne', 'Beeren', 'Weintrauben', 'Kirschen', 'Mandarine'];
+  const PB_TRINK = ['Wasser', 'Tee'];
+  // [Frage, richtige Antwort, [3 falsche], Stufe] – Weg der Luft als Gegenstück zum Weg der Nahrung
+  const WEG_LUFT = [
+    ['Was gehört NICHT zum Weg der Nahrung?', 'Die Lunge', ['Der Magen', 'Der Mund', 'Der Dünndarm'], 2],
+    ['Die Nase und die Lunge gehören zum Weg der ...', 'Luft', ['Nahrung', 'Träume', 'Schule'], 2],
+    ['Wo holt dein Körper die Luft zum Atmen?', 'In der Lunge', ['Im Magen', 'Im Dünndarm', 'Im Mund'], 2],
+    ['Welches Wort passt nicht zum Weg der Nahrung?', 'Luftröhre', ['Magen', 'Speiseröhre', 'Dickdarm'], 2],
+    ['Gehört die Lunge zum Weg der Nahrung?', 'Nein, sie gehört zum Weg der Luft', ['Ja, ganz am Ende', 'Ja, ganz am Anfang', 'Ja, in der Mitte'], 2],
+    ['Was passiert in der Lunge?', 'Der Körper holt sich Luft zum Atmen', ['Das Essen wird zerdrückt', 'Das Wasser wird geholt', 'Der Brei wird geknetet'], 3],
+    ['Warum ist der Weg der Luft ein anderer Weg?', 'Weil die Luft nicht in den Bauch soll', ['Weil die Luft zu schwer ist', 'Weil man Luft essen kann', 'Weil die Lunge kauen muss'], 3],
+    ['Du schluckst Wasser. Welchen Weg nimmt es NICHT?', 'Die Lunge', ['Die Speiseröhre', 'Den Magen', 'Den Dünndarm'], 3],
+    ['Was macht die Luftröhre?', 'Sie leitet die Luft zur Lunge', ['Sie zerdrückt das Essen', 'Sie holt Wasser heraus', 'Sie macht den Brei weich'], 3],
+    ['Der Mund gehört zu zwei Wegen. Zum Weg der Nahrung und zum Weg der ...', 'Luft', ['Träume', 'Steine', 'Bücher'], 3],
+    ['Welches Organ ist beim Atmen wichtig?', 'Die Lunge', ['Der Magen', 'Der Dünndarm', 'Die Speiseröhre'], 2],
+    ['Du atmest durch die Nase ein. Wohin geht die Luft?', 'Zur Lunge', ['Zum Magen', 'Zum Dünndarm', 'Zum Dickdarm'], 2],
+    ['Welches Wort gehört zum Weg der Luft?', 'Luftröhre', ['Speiseröhre', 'Magen', 'Dickdarm'], 2],
+    ['Die Luft geht durch die Luftröhre zur ...', 'Lunge', ['Leber', 'Magen', 'Zunge'], 2]
+  ];
+
+  // ---------- Generatoren ----------
+  const SET_GUT = new Set(ER_GUT);
+  const SET_WENIG = new Set(ER_WENIG);
+
+  function gErf() {
+    const richtig = pick(ER_GUT);
+    const wrongs = shuffle(ER_WENIG).slice(0, 3);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'ef:' + richtig, text: 'Was passt auf einen gesunden Teller?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return SET_GUT.has(t.opts[t.sol]) && t.opts[t.sol] === richtig; } };
+  }
+  function gErz() {
+    const richtig = pick(ER_ZUCKER);
+    const wrongs = shuffle(ER_ORT.filter(x => x !== richtig)).slice(0, 3);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'ez:' + richtig, text: 'In welchem Getränk steckt viel Zucker?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return ER_ZUCKER.indexOf(t.opts[t.sol]) !== -1 && t.opts[t.sol] === richtig; } };
+  }
+  function gErk(lvl) {
+    const e = pick(ER_WISSEN.filter(function (x) { return x[3] <= lvl; }));
+    const mc = mkMC(e[1], e[2]);
+    return { key: 'ew:' + e[0], text: e[0],
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === e[1]; } };
+  }
+  function gPy1(lvl) {
+    const e = pick(PYRA.filter(function (x) { return x[2] <= lvl; }));
+    const richtig = PY_ST[e[1]];
+    const falsch = [];
+    [1, 2, 3].forEach(st => { if (st !== e[1]) falsch.push(PY_ST[st]); });
+    const mc = mkMC(richtig, falsch);
+    return { key: 'p1:' + e[0], text: 'Wo steht „' + e[0] + '“ in der Ernährungs-Pyramide?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return PY_MAP[t.key.slice(3)] === e[1] && t.opts[t.sol] === richtig; } };
+  }
+  function gPy2(lvl) {
+    const st = rnd(3) + 1;
+    const richtigPool = PYRA.filter(function (x) { return x[1] === st && x[2] <= lvl; });
+    const falschPool = PYRA.filter(function (x) { return x[1] !== st && x[2] <= lvl; });
+    if (richtigPool.length < 1 || falschPool.length < 3) return gPy1(lvl);
+    const richtig = pick(richtigPool)[0];
+    const wrongs = shuffle(falschPool).slice(0, 3).map(x => x[0]);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'p2:' + st + ':' + richtig, text: 'Welches Essen gehört ' + PY_FRAGE[st] + '?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return PY_MAP[t.opts[t.sol]] === st && t.opts[t.sol] === richtig; } };
+  }
+  function gWg1(lvl) {
+    const i = rnd(STATIONEN.length - 1);
+    const richtig = STATIONEN[i + 1];
+    const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'wn:' + i + ':' + mc.opts.join('|'), text: 'Der Weg der Nahrung: Was kommt direkt nach ' + STATION_DAT[i] + '?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === i + 1; } };
+  }
+  function gWg3(lvl) {
+    const i = 1 + rnd(STATIONEN.length - 1);
+    const richtig = STATIONEN[i - 1];
+    const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'wv:' + i + ':' + mc.opts.join('|'), text: 'Der Weg der Nahrung: Was kommt direkt vor ' + STATION_DAT[i] + '?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === i - 1; } };
+  }
+  function gWg2(lvl) {
+    const e = pick(WEG_FUNK.filter(function (x) { return x[2] <= lvl; }));
+    const richtig = STATIONEN[e[1]];
+    const wrongs = shuffle(STATIONEN.filter(s => s !== richtig)).slice(0, 3);
+    const mc = mkMC(richtig, wrongs);
+    return { key: 'wf:' + WEG_FUNK.indexOf(e), text: 'Der Weg der Nahrung: Wo passiert das? „' + e[0] + '“',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return STATIONEN.indexOf(t.opts[t.sol]) === e[1]; } };
+  }
+
+  function gHand() {
+    const e = pick(HAND_ALL);
+    const wrongs = ['Eine Hand voll', 'Zwei Hände voll', 'So viel du willst'].filter(x => x !== e[1]);
+    const mc = mkMC(e[1], wrongs);
+    return { key: 'hm:' + e[0], text: 'Wie groß ist eine Portion? Denk an ' + e[0] + '. Nutze dein Handmaß.',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === e[1] && (HAND_EINS.indexOf(e[0]) !== -1 ? e[1] === 'Eine Hand voll' : e[1] === 'Zwei Hände voll'); } };
+  }
+  function gFam() {
+    const fam = pick(FAM_LISTE);
+    const item = pick(FAM[fam]);
+    const wrongs = FAM_LISTE.filter(f => f !== fam);
+    const mc = mkMC(fam, wrongs);
+    return { key: 'fm:' + item, text: 'Zu welcher Lebensmittel-Familie gehört „' + item + '“?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return FAM[t.opts[t.sol]].indexOf(item) !== -1 && t.opts[t.sol] === fam; } };
+  }
+  function gPy3() {
+    const farben = ['Grün', 'Gelb', 'Rot'];
+    const art = rnd(4);
+    if (art === 0) {
+      const f = pick(farben);
+      const mc = mkMC(PY_FARB[f], farben.map(x => PY_FARB[x]).filter(x => x !== PY_FARB[f]));
+      return { key: 'pf:a:' + f, text: 'Was bedeutet die Farbe ' + f + ' in der Ernährungs-Pyramide?',
+        opts: mc.opts, sol: mc.sol,
+        chk: function (t) { return t.opts[t.sol] === PY_FARB[f]; } };
+    }
+    if (art === 1) {
+      const f = pick(farben);
+      const mc = mkMC(f, farben.filter(x => x !== f));
+      return { key: 'pf:b:' + f, text: 'Welche Farbe hat die Ebene „' + PY_FARB[f] + '“?',
+        opts: mc.opts, sol: mc.sol,
+        chk: function (t) { return t.opts[t.sol] === f; } };
+    }
+    if (art === 2) {
+      const f = pick(farben);
+      const stufe = f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3);
+      const mc = mkMC(f, farben.filter(x => x !== f));
+      return { key: 'pf:d:' + f, text: 'Welche Farbe hat die Ebene „' + PY_ST[stufe] + '“?',
+        opts: mc.opts, sol: mc.sol,
+        chk: function (t) { return t.opts[t.sol] === f && stufe === (f === 'Grün' ? 1 : (f === 'Gelb' ? 2 : 3)); } };
+    }
+    const f = pick(farben);
+    const mc = mkMC(PY_FARB_EBENE[f], farben.map(x => PY_FARB_EBENE[x]).filter(x => x !== PY_FARB_EBENE[f]));
+    return { key: 'pf:c:' + f, text: 'Welche Farbe hat die Ebene ' + PY_FARB_EBENE[f] + ' in der Pyramide?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === PY_FARB_EBENE[f]; } };
+  }
+  function gPause() {
+    const obstFehlt = rnd(2) === 0;
+    const richtig = obstFehlt ? pick(PB_OBST) : pick(PB_GEM);
+    const da = obstFehlt ? pick(PB_GEM) : pick(PB_OBST);
+    const mc = mkMC(richtig, shuffle(ER_WENIG).slice(0, 3));
+    return { key: 'pb:' + (obstFehlt ? 'o:' : 'g:') + richtig, text: 'Das Pausenbrot: ' + pick(PB_BASIS) + ' mit ' + da + ' und ' + pick(PB_TRINK) + '. Was fehlt noch für eine starke Pause?',
+      opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === richtig && (obstFehlt ? PB_OBST.indexOf(richtig) !== -1 : PB_GEM.indexOf(richtig) !== -1); } };
+  }
+  function gWg5(lvl) {
+    const e = pick(WEG_LUFT.filter(function (x) { return x[3] <= lvl; }));
+    const mc = mkMC(e[1], e[2]);
+    return { key: 'wa:' + e[0], text: e[0], opts: mc.opts, sol: mc.sol,
+      chk: function (t) { return t.opts[t.sol] === e[1]; } };
+  }
+
+  const SHEETS = [
+    { id: 'ern', klasse: [2], icon: '🥗', tab: 'Gesund essen', title: 'Gesunde Ernährung',
+      beispiel: 'Beispiel: Apfel, Brot und Wasser passen auf den gesunden Teller.',
+      tipp: 'Esst viel Obst, Gemüse und Brot. Trinkt viel Wasser. Süßes: manchmal, ein kleines Stück.',
+      gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }],
+              2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }],
+              3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }] }, size: 10 },
+    { id: 'pyra', klasse: [2], icon: '🧱', tab: 'Pyramide', title: 'Die Ernährungs-Pyramide',
+      beispiel: 'Beispiel: Brot steht ganz unten. Davon isst du viel. Schokolade steht ganz oben. Davon nur selten.',
+      tipp: 'Unten = davon viel. Mitte = davon ein bisschen. Oben = nur selten.',
+      gens: { 1: [function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }],
+              2: [function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }],
+              3: [function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }] }, size: 10 },
+    { id: 'port', klasse: [2], icon: '🤲', tab: 'Portionen', title: 'Portionen & Familien',
+      beispiel: 'Beispiel: Eine Handvoll Nüsse ist eine Portion. Nudeln sind zwei Hände voll. Milch gehört zu den Milchprodukten.',
+      tipp: 'Eine Hand voll: ein Glas, ein Stück, eine Scheibe. Zwei Hände voll: kleines Obst, Gemüse und Beilagen.',
+      gens: { 1: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }],
+              2: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }],
+              3: [function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }] }, size: 10 },
+    { id: 'weg', klasse: [2], icon: '🫄', tab: 'Weg der Nahrung', title: 'Der Weg der Nahrung',
+      beispiel: 'Beispiel: Erst kaut der Mund. Dann geht der Brei weiter in den Magen.',
+      tipp: 'Der Weg: Mund, Speiseröhre, Magen, Dünndarm, Dickdarm.',
+      gens: { 1: [function () { return gWg1(1); }, function () { return gWg2(1); }],
+              2: [function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
+              3: [function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 10 },
+    { id: 'mix', klasse: [2], icon: '🎲', tab: 'Mix', title: 'Test-Mix: Lernkontrolle',
+      beispiel: 'Beispiel: Alle Themen gemischt, wie in der Lernkontrolle.',
+      tipp: 'Du kannst schon alles: gesundes Essen, die Pyramide und den Weg der Nahrung.',
+      gens: { 1: [function () { return gErf(); }, function () { return gErk(1); }, function () { return gErz(); }, function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(1); }, function () { return gWg2(1); }],
+              2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }, function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(2); }, function () { return gWg2(2); }, function () { return gWg3(2); }, function () { return gWg5(2); }],
+              3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }, function () { return gPy1(3); }, function () { return gPy2(3); }, function () { return gPy3(); }, function () { return gHand(); }, function () { return gFam(); }, function () { return gPause(); }, function () { return gWg1(3); }, function () { return gWg2(3); }, function () { return gWg3(3); }, function () { return gWg5(3); }] }, size: 15 }
+  ];
+  const S_MAP2 = {}; SHEETS.forEach(s => S_MAP2[s.id] = s);
+
+  function validateTask(t) {
+    if (!t || typeof t.key !== 'string' || !t.text) throw new Error('Task unvollständig');
+    if (!Array.isArray(t.opts) || t.opts.length < 2 || t.opts.length > 4) throw new Error('opts falsch: ' + t.text);
+    if (new Set(t.opts).size !== t.opts.length) throw new Error('opts doppelt: ' + t.text);
+    if (!Number.isInteger(t.sol) || t.sol < 0 || t.sol >= t.opts.length) throw new Error('sol falsch: ' + t.text);
+    if (!t.chk || t.chk(t) !== true) throw new Error('Spiegelprüfung fehlgeschlagen: ' + t.text);
+    return true;
+  }
+
+  function buildRound(sheetId, lvl, prevKeys) {
+    const s = S_MAP2[sheetId];
+    if (!s) throw new Error('unbekanntes Blatt');
+    const gens = s.gens[lvl]; if (!gens || !gens.length) throw new Error('keine Generatoren');
+    const prev = new Set(prevKeys || []);
+    const used = new Set();
+    const tasks = [];
+    let guard = 0;
+    let entspannt = false;
+    while (tasks.length < s.size) {
+      const t = pick(gens)();
+      if (used.has(t.key)) { if (++guard > 2000) throw new Error('Endlosschleife: ' + sheetId); continue; }
+      if (!entspannt && prev.has(t.key)) { if (++guard > 400) entspannt = true; else continue; }
+      validateTask(t);
+      used.add(t.key); tasks.push(t);
+    }
+    return { sheet: sheetId, lvl: lvl, tasks: tasks };
+  }
+
+  return { SHEETS: SHEETS, S_MAP: S_MAP2, buildRound: buildRound, validateTask: validateTask,
+           ER_GUT: ER_GUT, ER_WENIG: ER_WENIG, ER_ZUCKER: ER_ZUCKER, ER_ORT: ER_ORT, ER_WISSEN: ER_WISSEN,
+           PYRA: PYRA, PY_ST: PY_ST, PY_MAP: PY_MAP, STATIONEN: STATIONEN, STATION_DAT: STATION_DAT, WEG_FUNK: WEG_FUNK,
+           HAND_EINS: HAND_EINS, HAND_ZWEI: HAND_ZWEI, FAM: FAM, PY_FARB: PY_FARB, PY_FARB_EBENE: PY_FARB_EBENE,
+           PB_OBST: PB_OBST, PB_GEM: PB_GEM, WEG_LUFT: WEG_LUFT };
+})();
+if (typeof window !== 'undefined') window.SKL2 = SKL2;
+/*PURE-END*/
+
+// ---------- UI ----------
+(function () {
+  const STORE = { diff: 1, sheet: 'ern', rounds: {}, roundcode: '' };
+  try {
+    const d = localStorage.getItem('sk2-diff'); if (d) STORE.diff = Math.min(3, Math.max(1, Number(d) || 1));
+  } catch (e) {}
+  const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function makeRoundCode() { let c = ''; for (let i = 0; i < 4; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return c; }
+  function neuerCode() {
+    STORE.roundcode = makeRoundCode();
+    try { localStorage.setItem('sk2-code', STORE.roundcode); } catch (e) {}
+  }
+  try {
+    const c = localStorage.getItem('sk2-code'); if (c && /^[A-Z2-9]{4}$/.test(c)) STORE.roundcode = c;
+  } catch (e) {}
+  if (!STORE.roundcode) neuerCode();
+  let prevKeys = {};
+  try { const p = localStorage.getItem('sk2-prev'); if (p) prevKeys = JSON.parse(p); } catch (e) {}
+
+  function prefKeyFor(sid) { return sid + '|' + STORE.diff; }
+  function neueRunde(sid) {
+    const pk = prevKeys[prefKeyFor(sid)] || [];
+    const r = SKL2.buildRound(sid, STORE.diff, pk);
+    STORE.rounds[sid] = r;
+    prevKeys[prefKeyFor(sid)] = r.tasks.map(t => t.key).slice(-4);
+    try { localStorage.setItem('sk2-prev', JSON.stringify(prevKeys)); } catch (e) {}
+  }
+  function alleSheets() { return SKL2.SHEETS; }
+  function alleRunden() { alleSheets().forEach(s => { if (!STORE.rounds[s.id]) neueRunde(s.id); }); }
+
+  const tabs = document.getElementById('sTabs');
+  function baueTabs() {
+    tabs.innerHTML = '';
+    alleSheets().forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = s.icon + ' ' + s.tab;
+      b.title = s.title; b.dataset.id = s.id;
+      b.onclick = () => { STORE.sheet = s.id; render(); };
+      tabs.appendChild(b);
+    });
+  }
+
+  const diffBar = document.getElementById('sDiffBar');
+  diffBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      STORE.diff = Number(b.dataset.lvl);
+      try { localStorage.setItem('sk2-diff', String(STORE.diff)); } catch (e) {}
+      STORE.rounds = {};
+      neuerCode();
+      alleRunden(); render();
+    };
+  });
+
+  document.getElementById('sBNew').onclick = () => { neueRunde(STORE.sheet); neuerCode(); render(); };
+  const bSol = document.getElementById('sBSol');
+  bSol.onclick = () => {
+    const on = document.getElementById('sSec').classList.toggle('sols');
+    bSol.textContent = on ? '🙈 Lösungen verbergen' : '💡 Lösungen zeigen';
+  };
+    let druckModus = 'nosol';
+  document.getElementById('sBPrint').onclick = () => { druckModus = 'nosol'; document.body.setAttribute('data-p','s'); fuelleDruck(); window.print(); };
+  document.getElementById('sBLoes').onclick = () => { druckModus = 'sol'; document.body.setAttribute('data-p','s'); fuelleDruck(); window.print(); };
+
+  function solvedCount(r) { return r.stats.filter(Boolean).length; }
+
+  function render() {
+    diffBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.lvl) === STORE.diff));
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === STORE.sheet));
+    const s = SKL2.S_MAP[STORE.sheet];
+    const r = STORE.rounds[STORE.sheet];
+    if (!r) return;
+    if (!r.stats) r.stats = r.tasks.map(() => false);
+    const board = document.getElementById('sBoard');
+    const html = [];
+    html.push('<div class="intro">');
+    html.push('<p class="auf">Lies die Frage. Denke nach. Tippe die richtige Antwort an. ' + s.icon + '</p>');
+    html.push('<p class="score">✓ Gelöst: <span id="sSc">' + solvedCount(r) + '</span> von ' + r.tasks.length + '</p>');
+    html.push('</div>');
+    html.push('<div class="banner" id="sBanner">🎉 Super! Alle Aufgaben geschafft. Würfle neue Aufgaben: 🎲</div>');
+    html.push('<div class="tipp"><b>💡 ' + s.tipp + '</b>' + s.beispiel + '</div>');
+    html.push('<div class="aufg" id="sList"></div>');
+    board.innerHTML = html.join('');
+    const list = document.getElementById('sList');
+    r.tasks.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'card' + (r.stats[i] ? ' ok' : '');
+      const z = document.createElement('div'); z.className = 'zeile';
+      z.innerHTML = '<span class="nr">' + (i + 1) + '.</span><span class="eq">' + t.text + '</span>';
+      card.appendChild(z);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      t.opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        if (r.stats[i]) { b.disabled = true; if (oi === t.sol) b.classList.add('ok'); }
+        b.onclick = () => antwort(card, r, i, oi, b);
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      const lo = document.createElement('div'); lo.className = 'losung'; lo.textContent = 'Lösung: ' + t.opts[t.sol];
+      card.appendChild(lo);
+      if (r.stats[i]) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Richtig! ✓'; card.appendChild(p); }
+      list.appendChild(card);
+    });
+    updateScore(r);
+  }
+
+  function antwort(card, r, i, oi, b) {
+    if (r.stats[i]) return;
+    const t = r.tasks[i];
+    if (oi === t.sol) {
+      r.stats[i] = true;
+      card.classList.add('ok');
+      card.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.textContent === t.opts[t.sol]) x.classList.add('ok'); });
+      const h = card.querySelector('.hint'); if (h) h.textContent = 'Richtig! ✓';
+      updateScore(r);
+    } else {
+      b.classList.add('no');
+      setTimeout(() => b.classList.remove('no'), 500);
+    }
+  }
+
+  function updateScore(r) {
+    const sc = document.getElementById('sSc'); if (sc) sc.textContent = solvedCount(r);
+    const b = document.getElementById('sBanner');
+    if (b) b.classList.toggle('zeigen', solvedCount(r) === r.tasks.length);
+  }
+
+  function fuelleDruck() {
+    const p = document.getElementById('sPrintArea');
+    const solAn = druckModus === 'sol';
+    const code = STORE.roundcode;
+    const zeilen = ['<p class="kopf">Name: ______________________ &nbsp;&nbsp; Datum: ______________ &nbsp;&nbsp; Runde-Code: <b>' + code + '</b></p>'];
+    if (solAn) zeilen.push('<div class="pcode">🧾 Lösungsblatt · Runde-Code: ' + code + '</div>');
+    alleSheets().forEach(s => {
+      const r = STORE.rounds[s.id]; if (!r) return;
+      zeilen.push('<div class="pblatt"><div class="ptitel">' + s.icon + ' ' + s.title + '</div>');
+      zeilen.push('<p>' + s.tipp + ' ' + s.beispiel + '</p>');
+      r.tasks.forEach((t, i) => {
+        zeilen.push('<div class="ptask"><span class="pnr">' + (i + 1) + ')</span><span>' + t.text + '</span><span class="pans"></span>' + (solAn ? '<span class="plos">Lösung: ' + t.opts[t.sol] + '</span>' : '') + '</div>');
+      });
+      zeilen.push('</div>');
+    });
+    p.innerHTML = zeilen.join('');
+  }
+  window.addEventListener('beforeprint', fuelleDruck);
+
+  baueTabs(); alleRunden(); render();
+})();
+</script>
+<script>
+(function () {
+  function zeige(sec) {
+    document.querySelectorAll('.secwrap').forEach(function (s) { s.classList.toggle('aktiv', s.id === sec); });
+    document.querySelectorAll('#topnav button').forEach(function (b) { b.classList.toggle('on', b.dataset.sec === sec); });
+    try { localStorage.setItem('lz-sec', sec); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('#topnav button, .karte').forEach(function (el) {
+    el.addEventListener('click', function () { zeige(el.dataset.sec); });
+  });
+  var start = 'secStart';
+  try { var v = localStorage.getItem('lz-sec'); if (v && document.getElementById(v)) start = v; } catch (e) {}
+  zeige(start);
+})();
+</script>
+</body>
+</html>
