@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lern-Zentrale Gymnasium: Mathe, Deutsch &amp; Erdkunde</title>
+<title>Lern-Zentrale Gymnasium: Mathe, Deutsch, Erdkunde &amp; Biologie</title>
 <style>
   :root {
     --accent: #1f5fa0; --accent-dark: #14487e; --bg: #f1f5fb; --card: #fff;
@@ -157,18 +157,24 @@
   .d-answers button.ok { border-color: var(--ok); background: var(--ok-bg); }
   .d-answers button.bad { border-color: var(--bad); background: var(--bad-bg); }
   .d-answers button:disabled { opacity: 1; }
+
+  .sec-bio { --accent: #0e7c86; --accent-dark: #0a5a63; color: #232723; }
+  .bio-topic { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  .bio-topic h4 { margin: 0 0 4px; }
+  .bio-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 </style>
 </head>
 <body>
 
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
-  <p>Mathe · Deutsch · Erdkunde – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
+  <p>Mathe · Deutsch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
   <nav class="lzg-nav no-print">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
     <button class="nav-btn" id="nav-de" data-sec="sec-de">📚 Deutsch</button>
     <button class="nav-btn" id="nav-e" data-sec="sec-e">🌍 Erdkunde</button>
+    <button class="nav-btn" id="nav-bio" data-sec="sec-bio">🧬 Biologie</button>
   </nav>
 </header>
 <section class="appsec active" id="sec-start">
@@ -176,6 +182,7 @@
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
+    <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 56 Fragen nach deinen Arbeitsblättern.</p></div>
   </div>
 </section>
 
@@ -550,6 +557,49 @@
 
 
 
+
+</section>
+<section class="appsec" id="sec-bio">
+
+<header class="sec-head">
+  <h2 class="sec-title">🧬 Biologie</h2>
+  <p>Vorbereitung auf die Lernkontrolle am 04.12.2026 · nach den Arbeitsblättern vom 29.11.2026</p>
+</header>
+<div class="card" id="bio-topics">
+  <h3>Drei Themen – jedes als eigenes Quiz</h3>
+  <div class="bio-topic" id="bio-topic-0">
+    <h4 id="bio-tname-0"></h4>
+    <p class="mini" id="bio-tcount-0"></p>
+    <p><button class="btn btn-primary" id="bio-tstart-0">🚀 Quizrunde starten</button></p>
+    <p class="mini" id="bio-tbest-0"></p>
+  </div>
+  <div class="bio-topic" id="bio-topic-1">
+    <h4 id="bio-tname-1"></h4>
+    <p class="mini" id="bio-tcount-1"></p>
+    <p><button class="btn btn-primary" id="bio-tstart-1">🚀 Quizrunde starten</button></p>
+    <p class="mini" id="bio-tbest-1"></p>
+  </div>
+  <div class="bio-topic" id="bio-topic-2">
+    <h4 id="bio-tname-2"></h4>
+    <p class="mini" id="bio-tcount-2"></p>
+    <p><button class="btn btn-primary" id="bio-tstart-2">🚀 Quizrunde starten</button></p>
+    <p class="mini" id="bio-tbest-2"></p>
+  </div>
+  <p class="mini">Pro Runde kommen 10 gemischte Fragen, jede mit Erklärung. Die Antworten stehen jedes Mal in anderer Reihenfolge.</p>
+</div>
+<div class="card" id="bio-quiz" style="display:none">
+  <div class="d-bar"><b id="bio-count"></b><span id="bio-score"></span><span class="bio-chip" id="bio-topic-chip"></span></div>
+  <div class="d-q" id="bio-q"></div>
+  <div class="d-answers" id="bio-answers"></div>
+  <div class="sol" id="bio-info" style="display:none"></div>
+  <p><button class="btn btn-primary" id="bio-next" style="display:none">Weiter ▶</button></p>
+</div>
+<div class="card" id="bio-end" style="display:none">
+  <h3 id="bio-end-text"></h3>
+  <p class="mini" id="bio-end-best"></p>
+  <p><button class="btn btn-primary" id="bio-again">🔄 Neue Runde</button>
+     <button class="btn btn-secondary" id="bio-topic-btn">↩ Zur Übersicht</button></p>
+</div>
 
 </section>
 <footer class="lzg-foot" id="lzg-version"></footer>
@@ -3578,6 +3628,749 @@ init();
   });
 })();
 
+
+(function () {
+  const BIO = {
+ "topics": [
+  {
+   "name": "Der Hund – vom Wolf zum Partner",
+   "questions": [
+    {
+     "q": "Woher stammt der Haushund?",
+     "answers": [
+      "Vom Wolf",
+      "Vom Fuchs",
+      "Vom Bären",
+      "Vom Schakal"
+     ],
+     "correct": 0,
+     "info": "Der Haushund stammt vom Wolf ab. Aus Wolfswelpen wurden über viele Generationen Hauswölfe und schließlich Hunde."
+    },
+    {
+     "q": "Vor etwa wie vielen Jahren begannen Menschen, Wölfe zu halten?",
+     "answers": [
+      "vor etwa 10 000 bis 15 000 Jahren (Steinzeit)",
+      "vor etwa 100 Jahren",
+      "vor etwa 1 000 Jahren",
+      "vor etwa 100 000 Jahren"
+     ],
+     "correct": 0,
+     "info": "Schon in der Steinzeit hielten Jäger und Sammler Wolfswelpen als Hauswölfe – der Hund ist das älteste Haustier des Menschen."
+    },
+    {
+     "q": "Wie nennt man es, wenn ein wildes Tier über viele Generationen vom Menschen gezähmt und gezüchtet wird?",
+     "answers": [
+      "Domestizierung",
+      "Determination",
+      "Dokumentation",
+      "Demonstration"
+     ],
+     "correct": 0,
+     "info": "Domestizierung = zum Haustier machen. So wurde aus dem Wolf der Hund."
+    },
+    {
+     "q": "Seit wann gibt es Nachweise für erste Hunderassen?",
+     "answers": [
+      "seit etwa 10 000 Jahren",
+      "seit etwa 100 Jahren",
+      "seit etwa 500 Jahren",
+      "seit etwa 50 000 Jahren"
+     ],
+     "correct": 0,
+     "info": "Vor etwa 10 000 Jahren entstanden die ersten Rassen – gezüchtet nach Eigenschaften wie Wachsamkeit oder Jagd."
+    },
+    {
+     "q": "Wie viele Hunderassen gibt es heute ungefähr?",
+     "answers": [
+      "mehrere hundert (etwa 350 bis über 400)",
+      "genau 50",
+      "etwa 10",
+      "mehrere tausend"
+     ],
+     "correct": 0,
+     "info": "Aus den ersten Haushunden sind durch Zucht etwa 350 bis über 400 Rassen entstanden. In Deutschland leben etwa 5 Millionen Hunde."
+    },
+    {
+     "q": "Wie heißt das ranghöchste Leittier in einem Wolfsrudel?",
+     "answers": [
+      "das Alpha-Tier",
+      "das Omega-Tier",
+      "der Hundeführer",
+      "der Rudelwärter"
+     ],
+     "correct": 0,
+     "info": "Das Alpha-Tier führt das Rudel und frisst zuerst. Auch im Haushund steckt dieses Rudelverhalten."
+    },
+    {
+     "q": "Wie viele Tiere gehören meist zu einem Wolfsrudel?",
+     "answers": [
+      "5 bis 8",
+      "20 bis 30",
+      "nur 2",
+      "50 bis 60"
+     ],
+     "correct": 0,
+     "info": "Ein Rudel besteht meist aus 5 bis 8 Tieren, oft einer Familie."
+    },
+    {
+     "q": "Warum muss ein Welpe beim Menschen erzogen werden?",
+     "answers": [
+      "Weil ihm die Erziehung durch das Rudel fehlt",
+      "Weil Welpen von Natur aus böse sind",
+      "Damit er schneller groß wird",
+      "Damit er keine Milch mehr trinkt"
+     ],
+     "correct": 0,
+     "info": "Im Rudel lehrt die Mutter die Welpen. Beim Menschen muss der Halter freundlich, aber konsequent erziehen."
+    },
+    {
+     "q": "Wie zeigt ein Hund, dass er locker und entspannt ist?",
+     "answers": [
+      "Aufrechte Haltung, hängender Schwanz, leicht geöffnete Schnauze",
+      "Eingeklemmter Schwanz und geduckte Haltung",
+      "Gesträubtes Fell und gebleckte Zähne",
+      "Er legt sich auf den Rücken"
+     ],
+     "correct": 0,
+     "info": "Entspannung: aufrecht, lockerer Schwanz, leicht geöffnete Schnauze."
+    },
+    {
+     "q": "Was bedeutet es, wenn ein Hund geduckt läuft und den Schwanz einzieht?",
+     "answers": [
+      "Er hat Angst",
+      "Er droht",
+      "Er will spielen",
+      "Er ist müde"
+     ],
+     "correct": 0,
+     "info": "Angst: geduckte Haltung, Schwanz eingezogen, evtl. Winseln."
+    },
+    {
+     "q": "Wie droht ein Hund?",
+     "answers": [
+      "Er sträubt das Fell, bleckt die Zähne und knurrt",
+      "Er wedelt freundlich mit der Rute",
+      "Er legt sich auf den Rücken und zeigt den Bauch",
+      "Er hat den Schwanz eingeklemmt"
+     ],
+     "correct": 0,
+     "info": "Drohung: gesträubtes Nackenfell, gebleckte Zähne, Knurren. Dann Abstand halten!"
+    },
+    {
+     "q": "Wie zeigt ein Hund Unterwerfung an?",
+     "answers": [
+      "Er legt sich auf den Rücken und zeigt den Bauch",
+      "Er sträubt das Fell",
+      "Er knurrt laut",
+      "Er stellt sich auf die Hinterläufe"
+     ],
+     "correct": 0,
+     "info": "Unterwerfung: sich auf den Rücken legen, Bauch zeigen – Signal „Ich gebe auf, greif mich nicht an“."
+    },
+    {
+     "q": "Welcher Trieb gehört NICHT zu den Trieben des Hundes?",
+     "answers": [
+      "Steuertrieb",
+      "Jagdtrieb",
+      "Bewegungstrieb",
+      "Verteidigungstrieb"
+     ],
+     "correct": 0,
+     "info": "Der Hund hat u. a. Jagdtrieb, Spür- und Stöbertrieb, Bewegungstrieb, Fortpflanzungstrieb und Verteidigungstrieb."
+    },
+    {
+     "q": "Wie heißt ein Hund, der blinde Menschen sicher durch den Verkehr führt?",
+     "answers": [
+      "Führhund",
+      "Spürhund",
+      "Schlittenhund",
+      "Wachhund"
+     ],
+     "correct": 0,
+     "info": "Aufgaben des Hundes sind u. a.: Jagd-, Wach-, Hüte-, Spür-, Rettungs-, Führ-, Begleithund und Schlittenhund – insgesamt 9 Aufgaben."
+    },
+    {
+     "q": "Der deutsche Schäferhund wurde ursprünglich gezüchtet als …",
+     "answers": [
+      "Hütehund für Schafe",
+      "Schlittenhund",
+      "Rettungshund",
+      "Modellhund"
+     ],
+     "correct": 0,
+     "info": "Der Schäferhund hütete ursprünglich Schafe. Heute arbeitet er oft bei Polizei und Zoll."
+    },
+    {
+     "q": "Wie zeigt ein Spürhund der Polizei, dass er etwas gefunden hat?",
+     "answers": [
+      "Er legt sich nieder",
+      "Er bellt dreimal",
+      "Er wedelt mit der Rute",
+      "Er gräbt ein Loch"
+     ],
+     "correct": 0,
+     "info": "Der Spürhund legt sich nieder. Er findet Drogen, Sprengstoff, Waffen, Munition, Vermisste – und Brandbeschleuniger (Brandermittler)."
+    },
+    {
+     "q": "Was braucht ein Hund für ein artgerechtes Leben?",
+     "answers": [
+      "Auslauf, Beschäftigung, artgerechtes Futter, Wasser, Pflege und Zuwendung",
+      "Nur Futter und Wasser",
+      "Ruhe und einen dunklen Keller",
+      "Jeden Tag neue Spielsachen"
+     ],
+     "correct": 0,
+     "info": "Tiergerechte Haltung: Bewegung und Auslauf, gutes Futter, frisches Wasser, Pflege (z. B. Bürsten), Tierarzt und viel Zuwendung."
+    }
+   ]
+  },
+  {
+   "name": "Körperteile, Gebiss & Jagd",
+   "questions": [
+    {
+     "q": "Wie heißt der vordere Schnauzenteil des Hundes mit Nase und Maul?",
+     "answers": [
+      "der Fang",
+      "die Rute",
+      "die Lefze",
+      "der Ballen"
+     ],
+     "correct": 0,
+     "info": "Der Fang = Schnauze mit Nase und Maul."
+    },
+    {
+     "q": "Wie nennt man den Schwanz des Hundes?",
+     "answers": [
+      "die Rute",
+      "der Fang",
+      "der Lauf",
+      "die Wamme"
+     ],
+     "correct": 0,
+     "info": "Die Rute = Schwanz. Sie zeigt auch Stimmung: locker wedeln = Freude."
+    },
+    {
+     "q": "Was sind Lefzen?",
+     "answers": [
+      "die fleischigen Lippen des Hundes",
+      "die Krallen",
+      "die Ohren",
+      "die Zähne"
+     ],
+     "correct": 0,
+     "info": "Lefzen = die fleischigen Hänge-Lippen am Fang."
+    },
+    {
+     "q": "Wie heißen die Beine des Hundes?",
+     "answers": [
+      "die Läufe",
+      "die Fänge",
+      "die Ständer",
+      "die Ruten"
+     ],
+     "correct": 0,
+     "info": "Ein Bein heißt „Lauf“ (Vorderlauf, Hinterlauf)."
+    },
+    {
+     "q": "Was machen Welpen beim sogenannten Milchtritt?",
+     "answers": [
+      "Sie treten mit den Vorderpfoten gegen die Milchdrüsen, damit Milch fließt",
+      "Sie wedeln mit der Rute",
+      "Sie knurren die Mutter an",
+      "Sie apportieren einen Stock"
+     ],
+     "correct": 0,
+     "info": "Der Milchtritt ist angeboren: Durch Treten gegen die Zitzen fließt die Milch besser."
+    },
+    {
+     "q": "Wie nennt man neugeborene Welpen, die nackt und blind im Nest bleiben?",
+     "answers": [
+      "Nesthocker",
+      "Nestflüchter",
+      "Hetzjäger",
+      "Zehengänger"
+     ],
+     "correct": 0,
+     "info": "Nesthocker werden nackt und blind geboren und bleiben im Nest. Nestflüchter (z. B. Küken) laufen sofort herum."
+    },
+    {
+     "q": "Was bedeutet „apportieren“?",
+     "answers": [
+      "Etwas holen und dem Menschen bringen (z. B. einen geworfenen Ball)",
+      "Beute hetzen, bis sie ermüdet",
+      "Sich auf den Rücken legen",
+      "Lautlos schleichen"
+     ],
+     "correct": 0,
+     "info": "Apportieren = auf Befehl etwas holen und bringen – eine typische Hundeübung."
+    },
+    {
+     "q": "Wozu dienen die Ballen an den Pfoten?",
+     "answers": [
+      "Sie federn die Schritte ab und geben Halt",
+      "Sie speichern Fett",
+      "Sie geben Wärme ab",
+      "Sie helfen beim Schwimmen"
+     ],
+     "correct": 0,
+     "info": "Die dicken Ballen dämpfen jeden Schritt. Krallen geben zusätzlichen Halt."
+    },
+    {
+     "q": "Warum läuft der Hund nur auf den Zehen?",
+     "answers": [
+      "Weil er ein Zehengänger ist – so ist er ein schneller, ausdauernder Läufer",
+      "Weil er sonst nicht schwimmen könnte",
+      "Weil er kein Fell an den Füßen hat",
+      "Damit er leiser schleichen kann"
+     ],
+     "correct": 0,
+     "info": "Hunde sind Zehengänger: Sie laufen nur auf Zehen und Ballen – gut für die Hetzjagd."
+    },
+    {
+     "q": "Was macht ein Hetzjäger wie der Hund?",
+     "answers": [
+      "Er jagt die Beute über lange Strecke, bis sie ermüdet",
+      "Er lauert reglos an einer Stelle",
+      "Er baut Fallen",
+      "Er isst nur Aas"
+     ],
+     "correct": 0,
+     "info": "Hunde hetzen die Beute bis zur Ermüdung – dank Zehengang und Ausdauer."
+    },
+    {
+     "q": "Wie jagt eine Katze?",
+     "answers": [
+      "Sie schleicht lautlos heran und überrascht die Beute aus kurzer Distanz",
+      "Sie hetzt die Beute kilometerweit",
+      "Sie jagt im Rudel",
+      "Sie wartet, bis die Beute einschläft"
+     ],
+     "correct": 0,
+     "info": "Katzen sind Schleichjäger: Anpirschen, kurz springen. Hunde sind Hetzjäger."
+    },
+    {
+     "q": "Welche Zähne dienen zum Ergreifen und Festhalten der Beute?",
+     "answers": [
+      "die Eckzähne (Fangzähne)",
+      "die Backenzähne",
+      "die Schneidezähne",
+      "die Reißzähne"
+     ],
+     "correct": 0,
+     "info": "Eckzähne = lange Fangzähne zum Ergreifen und Festhalten."
+    },
+    {
+     "q": "Was macht der Reißzahn?",
+     "answers": [
+      "Er durchtrennt zähes Fleisch und Sehnen",
+      "Er zerkleinert Pflanzenkost",
+      "Er filtert Wasser",
+      "Er schleift die Krallen"
+     ],
+     "correct": 0,
+     "info": "Der Reißzahn ist die große, scharfe Schere aus Ober- und Unterkiefer."
+    },
+    {
+     "q": "Wozu dienen die Backenzähne beim Hund?",
+     "answers": [
+      "Sie zerkleinern die Nahrung und knacken Knochen",
+      "Sie ergreifen die Beute",
+      "Sie putzen das Fell",
+      "Sie zeigen die Stimmung"
+     ],
+     "correct": 0,
+     "info": "Backenzähne zermalmen Fleisch und Knochen."
+    },
+    {
+     "q": "Das Gebiss des Hundes nennt man …",
+     "answers": [
+      "Fleischfressergebiss",
+      "Pflanzenfressergebiss",
+      "Allesfressergebiss",
+      "Zahnradgebiss"
+     ],
+     "correct": 0,
+     "info": "Hunde sind Fleischfresser: scharfe Reißzähne und Fangzähne zum Zerren und Schneiden."
+    },
+    {
+     "q": "Was gibt dem Hundekörper Form und Halt?",
+     "answers": [
+      "das Skelett aus Knochen mit der Wirbelsäule als Stütze",
+      "das Fell",
+      "allein die Muskeln",
+      "die Rute"
+     ],
+     "correct": 0,
+     "info": "Das Skelett (Innenskelett aus Knochen) stützt den Körper; die Wirbelsäule trägt ihn."
+    }
+   ]
+  },
+  {
+   "name": "Wirbeltiere & Lebewesen",
+   "questions": [
+    {
+     "q": "Welche 5 Klassen von Wirbeltieren gibt es?",
+     "answers": [
+      "Säugetiere, Vögel, Reptilien, Amphibien, Fische",
+      "Hunde, Katzen, Pferde, Kühe, Schweine",
+      "Insekten, Spinnen, Würmer, Schnecken, Muscheln",
+      "Wale, Haie, Delphine, Robben, Tintenfische"
+     ],
+     "correct": 0,
+     "info": "Die 5 Wirbeltierklassen: Säugetiere, Vögel, Reptilien (Kriechtiere), Amphibien (Lurche), Fische."
+    },
+    {
+     "q": "Was haben alle Wirbeltiere gemeinsam?",
+     "answers": [
+      "Wirbelsäule, Gehirn, Herz und Blutkreislauf",
+      "Fell und vier Beine",
+      "Federn und Flügel",
+      "Kiemen"
+     ],
+     "correct": 0,
+     "info": "Alle Wirbeltiere haben eine Wirbelsäule, ein gut entwickeltes Gehirn, ein Herz und einen Blutkreislauf."
+    },
+    {
+     "q": "Welche Merkmale haben Säugetiere?",
+     "answers": [
+      "Fell/Haare, Lunge, lebendgebärend, Milch für die Jungen, gleichwarm",
+      "Federn und Eier mit harter Schale",
+      "Schuppen und Kiemen",
+      "Feuchte Haut und Laich"
+     ],
+     "correct": 0,
+     "info": "Säugetiere: Fell, Lunge, lebendgebärend, säugen die Jungen mit Milch, gleichwarm (z. B. Hund, Hase, Fledermaus)."
+    },
+    {
+     "q": "Welche Merkmale haben Vögel?",
+     "answers": [
+      "Federn, Flügel, Eier mit harter Schale, Lunge, gleichwarm",
+      "Fell und Milch",
+      "Kiemen und Schuppen",
+      "lebendgebärend"
+     ],
+     "correct": 0,
+     "info": "Vögel: Federn, Flügel, Lunge, Eier mit harter Schale, gleichwarm (z. B. Specht)."
+    },
+    {
+     "q": "Welche Merkmale haben Reptilien (Kriechtiere)?",
+     "answers": [
+      "Hornschuppen, Lunge, Eier mit fester Schale, wechselwarm",
+      "Federn und gleichwarm",
+      "Fell und Milch",
+      "Kiemen"
+     ],
+     "correct": 0,
+     "info": "Reptilien: trockene Hornschuppen, Lunge, Eier mit fester Schale, wechselwarm (z. B. Ringelnatter, Zauneidechse)."
+    },
+    {
+     "q": "Welche Merkmale haben Amphibien (Lurche)?",
+     "answers": [
+      "Feuchte, schleimige Haut; Jungtiere mit Kiemen, Erwachsene mit Lunge",
+      "Trockene Hornschuppen",
+      "Federn und harte Eier",
+      "Milch für die Jungen"
+     ],
+     "correct": 0,
+     "info": "Amphibien: feuchte Haut, Eier ohne feste Schale (Laich) im Wasser, Jungtiere (Kaulquappen) atmen mit Kiemen, Erwachsene mit Lunge (z. B. Erdkröte, Frosch)."
+    },
+    {
+     "q": "Wie atmen Fische?",
+     "answers": [
+      "mit Kiemen",
+      "mit Lunge",
+      "nur mit der Haut",
+      "gar nicht"
+     ],
+     "correct": 0,
+     "info": "Fische atmen mit Kiemen Sauerstoff aus dem Wasser."
+    },
+    {
+     "q": "Womit ist der Körper eines Fisches bedeckt?",
+     "answers": [
+      "mit Schuppen",
+      "mit Fell",
+      "mit Federn",
+      "mit Hornschuppen"
+     ],
+     "correct": 0,
+     "info": "Fische: Schuppen, Kiemen, Flossen, leben im Wasser (z. B. Lachs)."
+    },
+    {
+     "q": "Zu welcher Wirbeltierklasse gehört die Fledermaus?",
+     "answers": [
+      "Säugetiere",
+      "Vögel",
+      "Reptilien",
+      "Fische"
+     ],
+     "correct": 0,
+     "info": "Die Fledermaus fliegt, ist aber ein Säugetier: Fell, lebendgebärend, Milch."
+    },
+    {
+     "q": "Zu welcher Klasse gehört die Ringelnatter?",
+     "answers": [
+      "Reptilien",
+      "Amphibien",
+      "Fische",
+      "Säugetiere"
+     ],
+     "correct": 0,
+     "info": "Die Ringelnatter ist ein Reptil: Schuppen, Lunge, wechselwarm."
+    },
+    {
+     "q": "Zu welcher Klasse gehört die Erdkröte?",
+     "answers": [
+      "Amphibien",
+      "Reptilien",
+      "Vögel",
+      "Fische"
+     ],
+     "correct": 0,
+     "info": "Die Erdkröte ist ein Amphibium: feuchte Haut, Laich, erst Kiemen, dann Lunge."
+    },
+    {
+     "q": "Zu welcher Klasse gehört der Specht?",
+     "answers": [
+      "Vögel",
+      "Säugetiere",
+      "Reptilien",
+      "Amphibien"
+     ],
+     "correct": 0,
+     "info": "Der Specht ist ein Vogel: Federn, harte Eier, gleichwarm."
+    },
+    {
+     "q": "Zu welcher Klasse gehört der Hase?",
+     "answers": [
+      "Säugetiere",
+      "Vögel",
+      "Amphibien",
+      "Reptilien"
+     ],
+     "correct": 0,
+     "info": "Der Hase ist ein Säugetier: Fell, lebendgebärend, Milch, gleichwarm."
+    },
+    {
+     "q": "Was bedeutet „gleichwarm“?",
+     "answers": [
+      "Die Körpertemperatur bleibt immer ungefähr gleich",
+      "Die Temperatur wechselt mit der Umgebung",
+      "Das Tier ist immer kalt",
+      "Das Tier wird nur im Sommer warm"
+     ],
+     "correct": 0,
+     "info": "Gleichwarm (z. B. Hund, Vogel, Mensch): konstante Körpertemperatur – egal wie kalt es draußen ist."
+    },
+    {
+     "q": "Was bedeutet „wechselwarm“?",
+     "answers": [
+      "Die Körpertemperatur passt sich der Umgebung an",
+      "Die Temperatur bleibt immer gleich",
+      "Das Tier wechselt das Fell",
+      "Das Tier wechselt das Wasser"
+     ],
+     "correct": 0,
+     "info": "Wechselwarm (z. B. Reptilien, Amphibien, Fische): so warm wie die Umgebung – deshalb sind Echsen morgens träge."
+    },
+    {
+     "q": "Wie lautet die Reihenfolge in der Systematik, von groß nach klein?",
+     "answers": [
+      "Reich → Stamm → Klasse → Ordnung → Familie → Gattung → Art",
+      "Art → Gattung → Familie → Reich",
+      "Reich → Art → Stamm → Klasse",
+      "Klasse → Reich → Stamm → Art"
+     ],
+     "correct": 0,
+     "info": "Beispiel Hauskatze: Reich Tiere, Stamm Wirbeltiere, Klasse Säugetiere, Ordnung Raubtiere, Familie Katzen, Gattung Katzen, Art Hauskatze."
+    },
+    {
+     "q": "Was ist Biologie?",
+     "answers": [
+      "Die Lehre vom Leben (bios = Leben, logos = Lehre)",
+      "Die Lehre von den Zahlen",
+      "Die Lehre vom Weltall",
+      "Die Lehre von der Erde"
+     ],
+     "correct": 0,
+     "info": "Biologie = Lehre vom Leben: Sie erforscht Pflanzen, Tiere, Menschen und alle Lebewesen."
+    },
+    {
+     "q": "Mit welchen Arbeitsweisen erforschen Biologinnen und Biologen die Natur?",
+     "answers": [
+      "Beobachten, Beschreiben und Experimentieren",
+      "Nur Auswendiglernen",
+      "Nur Karten zeichnen",
+      "Nur Messen im Labor"
+     ],
+     "correct": 0,
+     "info": "Beobachten (genau hinsehen), Beschreiben (festhalten, was man sieht), Experimentieren (Frage planmäßig prüfen)."
+    },
+    {
+     "q": "Welche 5 Kennzeichen haben alle Lebewesen?",
+     "answers": [
+      "Stoffwechsel, Wachstum, Reizbarkeit, Bewegung, Fortpflanzung",
+      "Fotosynthese, Jagd, Klettern, Schwimmen, Fliegen",
+      "Herz, Gehirn, Fell, Federn, Schuppen",
+      "Lunge, Leber, Milz, Magen, Muskeln"
+     ],
+     "correct": 0,
+     "info": "Alle Lebewesen: Stoffwechsel (Stoffe aufnehmen/umwandeln/abgeben), Wachstum, Reizbarkeit, Bewegung, Fortpflanzung."
+    },
+    {
+     "q": "Warum ist eine Pflanze ein Lebewesen?",
+     "answers": [
+      "Sie erfüllt alle 5 Kennzeichen des Lebens – sie wächst, betreibt Stoffwechsel und reagiert auf Reize",
+      "Weil sie grün ist",
+      "Weil sie im Garten wächst",
+      "Weil sie Blüten hat"
+     ],
+     "correct": 0,
+     "info": "Pflanzen sind Lebewesen: Venusfliegenfalle fängt Insekten (Reizbarkeit), die Mimose faltet Blätter zusammen (Bewegung)."
+    },
+    {
+     "q": "Ist ein Roboter ein Lebewesen?",
+     "answers": [
+      "Nein – er hat keinen Stoffwechsel, wächst nicht und pflanzt sich nicht fort",
+      "Ja – er kann sich bewegen",
+      "Ja – er braucht Energie",
+      "Nein – weil er aus Plastik ist"
+     ],
+     "correct": 0,
+     "info": "Bewegung allein genügt nicht: Alle 5 Kennzeichen des Lebens müssen erfüllt sein."
+    },
+    {
+     "q": "Womit beginnt man beim Mikroskopieren?",
+     "answers": [
+      "Mit der schwächsten Vergrößerung (dem kürzesten Objektiv)",
+      "Mit der stärksten Vergrößerung",
+      "Ganz ohne Objektiv",
+      "Mit dem Präparat im Okular"
+     ],
+     "correct": 0,
+     "info": "Erst mit schwacher Vergrößerung einen Überblick holen, dann stärker vergrößern. Oben: Okular (Auge), unten: Objektiv."
+    },
+    {
+     "q": "Aus welchen kleinsten Bausteinen bestehen alle Lebewesen?",
+     "answers": [
+      "aus Zellen",
+      "aus Steinchen",
+      "aus Holzfasern",
+      "aus Sandkörnern"
+     ],
+     "correct": 0,
+     "info": "Die Zelle ist der kleinste Baustein aller Lebewesen; viele gleiche Zellen bilden ein Gewebe, Gewebe bilden Organe."
+    }
+   ]
+  }
+ ]
+};
+  const BEST_KEY = "lzg-bio-best";
+  const topics = BIO.topics;
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  topics.forEach(function (t, i) {
+    const n = $("bio-tname-" + i);
+    if (n) n.textContent = t.name;
+    const c = $("bio-tcount-" + i);
+    if (c) c.textContent = t.questions.length + " Fragen";
+  });
+  function loadBest() {
+    try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function fmt(b) { return b ? ("Bestes Ergebnis: " + b.correct + " von " + b.total) : ""; }
+  function showBestAll() {
+    const all = loadBest();
+    topics.forEach(function (t, i) {
+      const el = $("bio-tbest-" + i);
+      if (el) el.textContent = fmt(all[i]);
+    });
+  }
+  showBestAll();
+  let cur = 0, round = [], pos = 0, correct = 0, answered = false;
+  function startRound(i) {
+    cur = i;
+    const pool = topics[i].questions.slice();
+    shuffle(pool);
+    round = pool.slice(0, Math.min(10, pool.length));
+    pos = 0; correct = 0;
+    $("bio-topics").style.display = "none";
+    $("bio-end").style.display = "none";
+    $("bio-quiz").style.display = "block";
+    $("bio-topic-chip").textContent = topics[i].name;
+    showQuestion();
+  }
+  function showQuestion() {
+    answered = false;
+    const q = round[pos];
+    $("bio-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
+    $("bio-score").textContent = "Richtig: " + correct;
+    $("bio-q").textContent = q.q;
+    const box = $("bio-answers");
+    box.innerHTML = "";
+    const order = shuffle(q.answers.map(function (a, i) { return { txt: a, right: i === q.correct }; }));
+    order.forEach(function (o) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary";
+      b.textContent = o.txt;
+      b.addEventListener("click", function () { answer(o, b); });
+      box.appendChild(b);
+    });
+    $("bio-info").style.display = "none";
+    $("bio-next").style.display = "none";
+  }
+  function answer(o, b) {
+    if (answered) return;
+    answered = true;
+    const q = round[pos];
+    const btns = $("bio-answers").children;
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (btns[i].textContent === q.answers[q.correct]) btns[i].classList.add("ok");
+    }
+    if (o.right) { correct++; } else { b.classList.add("bad"); }
+    $("bio-score").textContent = "Richtig: " + correct;
+    const info = $("bio-info");
+    info.innerHTML = (o.right ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
+    info.style.display = "block";
+    const nx = $("bio-next");
+    nx.style.display = "inline-block";
+    nx.textContent = pos + 1 >= round.length ? "Zum Ergebnis ▶" : "Weiter ▶";
+    nx.onclick = function () {
+      pos++;
+      if (pos < round.length) showQuestion(); else endRound();
+    };
+  }
+  function endRound() {
+    $("bio-quiz").style.display = "none";
+    $("bio-end").style.display = "block";
+    const pct = Math.round(100 * correct / round.length);
+    $("bio-end-text").textContent = "Fertig: " + correct + " von " + round.length + " richtig (" + pct + " %)";
+    const all = loadBest();
+    const b = all[cur];
+    if (!b || correct > b.correct || (correct === b.correct && round.length > b.total)) {
+      all[cur] = { correct: correct, total: round.length };
+      try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { }
+    }
+    const eb = $("bio-end-best");
+    if (eb) eb.textContent = fmt(loadBest()[cur]);
+  }
+  topics.forEach(function (t, i) {
+    const btn = $("bio-tstart-" + i);
+    if (btn) btn.addEventListener("click", function () { startRound(i); });
+  });
+  $("bio-again").addEventListener("click", function () { startRound(cur); });
+  $("bio-topic-btn").addEventListener("click", function () {
+    $("bio-end").style.display = "none";
+    $("bio-quiz").style.display = "none";
+    $("bio-topics").style.display = "block";
+    showBestAll();
+  });
+})();
+
 (function () {
 const BODYE = document.getElementById("sec-e");
 
@@ -5492,7 +6285,7 @@ init();
 })();
 
 (function () {
-  const SECS = ["sec-start", "sec-m", "sec-de", "sec-e"];
+  const SECS = ["sec-start", "sec-m", "sec-de", "sec-e", "sec-bio"];
   const KEY = "lzg-sec";
   function show(sec) {
     SECS.forEach(function (id) { document.getElementById(id).classList.toggle("active", id === sec); });
@@ -5505,7 +6298,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 1 · Stand 29.11.2026 · enthält Mathe-App Version 7";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 2 · Stand 29.11.2026 · enthält Mathe-App Version 7 · Biologie: Lernkontrolle 04.12.2026";
 })();
 </script>
 </body>
