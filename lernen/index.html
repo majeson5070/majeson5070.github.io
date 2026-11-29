@@ -1394,9 +1394,10 @@ const SKL2 = (function () {
   // ---------- Blatt „Pyramide“: Pools ----------
   // [Essen, Stufe (1 unten/viel, 2 Mitte/ein bisschen, 3 oben/nur selten), Schwierigkeit]
   const PYRA = [
-    ['Brot', 1, 1], ['Nudeln', 1, 1], ['Reis', 1, 1], ['Müsli', 1, 1], ['Brötchen', 1, 1],
+    ['Wasser', 1, 1], ['Tee', 1, 1],
     ['Apfel', 1, 1], ['Banane', 1, 1], ['Karotte', 1, 1], ['Gurke', 1, 1], ['Tomate', 1, 1], ['Salat', 1, 1],
-    ['Kartoffeln', 1, 2], ['Brokkoli', 1, 2], ['Beeren', 1, 2], ['Paprika', 1, 2],
+    ['Brokkoli', 1, 2], ['Beeren', 1, 2], ['Paprika', 1, 2],
+    ['Brot', 2, 1], ['Nudeln', 2, 1], ['Reis', 2, 1], ['Müsli', 2, 1], ['Brötchen', 2, 1], ['Kartoffeln', 2, 2],
     ['Milch', 2, 1], ['Joghurt', 2, 1], ['Käse', 2, 2], ['Ei', 2, 2], ['Fleisch', 2, 2], ['Wurst', 2, 2], ['Quark', 2, 2], ['Fisch', 2, 3],
     ['Schokolade', 3, 1], ['Gummibärchen', 3, 1], ['Kekse', 3, 1], ['Cola', 3, 1], ['Limonade', 3, 1], ['Chips', 3, 1],
     ['Kuchen', 3, 2], ['Eis', 3, 2], ['Pommes', 3, 2],
@@ -1648,7 +1649,7 @@ const SKL2 = (function () {
               2: [function () { return gErf(); }, function () { return gErk(2); }, function () { return gErz(); }],
               3: [function () { return gErf(); }, function () { return gErk(3); }, function () { return gErz(); }] }, size: 10 },
     { id: 'pyra', klasse: [2], icon: '🧱', tab: 'Pyramide', title: 'Die Ernährungs-Pyramide',
-      beispiel: 'Beispiel: Brot steht ganz unten. Schokolade steht ganz oben.',
+      beispiel: 'Beispiel: Wasser steht ganz unten. Reis steht in der Mitte. Schokolade steht ganz oben.',
       tipp: 'Unten = davon viel. Mitte = davon ein bisschen. Oben = nur selten.',
       gens: { 1: [function () { return gPy1(1); }, function () { return gPy2(1); }, function () { return gPy3(); }, function () { return gPyK(1); }],
               2: [function () { return gPy1(2); }, function () { return gPy2(2); }, function () { return gPy3(); }, function () { return gPyK(2); }],
