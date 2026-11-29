@@ -19,6 +19,10 @@
   .meta-line { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
   .meta-line input { border: none; border-bottom: 1.5px dotted #9db4c9; background: var(--card); border-radius: 6px 6px 0 0; padding: 4px 8px; font-size: 0.85rem; width: 140px; text-align: center; }
   .action-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .round-chip { align-self: center; background: #eef4fb; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; color: var(--accent-dark); }
+  .round-chip b { letter-spacing: 1px; }
+  .meta-code { align-self: center; font-size: 0.85rem; color: var(--accent-dark); padding: 4px 8px; border-bottom: 1.5px dotted #9db4c9; }
+  .sol-banner { display: none; background: #f5f2e8; border: 1.5px solid #b8860b; color: #6b5208; border-radius: 8px; padding: 8px 12px; margin: 0 auto 12px; max-width: 880px; font-size: 0.9rem; }
   .btn { border: none; border-radius: 999px; padding: 10px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
   .btn-primary { background: var(--accent-dark); color: #fff; box-shadow: 0 3px 10px rgba(20,72,126,0.25); }
   .btn-secondary { background: #e8f0fb; color: var(--accent-dark); }
@@ -99,6 +103,14 @@
     .blank input { display: inline-block; width: 90px; }
     textarea { border: 1px solid #999; min-height: 90px; }
     .meta-line input { border: none; border-bottom: 1px solid #555; border-radius: 0; background: #fff; }
+    /* Runde-Code: steht auf Arbeitsblatt und Lösungsblatt - nur der
+       Bildschirm-Chip nicht mit aufs Papier */
+    .round-chip { display: none !important; }
+    /* Explizite Druck-Modi: pmode-nosol = Arbeitsblatt OHNE Lösungen,
+       pmode-sol = separates Lösungsblatt MIT allen Rechenwegen */
+    body.pmode-nosol .sol { display: none !important; }
+    body.pmode-sol .sol { display: block !important; }
+    body.pmode-sol .sol-banner { display: block !important; }
   }
 </style>
 </head>
@@ -107,16 +119,19 @@
 <header>
   <h1>⚖️ Mathe-Übungen: Größen im Alltag</h1>
   <p>Lambacher Schweizer Mathematik für Gymnasien (Hessen, G9) · 5. Schuljahr · Längen, Gewichte, Zeit, Geld, Runden und Maßstab</p>
-  <div class="meta-line no-print">
+  <div class="meta-line">
     <input id="meta-name" placeholder="Name" />
     <input id="meta-klasse" placeholder="Klasse" style="width:80px" />
     <input id="meta-datum" placeholder="Datum" />
+    <span class="meta-code">Runde-Code: <b id="meta-round-code"></b></span>
   </div>
   <div class="action-bar no-print">
+    <span class="round-chip">Runde <b id="round-chip"></b></span>
     <button class="btn btn-primary" id="btn-new">🎲 Neue Aufgaben</button>
     <button class="btn btn-secondary" id="btn-sol">💡 Lösungen zeigen</button>
     <button class="btn btn-secondary" id="btn-reset">🧹 Eingaben löschen</button>
-    <button class="btn btn-secondary" id="btn-print">🖨️ Drucken</button>
+    <button class="btn btn-secondary" id="btn-print">🖨️ Blatt drucken</button>
+    <button class="btn btn-secondary" id="btn-print-sol">🧾 Lösungen drucken</button>
   </div>
   <div class="diff-bar no-print" id="diff-bar">
     <span class="diff-label">Schwierigkeit:</span>
@@ -125,6 +140,8 @@
     <button class="btn btn-secondary diff-btn" data-diff="schwer">🔥 Schwer</button>
   </div>
 </header>
+
+<div class="sol-banner">🧾 <b>Lösungsblatt</b> · Runde-Code: <b id="sol-round-code"></b> · passt genau zum Arbeitsblatt mit demselben Code</div>
 
 <nav class="tabs" id="tabs">
   <button class="tab active" data-target="ueberblick">📋 Überblick</button>
@@ -148,7 +165,7 @@
       <li><b>Lösungen passen automatisch:</b> Weil die App die Lösungen aus denselben Zahlen berechnet, sind sie immer korrekt - auch wenn du 100-mal neue Aufgaben erstellst.</li>
     </ul>
     <p><span class="new-badge">Neu</span> Oben kannst du die <b>Schwierigkeit</b> einstellen: <b>🌱 Normal</b> übt vorwiegend ⭐-Basisaufgaben, <b>🌤️ Mittelschwer</b> ist der Standard-Mix, <b>🔥 Schwer</b> nimmt mehr ⭐⭐-Anwenden- und 🔥-Transfer-Aufgaben. Beim Umschalten gibt es sofort ein neues Blatt in der gewählten Stärke.</p>
-    <p><span class="new-badge">🖨️ Drucken</span> Mit <b>🖨️ Drucken</b> bekommst du ein sauberes Arbeitsblatt: alle Übungen A bis G, jede auf einer eigenen Seite, mit Schreiblinien zum Ausfüllen auf Papier. Die Lösungen stehen <b>nur</b> mit auf dem Blatt, wenn du vorher <b>💡 Lösungen zeigen</b> einschaltest.</p>
+    <p><span class="new-badge">🖨️ Drucken</span> Mit <b>🖨️ Blatt drucken</b> bekommst du ein sauberes Arbeitsblatt: alle Übungen A bis G, jede auf einer eigenen Seite, mit Schreiblinien zum Ausfüllen auf Papier - <b>ohne</b> Lösungen. Mit <b>🧾 Lösungen drucken</b> bekommst du ein separates Lösungsblatt mit allen Rechenwegen. Beide Ausdrucke tragen denselben <b>Runde-Code</b> (oben am Rand zu sehen), damit du immer weißt, welche Lösungen zu welchem Blatt gehören.</p>
     <p><span class="new-badge">Tipp</span> Dieselben Aufgaben bleiben gespeichert, bis du „Neue Aufgaben“ drückst. Mit <b>🧹 Eingaben löschen</b> übst du genau diese Aufgaben noch einmal von vorn.</p>
   </div>
   <div class="card">
@@ -176,7 +193,7 @@
       <li><b>💡 Lösungen zeigen:</b> Mit dem Knopf oben wählst du den Modus. Lernmodus = die Lösung steht sofort unter jeder Aufgabe. Testmodus = die Lösung erscheint erst nach dem Prüfen. Die Einstellung bleibt gespeichert.</li>
       <li><b>✅ Prüfen:</b> Unten auf jedem Übungsblatt. Die App zählt deine richtigen Antworten und markiert sie grün oder rot.</li>
       <li><b>Speichern:</b> Alles bleibt gespeichert, auch wenn du die App schließt.</li>
-      <li><b>Drucken:</b> Browser-Druckfunktion - alle Blätter mit deinen Eingaben, Lösungen erscheinen im Ausdruck.</li>
+      <li><b>Drucken:</b> 🖨️ Blatt drucken = Arbeitsblatt ohne Lösungen. 🧾 Lösungen drucken = separates Lösungsblatt mit allen Rechenwegen. Beide mit demselben Runde-Code.</li>
       <li>⭐ = Basisaufgabe · ⭐⭐ = Anwenden · 🔥 = Transfer/Knobelaufgabe</li>
     </ul>
     <p class="lead">Quelle zum Nachlesen: Lambacher Schweizer Mathematik für Gymnasien, Hessen (G9), 5. Schuljahr, Klett - Kapitel „Größen und Einheiten“.</p>
@@ -267,7 +284,7 @@
   </div>
 </section>
 
-<footer>Mathe-Übungen · Größen &amp; Sachaufgaben nach Lambacher Schweizer Mathematik für Gymnasien, Hessen/G9 (Klett), 5. Schuljahr · Stand: 27.11.2026</footer>
+<footer>Mathe-Übungen · Größen &amp; Sachaufgaben nach Lambacher Schweizer Mathematik für Gymnasien, Hessen/G9 (Klett), 5. Schuljahr · Stand: 29.11.2026</footer>
 <div id="errbox"></div>
 <div id="printhint"></div>
 
@@ -2569,11 +2586,12 @@ function loadStore() {
         if (!s.inputs) s.inputs = {};
         if (!s.checked) s.checked = {};
         if (!s.diff || !DIFF_LABELS[s.diff]) s.diff = "mittel";
+        if (!s.roundcode) s.roundcode = makeRoundCode();
         return s;
       }
     }
   } catch (e) { /* Speicher nicht verfügbar: einfach neu */ }
-  return { round: makeRound(null, "mittel"), inputs: {}, checked: {}, diff: "mittel" };
+  return { round: makeRound(null, "mittel"), inputs: {}, checked: {}, diff: "mittel", roundcode: makeRoundCode() };
 }
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) { /* offline ohne Speicher: ignorieren */ }
@@ -2653,9 +2671,27 @@ function checkSheet(sheet, showResult) {
 }
 
 /* ===================== START ===================== */
+/* Runde-Code: 4 gut lesbare Zeichen, pro Aufgaben-Runde neu. Steht auf
+   dem gedruckten Arbeitsblatt UND auf dem Lösungsblatt - so passt
+   zusammen, was zusammengehört. Der Code bleibt gespeichert, bis neue
+   Aufgaben gewürfelt werden. */
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function makeRoundCode() {
+  let c = "";
+  for (let i = 0; i < 4; i++) c += CODE_CHARS[_rnd(0, CODE_CHARS.length - 1)];
+  return c;
+}
+function updateRoundCodeUI() {
+  const c = STORE && STORE.roundcode ? STORE.roundcode : "";
+  ["round-chip", "meta-round-code", "sol-round-code"].forEach(function (id) {
+    const e = document.getElementById(id);
+    if (e) e.textContent = c;
+  });
+}
 function renderAll() {
   ["A", "B", "C", "D", "E", "F", "G"].forEach(function (s) { renderSheet(s); });
   document.querySelectorAll(".result").forEach(function (r) { r.style.display = "none"; });
+  updateRoundCodeUI();
 }
 function restoreInputs() {
   Object.keys(STORE.inputs).forEach(function (id) {
@@ -2688,7 +2724,7 @@ function init() {
   });
   // Neue Aufgaben: komplett neue Runde (neue Auswahl, neue Zahlen, neue Lösungen)
   document.getElementById("btn-new").addEventListener("click", function () {
-    STORE = { round: makeRound(STORE.round, STORE.diff), inputs: {}, checked: {}, diff: STORE.diff };
+    STORE = { round: makeRound(STORE.round, STORE.diff), inputs: {}, checked: {}, diff: STORE.diff, roundcode: makeRoundCode() };
     saveStore();
     renderAll();
     restoreInputs();
@@ -2722,7 +2758,9 @@ function init() {
     }
     this.style.display = "none";
   });
-  document.getElementById("btn-print").addEventListener("click", function () {
+  document.getElementById("btn-print").addEventListener("click", function () { doPrint(false); });
+  document.getElementById("btn-print-sol").addEventListener("click", function () { doPrint(true); });
+  function doPrint(withSolutions) {
     let ua = "";
     try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
     const iOS = /iPad|iPhone|iPod/.test(ua);
@@ -2732,15 +2770,24 @@ function init() {
         (iOS && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
     } catch (e) { standalone = false; }
     if (typeof window.print !== "function") {
-      showPrintHint("<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Übungsseite direkt in Safari oder Chrome und tippe dort auf 🖨️ Drucken.<br>Zum Schließen hier antippen.");
+      showPrintHint("<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Übungsseite direkt in Safari oder Chrome und tippe dort auf <b>🖨️ Blatt drucken</b> oder <b>🧾 Lösungen drucken</b>.<br>Zum Schließen hier antippen.");
       return;
     }
     if (iOS && standalone) {
       showPrintHint("<b>🖨️ Drucken klappt hier nicht.</b><br>Diese Übung läuft vom Home-Bildschirm aus - dort erlaubt iOS kein Drucken.<br><button class='btn' id='hint-open-safari'>🌐 In Safari öffnen und drucken</button><br>Zum Schließen hier antippen.");
       return;
     }
+    /* Druck-Modus nur für den Ausdruck setzen: pmode-nosol = Arbeitsblatt
+       ohne Lösungen, pmode-sol = Lösungsblatt mit allen Rechenwegen.
+       Danach sofort wieder entfernen (iOS druckt teils asynchron). */
+    const cls = withSolutions ? "pmode-sol" : "pmode-nosol";
+    document.body.classList.add(cls);
     window.print();
-  });
+    document.body.classList.remove(cls);
+    const cleanup = function () { document.body.classList.remove(cls); };
+    if (typeof setTimeout === "function") setTimeout(cleanup, 2000);
+    if (window.addEventListener) window.addEventListener("afterprint", cleanup, { once: true });
+  }
   // Schwierigkeitsgrade: Normal / Mittelschwer / Schwer. Beim Umschalten
   // wird sofort eine neue Runde in der gewählten Mischung erstellt.
   function setDiff(d, silent) {
@@ -2751,7 +2798,7 @@ function init() {
       b.classList.toggle("on", b.dataset.diff === d);
     });
     if (!silent) {
-      STORE = { round: makeRound(STORE.round, d), inputs: {}, checked: {}, diff: d };
+      STORE = { round: makeRound(STORE.round, d), inputs: {}, checked: {}, diff: d, roundcode: makeRoundCode() };
       saveStore();
       renderAll();
     }
