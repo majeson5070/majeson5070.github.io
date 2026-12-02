@@ -144,6 +144,19 @@
       .chart-meta { display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; margin-top: 4px; font-variant-numeric: tabular-nums; }
       .chart-note { font-size: 11px; line-height: 1.6; color: #94a3b8; margin-top: 14px; }
 
+      .info-card {
+        background: #fff; border-radius: 16px; padding: 16px;
+        box-shadow: 0 4px 16px rgba(30, 58, 138, 0.06);
+        margin-bottom: 12px;
+      }
+      .info-card h3 { font-size: 15px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+      .info-card p { font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 8px; }
+      .info-card p:last-child { margin-bottom: 0; }
+      .info-card ul { padding-left: 18px; margin: 6px 0; }
+      .info-card li { font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 4px; }
+      .info-card .big { font-size: 17px; font-weight: 700; color: #1e293b; }
+      .info-note { font-size: 11px; line-height: 1.6; color: #94a3b8; margin-top: 10px; }
+
       @media print {
         .tabs { display: none; }
         .sheet.hidden { display: block; }
@@ -161,6 +174,7 @@
       <div class="tabs">
         <button id="tabConvert" class="active">💱 Umrechner</button>
         <button id="tabChart">📈 Verlauf</button>
+        <button id="tabInfo">ℹ️ Info</button>
       </div>
 
       <div class="sheet" id="sheetConvert">
@@ -205,6 +219,42 @@
           normiert auf 100 = Dezember 2025. Steigt der Index, ist der Euro
           gegenüber allen vier Währungen insgesamt stärker geworden.
           Stand: 02.12.2026 – als Trend-Anzeige zu verstehen, keine Kursgarantie.
+        </p>
+      </div>
+
+      <div class="sheet hidden" id="sheetInfo">
+        <p class="subtitle">Euro und US-Dollar – der Stand, einfach erklärt</p>
+
+        <div class="info-card">
+          <h3>📅 Wie ist der Stand heute?</h3>
+          <p><span class="big">1 Euro ≈ 1,09 US-Dollar.</span> Das ist der niedrigste Stand seit etwa 20 Monaten (seit April 2025).</p>
+          <ul>
+            <li>Anfang 2026 bekamst du für 1 € noch etwa 1,16 $, im Februar kurzzeitig sogar 1,18 $.</li>
+            <li>Der Dollar hat im Jahr 2026 insgesamt rund 6 % an Wert zugelegt.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>❓ Warum ist der Dollar stärker als der Euro?</h3>
+          <p><b>1. Höhere Zinsen in den USA.</b> Die US-Notenbank (Fed) hat höhere Zinsen als die EZB und erhöht sie am 9. Dezember wahrscheinlich noch einmal. Höhere Zinsen bringen Anlegern mehr Gewinn – deshalb wollen viele Dollar halten. Die EZB zieht am 17. Dezember nur in kleinen Schritten nach (von 2,50 auf 2,75 %).</p>
+          <p><b>2. Die US-Wirtschaft läuft besser.</b> Arbeitsmarkt und Industrie in den USA übertreffen die Erwartungen. In Europa schwächelt die Wirtschaft – besonders Frankreich ist geschrumpft und hat Sorgen um seinen Haushalt. Das drückt den ganzen Euro.</p>
+          <p><b>3. Teure Energie hilft dem Dollar.</b> Öl und Gas werden meist in Dollar bezahlt. Je teurer die Energie, desto mehr Dollar Europa braucht. Die USA verkaufen Energie selbst und profitieren von hohen Preisen.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>🎯 Was war ausschlaggebend?</h3>
+          <p>Der wichtigste Grund ist der <b>Zins- und Stärke-Vorsprung der USA</b>. Dazu kam im November die <b>Schwäche Frankreichs</b> – sie hat den Euro auf das 20-Monats-Tief gedrückt.</p>
+          <p>Übrigens: In der ersten Jahreshälfte lief es genau umgekehrt. Der Euro hatte sich bis auf 1,18 $ erholt – und diese Aufholjagd inzwischen wieder komplett zurückgegeben.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>🛍️ Was heißt das für dich?</h3>
+          <p>Urlaub in den USA und Einkäufe in Dollar sind im Vergleich zum Frühjahr deutlich teurer: Für <b>100 €</b> bekommst du heute etwa <b>108,75 $</b> – im Februar waren es rund <b>118 $</b>.</p>
+        </div>
+
+        <p class="info-note">
+          Momentaufnahme vom 02.12.2026 – Kurse ändern sich täglich.
+          Nächste Termine: Fed-Zinsentscheid am 9. Dezember, EZB-Zinsentscheid am 17. Dezember 2026.
         </p>
       </div>
     </div>
@@ -438,26 +488,29 @@
         });
       }
 
+      var SHEETS = {
+        convert: { sheet: "sheetConvert", tab: "tabConvert" },
+        chart: { sheet: "sheetChart", tab: "tabChart" },
+        info: { sheet: "sheetInfo", tab: "tabInfo" },
+      };
+
       function showSheet(name) {
-        var sc = document.getElementById("sheetConvert");
-        var sh = document.getElementById("sheetChart");
-        var tc = document.getElementById("tabConvert");
-        var th = document.getElementById("tabChart");
-        if (name === "chart") {
-          sh.classList.remove("hidden");
-          sc.classList.add("hidden");
-          th.classList.add("active");
-          tc.classList.remove("active");
-        } else {
-          sc.classList.remove("hidden");
-          sh.classList.add("hidden");
-          tc.classList.add("active");
-          th.classList.remove("active");
-        }
+        Object.keys(SHEETS).forEach(function (k) {
+          var sheetEl = document.getElementById(SHEETS[k].sheet);
+          var tabEl = document.getElementById(SHEETS[k].tab);
+          if (k === name) {
+            sheetEl.classList.remove("hidden");
+            tabEl.classList.add("active");
+          } else {
+            sheetEl.classList.add("hidden");
+            tabEl.classList.remove("active");
+          }
+        });
       }
 
       document.getElementById("tabConvert").addEventListener("click", function () { showSheet("convert"); });
       document.getElementById("tabChart").addEventListener("click", function () { showSheet("chart"); });
+      document.getElementById("tabInfo").addEventListener("click", function () { showSheet("info"); });
 
       renderRateRows();
       renderCharts();
@@ -466,3 +519,4 @@
     </script>
   </body>
 </html>
+
