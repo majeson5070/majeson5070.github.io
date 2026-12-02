@@ -183,7 +183,7 @@ window.onerror = function (m, s, l) {
 <header>
   <h1>🌿 Sachkunde · Klasse 2 · Gesunde Ernährung</h1>
   <p class="sub">Übung für die Lernkontrolle: gesundes Essen, die Ernährungs-Pyramide und der Weg der Nahrung.</p>
-  <p class="vline">App-Version: 14 · Stand: 02.12.2026</p>
+  <p class="vline">App-Version: 15 · Stand: 02.12.2026</p>
   <div class="bar" id="sDiffBar">
     <button class="btn" data-lvl="1">🌱 Normal</button>
     <button class="btn" data-lvl="2">🌤️ Mittelschwer</button>
@@ -215,7 +215,7 @@ window.onerror = function (m, s, l) {
 </main>
 </section>
 
-<p id="rfoot">Projekt Lernen · Meine Lern-Zentrale · Version 5 · Stand 02.12.2026 · Auch online: majeson5070.github.io/lernen</p>
+<p id="rfoot">Projekt Lernen · Meine Lern-Zentrale · Version 6 · Stand 02.12.2026 · Auch online: majeson5070.github.io/lernen</p>
 
 <div id="mPrintArea" class="pArea"></div>
 <div id="dPrintArea" class="pArea"></div>
@@ -1689,17 +1689,19 @@ const SKL2 = (function () {
     return true;
   }
 
-  function buildRound(sheetId, lvl, prevKeys) {
+  function baueRundeIntern(sheetId, lvl, prevKeys) {
     const s = S_MAP2[sheetId];
     if (!s) throw new Error('unbekanntes Blatt');
     const gens = s.gens[lvl]; if (!gens || !gens.length) throw new Error('keine Generatoren');
     const prev = new Set(prevKeys || []);
     const used = new Set();
     const textN = {}; // gleicher Fragetext: nie doppelt hintereinander, höchstens 2 mal pro Runde
+    const solN = {}; // gleiche Station als Lösung: höchstens 2 mal pro Runde
     const tasks = [];
     let guard = 0;
     let entspannt = false;
     let textLock = false;
+    let stationLock = false;
     while (tasks.length < s.size) {
       const t = pick(gens)();
       if (used.has(t.key)) { if (++guard > 2000) throw new Error('Endlosschleife: ' + sheetId); continue; }
@@ -1708,12 +1710,33 @@ const SKL2 = (function () {
         const letzte = tasks.length ? tasks[tasks.length - 1].text : '';
         if (t.text === letzte || (textN[t.text] || 0) >= 2) { if (++guard > 800) textLock = true; else continue; }
       }
+      if (!stationLock && STATIONEN.indexOf(t.opts[t.sol]) !== -1 && (solN[t.opts[t.sol]] || 0) >= 2) {
+        if (++guard > 1500) stationLock = true; else continue;
+      }
       validateTask(t);
       used.add(t.key);
       textN[t.text] = (textN[t.text] || 0) + 1;
+      if (STATIONEN.indexOf(t.opts[t.sol]) !== -1) solN[t.opts[t.sol]] = (solN[t.opts[t.sol]] || 0) + 1;
       tasks.push(t);
     }
-    return { sheet: sheetId, lvl: lvl, tasks: tasks };
+    return tasks;
+  }
+
+  function buildRound(sheetId, lvl, prevKeys) {
+    let best = null, bestFehlend = STATIONEN.length + 1;
+    for (let versuch = 0; versuch < 40; versuch++) {
+      const tasks = baueRundeIntern(sheetId, lvl, prevKeys);
+      if (sheetId !== 'weg') return { sheet: sheetId, lvl: lvl, tasks: tasks };
+      // Weg-Blatt: alle 5 Stationen sollen als Lösung vorkommen
+      const zaehler = {}; let n = 0;
+      STATIONEN.forEach(st => { zaehler[st] = 0; });
+      tasks.forEach(t => { if (STATIONEN.indexOf(t.opts[t.sol]) !== -1) { zaehler[t.opts[t.sol]]++; n++; } });
+      if (n < 5) return { sheet: sheetId, lvl: lvl, tasks: tasks };
+      const fehlend = STATIONEN.filter(st => zaehler[st] === 0).length;
+      if (fehlend < bestFehlend) { bestFehlend = fehlend; best = tasks; }
+      if (fehlend === 0) return { sheet: sheetId, lvl: lvl, tasks: tasks };
+    }
+    return { sheet: sheetId, lvl: lvl, tasks: best };
   }
 
   // ---------- Code-Runden: gleicher Code = gleiche Aufgaben (fuer Loesungsdruck nach Code) ----------
