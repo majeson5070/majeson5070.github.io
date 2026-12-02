@@ -119,10 +119,16 @@
       }
       .validity .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-right: 5px; }
 
-      .section-title {
-        margin-top: 24px; margin-bottom: 4px; text-align: center;
-        font-size: 16px; font-weight: 700; color: #334155;
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tabs button {
+        flex: 1; border: none; border-radius: 12px; padding: 10px 4px;
+        font-size: 15px; font-weight: 600;
+        background: rgba(255, 255, 255, 0.65); color: #64748b;
+        cursor: pointer; transition: all 0.15s;
       }
+      .tabs button:hover { background: rgba(255, 255, 255, 0.95); }
+      .tabs button.active { background: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35); }
+      .sheet.hidden { display: none; }
 
       .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       @media (max-width: 380px) { .charts { grid-template-columns: 1fr; } }
@@ -139,6 +145,9 @@
       .chart-note { font-size: 11px; line-height: 1.6; color: #94a3b8; margin-top: 14px; }
 
       @media print {
+        .tabs { display: none; }
+        .sheet.hidden { display: block; }
+        .sheet { page-break-after: always; }
         body { background: #fff; }
         .card, .result, .chart-card, .settings { box-shadow: none; border: 1px solid #ddd; }
         .chart-card { page-break-inside: avoid; }
@@ -149,6 +158,12 @@
     <div class="wrap">
       <h1><span class="coin">💶</span> Euro-Umrechner</h1>
 
+      <div class="tabs">
+        <button id="tabConvert" class="active">💱 Umrechner</button>
+        <button id="tabChart">📈 Verlauf</button>
+      </div>
+
+      <div class="sheet" id="sheetConvert">
       <p class="subtitle">Wähle eine Währung – die anderen werden umgerechnet</p>
 
       <div class="selector" id="selector"></div>
@@ -178,15 +193,20 @@
           </p>
         </div>
       </div>
+      </div>
 
-      <div class="section-title">📈 Verlauf: das letzte Jahr</div>
-      <p class="subtitle">Kurs-Entwicklung im letzten Jahr – was 1 € jeweils wert war</p>
-      <div class="charts" id="charts"></div>
-      <p class="chart-note">
-        Monatswerte (jeweils erster Handelstag des Monats, Dez. 2025 – Dez. 2026).
-        GBP/USD/KRW: EZB-Referenzkurse. GHS: Währungsdaten-API.
-        Stand: 02.12.2026 – als Trend-Anzeige zu verstehen, keine Kursgarantie.
-      </p>
+      <div class="sheet hidden" id="sheetChart">
+        <p class="subtitle">Kurs-Entwicklung im letzten Jahr – was 1 € jeweils wert war</p>
+        <div class="charts" id="charts"></div>
+        <p class="chart-note">
+          Monatswerte (jeweils erster Handelstag des Monats, Dez. 2025 – Dez. 2026).
+          GBP/USD/KRW: EZB-Referenzkurse. GHS: Währungsdaten-API.
+          💶 Der Euro-Chart zeigt einen Stärke-Index: Durchschnitt aller vier Kurse,
+          normiert auf 100 = Dezember 2025. Steigt der Index, ist der Euro
+          gegenüber allen vier Währungen insgesamt stärker geworden.
+          Stand: 02.12.2026 – als Trend-Anzeige zu verstehen, keine Kursgarantie.
+        </p>
+      </div>
     </div>
 
     <script>
@@ -359,13 +379,37 @@
         document.getElementById("settings").classList.toggle("open");
       });
 
+      function buildSeries() {
+        var series = [];
+        RATES.forEach(function (r) {
+          series.push({
+            code: r.code, flag: r.flag, title: "1 € = ? " + r.code,
+            values: HISTORY.map(function (h) { return h[r.code]; }),
+            label: function (v) { return fmt(v, CHART_DEC[r.code]); },
+          });
+        });
+        var idx = HISTORY.map(function (h, i) {
+          var sum = 0;
+          RATES.forEach(function (r) {
+            sum += h[r.code] / HISTORY[0][r.code];
+          });
+          return (sum / RATES.length) * 100;
+        });
+        series.push({
+          code: "EUR", flag: "💶", title: "Euro-Stärke (Index)",
+          values: idx,
+          label: function (v) { return v.toFixed(1).replace(".", ","); },
+        });
+        return series;
+      }
+
       function renderCharts() {
         var box = document.getElementById("charts");
         box.innerHTML = "";
         var n = HISTORY.length;
         var W = 300, H = 110, P = 10;
-        RATES.forEach(function (r) {
-          var vals = HISTORY.map(function (h) { return h[r.code]; });
+        buildSeries().forEach(function (s) {
+          var vals = s.values;
           var min = Math.min.apply(null, vals);
           var max = Math.max.apply(null, vals);
           var pts = vals.map(function (v, i) {
@@ -374,25 +418,46 @@
             return x.toFixed(1) + "," + y.toFixed(1);
           });
           var change = ((vals[n - 1] - vals[0]) / vals[0]) * 100;
-          var dec = CHART_DEC[r.code];
+          var color = CHART_COLORS[s.code] || "#7c3aed";
           var card = document.createElement("div");
           card.className = "chart-card";
           card.innerHTML =
-            '<div class="chart-head"><span class="flag">' + r.flag + "</span>" +
-            "<h3>1 € = ? " + r.code + "</h3>" +
+            '<div class="chart-head"><span class="flag">' + s.flag + "</span>" +
+            "<h3>" + s.title + "</h3>" +
             '<span class="trend" style="color:' + (change >= 0 ? "#16a34a" : "#dc2626") + '">' +
               (change >= 0 ? "▲" : "▼") + " " + (change >= 0 ? "+" : "") + change.toFixed(1).replace(".", ",") + " %" +
             "</span></div>" +
             '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg">' +
-              '<polygon points="' + P + "," + (H - P) + " " + pts.join(" ") + "," + (W - P) + "," + (H - P) + '" fill="' + CHART_COLORS[r.code] + '" opacity="0.08"/>' +
-              '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + CHART_COLORS[r.code] + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-              '<circle cx="' + pts[0].split(",")[0] + '" cy="' + pts[0].split(",")[1] + '" r="3.5" fill="' + CHART_COLORS[r.code] + '"/>' +
-              '<circle cx="' + pts[n - 1].split(",")[0] + '" cy="' + pts[n - 1].split(",")[1] + '" r="3.5" fill="' + CHART_COLORS[r.code] + '"/>' +
+              '<polygon points="' + P + "," + (H - P) + " " + pts.join(" ") + "," + (W - P) + "," + (H - P) + '" fill="' + color + '" opacity="0.08"/>' +
+              '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+              '<circle cx="' + pts[0].split(",")[0] + '" cy="' + pts[0].split(",")[1] + '" r="3.5" fill="' + color + '"/>' +
+              '<circle cx="' + pts[n - 1].split(",")[0] + '" cy="' + pts[n - 1].split(",")[1] + '" r="3.5" fill="' + color + '"/>' +
             "</svg>" +
-            '<div class="chart-meta"><span>' + HISTORY[0].m + "</span><span>Hoch " + fmt(max, dec) + " · Tief " + fmt(min, dec) + "</span><span>" + HISTORY[n - 1].m + "</span></div>";
+            '<div class="chart-meta"><span>' + HISTORY[0].m + "</span><span>Hoch " + s.label(max) + " · Tief " + s.label(min) + "</span><span>" + HISTORY[n - 1].m + "</span></div>";
           box.appendChild(card);
         });
       }
+
+      function showSheet(name) {
+        var sc = document.getElementById("sheetConvert");
+        var sh = document.getElementById("sheetChart");
+        var tc = document.getElementById("tabConvert");
+        var th = document.getElementById("tabChart");
+        if (name === "chart") {
+          sh.classList.remove("hidden");
+          sc.classList.add("hidden");
+          th.classList.add("active");
+          tc.classList.remove("active");
+        } else {
+          sc.classList.remove("hidden");
+          sh.classList.add("hidden");
+          tc.classList.add("active");
+          th.classList.remove("active");
+        }
+      }
+
+      document.getElementById("tabConvert").addEventListener("click", function () { showSheet("convert"); });
+      document.getElementById("tabChart").addEventListener("click", function () { showSheet("chart"); });
 
       renderRateRows();
       renderCharts();
