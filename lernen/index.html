@@ -127,7 +127,7 @@ window.onerror = function (m, s, l) {
 <header>
   <h1>➕ Mathe-Übungen · Grundschule</h1>
   <p class="sub">Rechnen üben für die Klassen 2, 3 und 4. Jede Runde neue Aufgaben.</p>
-  <p class="vline">App-Version: 1 · Stand: 29.11.2026</p>
+  <p class="vline">App-Version: 2 · Stand: 03.12.2026</p>
   <div class="bar" id="mKlassBar">
     <button class="btn" data-kl="2">🎒 Klasse 2</button>
     <button class="btn" data-kl="3">🎒 Klasse 3</button>
@@ -215,7 +215,7 @@ window.onerror = function (m, s, l) {
 </main>
 </section>
 
-<p id="rfoot">Projekt Lernen · Meine Lern-Zentrale · Version 6 · Stand 02.12.2026 · Auch online: majeson5070.github.io/lernen</p>
+<p id="rfoot">Projekt Lernen · Meine Lern-Zentrale · Version 7 · Stand 03.12.2026 · Auch online: majeson5070.github.io/lernen</p>
 
 <div id="mPrintArea" class="pArea"></div>
 <div id="dPrintArea" class="pArea"></div>
@@ -461,6 +461,224 @@ const MK2 = (function () {
     };
   }
 
+  // ---------- Klasse 2 · Buch „Denken und Rechnen 2“ (Seiten 20 bis 38) ----------
+  // Text-Antworten ohne Zahlen-Fallback
+  function mkS(correct, wrongs) {
+    const uniq = []; const seen = new Set([correct]);
+    shuffle(wrongs).forEach(w => { if (!seen.has(w)) { seen.add(w); uniq.push(w); } });
+    if (uniq.length < 3) throw new Error('zu wenige Ablenker: ' + correct);
+    const opts = shuffle([correct].concat(uniq.slice(0, 3)));
+    return { opts: opts, sol: opts.indexOf(correct) };
+  }
+  const ctStr = n => n + ' ct';
+  const MUNZEN = [1, 2, 5, 10, 20, 50];
+  const GG_DINGE = ['Ein Brötchen', 'Ein Apfel', 'Ein Stift', 'Ein Heft', 'Ein Luftballon', 'Eine Brezel', 'Eine Banane', 'Ein Radiergummi', 'Ein Kärtchen', 'Ein Zuckerstück'];
+
+  // Blatt „Zahlen“ (Seite 20 bis 24): Zahlenstrahl, Nachbarzehner, Ordnen, Zahlenrätsel
+  function gZv() {
+    const a = 2 + rnd(98);
+    const wrongs = [a + 1, a + 2, a - 2, a + 10, a - 10, a + 11].filter(x => x >= 0).map(String);
+    const mc = mkS(String(a - 1), wrongs);
+    return { key: 'zv:' + a, lead: 'Vorgänger:', text: 'Welche Zahl kommt direkt vor ' + a + '?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === a - 1 };
+  }
+  function gZn() {
+    const a = 2 + rnd(98);
+    const wrongs = [a - 1, a - 2, a + 2, a - 10, a + 10, a - 11].filter(x => x >= 0).map(String);
+    const mc = mkS(String(a + 1), wrongs);
+    return { key: 'zn:' + a, lead: 'Nachfolger:', text: 'Welche Zahl kommt direkt nach ' + a + '?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === a + 1 };
+  }
+  function gZnz() {
+    let a = 11 + rnd(89); if (a % 10 === 0) a += 1;
+    const zl = a - a % 10, zg = zl + 10;
+    const correct = zl + ' und ' + zg;
+    const wrongs = [(zl - 10) + ' und ' + (zg - 10), (zl + 10) + ' und ' + (zg + 10), zl + ' und ' + (zg + 10), (zl - 10) + ' und ' + zg, (a - 1) + ' und ' + (a + 1), zg + ' und ' + zl];
+    const mc = mkS(correct, wrongs);
+    return { key: 'znz:' + a, lead: 'Nachbarzehner:', text: 'Welche Zehner-Zahlen liegen neben ' + a + '?', opts: mc.opts, sol: mc.sol, chk: t => { const p = String(t.opts[t.sol]).split(' und '); return Number(p[0]) === zl && Number(p[1]) === zg; } };
+  }
+  function gZz() {
+    let a = 11 + rnd(89); if (a % 10 === 0) a += 1;
+    const z = a - a % 10, e = a % 10;
+    if (Math.random() < 0.5) {
+      const mc = mkMC(String(e), zahlWrongs(e, 100));
+      return { key: 'zz:e' + a, lead: 'Zerlegen:', text: a + ' = ' + z + ' + ?', opts: mc.opts, sol: mc.sol, chk: t => z + Number(t.opts[t.sol]) === a };
+    }
+    const mc = mkMC(String(z), zahlWrongs(z, 100));
+    return { key: 'zz:z' + a, lead: 'Zerlegen:', text: a + ' = ? + ' + e, opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) + e === a };
+  }
+  function gZo() {
+    const a = 13 + rnd(86);
+    const flip = 10 * (a % 10) + Math.floor(a / 10);
+    const kandidaten = shuffle([a, a + 1, a - 1, a + 10, a - 10, flip]);
+    const zahlen = [];
+    kandidaten.forEach(x => { if (zahlen.length < 4 && x >= 10 && x <= 99 && !zahlen.includes(x)) zahlen.push(x); });
+    if (zahlen.length < 4) return gZo();
+    const groesste = Math.random() < 0.5;
+    const richtig = groesste ? Math.max.apply(null, zahlen) : Math.min.apply(null, zahlen);
+    const opts = shuffle(zahlen.map(String));
+    return { key: 'zo:' + zahlen.join('-') + (groesste ? 'g' : 'k'), lead: 'Ordnen:', text: 'Welche Zahl ist am ' + (groesste ? 'größten' : 'kleinsten') + '? ' + zahlen.join(' · '), opts: opts, sol: opts.indexOf(String(richtig)), chk: t => { const w = t.opts.map(Number); return Number(t.opts[t.sol]) === (groesste ? Math.max.apply(null, w) : Math.min.apply(null, w)); } };
+  }
+  function gZr() {
+    const v = rnd(5);
+    if (v === 0) {
+      const a = 10 + rnd(88), b = a + 2;
+      const mc = mkMC(String(a + 1), zahlWrongs(a + 1, 100));
+      return { key: 'zr:a' + a, lead: 'Zahlen-Rätsel:', text: 'Meine Zahl ist größer als ' + a + ' und kleiner als ' + b + '.', opts: mc.opts, sol: mc.sol, chk: t => { const x = Number(t.opts[t.sol]); return x > a && x < b; } };
+    }
+    if (v === 1) {
+      const z = 10 * (2 + rnd(7)), e = 1 + rnd(9);
+      const mc = mkMC(String(z + e), zahlWrongs(z + e, 100));
+      return { key: 'zr:b' + z + 'e' + e, lead: 'Zahlen-Rätsel:', text: 'Meine Zahl steht zwischen ' + z + ' und ' + (z + 10) + '. Sie hat ' + e + ' Einer.', opts: mc.opts, sol: mc.sol, chk: t => { const x = Number(t.opts[t.sol]); return x > z && x < z + 10 && x % 10 === e; } };
+    }
+    if (v === 2) {
+      const n = 20 + rnd(78);
+      const mc = mkMC(String(n + 1), zahlWrongs(n + 1, 100));
+      return { key: 'zr:c' + n, lead: 'Zahlen-Rätsel:', text: 'Die Nachbarzahlen meiner Zahl sind ' + n + ' und ' + (n + 2) + '.', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) - 1 === n };
+    }
+    if (v === 3) {
+      const n = 21 + rnd(79);
+      const mc = mkMC(String(n - 1), zahlWrongs(n - 1, 100));
+      return { key: 'zr:d' + n, lead: 'Zahlen-Rätsel:', text: 'Meine Zahl steht direkt vor der ' + n + '.', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === n - 1 };
+    }
+    const e = 1 + rnd(9);
+    const mc = mkMC(String(e), zahlWrongs(e, 100));
+    return { key: 'zr:e' + e, lead: 'Zahlen-Rätsel:', text: 'Meine Zahl hat keinen Zehner und ' + e + ' Einer.', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === e };
+  }
+
+  // Blatt „Folgen“ (Seite 23): Regel finden und fortsetzen
+  function folgeBereich(d) { return [d > 0 ? 1 : -3 * d, d > 0 ? 100 - 3 * d : 99]; }
+  function gF1(schritte) {
+    const d = pick(schritte);
+    const grenzen = folgeBereich(d);
+    const s = grenzen[0] + rnd(grenzen[1] - grenzen[0] + 1);
+    const weiter = s + 3 * d;
+    const mc = mkMC(String(weiter), zahlWrongs(weiter, 100));
+    return { key: 'f1:' + s + ':' + d, lead: 'Weiter zählen:', text: s + ', ' + (s + d) + ', ' + (s + 2 * d) + ', ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) - (s + 2 * d) === d };
+  }
+  function gF2() {
+    const d = pick([2, 3, 4, 5, 10, -2, -3, -5, -10]);
+    const grenzen = folgeBereich(d);
+    const s = grenzen[0] + rnd(grenzen[1] - grenzen[0] + 1);
+    const fehlt = s + d;
+    const mc = mkMC(String(fehlt), zahlWrongs(fehlt, 100));
+    return { key: 'f2:' + s + ':' + d, lead: 'Fehlende Zahl:', text: s + ', ?, ' + (s + 2 * d) + ', ' + (s + 3 * d), opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) - s === d && (s + 2 * d) - Number(t.opts[t.sol]) === d };
+  }
+  function gF3() {
+    const d = pick([2, 3, 4, 5, 10, -2, -3, -5, -10]);
+    const grenzen = folgeBereich(d);
+    const s = grenzen[0] + rnd(grenzen[1] - grenzen[0] + 1);
+    const correct = 'immer ' + (d > 0 ? '+' + d : d);
+    const regeln = ['immer +1', 'immer -1', 'immer +2', 'immer -2', 'immer +3', 'immer -3', 'immer +4', 'immer -4', 'immer +5', 'immer -5', 'immer +10', 'immer -10', 'immer +20'];
+    const mc = mkS(correct, regeln.filter(r => r !== correct));
+    return { key: 'f3:' + s + ':' + d, lead: 'Welche Regel:', text: 'Welche Regel passt zu ' + s + ', ' + (s + d) + ', ' + (s + 2 * d) + ', ' + (s + 3 * d) + '?', opts: mc.opts, sol: mc.sol, chk: t => { const m = String(t.opts[t.sol]).match(/immer ([+-]?\d+)$/); return !!m && Number(m[1]) === d; } };
+  }
+
+  // Blatt „Geld“ (Seite 29 bis 31): Münzen zählen, Tauschen, Rückgeld, Knobeln
+  function gG1() {
+    const anzahl = 3 + rnd(2);
+    const muenzen = [];
+    let summe = 0;
+    for (let i = 0; i < anzahl; i++) { const m = pick(MUNZEN); muenzen.push(m); summe += m; }
+    if (summe > 99) return gG1();
+    muenzen.sort((x, y) => y - x);
+    const wrongs = [1, 2, 5, 10, 20, -1, -2, -5, -10, -20].map(dd => summe + dd).filter(v => v >= 0 && v !== summe).map(ctStr);
+    const mc = mkS(ctStr(summe), wrongs);
+    return { key: 'g1:' + muenzen.join('+'), lead: 'Geld zählen:', text: 'Wie viel Geld sind diese Münzen: ' + muenzen.map(m => m + ' ct').join(' + ') + '?', opts: mc.opts, sol: mc.sol, chk: t => Number(String(t.opts[t.sol]).replace(' ct', '')) === summe };
+  }
+  function gG2() {
+    const muenzListe = [[1, 'ct', '1-ct-Münzen'], [2, 'ct', '2-ct-Münzen'], [5, 'ct', '5-ct-Münzen'], [10, 'ct', '10-ct-Münzen'], [20, 'ct', '20-ct-Münzen'], [50, 'ct', '50-ct-Münzen'], [100, '€', '1-€-Münzen']];
+    const ziele = [[10, 'ct'], [20, 'ct'], [50, 'ct'], [100, 'ct'], [100, '€', '1 €'], [200, 'ct'], [200, '€', '2 €'], [500, '€', '5 €']];
+    const paare = [];
+    muenzListe.forEach(m => { ziele.forEach(z => { if (z[0] % m[0] === 0 && z[0] / m[0] >= 2 && z[0] / m[0] <= 10) paare.push([m, z]); }); });
+    const paar = pick(paare);
+    const m = paar[0], z = paar[1];
+    const anzahl = z[0] / m[0];
+    const zielText = z.length === 3 ? z[2] : z[0] + ' ct';
+    const wrongs = [anzahl + 1, anzahl - 1, anzahl + 2, anzahl * 2, anzahl + 5].filter(x => x >= 1 && x !== anzahl).map(String);
+    const mc = mkS(String(anzahl), wrongs);
+    return { key: 'g2:' + m[0] + m[1] + 'x' + z[0] + (z.length === 3 ? 'e' : ''), lead: 'Tauschen:', text: 'Wie viele ' + m[2] + ' sind so viel wie ' + zielText + '?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) * m[0] === z[0] };
+  }
+  function gG3() {
+    const ding = pick(GG_DINGE);
+    const preis = 5 * (3 + rnd(15));
+    const zurueck = 100 - preis;
+    const wrongs = [5, 10, 20, -5, -10, -20, 1, -1].map(dd => zurueck + dd).filter(v => v >= 0 && v !== zurueck).map(ctStr);
+    const mc = mkS(ctStr(zurueck), wrongs);
+    return { key: 'g3:' + ding + ':' + preis, lead: 'Rückgeld:', text: ding + ' kostet ' + preis + ' ct. Du zahlst mit 1 €. Wie viel kommt zurück?', opts: mc.opts, sol: mc.sol, chk: t => Number(String(t.opts[t.sol]).replace(' ct', '')) === 100 - preis };
+  }
+  function gG4() {
+    const a = pick(GG_DINGE); let b = pick(GG_DINGE);
+    while (b === a) b = pick(GG_DINGE);
+    const p1 = 5 * (2 + rnd(8)), p2 = 5 * (2 + rnd(8));
+    const summe = p1 + p2;
+    if (summe > 95) return gG4();
+    const wrongs = [1, 2, 5, 10, 20, -1, -2, -5, -10, -20].map(dd => summe + dd).filter(v => v >= 0 && v !== summe).map(ctStr);
+    const mc = mkS(ctStr(summe), wrongs);
+    return { key: 'g4:' + p1 + '+' + p2 + ':' + a + '|' + b, lead: 'Zusammen:', text: a + ' kostet ' + p1 + ' ct. ' + b + ' kostet ' + p2 + ' ct. Wie viel kosten beide zusammen?', opts: mc.opts, sol: mc.sol, chk: t => Number(String(t.opts[t.sol]).replace(' ct', '')) === p1 + p2 };
+  }
+  function gG5() {
+    const betrag = 11 + rnd(89);
+    let rest = betrag, anzahl = 0;
+    [50, 20, 10, 5, 2, 1].forEach(w => { const n = Math.floor(rest / w); anzahl += n; rest -= n * w; });
+    if (anzahl < 2 || anzahl > 4) return gG5();
+    const wrongs = [anzahl + 1, anzahl - 1, anzahl + 2, anzahl + 3, anzahl + 4].filter(x => x >= 1).map(String);
+    const mc = mkS(String(anzahl), wrongs);
+    return { key: 'g5:' + betrag, lead: 'Knobeln:', text: 'Du legst ' + betrag + ' ct mit möglichst wenigen Münzen. Wie viele Münzen brauchst du?', opts: mc.opts, sol: mc.sol, chk: t => { let r = betrag, n = 0; [50, 20, 10, 5, 2, 1].forEach(w => { n += Math.floor(r / w); r -= Math.floor(r / w) * w; }); return Number(t.opts[t.sol]) === n; } };
+  }
+
+  // Blatt „Zehner“ (Seite 33 bis 37): Zehner dazu/weg, Analogieaufgaben, Päckchen
+  function gR1() {
+    const a = 10 * (2 + rnd(7)) + 1 + rnd(9);
+    const z10 = 10 * (1 + rnd(Math.floor((100 - a) / 10)));
+    return arith(a, '+', z10, 'Plus:', 'r1:' + a + 'p' + z10, 100);
+  }
+  function gR2() {
+    const z = 10 * (2 + rnd(8));
+    const a = z + 1 + rnd(9); if (a > 99) return gR2();
+    const z10 = 10 * (1 + rnd(z / 10 - 1));
+    return arith(a, '-', z10, 'Minus:', 'r2:' + a + 'm' + z10, 100);
+  }
+  function gR3() {
+    const z10 = 10 * (1 + rnd(7));
+    const b = 10 * (1 + rnd(8)) + 1 + rnd(9);
+    if (z10 + b > 100) return gR3();
+    return arith(z10, '+', b, 'Plus:', 'r3:' + z10 + 'p' + b, 100);
+  }
+  function gR4() {
+    const z = 10 * (2 + rnd(7)), u = 1 + rnd(8), e = 1 + rnd(9 - u);
+    const a = z + u;
+    return arith(a, '+', e, 'Denk an ' + u + ' + ' + e + ':', 'r4:' + a + 'p' + e, 100);
+  }
+  function gR4u() {
+    const z = 10 * (1 + rnd(7)), u = 2 + rnd(7), e = (10 - u) + rnd(u);
+    if (u + e < 10) return gR4u();
+    const a = z + u;
+    return arith(a, '+', e, 'Denk an ' + u + ' + ' + e + ':', 'r4u:' + a + 'p' + e, 100);
+  }
+  function gR5() {
+    const z = 10 * (2 + rnd(7)), u = 2 + rnd(7), e = 1 + rnd(u);
+    const a = z + u;
+    return arith(a, '-', e, 'Denk an ' + u + ' - ' + e + ':', 'r5:' + a + 'm' + e, 100);
+  }
+  function gR5u() {
+    const z = 10 * (2 + rnd(7)), u = 1 + rnd(8), e = (u + 1) + rnd(8 - u);
+    if (e <= u || e > 9) return gR5u();
+    const a = z + u;
+    return arith(a, '-', e, 'Denk an ' + (u + 10) + ' - ' + e + ':', 'r5u:' + a + 'm' + e, 100);
+  }
+  function gR6() {
+    const a = 10 * (2 + rnd(7)), b = 10 * (1 + rnd(8)), c = 10 * (1 + rnd(9));
+    if (Math.random() < 0.5) {
+      if (a + b - c < 0 || a + b - c > 100) return gR6();
+      const res = a + b - c;
+      const mc = mkMC(String(res), zahlWrongs(res, 100));
+      return { key: 'r6:' + a + 'p' + b + 'm' + c, lead: 'Kette:', text: a + ' + ' + b + ' - ' + c + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === a + b - c };
+    }
+    if (a - b + c < 0 || a - b + c > 100) return gR6();
+    const res = a - b + c;
+    const mc = mkMC(String(res), zahlWrongs(res, 100));
+    return { key: 'r6:' + a + 'm' + b + 'p' + c, lead: 'Kette:', text: a + ' - ' + b + ' + ' + c + ' = ?', opts: mc.opts, sol: mc.sol, chk: t => Number(t.opts[t.sol]) === a - b + c };
+  }
+
   const SHEETS = [
     { id: 'a20', klasse: [2], icon: '➕', tab: 'Bis 20', title: 'Plus & Minus bis 20',
       beispiel: 'Beispiel: 8 + 7 → erst 8 + 2 = 10, dann 10 + 5 = 15.',
@@ -470,6 +688,10 @@ const MK2 = (function () {
       beispiel: 'Beispiel: 36 + 7 → erst 36 + 4 = 40, dann 40 + 3 = 43.',
       tipp: 'Rechne erst bis zum nächsten Zehner. Dann den Rest.',
       gens: { 1: [gB1a, gB1b, gB1c, gB1d], 2: [gB2a, gB2b], 3: [gB2a, gB2b, gB3a, gB3b, gB3c] }, size: 8 },
+    { id: 'z10', klasse: [2], icon: '🧮', tab: 'Zehner', title: 'Plus & Minus mit Zehnern',
+      beispiel: 'Beispiel: 23 + 30 → erst 20 + 30 = 50, dann die 3 dazu: 53.',
+      tipp: 'Bei ganzen Zehnern bleiben die Einer gleich.',
+      gens: { 1: [gR1, gR2], 2: [gR1, gR2, gR3, gR4, gR5], 3: [gR3, gR4, gR4u, gR5, gR5u, gR6] }, size: 8 },
     { id: 'dh', klasse: [2, 3], icon: '♾️', tab: 'Doppelt', title: 'Verdoppeln & Halbieren',
       beispiel: 'Beispiel: doppelt 7 = 14. Die Hälfte von 14 = 7.',
       tipp: 'Verdoppeln: nimm die Zahl zwei Mal. Halbieren: teile in zwei gleiche Teile.',
@@ -498,6 +720,20 @@ const MK2 = (function () {
       gens: { 1: [function () { return gDr(5, 4); }],
               2: [function () { return gDr(9, 9); }],
               3: [function () { return gDr(10, 10); }] }, size: 8 },
+    { id: 'zahl', klasse: [2], icon: '📏', tab: 'Zahlen', title: 'Zahlen kennen und ordnen',
+      beispiel: 'Beispiel: Vor der 43 kommt die 42. Nach der 43 kommt die 44.',
+      tipp: 'Zähle am Zahlenstrahl: kleine Zahlen links, große Zahlen rechts.',
+      gens: { 1: [gZv, gZn, gZnz], 2: [gZv, gZn, gZnz, gZz, gZo], 3: [gZnz, gZz, gZo, gZr] }, size: 8 },
+    { id: 'folg', klasse: [2], icon: '➡️', tab: 'Folgen', title: 'Zahlenfolgen',
+      beispiel: 'Beispiel: 18, 20, 22 → immer 2 dazu. Also kommt die 24.',
+      tipp: 'Schau genau: Werden die Zahlen größer oder kleiner? Um wie viel jedes Mal?',
+      gens: { 1: [function () { return gF1([2, 5, 10]); }],
+              2: [function () { return gF1([2, 3, 4, 5, 10, -2, -10]); }, gF2, gF3],
+              3: [function () { return gF1([3, 4, 5, -2, -3, -5, -10]); }, gF2, gF3] }, size: 8 },
+    { id: 'geld', klasse: [2], icon: '💰', tab: 'Geld', title: 'Mit Geld rechnen',
+      beispiel: 'Beispiel: 50 ct + 20 ct + 5 ct = 75 ct.',
+      tipp: 'Zähle erst die großen Münzen. Dann die kleinen.',
+      gens: { 1: [gG1, gG2, gG3], 2: [gG1, gG2, gG3, gG4], 3: [gG1, gG2, gG3, gG4, gG5] }, size: 8 },
     { id: 'mix', klasse: [2], icon: '🎯', tab: 'Mix', title: 'Test-Mix (alles)',
       beispiel: 'Hier kommen alle Themen durcheinander.',
       tipp: 'Lies erst. Dann rechne. Dann tippe an.',
@@ -515,7 +751,7 @@ const MK2 = (function () {
   SHEETS.forEach(s => S_MAP[s.id] = s);
   // Mix-Blätter: Generatoren ihrer Klasse je Stufe
   (function () {
-    const QUELLEN = { mix: ['a20', 'b100', 'dh', 'mall'], mix3: ['b100', 'c1000', 'dh', 'mg'], mix4: ['c1000', 'e10', 'mg', 'dr'] };
+    const QUELLEN = { mix: ['a20', 'b100', 'z10', 'zahl', 'folg', 'geld', 'dh', 'mall'], mix3: ['b100', 'c1000', 'dh', 'mg'], mix4: ['c1000', 'e10', 'mg', 'dr'] };
     Object.keys(QUELLEN).forEach(mid => {
       const ziel = S_MAP[mid];
       ziel.gens = {};
