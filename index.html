@@ -255,7 +255,7 @@
       </ul>
       <div class="sub" style="margin-top:10px;margin-bottom:0">Feldzug = ein einzelnes Gefecht. Karriere = rundenweise Divisionen auf sechs Strategie-Karten, jedes Gefecht darin läuft wie im Feldzug ab.</div>
       <div class="seal">KRIEGSKUNST 1944 · VERSION 28.11.2026 · V21</div>
-      <div class="sub" style="margin-top:8px;margin-bottom:0;font-size:11px">Spiel-Stand: V21y · 3. Dezember 2026</div>
+      <div class="sub" style="margin-top:8px;margin-bottom:0;font-size:11px">Spiel-Stand: V22n · 4. Dezember 2026</div>
     </div>
   </div>
 
@@ -407,11 +407,18 @@
         <li>Moral sinkt durch Verluste und Übermacht. Unter 12% bricht die Truppe und flieht zum eigenen Rand.</li>
         <li>Nahe beim <b>Kommandanten</b> sammelt sich Geflüchtete wieder. Fällt er, gibt es kein Sammeln mehr.</li>
       </ul>
+      <h2>AUFBAU</h2>
+      <ul>
+        <li>Du startest mit einem kleinen Brueckenkopf: Kommandant, zwei Schuetzentrupps, ein MG und eine Panzerabwehr.</li>
+        <li>Die Kaserne baut Schuetzen, MG, Panzerabwehr und Sanitaeter. Die Werkstatt baut Panzer, Artillerie und Transporter.</li>
+        <li>Die Wehrmacht baut ebenfalls nach: Neue Verbaende ruecken aus ihrem Hauptquartier aus und greifen deine Orte an.</li>
+        <li>Eroberte Orte bringen einmalig Beute und staendig Munition und Treibstoff. Wer zuerst erobert, haelt den Ort.</li>
+      </ul>
       <h2>ORTE EROBERN</h2>
       <ul>
         <li>Halte eine Truppe im Ort, bis der Eroberungsring voll ist (kein Verteidiger in der Nähe).</li>
         <li>Klappt die Eroberung nicht: Steht ein Feind zu nahe an der Stadtmitte, stockt der Ring. Besiege oder vertreibe ihn. Deine Truppe muss außerdem ganz bis zur Stadtmitte vorrücken. Das Spiel sagt dir im Meldungs-Log, was gerade im Weg steht.</li>
-        <li>Nach der Eroberung weht die Fahne deiner Armee über dem Ort: Union Jack (Briten), Kanada-Flagge oder US-Flagge.</li>
+        <li>Nach der Eroberung weht die Fahne deiner Armee über dem Ort: Union Jack (Briten), Kanada-Flagge oder US-Flagge. In der 3D-Ansicht steht sie als echte Fahne mit Mast am Ort.</li>
         <li>Verstärkung kommt für jeden eroberten Ort. Verlierst du den Ort wieder, holt sich die Wehrmacht alles zurück.</li>
       </ul>
       <h2>3D-ANSICHT</h2>
@@ -419,7 +426,7 @@
         <li>Jedes Gefecht startet direkt in der echten 3D-Landschaft: Haeuser, Baeume und Bruecken stehen als Koerper im Feld. Mit zwei Fingern zoomst du ganz nah heran, mit einem Finger schiebst du die Karte.</li>
         <li>Der Knopf <b>2D</b> oben in der Leiste (direkt neben dem Ton-Knopf) wechselt auf die flache Karten-Ansicht. Der Knopf leuchtet, solange die 3D-Ansicht laeuft, und zeigt dann 2D. Tippe ihn an, um zu wechseln. Auf der Feldzug-Karte bleibt die Ansicht immer 2D.</li>
       </ul>
-      <div class="sub" style="margin-top:8px;margin-bottom:10px;font-size:11px">Spiel-Stand: V21y · 3. Dezember 2026</div>
+      <div class="sub" style="margin-top:8px;margin-bottom:10px;font-size:11px">Spiel-Stand: V22n · 4. Dezember 2026</div>
       <button class="bigbtn" id="btnHelpClose">Weiter kämpfen</button>
     </div>
   </div>
@@ -513,7 +520,7 @@ const FACTIONS={
 const DIFFS={rekrut:0.6, veteran:1.0, elite:1.4};
 const STATE_NAMES={ready:'Bereit', march:'Unterwegs', fight:'Kaempft', flee:'Flieht', dead:'Aufgerieben'};
 const RANK_NAMES=['Frisch', 'Veteran', 'Sturmtrupp', 'Elite']; // Stufe 0 bis 3
-const CAPTURE_R=80, CONTEST_R=140, CAP_RATE=100/6;
+const CAPTURE_R=80, CONTEST_R=220, CAP_RATE=100/6; // V22a: Hinweis-Reichweite vergroessert, der Chip erscheint frueher
 const FOG_R=6; // Sichtweite in Kacheln
 // Nachschub: Kosten (Munition/Treibstoff) und Bauzeit neuer Truppen
 const PROD={
@@ -720,7 +727,7 @@ function genMapTry(seed,mtyp){
   if(!noBridges){
     for(const rr of RIVERS){
       const L=rr.vert?MH:MW;
-      const n=rr.kanal?(2+Math.floor(L/7)):(2+Math.floor(rnd()*3));
+      const n=rr.kanal?(2+Math.floor(L/7)):(1+(rnd()<0.3?1:0)); // V22b: hoechstens zwei Zufalls-Bruecken je Fluss
       for(let b=0;b<n;b++){
         const i=rr.kanal?(3+b*Math.max(4,Math.floor((L-6)/n))+Math.floor(rnd()*3)):(2+Math.floor(rnd()*(L-4)));
         if(i<1||i>=L-1) continue;
@@ -865,16 +872,13 @@ function makeSquad(S,side,key,x,y){
 function setupArmies(S){
   const px=TOWNS[0].x*TILE+16, py=TOWNS[0].y*TILE+16;
   makeSquad(S,'p','cmd',px,py-24).home=0;
-  makeSquad(S,'p','mg',px-12,py+58);
-  makeSquad(S,'p','at',px+58,py-28);
-  makeSquad(S,'p','tank',px-56,py-48);
-  makeSquad(S,'p','art',px+70,py+62);
-  makeSquad(S,'p','lvt',px-90,py+8);
-  makeSquad(S,'p','medi',px+16,py+76);
   makeSquad(S,'p','inf',px-44,py+24);
   makeSquad(S,'p','inf',px+44,py+30);
-  makeSquad(S,'p','inf',px-56,py-38);
-  const GARR=[[1,'inf'],[3,'mg'],[4,'art'],[6,'lvt'],[2,'inf'],[5,'inf'],[6,'inf'],[8,'at'],[9,'inf'],[9,'at'],[7,'inf'],[10,'inf'],[6,'mg'],[8,'inf'],[9,'inf'],[7,'medi']];
+  makeSquad(S,'p','mg',px-12,py+58);
+  makeSquad(S,'p','at',px+58,py-28);
+  // V22c: kleiner Brueckenkopf wie in den klassischen Strategie-Spielen: Panzer, Geschuetze und Sanitaeter
+  // kommen aus Kaserne und Werkstatt, beide Seiten bauen im Gefecht weiter auf
+  const GARR=[[1,'inf'],[2,'inf'],[3,'mg'],[4,'art'],[5,'inf'],[6,'at'],[8,'inf'],[9,'mg']];
   let flip=false;
   for(const g of GARR){
     const t=TOWNS[g[0]];
@@ -1094,7 +1098,7 @@ function dealDamage(S,att,def){
   def.hp-=dmg; def.morale-=mord;
   sndBattle(att); // V21: Feuer-Klang
   if(att.k.rng) S.arrows.push({x0:att.x,y0:att.y,x1:def.x,y1:def.y,t:0,dur:0.4});
-  else S.sparks.push({x:(att.x+def.x)/2,y:(att.y+def.y)/2,t:0,dur:0.28,col:'hit'});
+  else S.sparks.push({x:(att.x+def.x)/2,y:(att.y+def.y)/2,t:0,dur:0.28,col:'hit',x0:att.x,y0:att.y,x1:def.x,y1:def.y}); // V22n: Schuetze und Ziel fuer den Feuerstrahl in der Raum-Ansicht
   if(def.hp<=0){
     def.hp=0; def.dead=true; def.state='dead'; def.path=null; def.foeId=0;
     if(def.inBun){ if(def.inBun.occ===def.id) def.inBun.occ=null; def.inBun=null; }
@@ -1658,6 +1662,43 @@ function drawForestStatic(c){ // V21x: gemalte 2D-Baeume nur fuer die flache Kar
     }
   }
 }
+function drawBridgeStatic(c){ // V21z: gemaltes Gelaender nur fuer die flache Karte, die 3D-Ansicht hat echte Pfosten
+  const P=BIO[S.biome]||BIO.gruen;
+  const rnd=mulberry32(77);
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){
+    if(S.map[y*MW+x]!==TC.BRIDGE) continue;
+    const wx=x*TILE, wy=y*TILE;
+    c.fillStyle='#5f4630'; c.fillRect(wx,wy,TILE,3); c.fillRect(wx,wy+TILE-3,TILE,3);
+    c.fillStyle='#7a5c3e'; // V19: Gelaender-Pfosten
+    for(let i=0;i<4;i++){ c.fillRect(wx+3+i*8,wy,2.4,4); c.fillRect(wx+3+i*8,wy+TILE-4,2.4,4); }
+    if(P.snow){ // V17: Eiszapfen unten am Deck
+      c.fillStyle='rgba(198,222,230,0.9)';
+      for(let i=0;i<3;i++){ const ix=wx+5+rnd()*(TILE-10), ln=4+rnd()*7;
+        c.beginPath(); c.moveTo(ix,wy+TILE-3); c.lineTo(ix+1.2,wy+TILE-3+ln); c.lineTo(ix+2.4,wy+TILE-3); c.closePath(); c.fill(); }
+    }
+  }
+}
+function drawWrackStatic(c){ // V21z: Panzer-Wracks nur in die flache Karte, in 3D bleibt der Boden sauber
+  // V20: ausgebrannte Panzer-Wracks aus den Kaempfen der Vorwochen
+  {
+    const wr=mulberry32(((S.seed||11)*57+11)>>>0);
+    const nW=2+Math.floor(wr()*3);
+    for(let i=0;i<nW;i++){
+      let gx=Math.floor(wr()*MW), gy=Math.floor(wr()*MH), guard=0;
+      while(guard<30){ const tt=S.map[gy*MW+gx]; if(tt===TC.GRASS) break; gx=Math.floor(wr()*MW); gy=Math.floor(wr()*MH); guard++; }
+      const wx=gx*TILE+8+wr()*14, wy=gy*TILE+8+wr()*14, rot=wr()*3.14;
+      c.save(); c.translate(wx,wy); c.rotate(rot);
+      c.fillStyle='rgba(20,18,14,0.30)'; c.beginPath(); c.ellipse(2,5,21,10,0.2,0,7); c.fill(); // Brandschatten
+      c.fillStyle='#3a352c'; c.fillRect(-13,-8,26,16); // verbrannter Rumpf
+      c.fillStyle='rgba(0,0,0,0.35)'; c.fillRect(-13,-2,26,4);
+      c.fillStyle='#464035'; c.fillRect(-6,-11,12,10); // abgewinkelter Turm
+      c.strokeStyle='#2e2a22'; c.lineWidth=2.4; c.beginPath(); c.moveTo(2,-6); c.lineTo(19,-14); c.stroke(); // gebogenes Rohr
+      c.fillStyle='#262219'; c.fillRect(-13,-9,26,2);
+      c.restore();
+      c.fillStyle='rgba(30,26,20,0.22)'; c.beginPath(); c.ellipse(wx+5,wy+3,26,13,0,0,7); c.fill(); // Oelfleck
+    }
+  }
+}
 function buildTerrain(){
   const P=BIO[S.biome]||BIO.gruen;
   terrC=document.createElement('canvas'); terrC.width=WW; terrC.height=WH;
@@ -1733,18 +1774,21 @@ function buildTerrain(){
         }
       }
     } else if(t===TC.BRIDGE){
+      const bl=function(dx2,dy2){ const nx=x+dx2, ny=y+dy2; return (nx<0||ny<0||nx>=MW||ny>=MH)?TC.WATER:S.map[ny*MW+nx]; };
+      const ws2=function(tt){ return tt===TC.WATER||tt===TC.BRIDGE; };
+      const ew=((ws2(bl(0,-1))?1:0)+(ws2(bl(0,1))?1:0))>=((ws2(bl(-1,0))?1:0)+(ws2(bl(1,0))?1:0)); // V22b: Deck quer zum Wasser, lueckenlos von Kachel zu Kachel
       c.fillStyle=P.snow?'#b9d3dd':P.water; c.fillRect(wx,wy,TILE,TILE);
-      c.fillStyle='#8a6b4a'; c.fillRect(wx,wy+3,TILE,TILE-6);
+      c.fillStyle='#8a6b4a';
+      if(ew){ c.fillRect(wx,wy+3,TILE,TILE-6); } else { c.fillRect(wx+3,wy,TILE-6,TILE); }
       c.strokeStyle='rgba(45,30,18,0.5)'; c.lineWidth=1;
-      for(let i=0;i<4;i++){ c.beginPath(); c.moveTo(wx+4+i*8,wy+3); c.lineTo(wx+4+i*8,wy+TILE-3); c.stroke(); }
-      c.fillStyle='#5f4630'; c.fillRect(wx,wy,TILE,3); c.fillRect(wx,wy+TILE-3,TILE,3);
-      c.fillStyle='#7a5c3e'; // V19: Gelaender-Pfosten
-      for(let i=0;i<4;i++){ c.fillRect(wx+3+i*8,wy,2.4,4); c.fillRect(wx+3+i*8,wy+TILE-4,2.4,4); }
-      if(P.snow){ // V17: Schneekappe auf dem Bruecken-Deck, Eiszapfen unten
-        c.fillStyle='rgba(240,247,249,0.9)'; c.fillRect(wx,wy+3,TILE,4); c.fillRect(wx+2,wy+TILE-6,TILE-4,3);
-        c.fillStyle='rgba(198,222,230,0.9)';
-        for(let i=0;i<3;i++){ const ix=wx+5+rnd()*(TILE-10), ln=4+rnd()*7;
-          c.beginPath(); c.moveTo(ix,wy+TILE-3); c.lineTo(ix+1.2,wy+TILE-3+ln); c.lineTo(ix+2.4,wy+TILE-3); c.closePath(); c.fill(); }
+      for(let i=0;i<4;i++){ c.beginPath();
+        if(ew){ c.moveTo(wx+4+i*8,wy+3); c.lineTo(wx+4+i*8,wy+TILE-3); }
+        else { c.moveTo(wx+3,wy+4+i*8); c.lineTo(wx+TILE-3,wy+4+i*8); }
+        c.stroke(); }
+      if(P.snow){ // V17: Schneekappe auf dem Bruecken-Deck
+        c.fillStyle='rgba(240,247,249,0.9)';
+        if(ew){ c.fillRect(wx,wy+3,TILE,4); c.fillRect(wx+2,wy+TILE-6,TILE-4,3); }
+        else { c.fillRect(wx+3,wy,4,TILE); c.fillRect(wx+TILE-6,wy+2,3,TILE-4); }
       }
     } else if(t===TC.ROAD){
       c.fillStyle=P.road; c.fillRect(wx,wy,TILE,TILE);
@@ -1820,28 +1864,11 @@ function buildTerrain(){
       if(cr()<0.35){ c.fillStyle='rgba(28,24,18,0.30)'; c.beginPath(); c.ellipse(cx2+r2+4,cy2+3,r2*0.8,r2*0.5,0.5,0,7); c.fill(); }
     }
   }
-  // V20: ausgebrannte Panzer-Wracks aus den Kaempfen der Vorwochen
-  {
-    const wr=mulberry32(((S.seed||11)*57+11)>>>0);
-    const nW=2+Math.floor(wr()*3);
-    for(let i=0;i<nW;i++){
-      let gx=Math.floor(wr()*MW), gy=Math.floor(wr()*MH), guard=0;
-      while(guard<30){ const tt=S.map[gy*MW+gx]; if(tt===TC.GRASS) break; gx=Math.floor(wr()*MW); gy=Math.floor(wr()*MH); guard++; }
-      const wx=gx*TILE+8+wr()*14, wy=gy*TILE+8+wr()*14, rot=wr()*3.14;
-      c.save(); c.translate(wx,wy); c.rotate(rot);
-      c.fillStyle='rgba(20,18,14,0.30)'; c.beginPath(); c.ellipse(2,5,21,10,0.2,0,7); c.fill(); // Brandschatten
-      c.fillStyle='#3a352c'; c.fillRect(-13,-8,26,16); // verbrannter Rumpf
-      c.fillStyle='rgba(0,0,0,0.35)'; c.fillRect(-13,-2,26,4);
-      c.fillStyle='#464035'; c.fillRect(-6,-11,12,10); // abgewinkelter Turm
-      c.strokeStyle='#2e2a22'; c.lineWidth=2.4; c.beginPath(); c.moveTo(2,-6); c.lineTo(19,-14); c.stroke(); // gebogenes Rohr
-      c.fillStyle='#262219'; c.fillRect(-13,-9,26,2);
-      c.restore();
-      c.fillStyle='rgba(30,26,20,0.22)'; c.beginPath(); c.ellipse(wx+5,wy+3,26,13,0,0,7); c.fill(); // Oelfleck
-    }
-  }
   const terrBase=document.createElement('canvas'); terrBase.width=WW; terrBase.height=WH; // V21w: Stand VOR den gemalten 2D-Haeusern, Basis fuer die saubere 3D-Textur
   terrBase.getContext('2d').drawImage(terrC,0,0);
   drawForestStatic(c); // V21x: Baeume malen, bevor die Atmosphaere kommt, aber nur ins 2D-Bitmap
+  drawBridgeStatic(c); // V21z: Bruecken-Gelaender nur in die flache Karte
+  drawWrackStatic(c); // V21z: Panzer-Wracks nur in die flache Karte
   for(const t of S.towns) drawTownStatic(c,t);
   function atmoPass(c2,withTowns){ // V21w: Atmosphaere einmal fuer die 2D-Karte, einmal fuer die 3D-Textur ohne die gemalten Haeuser
   // V21h: Tiefen-Pass: weiche Schattenkanten suedoestlich und Lichtkanten nordwestlich von Wald und Huegeln
@@ -1916,29 +1943,29 @@ function drawTownStatic(c,t){
   const rnd=mulberry32(t.x*31+t.y);
   const isW=!!(BIO[S.biome]&&BIO[S.biome].snow);
   c.fillStyle=isW?'rgba(30,38,40,0.25)':'rgba(15,18,10,0.22)';
-  c.beginPath(); c.ellipse(cx,cy+16,54,14,0,0,7); c.fill();
-  const houses=[[-40,-16],[-2,-26],[40,-8],[-30,14],[6,20]]; // V21w: garantiert Mindest-Abstand, keine Ueberlappung mehr
+  c.beginPath(); c.ellipse(cx,cy+16,76,18,0,0,7); c.fill();
+  const houses=[[-58,-8],[0,-40],[58,-4],[-30,26],[24,28]]; // V22a: grosser Grundriss, alle Haeuser mit Abstand
   for(const h of houses){
-    const hx=cx+h[0], hy=cy+h[1], w=20+rnd()*6, hh=14+rnd()*5;
+    const hx=cx+h[0], hy=cy+h[1], w=34+rnd()*8, hh=20+rnd()*6; // V22a: Haeuser deutlich groesser als die Figuren
     if(isW){ // V17: Blockhuette: Holz-Balken, warmes Fenster, Schneedach
-      c.fillStyle='rgba(15,20,22,0.35)'; c.fillRect(hx-2,hy+hh-2,w+4,5);
+      c.fillStyle='rgba(15,20,22,0.35)'; c.fillRect(hx-2,hy+hh-3,w+4,6)
       c.fillStyle='#9a7648'; c.fillRect(hx,hy,w,hh);
       c.strokeStyle='rgba(70,52,30,0.6)'; c.lineWidth=1;
       for(let b2=1;b2<4;b2++){ c.beginPath(); c.moveTo(hx,hy+b2*hh/4); c.lineTo(hx+w,hy+b2*hh/4); c.stroke(); }
-      const rg=c.createLinearGradient(hx,hy-8,hx,hy);
+      const rg=c.createLinearGradient(hx,hy-11,hx,hy);
       rg.addColorStop(0,'#e8eef2'); rg.addColorStop(1,'#c6d2d8');
       c.fillStyle=rg;
-      c.beginPath(); c.moveTo(hx-3,hy); c.lineTo(hx+w/2,hy-9); c.lineTo(hx+w+3,hy); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(hx-3,hy); c.lineTo(hx+w/2,hy-12); c.lineTo(hx+w+3,hy); c.closePath(); c.fill();
       c.fillStyle='rgba(255,245,250,0.95)'; c.fillRect(hx-3,hy-2,w+6,2);
       if(((hx*3+hy*7)|0)&1){ c.fillStyle='#ffd58c'; c.fillRect(hx+w*0.3,hy+4,4,5);
         c.strokeStyle='rgba(60,45,25,0.7)'; c.lineWidth=1; c.strokeRect(hx+w*0.3,hy+4,4,5); }
     } else {
-      c.fillStyle='rgba(20,24,14,0.35)'; c.fillRect(hx-2,hy+hh-2,w+4,5);
+      c.fillStyle='rgba(20,24,14,0.35)'; c.fillRect(hx-2,hy+hh-3,w+4,6)
       c.fillStyle='#c9b592'; c.fillRect(hx,hy,w,hh);
-      const rg=c.createLinearGradient(hx,hy-8,hx,hy);
+      const rg=c.createLinearGradient(hx,hy-11,hx,hy);
       rg.addColorStop(0, t.hq?'#8d6b4f':'#a1523d'); rg.addColorStop(1,'#6e3f30');
       c.fillStyle=rg;
-      c.beginPath(); c.moveTo(hx-3,hy); c.lineTo(hx+w/2,hy-9); c.lineTo(hx+w+3,hy); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(hx-3,hy); c.lineTo(hx+w/2,hy-12); c.lineTo(hx+w+3,hy); c.closePath(); c.fill();
       c.fillStyle='rgba(255,220,150,0.5)'; c.fillRect(hx+w*0.3,hy+4,4,5);
       // V19: Truember und Brandflecken um das Haus
       c.fillStyle='rgba(90,84,72,0.6)';
@@ -1946,6 +1973,11 @@ function drawTownStatic(c,t){
       if(rnd()<0.4){ c.fillStyle='rgba(30,26,20,0.30)'; c.beginPath(); c.ellipse(hx+w*0.5,hy+hh+3,w*0.7,4,0,0,7); c.fill(); }
     }
   }
+  c.fillStyle='rgba(118,110,94,0.5)'; // V22a: sichtbare Stadt-Mitte, der Brunnen zeigt das Eroberungs-Ziel
+  c.beginPath(); c.ellipse(cx,cy,16,9,0,0,7); c.fill();
+  c.fillStyle='rgba(86,78,66,0.6)'; c.beginPath(); c.ellipse(cx,cy,7,4,0,0,7); c.fill();
+  c.fillStyle='#a89a80'; c.fillRect(cx-10,cy-2,20,2); c.fillRect(cx-10,cy+2,20,2);
+  c.fillStyle='#5d5344'; c.fillRect(cx-1.5,cy-8,3,16);
   if(t.hq){ c.fillStyle='#8d6b4f'; c.fillRect(cx-12,cy-8,24,16); c.fillStyle='#6e4f35'; c.fillRect(cx-15,cy-13,30,6); }
   if(isW){ // V17: Feuerstelle eingebrannt: Holzscheite im Schneering
     const fx=cx+34, fy=cy+20;
@@ -1995,6 +2027,9 @@ function drawSquad(c,sq){
     cRoundRect(c,-13,-6,26,12,4); c.fill();
     c.fillStyle=HKIND[sq.key]||pal.helm; c.beginPath(); c.arc(0,0,5.5,0,7); c.fill();
     c.strokeStyle=pal.weapon; c.lineWidth=2.2; c.beginPath(); c.moveTo(4,0); c.lineTo(17,0); c.stroke();
+    c.fillStyle=pal.weapon; c.fillRect(16.4,-1.3,2.6,2.6); // V22b: Muendungsbremsse
+    c.fillStyle='rgba(255,246,214,0.25)'; c.fillRect(-13,-6,26,1.6); // V22b: Lichtkante auf der Wanne
+    c.strokeStyle='rgba(200,195,180,0.6)'; c.lineWidth=0.9; c.beginPath(); c.moveTo(-11,-6); c.lineTo(-11,-10); c.stroke(); // V22b: Antenne
     if(sq.key==='lvt'){ // Schwimmpanzer: hohe Bordwand und Laderampe vorn
       c.strokeStyle=pal.weapon; c.lineWidth=1.4; c.strokeRect(-16,-7.5,32,15);
       c.fillStyle='rgba(230,225,205,0.35)'; c.fillRect(8,-5.5,7,11);
@@ -2008,11 +2043,14 @@ function drawSquad(c,sq){
     const shake=(sq.state==='flee')?Math.sin(S.time*22+sq.id)*1.8:0;
     c.translate(shake,0);
     for(const sp of space){
+      if(sq.key==='mg') break; // V22f: das MG-Team zeichnet sich unten als echte WW2-Soldaten selbst
       const fx=sp[0], fy=sp[1];
       c.fillStyle='rgba(15,18,10,0.30)'; c.beginPath(); c.ellipse(fx+3,fy+4,6.4,3,0,0,7); c.fill(); // V21h: Schatten weiter nach Suedost, Licht kommt von Nordwest
       const bd=c.createLinearGradient(fx-4,fy-6,fx+4,fy+5);
       bd.addColorStop(0,pal.cloth2); bd.addColorStop(1,pal.cloth);
       c.fillStyle=bd; c.beginPath(); c.arc(fx,fy,4.6,0,7); c.fill();
+      c.strokeStyle='rgba(0,0,0,0.28)'; c.lineWidth=0.8; c.beginPath(); c.moveTo(fx-3.4,fy+1.4); c.lineTo(fx+3.4,fy+1.4); c.stroke(); // V22b: Guertel
+      c.fillStyle='#26221c'; c.fillRect(fx-1.9,fy+3.2,1.5,1.7); c.fillRect(fx+0.4,fy+3.2,1.5,1.7); // V22b: Stiefel
       if(sq.side==='e'){ // Tarnflecken der Wehrmacht auf dem Feldgrau
         c.fillStyle='rgba(30,42,30,0.45)';
         c.beginPath(); c.arc(fx-2.2,fy+1.5,1.1,0,7); c.arc(fx+2.4,fy-0.6,0.9,0,7); c.arc(fx+1.2,fy+2.4,0.8,0,7); c.fill();
@@ -2026,14 +2064,90 @@ function drawSquad(c,sq){
       c.fillStyle=(sq.key==='medi')?'#eceada':(HKIND[sq.key]||pal.helm); c.beginPath(); c.arc(fx-0.5,fy-1.6,2.5,0,7); c.fill();
       if(sq.key==='medi'){ c.fillStyle='#c8413a'; c.fillRect(fx-1.9,fy-1.85,2.7,0.55); c.fillRect(fx-0.8,fy-2.95,0.55,2.7); }
       c.strokeStyle='rgba(0,0,0,0.35)'; c.lineWidth=1; c.beginPath(); c.arc(fx-0.5,fy-1.6,2.5,1.0,2.2); c.stroke();
-      const a2=sq.face;
-      c.strokeStyle=pal.weapon; c.lineWidth=1.4;
-      c.beginPath(); c.moveTo(fx+Math.cos(a2)*3, fy+Math.sin(a2)*3);
-      c.lineTo(fx+Math.cos(a2)*(sq.key==='at'?13:10), fy+Math.sin(a2)*(sq.key==='at'?13:10)); c.stroke();
+      c.beginPath(); c.moveTo(fx-3.4,fy-0.6); c.lineTo(fx+2.4,fy-0.9); c.stroke(); // V22b: Helmschild
+      if(sq.key!=='mg'){ // V22e: das MG-Team fuehrt eine gemeinsame Waffe, die Schuetzen tragen kein Gewehr
+        const a2=sq.face;
+        c.strokeStyle=pal.weapon; c.lineWidth=1.4;
+        c.beginPath(); c.moveTo(fx+Math.cos(a2)*3, fy+Math.sin(a2)*3);
+        c.lineTo(fx+Math.cos(a2)*(sq.key==='at'?13:10), fy+Math.sin(a2)*(sq.key==='at'?13:10)); c.stroke();
+      }
     }
-    if(sq.key==='mg'){
-      c.strokeStyle='rgba(230,220,190,0.9)'; c.lineWidth=1.6;
-      c.beginPath(); c.moveTo(-3,6); c.lineTo(0,0); c.lineTo(3,6); c.stroke();
+    if(sq.key==='mg'){ // V22e: das MG als echte Waffe: Dreibein, Lauf mit Kuehlrippen und Endkappe, Munitionskette aus Messing
+      const aF22f=sq.face, cF22f=Math.cos(aF22f), sF22f=Math.sin(aF22f);
+      const pt22f=function(lx,ly){ return [lx*cF22f-ly*sF22f, lx*sF22f+ly*cF22f]; };
+      const helm22f=function(hx,hy,rotH){ // V22f: Helm je Seite: Wehrmacht mit Stahlhelm-Silhouette, Alliierte mit weitem Tellerhelm
+        if(sq.side==='e'){
+          c.fillStyle=pal.helm; c.beginPath(); c.ellipse(hx,hy,2.75,2.45,rotH,0,7); c.fill();
+          c.strokeStyle='rgba(0,0,0,0.42)'; c.lineWidth=0.7; c.beginPath(); c.ellipse(hx,hy,2.75,2.45,rotH,0,7); c.stroke();
+        } else {
+          c.fillStyle=pal.helm; c.beginPath(); c.ellipse(hx,hy,3.3,2.85,rotH,0,7); c.fill();
+          c.fillStyle='rgba(255,246,214,0.18)'; c.beginPath(); c.ellipse(hx,hy,2.1,1.8,rotH,0,7); c.fill();
+          c.strokeStyle='rgba(0,0,0,0.42)'; c.lineWidth=0.7; c.beginPath(); c.ellipse(hx,hy,3.3,2.85,rotH,0,7); c.stroke();
+        }
+      };
+      // V22f: der Schuetze liegt hinter der Waffe, laengs zur Feuer-Richtung
+      const gn22f=pt22f(-5,0);
+      c.fillStyle='rgba(15,18,10,0.30)'; c.beginPath(); c.ellipse(gn22f[0]+1.4,gn22f[1]+1.4,6,2.8,aF22f,0,7); c.fill();
+      const bdP22f=c.createLinearGradient(gn22f[0]-2,gn22f[1]-3,gn22f[0]+2,gn22f[1]+3); bdP22f.addColorStop(0,pal.cloth2); bdP22f.addColorStop(1,pal.cloth);
+      c.fillStyle=bdP22f; c.beginPath(); c.ellipse(gn22f[0],gn22f[1],4.5,2.2,aF22f,0,7); c.fill();
+      if(sq.side==='e'){ c.fillStyle='rgba(30,42,30,0.5)'; c.beginPath(); c.arc(gn22f[0]-0.6,gn22f[1]+0.8,0.8,0,7); c.arc(gn22f[0]+0.8,gn22f[1]-0.7,0.7,0,7); c.fill(); }
+      const ft22f=pt22f(-8.6,1.1), ft2f=pt22f(-8.6,-1.1);
+      c.fillStyle='#26221c'; c.beginPath(); c.arc(ft22f[0],ft22f[1],1.05,0,7); c.fill();
+      c.beginPath(); c.arc(ft2f[0],ft2f[1],1.05,0,7); c.fill();
+      const hd22f=pt22f(-2.4,0);
+      helm22f(hd22f[0],hd22f[1],aF22f);
+      if(space.length>=2){ // V22f: der Lader kniet an der Kette, Patronenkiste daneben
+        const ld22f=pt22f(-6.5,-5.2);
+        c.fillStyle='rgba(15,18,10,0.30)'; c.beginPath(); c.ellipse(ld22f[0]+1.5,ld22f[1]+2,5,2.6,0,0,7); c.fill();
+        const bdL22f=c.createLinearGradient(ld22f[0]-4,ld22f[1]-5,ld22f[0]+4,ld22f[1]+4); bdL22f.addColorStop(0,pal.cloth2); bdL22f.addColorStop(1,pal.cloth);
+        c.fillStyle=bdL22f; c.beginPath(); c.arc(ld22f[0],ld22f[1],4.4,0,7); c.fill();
+        c.strokeStyle='rgba(0,0,0,0.3)'; c.lineWidth=0.8; c.beginPath(); c.moveTo(ld22f[0]-3.4,ld22f[1]+1.8); c.lineTo(ld22f[0]+3.4,ld22f[1]+1.8); c.stroke();
+        c.fillStyle='#26221c'; c.beginPath(); c.arc(ld22f[0]-1.8,ld22f[1]+4.4,1,0,7); c.arc(ld22f[0]+1.8,ld22f[1]+4.4,1,0,7); c.fill();
+        const hdL22f=pt22f(-7.1,-8.6);
+        helm22f(hdL22f[0],hdL22f[1],aF22f);
+        c.fillStyle='#4a3d2b'; c.fillRect(ld22f[0]+2.5,ld22f[1]+0.5,4.6,3.2); // Patronenkiste
+        c.strokeStyle='rgba(0,0,0,0.45)'; c.lineWidth=0.6; c.strokeRect(ld22f[0]+2.5,ld22f[1]+0.5,4.6,3.2);
+      }
+      if(space.length>=3){ // V22f: Beobachter mit Fernglas deckt die Flanke
+        const ob22f=pt22f(-1.5,8);
+        c.fillStyle='rgba(15,18,10,0.30)'; c.beginPath(); c.ellipse(ob22f[0]+1.5,ob22f[1]+2,5,2.6,0,0,7); c.fill();
+        const bdB22f=c.createLinearGradient(ob22f[0]-4,ob22f[1]-5,ob22f[0]+4,ob22f[1]+4); bdB22f.addColorStop(0,pal.cloth2); bdB22f.addColorStop(1,pal.cloth);
+        c.fillStyle=bdB22f; c.beginPath(); c.arc(ob22f[0],ob22f[1],4.2,0,7); c.fill();
+        c.fillStyle='#26221c'; c.beginPath(); c.arc(ob22f[0]-1.8,ob22f[1]+4.2,1,0,7); c.arc(ob22f[0]+1.8,ob22f[1]+4.2,1,0,7); c.fill();
+        const hdO22f=pt22f(-2.1,4.6);
+        helm22f(hdO22f[0],hdO22f[1],aF22f);
+        c.fillStyle='#2b2b2b'; c.beginPath(); c.arc(ob22f[0]+1.4,ob22f[1]-1.6,0.85,0,7); c.arc(ob22f[0]+2.8,ob22f[1]-1.3,0.85,0,7); c.fill(); // Fernglas
+      }
+      c.save(); c.rotate(sq.face);
+      c.strokeStyle='rgba(230,220,190,0.9)'; c.lineWidth=1.5;
+      c.beginPath(); // Lafette mit drei Beinen
+      c.moveTo(5,0); c.lineTo(1.5,4.5);
+      c.moveTo(5,0); c.lineTo(1.5,-4.5);
+      c.moveTo(5,0); c.lineTo(-3.5,0);
+      c.stroke();
+      // V22g: Sandsack-Stellung wie bei Company of Heroes: das MG feuert ueber die Deckung
+      for(let i22g=0;i22g<4;i22g++){
+        const sy22g=-4.7+i22g*3.15;
+        c.fillStyle=(i22g%2)?'#8a7c5c':'#95876a';
+        cRoundRect(c,7.6,sy22g-1.35,4.2,2.7,1.2); c.fill();
+        c.fillStyle='rgba(255,246,214,0.22)'; c.fillRect(7.9,sy22g-1.15,3.6,0.75);
+        c.fillStyle='rgba(0,0,0,0.25)'; c.fillRect(7.9,sy22g+0.65,3.6,0.6);
+      }
+      c.strokeStyle=pal.weapon; c.lineWidth=2.1;
+      c.beginPath(); c.moveTo(1.5,0); c.lineTo(13.5,0); c.stroke(); // Lauf
+      c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=0.7;
+      for(let i22e=0;i22e<4;i22e++){ c.beginPath(); c.moveTo(6.5+i22e*1.9,-1.4); c.lineTo(6.5+i22e*1.9,1.4); c.stroke(); } // Kuehlrippen
+      c.fillStyle=pal.weapon; c.fillRect(-1,-1.7,4,3.4); // Gehaeuse
+      c.fillRect(13,-1.15,1.8,2.3); // Endkappe
+      c.strokeStyle='rgba(255,246,214,0.4)'; c.lineWidth=0.8;
+      c.beginPath(); c.moveTo(2,-0.8); c.lineTo(12.5,-0.8); c.stroke(); // Glanzlinie auf dem Rohr
+      c.strokeStyle='rgba(200,180,120,0.7)'; c.lineWidth=0.6;
+      c.beginPath(); c.moveTo(0,-1.6); c.quadraticCurveTo(-3,-4,-6,-4.8); c.stroke(); // Munitionskette zum Lader
+      c.fillStyle='#c9a54a'; // Messing-Patronen
+      c.beginPath(); c.arc(-1.7,-2.3,0.95,0,7); c.fill();
+      c.beginPath(); c.arc(-3.6,-3.7,0.95,0,7); c.fill();
+      c.beginPath(); c.arc(-5.7,-4.5,0.95,0,7); c.fill();
+      c.restore();
     }
     if(sq.key==='at'){
       c.strokeStyle='rgba(40,40,35,0.9)'; c.lineWidth=2.4;
@@ -2047,6 +2161,8 @@ function drawSquad(c,sq){
       c.beginPath(); c.moveTo(Math.cos(a2)*4,Math.sin(a2)*4); c.lineTo(Math.cos(a2)*18,Math.sin(a2)*18); c.stroke();
       c.fillStyle='rgba(60,45,28,0.85)'; c.beginPath(); c.arc(0,0,4.5,0,7); c.fill();
       c.fillStyle='rgba(230,220,190,0.5)'; c.fillRect(-7,-7,14,3);
+      c.strokeStyle='rgba(40,32,22,0.9)'; c.lineWidth=1.6; // V22b: Raeder an der Haubitze
+      c.beginPath(); c.arc(-4,4,3,0,7); c.stroke(); c.beginPath(); c.arc(4,4,3,0,7); c.stroke();
     }
     if(sq.key==='cmd'){
       c.strokeStyle='#e8d9b0'; c.lineWidth=1.2;
@@ -2113,7 +2229,8 @@ function drawTownOverlay(c,t){
   const cx=t.x*TILE+16, cy=t.y*TILE+16;
   const sc=worldToScreen(cx,cy-30);
   if(sc.x<-100||sc.x>vwpx()+100||sc.y<-60||sc.y>vhpx()+60) return;
-  // Fahne
+  // Fahne // V22c: in der Raum-Ansicht weht die Fahne als echter Koerper, das flache Bild bleibt der Karte vorbehalten
+  if(!KG3D.active()){
   const pole=worldToScreen(cx-50,cy-26);
   c.strokeStyle='#3a342a'; c.lineWidth=1.5;
   c.beginPath(); c.moveTo(pole.x,pole.y); c.lineTo(pole.x,pole.y-20); c.stroke();
@@ -2121,11 +2238,12 @@ function drawTownOverlay(c,t){
   c.save(); c.translate(fw*0.5,0); // V21q: Fahne weht leicht im Wind
   drawFlag(c,pole.x,pole.y-20,t.owner,S.fac);
   c.restore();
+  }
   // Eroberungsring
   if(t.cap<99.5){
     const rc=worldToScreen(cx,cy);
     c.strokeStyle='rgba(232,180,106,0.25)'; c.lineWidth=4;
-    c.beginPath(); c.arc(rc.x,rc.y,52,0,7); c.stroke();
+    c.beginPath(); c.arc(rc.x,rc.y,64,0,7); c.stroke();
     let attacker=null;
     let p=false,e=false;
     for(const q of S.squads){
@@ -2136,9 +2254,18 @@ function drawTownOverlay(c,t){
     if(attacker){
       c.strokeStyle=attacker==='p'?FACTIONS[S.fac].tint:'#d95f4a';
       c.lineWidth=4; c.shadowColor=c.strokeStyle; c.shadowBlur=8;
-      c.beginPath(); c.arc(rc.x,rc.y,52,-Math.PI/2,-Math.PI/2+(1-t.cap/100)*Math.PI*2); c.stroke();
+      c.beginPath(); c.arc(rc.x,rc.y,64,-Math.PI/2,-Math.PI/2+(1-t.cap/100)*Math.PI*2); c.stroke();
       c.shadowBlur=0;
     }
+  }
+  // Eroberungs-Zone: gestrichelter Kreis um das Ziel
+  let nearOwn2=false;
+  for(const q of S.squads){ if(q.side==='p'&&!q.dead&&!q.gone&&Math.hypot(q.x-cx,q.y-cy)<=220){ nearOwn2=true; break; } }
+  if(t.owner!=='p'&&nearOwn2){ // V22a: der Kreis zeigt in beiden Ansichten, wie weit man muss
+    c.save(); c.strokeStyle='rgba(232,180,106,0.55)'; c.lineWidth=2; c.setLineDash([7,7]);
+    c.beginPath();
+    for(let i=0;i<=32;i++){ const a2=i/32*Math.PI*2; const pz=worldToScreen(cx+Math.cos(a2)*CAPTURE_R,cy+Math.sin(a2)*CAPTURE_R); if(i===0) c.moveTo(pz.x,pz.y); else c.lineTo(pz.x,pz.y); }
+    c.stroke(); c.setLineDash([]); c.restore();
   }
   // V21s: Blockade-Grund direkt am Ort als Chip anzeigen, nicht nur im Log
   if(t.owner!=='p'&&t.blkMsg){
@@ -2184,7 +2311,7 @@ function renderCore(){
   }
   // V17: Kurzsichtige Truppe gewaehlt: goldener Ring = eigene Sicht, blasser Ring = Schussweite
   for(const id of SEL){ const sq=byId(S,id);
-    if(!sq||sq.side!=='p'||!(sightOf(S,sq)<6)) continue; // V21: Sicht-Ring folgt dem Wetter
+    if(!sq||sq.side!=='p'||!(sq.key==='art'&&sightOf(S,sq)<6)) continue; // V22b: nur Artillerie zeigt Sicht und Schussweite
     const p0=worldToScreen(sq.x,sq.y);
     if(sq.k.sight){
       ctx.strokeStyle='rgba(255,214,120,0.95)'; ctx.lineWidth=1.6; ctx.setLineDash([7,5]);
@@ -2220,10 +2347,13 @@ function renderCore(){
     drawTower(ctx,t);
   }
   for(const sq of drawList) drawSquad(ctx,sq);
-  for(const t of S.towns){
-    if(!(tileFog(S,t.x,t.y)&1)) continue; // unerforschte Orte bleiben verborgen
-    drawTownOverlay(ctx,t);
   }
+  for(const t of S.towns){ // V22c: Eroberungs-Ring, Zone und Hinweis-Chip am Ort zeichnen in beiden Ansichten
+    let nearOwn22=false;
+    const tc22x=t.x*TILE+16, tc22y=t.y*TILE+16;
+    for(const q of S.squads){ if(q.side==='p'&&!q.dead&&!q.gone&&Math.hypot(q.x-tc22x,q.y-tc22y)<=220){ nearOwn22=true; break; } }
+    if(!(tileFog(S,t.x,t.y)&1)&&!nearOwn22) continue; // unerforschte Orte bleiben verborgen; V22a: eigene Truppen in der Naehe blenden den Ort auf
+    drawTownOverlay(ctx,t);
   }
   for(const ar of S.arrows){
     const p=ar.t/ar.dur;
@@ -4710,7 +4840,7 @@ const KG3D=(function(){
   const st={ ok:false, tried:false, why:'', on:(storeGet('k1944-view3d')!=='0'), // V21x: die 3D-Ansicht ist der Standard, gespeichert wird nur das Aus gl:null, cvG:null,
     chip:null, btn:null, chipTxt:'', terKey:'', cx:0, cy:0, zf:1, el:0.45, fov:0.82, showT:0, // V21m: Blick schräger von oben; V21t: schräger (0.58 statt 0.72); V21u: nochmal tiefer (0.45), wie ein Blick übers Feld
     progT:null, progF:null, attT:{}, attF:{}, uT:null, uF:null,
-    buf:{}, terrN:0, treeN:0, bldgN:0, unitN:0, ringN:0, cIdx:null, fogS:null, fogE:null, fogDirty:false, cc:null, unitTex:{} };
+    buf:{}, terrN:0, treeN:0, bldgN:0, unitN:0, unitBN:0, ringN:0, cIdx:null, fogS:null, fogE:null, fogDirty:false, cc:null, unitTex:{}, townSt:'' };
   function active(){ return !!(st.on&&st.ok&&S&&terrC&&started); }
   function th(t){ return t===TC.WATER?-10:(t===TC.BRIDGE?1.5:(t===TC.FOREST?8:(t===TC.HILL?46:0))); } // V21o: Hügel ragen deutlich heraus; V21t: Höhe 34; V21u: Hügel 46, Wald 8, Wasser -10, das Relief trägt die Tiefe; V21y: Bruecken-Deck steht ueber dem Wasser
   function hAt(wx,wy){
@@ -4793,7 +4923,7 @@ const KG3D=(function(){
   }
   function zoomBy(f){ st.zf=Math.max(0.55,Math.min(8,st.zf*f)); } // V21l: Kamera bis Faktor 8 ganz nah an die Truppen (vorher 3.2)
   function centerAt(x,y){ st.cx=Math.max(0,Math.min(WW,x)); st.cy=Math.max(0,Math.min(WH,y)); }
-  function resetCam(){ st.cx=WW/2; st.cy=WH*0.55; st.zf=1; st.cc=null; }
+  function resetCam(){ const hq0=(S&&S.towns[0])||TOWNS[0]; st.cx=hq0.x*TILE+16; st.cy=hq0.y*TILE+16; st.zf=1; st.cc=null; } // V22b: Start ueber dem eigenen Hauptquartier
   // ---- Shader (GLSL ES 1.00, keine Built-Ins) ----
   // V21u: Distanz-Nebel: aZ/vZ mischen ferne Geländeteile in den Himmelston (uSky)
   const VS_T='attribute vec3 aP; attribute vec2 aT; attribute float aS; attribute float aZ; uniform mat4 uM; varying vec2 vT; varying float vS; varying float vZ;\nvoid main(){ vT=aT; vS=aS; vZ=aZ; gl_Position=uM*vec4(aP,1.0); }';
@@ -4834,7 +4964,7 @@ const KG3D=(function(){
       st.uSky=gl.getUniformLocation(st.progT,'uSky'); // V21u: Himmelton fuer den Distanz-Nebel
       st.uF=gl.getUniformLocation(st.progF,'uM');
       st.buf={ terr:gl.createBuffer(), terrS:gl.createBuffer(), terrZ:gl.createBuffer(), trees:gl.createBuffer(), // V21u: terrZ traegt den Distanz-Nebel
-        bldg:gl.createBuffer(), unit:gl.createBuffer(), ring:gl.createBuffer() };
+        bldg:gl.createBuffer(), unit:gl.createBuffer(), unitB:gl.createBuffer(), ring:gl.createBuffer(), fx:gl.createBuffer() }; // V22n: Puffer fuer Explosionen und Feuerstrahlen
       st.ok=true; st.why='';
       if(S&&terrC){ st.terKey=''; }
       syncBtn();
@@ -5014,7 +5144,7 @@ const KG3D=(function(){
   }
   function houseB(V,o,sc){
     const wpx=hx(o.side==='p'?'#7a7263':'#6a6154'), rpx=hx(o.side==='p'?'#948a79':'#857a6d');
-    const w=(34*sc), d=(20*sc), hw=7*sc, hr=6*sc;
+    const w=(52*sc), d=(30*sc), hw=15*sc, hr=9*sc; // V22a: eigene Haeuser im selben Wuchs
     const x0=o.x-w/2, x1=o.x+w/2, z0=o.y-d/2, z1=o.y+d/2;
     const y0=hAt(o.x,o.y)-1, y1=y0+hw, yr=y1+hr, zm=o.y;
     const wN=mulC(wpx,1.18), wS=mulC(wpx,0.62), rN=mulC(rpx,1.15), rS=mulC(rpx,0.58), rW=mulC(rpx,0.85); // V21v: kräftige Flanken, Nord-West-Seiten hell, Süd-Ost-Seiten dunkel
@@ -5033,7 +5163,7 @@ const KG3D=(function(){
     const PAL=[['#7d7466','#8a5f4a'],['#8a8272','#6d5647'],['#6f6a5e','#96604a'],['#958a76','#5c5852']]; // V21v: vier Haus-Paletten, keine Zwillinge mehr
     const pv=PAL[Math.floor((rn?rn():0)*PAL.length)%PAL.length];
     const wpx=hx(pv[0]), rpx=hx(pv[1]);
-    const w2=w+4, d2=d+4, hw=7+(rn?rn():0)*2.5, hr=5+(rn?rn():0)*1.5;
+    const w2=w+4, d2=d+4, hw=14+(rn?rn():0)*5, hr=8+(rn?rn():0)*4; // V22a: Hoehe wie ein richtiges Haus, weit ueber Figuren
     const x0=x-w2/2, x1=x+w2/2, z0=z-d2/2, z1=z+d2/2;
     const y0=hAt(x,z)-1, y1=y0+hw, yr=y1+hr, zm=z;
     const wN=mulC(wpx,1.18), wS=mulC(wpx,0.62), rN=mulC(rpx,1.15), rS=mulC(rpx,0.58), rW=mulC(rpx,0.85); // V21v: kräftige Flanken wie bei houseB
@@ -5047,6 +5177,13 @@ const KG3D=(function(){
     tri(V,x0,y1,z0,rW[0],rW[1],rW[2], x0,yr,zm,rW[0],rW[1],rW[2], x0,y1,z1,rW[0],rW[1],rW[2]);
     tri(V,x1,y1,z0,rW[0],rW[1],rW[2], x1,y1,z1,rW[0],rW[1],rW[2], x1,yr,zm,rW[0],rW[1],rW[2]);
     detailB(V,x0,x1,z0,z1,y0,y1,yr,zm,rpx); // V21q: auch Dorfhäuser mit Fenstern und Schornstein
+  }
+  function flagB(V,x,z,t){ // V22c: gehisste Fahne als echter Koerper am Ort, Farbe nach Besitzer, Tuch in drei Segmenten
+    const gy=hAt(x,z), pc=(t&&t.owner==='p')?hx(FACTIONS[S.fac].tint):hx('#a33c2e');
+    boxC(V,x-1.1,x+1.1,gy,gy+27,z-1.1,z+1.1,[0.23,0.21,0.17]);
+    quadC(V,[x+1,gy+17,z].concat(pc),[x+6,gy+18,z-1.6].concat(pc),[x+6,gy+25,z-1.6].concat(pc),[x+1,gy+24,z].concat(pc));
+    quadC(V,[x+6,gy+18,z-1.6].concat(pc),[x+11,gy+19,z].concat(pc),[x+11,gy+26,z].concat(pc),[x+6,gy+25,z-1.6].concat(pc));
+    quadC(V,[x+11,gy+19,z].concat(pc),[x+15,gy+20,z+1.6].concat(pc),[x+15,gy+27,z+1.6].concat(pc),[x+11,gy+26,z].concat(pc));
   }
   function boxC(V,x0,x1,y0,y1,z0,z1,c){ // V21q: freier Quader mit Licht von Nord-West; V21v: kräftigerer Kontrast
     const cN=mulC(c,1.14), cS=mulC(c,0.66), cW=mulC(c,1.02), cT=mulC(c,1.0);
@@ -5068,56 +5205,129 @@ const KG3D=(function(){
     const chx=x0+(x1-x0)*0.24, chb=y1+(yr-y1)*0.35, chT=yr+3.5;
     boxC(V,chx-2.6,chx+2.6,chb,chT,zm-4.2,zm-1,hx('#8a5f4a'));
   }
+  function quadA(V,a,b,c,d){ // V22d: Boden-Flaechen mit Rest-Durchsichtigkeit (Brand- und Oel-Flaeche)
+    V.push(a[0],a[1],a[2],a[3],a[4],a[5],a[6], b[0],b[1],b[2],b[3],b[4],b[5],b[6], c[0],c[1],c[2],c[3],c[4],c[5],c[6]);
+    V.push(a[0],a[1],a[2],a[3],a[4],a[5],a[6], c[0],c[1],c[2],c[3],c[4],c[5],c[6], d[0],d[1],d[2],d[3],d[4],d[5],d[6]);
+  }
+  function wrackB(V,x,z,rot){ // V22d: ausgebrannter Panzer als Koerper, gleiche Stelle und Drehung wie das flache Bild
+    const gy=hAt(x,z), cr=Math.cos(rot), sr=Math.sin(rot);
+    const Q=function(dx,dz,y){ return [x+dx*cr-dz*sr, y, z+dx*sr+dz*cr]; };
+    const oy=hAt(x,z)+0.4, sh=[0.03,0.05,0.03,0.26], ol=[0.06,0.05,0.03,0.22];
+    quadA(V,Q(-15,-13,oy).concat(sh),Q(15,-13,oy).concat(sh),Q(15,13,oy).concat(sh),Q(-15,13,oy).concat(sh));
+    quadA(V,Q(-26,-13,oy).concat(ol),Q(26,-13,oy).concat(ol),Q(26,13,oy).concat(ol),Q(-26,13,oy).concat(ol));
+    const hu=hx('#3a352c'), tu=hx('#464035'), ro=hx('#2e2a22');
+    quadC(V,Q(-13,-8,gy).concat(hu),Q(13,-8,gy).concat(hu),Q(13,-8,gy+5).concat(hu),Q(-13,-8,gy+5).concat(hu));
+    quadC(V,Q(-13,8,gy).concat(hu),Q(-13,8,gy+5).concat(hu),Q(13,8,gy+5).concat(hu),Q(13,8,gy).concat(hu));
+    quadC(V,Q(-13,-8,gy).concat(hu),Q(-13,-8,gy+5).concat(hu),Q(-13,8,gy+5).concat(hu),Q(-13,8,gy).concat(hu));
+    quadC(V,Q(13,-8,gy).concat(hu),Q(13,8,gy).concat(hu),Q(13,8,gy+5).concat(hu),Q(13,-8,gy+5).concat(hu));
+    quadC(V,Q(-13,-8,gy+5).concat(tu),Q(13,-8,gy+5).concat(tu),Q(13,8,gy+5).concat(tu),Q(-13,8,gy+5).concat(tu));
+    quadC(V,Q(-6,-11,gy+5).concat(tu),Q(6,-11,gy+5).concat(tu),Q(6,-1,gy+9).concat(tu),Q(-6,-1,gy+9).concat(tu));
+    quadC(V,Q(2,-6,gy+7).concat(ro),Q(19,-14,gy+9.5).concat(ro),Q(19,-11,gy+9.5).concat(ro),Q(2,-3,gy+7).concat(ro));
+  }
   function slitB(V,x,z){ // V21q: Schießscharte auf der Kameraseite des Bunkers
     const y0=hAt(x,z)-1, y1=y0+5, zf=z+8.35, dk=[0.08,0.09,0.10];
-    quadC(V,[x-6,y1-1.6,zf].concat(dk),[x+6,y1-1.6,zf].concat(dk),[x+6,y1-0.6,zf].concat(dk),[x-6,y1-0.6,zf].concat(dk));
+    quadC(V,[x-8,y1-1.6,zf].concat(dk),[x+8,y1-1.6,zf].concat(dk),[x+8,y1-0.6,zf].concat(dk),[x-8,y1-0.6,zf].concat(dk));
+  }
+  function sandbagB(V,x,z){ // V22d: Sandsack-Ring um den Bunker wie in der flachen Karte
+    const gy=hAt(x,z), sc=hx('#6d6353');
+    for(let i=0;i<8;i++){ const a2=i/8*Math.PI*2+0.39, sx=x+Math.cos(a2)*15, sz=z+Math.sin(a2)*10.5;
+      boxC(V,sx-3,sx+3,gy,gy+2.6,sz-2.3,sz+2.3,sc); }
   }
   function roofT(V,x,z){ // V21q: kleines Spitzdach für den Wachturm
     const y0=hAt(x,z)-1, yb=y0+24, yt=yb+6, c=hx('#4d4238');
-    tri(V,x-5,yb,z-5,c[0],c[1],c[2], x+5,yb,z-5,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2]);
-    tri(V,x-5,yb,z+5,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2], x+5,yb,z+5,c[0],c[1],c[2]);
-    tri(V,x-5,yb,z-5,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2], x-5,yb,z+5,c[0],c[1],c[2]);
-    tri(V,x+5,yb,z-5,c[0],c[1],c[2], x+5,yb,z+5,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2]);
+    tri(V,x-7,yb,z-7,c[0],c[1],c[2], x+7,yb,z-7,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2]);
+    tri(V,x-7,yb,z+7,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2], x+7,yb,z+7,c[0],c[1],c[2]);
+    tri(V,x-7,yb,z-7,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2], x-7,yb,z+7,c[0],c[1],c[2]);
+    tri(V,x+7,yb,z-7,c[0],c[1],c[2], x+7,yb,z+7,c[0],c[1],c[2], x,yt,z,c[0],c[1],c[2]);
+  }
+  function werkB(V,w){ // V22d: Werkstatt als echte Halle mit Satteldach, Werkstor, Fenster, Anbau und Kran
+    const px=(w.side==='p'), wall=hx(px?'#7d7466':'#6d6357'), roof=hx(px?'#948a79':'#857a6d');
+    const x=w.x, z=w.y, gy=hAt(x,z)-1;
+    const x0=x-17,x1=x+17,z0=z-13,z1=z+13,y1=gy+10,yr=gy+17;
+    shadowQ(V,x,z,44,34);
+    const wN=mulC(wall,1.14), wS=mulC(wall,0.66), rN=mulC(roof,1.15), rS=mulC(roof,0.58), rW=mulC(roof,0.85);
+    quadC(V,[x0,gy,z0].concat(wN),[x1,gy,z0].concat(wN),[x1,y1,z0].concat(wN),[x0,y1,z0].concat(wN));
+    quadC(V,[x0,gy,z1].concat(wS),[x0,y1,z1].concat(wS),[x1,y1,z1].concat(wS),[x1,gy,z1].concat(wS));
+    quadC(V,[x0,gy,z0].concat(wN),[x0,y1,z0].concat(wN),[x0,y1,z1].concat(wN),[x0,gy,z1].concat(wN));
+    quadC(V,[x1,gy,z0].concat(wS),[x1,gy,z1].concat(wS),[x1,y1,z1].concat(wS),[x1,y1,z0].concat(wS));
+    quadC(V,[x0,y1,z0].concat(rN),[x1,y1,z0].concat(rN),[x1,yr,z].concat(rN),[x0,yr,z].concat(rN));
+    quadC(V,[x0,y1,z1].concat(rS),[x0,yr,z].concat(rS),[x1,yr,z].concat(rS),[x1,y1,z1].concat(rS));
+    tri(V,x0,y1,z0,rW[0],rW[1],rW[2], x0,y1,z1,rW[0],rW[1],rW[2], x0,yr,z,rW[0],rW[1],rW[2]);
+    tri(V,x1,y1,z0,rW[0],rW[1],rW[2], x1,yr,z,rW[0],rW[1],rW[2], x1,y1,z1,rW[0],rW[1],rW[2]);
+    const zf=z1+0.35, dk=[0.10,0.11,0.13], gl=[1.0,0.85,0.4];
+    quadC(V,[x-8,gy+0.5,zf].concat(dk),[x+8,gy+0.5,zf].concat(dk),[x+8,gy+7,zf].concat(dk),[x-8,gy+7,zf].concat(dk));
+    quadC(V,[x+9,gy+3,zf].concat(gl),[x+15,gy+3,zf].concat(gl),[x+15,gy+9,zf].concat(gl),[x+9,gy+9,zf].concat(gl));
+    const wing=hx('#8a7452'), kran=hx('#4a3f2e');
+    boxB(V,x-21,z,12,14,7,wing);
+    boxC(V,x+17,x+19,gy+6,gy+19,z-1,z+1,kran);
+    boxC(V,x+17,x+31,gy+17.5,gy+19,z-1,z+1,kran);
+  }
+  function towerB(V,t){ // V22d: Holzturm mit schraegen Beinen, Streben, Plattform und Bruestung wie in der flachen Karte
+    const x=t.x, z=t.y, gy=hAt(x,z), leg=hx('#6b4f33'), plt=hx('#8a6b45'), bra=hx('#a5825a');
+    shadowQ(V,x,z,30,22);
+    quadC(V,[x-9,gy,z-7].concat(leg),[x-5.5,gy+19,z-4].concat(leg),[x-4.1,gy+19,z-4].concat(leg),[x-7.6,gy,z-7].concat(leg));
+    quadC(V,[x+9,gy,z-7].concat(leg),[x+7.6,gy,z-7].concat(leg),[x+4.1,gy+19,z-4].concat(leg),[x+5.5,gy+19,z-4].concat(leg));
+    quadC(V,[x-9,gy,z+7].concat(leg),[x-7.6,gy,z+7].concat(leg),[x-4.1,gy+19,z+4].concat(leg),[x-5.5,gy+19,z+4].concat(leg));
+    quadC(V,[x+9,gy,z+7].concat(leg),[x+5.5,gy+19,z+4].concat(leg),[x+4.1,gy+19,z+4].concat(leg),[x+7.6,gy,z+7].concat(leg));
+    quadC(V,[x-6,gy+8,z-6].concat(leg),[x+6,gy+8,z-6].concat(leg),[x+6,gy+9.2,z-6].concat(leg),[x-6,gy+9.2,z-6].concat(leg));
+    quadC(V,[x-6,gy+8,z+6].concat(leg),[x-6,gy+9.2,z+6].concat(leg),[x+6,gy+9.2,z+6].concat(leg),[x+6,gy+8,z+6].concat(leg));
+    quadC(V,[x-6,gy+8,z-6].concat(leg),[x-6,gy+9.2,z-6].concat(leg),[x-6,gy+9.2,z+6].concat(leg),[x-6,gy+8,z+6].concat(leg));
+    quadC(V,[x+6,gy+8,z-6].concat(leg),[x+6,gy+8,z+6].concat(leg),[x+6,gy+9.2,z+6].concat(leg),[x+6,gy+9.2,z-6].concat(leg));
+    boxC(V,x-12,x+12,gy+19,gy+23,z-6,z+6,plt);
+    boxC(V,x-12,x+11.4,gy+23,gy+26,z-6,z-5.4,bra);
+    boxC(V,x-12,x+11.4,gy+23,gy+26,z+5.4,z+6,bra);
+    boxC(V,x-12,x-11.4,gy+23,gy+26,z-6,z+6,bra);
+    boxC(V,x+11.4,x+12,gy+23,gy+26,z-6,z+6,bra);
   }
   function buildBldg(){
     const V=[];
     const vis=function(o){ if(o.side!=='e') return 1; return (tileFog(S,Math.floor(o.x/TILE),Math.floor(o.y/TILE))&2)?1:0; };
     for(const h of S.houses){ if(!vis(h)) continue; houseB(V,h,1,1); }
     for(const k of S.kasernes){ if(!vis(k)) continue; houseB(V,k,1.3,1); }
-    for(const b of S.bunkers){ if(!vis(b)) continue; boxB(V,b.x,b.y,20,16,5,hx('#6a675a'),1); slitB(V,b.x,b.y); } // V21q: Bunker mit Schießscharte
-    for(const w of S.werks){ if(!vis(w)) continue; boxB(V,w.x,w.y,26,20,7,hx('#5c5850'),1); }
-    for(const t of S.towers){ if(!vis(t)) continue; boxB(V,t.x,t.y,7,7,24,hx('#6a5a44'),1); roofT(V,t.x,t.y); } // V21q: Wachturm mit Spitzdach
+    for(const b of S.bunkers){ if(!vis(b)) continue; boxB(V,b.x,b.y,26,20,8,hx('#6a675a'),1); slitB(V,b.x,b.y); sandbagB(V,b.x,b.y); } // V21q: Bunker mit Schießscharte; V22a: staerker bemessen; V22d: Sandsaecke davor
+    for(const w of S.werks){ if(!vis(w)) continue; werkB(V,w); } // V22d: Halle mit Dach, Tor, Fenster, Anbau und Kran statt kahlen Kasten
+    for(const t of S.towers){ if(!vis(t)) continue; towerB(V,t); roofT(V,t.x,t.y); } // V21q: Wachturm mit Spitzdach; V22d: Holzbeine und Bruestung
     for(const t of S.towns){ // V21o: jeder Ort bekommt seine fünf Häuser als echte 3D-Körper
       if(!(tileFog(S,t.x,t.y)&1)) continue;
       const tcx=t.x*TILE+16, tcy=t.y*TILE+16, trnd=mulberry32(t.x*31+t.y);
-      const toff=[[-40,-16],[-2,-26],[40,-8],[-30,14],[6,20]]; // V21w: garantiert Mindest-Abstand, keine Ueberlappung mehr
-      for(const h of toff){ townHouseB(V,tcx+h[0],tcy+h[1],20+trnd()*6,14+trnd()*5,trnd); } // V21v: Zufalls-Generator mitgeben für Paletten und Höhen
+      const toff=[[-58,-8],[0,-40],[58,-4],[-30,26],[24,28]]; // V22a: gleiche Stellen wie in der flachen Karte
+      for(const h of toff){ townHouseB(V,tcx+h[0],tcy+h[1],34+trnd()*8,20+trnd()*6,trnd); } // V22a: groessere Grundrisse; V21v: Zufalls-Generator mitgeben für Paletten und Höhen
+      flagB(V,tcx-50,tcy-26,t); // V22c: die Fahne des Besitzers weht als Koerper ueber dem Ort
+    }
+    let wn=0;
+    { // V22d: die ausgebrannten Panzer stehen in der Raum-Ansicht als Koerper, nur auf erkundetem Boden
+      const wr=mulberry32(((S.seed||11)*57+11)>>>0);
+      const nW=2+Math.floor(wr()*3);
+      for(let i=0;i<nW;i++){
+        let gx=Math.floor(wr()*MW), gy=Math.floor(wr()*MH), guard=0;
+        while(guard<30){ const tt=S.map[gy*MW+gx]; if(tt===TC.GRASS) break; gx=Math.floor(wr()*MW); gy=Math.floor(wr()*MH); guard++; }
+        const wx=gx*TILE+8+wr()*14, wy=gy*TILE+8+wr()*14, rot=wr()*3.14;
+        if(!(S.fog[gy*MW+gx]&1)) continue;
+        wrackB(V,wx,wy,rot); wn++;
+      }
     }
     for(let by=0;by<MH;by++) for(let bx=0;bx<MW;bx++){ // V21x: Bruecken als echte Koerper mit Gelaender und Pfosten
       if(S.map[by*MW+bx]!==TC.BRIDGE) continue;
       if(!(S.fog[by*MW+bx]&1)) continue; // unerforschte Bruecken bleiben unsichtbar
       const aw=function(x,y){ return (x<0||y<0||x>=MW||y>=MH)?TC.WATER:S.map[y*MW+x]; };
-      const lft=aw(bx-1,by), rgt=aw(bx+1,by);
-      const ew=(lft!==TC.WATER&&lft!==TC.BRIDGE)||(rgt!==TC.WATER&&rgt!==TC.BRIDGE); // Bruecke dorthin, wo Land anschliesst
+      const lft=aw(bx-1,by), rgt=aw(bx+1,by), upn=aw(bx,by-1), dnn=aw(bx,by+1);
+      const ws2=function(tt){ return tt===TC.WATER||tt===TC.BRIDGE; };
+      const ew=((ws2(upn)?1:0)+(ws2(dnn)?1:0))>=((ws2(lft)?1:0)+(ws2(rgt)?1:0)); // V22b: Deck quer zum Wasser wie in der flachen Karte
       const bcx=bx*TILE+16, bcy=by*TILE+16;
       const wall=hx('#7a5c3e'), post=hx('#5f4630');
-      if(ew){ // deck laeuft Ost-West, Gelaender nach Norden und Sueden
-        boxC(V,bcx-16,bcx+16,hAt(bcx,bcy-14.5),hAt(bcx,bcy-14.5)+2.8,bcy-15.7,bcy-13.3,wall);
-        boxC(V,bcx-16,bcx+16,hAt(bcx,bcy+14.5),hAt(bcx,bcy+14.5)+2.8,bcy+13.3,bcy+15.7,wall);
-        boxC(V,bcx-15.2,bcx-12.8,hAt(bcx-14,bcy-14.5),hAt(bcx-14,bcy-14.5)+4,bcy-15.7,bcy-13.3,post);
-        boxC(V,bcx+12.8,bcx+15.2,hAt(bcx+14,bcy-14.5),hAt(bcx+14,bcy-14.5)+4,bcy-15.7,bcy-13.3,post);
-        boxC(V,bcx-15.2,bcx-12.8,hAt(bcx-14,bcy+14.5),hAt(bcx-14,bcy+14.5)+4,bcy+13.3,bcy+15.7,post);
-        boxC(V,bcx+12.8,bcx+15.2,hAt(bcx+14,bcy+14.5),hAt(bcx+14,bcy+14.5)+4,bcy+13.3,bcy+15.7,post);
-      } else { // deck laeuft Nord-Sued, Gelaender nach Westen und Osten
-        boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy),hAt(bcx-14.5,bcy)+2.8,bcy-16,bcy+16,wall);
-        boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy),hAt(bcx+14.5,bcy)+2.8,bcy-16,bcy+16,wall);
-        boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy-14),hAt(bcx-14.5,bcy-14)+4,bcy-15.2,bcy-12.8,post);
-        boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy+14),hAt(bcx-14.5,bcy+14)+4,bcy+12.8,bcy+15.2,post);
-        boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy-14),hAt(bcx+14.5,bcy-14)+4,bcy-15.2,bcy-12.8,post);
-        boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy+14),hAt(bcx+14.5,bcy+14)+4,bcy+12.8,bcy+15.2,post);
+      if(ew){ // V22b: Deck Ost-West, Gelaender an den offenen Ufer-Seiten, Pfosten nur an den Enden
+        if(upn!==TC.BRIDGE){ boxC(V,bcx-16,bcx+16,hAt(bcx,bcy-14.5),hAt(bcx,bcy-14.5)+2.8,bcy-15.7,bcy-13.3,wall); }
+        if(dnn!==TC.BRIDGE){ boxC(V,bcx-16,bcx+16,hAt(bcx,bcy+14.5),hAt(bcx,bcy+14.5)+2.8,bcy+13.3,bcy+15.7,wall); }
+        if(lft!==TC.BRIDGE){ boxC(V,bcx-15.2,bcx-12.8,hAt(bcx-14,bcy-14.5),hAt(bcx-14,bcy-14.5)+4,bcy-15.7,bcy-13.3,post); boxC(V,bcx-15.2,bcx-12.8,hAt(bcx-14,bcy+14.5),hAt(bcx-14,bcy+14.5)+4,bcy+13.3,bcy+15.7,post); }
+        if(rgt!==TC.BRIDGE){ boxC(V,bcx+12.8,bcx+15.2,hAt(bcx+14,bcy-14.5),hAt(bcx+14,bcy-14.5)+4,bcy-15.7,bcy-13.3,post); boxC(V,bcx+12.8,bcx+15.2,hAt(bcx+14,bcy+14.5),hAt(bcx+14,bcy+14.5)+4,bcy+13.3,bcy+15.7,post); }
+      } else { // V22b: Deck Nord-Sued, Gelaender an den offenen Ufer-Seiten, Pfosten nur an den Enden
+        if(lft!==TC.BRIDGE){ boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy),hAt(bcx-14.5,bcy)+2.8,bcy-16,bcy+16,wall); }
+        if(rgt!==TC.BRIDGE){ boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy),hAt(bcx+14.5,bcy)+2.8,bcy-16,bcy+16,wall); }
+        if(upn!==TC.BRIDGE){ boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy-14),hAt(bcx-14.5,bcy-14)+4,bcy-15.2,bcy-12.8,post); boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy-14),hAt(bcx+14.5,bcy-14)+4,bcy-15.2,bcy-12.8,post); }
+        if(dnn!==TC.BRIDGE){ boxC(V,bcx-15.7,bcx-13.3,hAt(bcx-14.5,bcy+14),hAt(bcx-14.5,bcy+14)+4,bcy+12.8,bcy+15.2,post); boxC(V,bcx+13.3,bcx+15.7,hAt(bcx+14.5,bcy+14),hAt(bcx+14.5,bcy+14)+4,bcy+12.8,bcy+15.2,post); }
       }
     }
-    st.bldgN=V.length/7;
+    st.bldgN=V.length/7; st.wrackN=wn; // V22d: Wrack-Zaehler fuer die Pruefung
     st.gl.bindBuffer(st.gl.ARRAY_BUFFER,st.buf.bldg);
     st.gl.bufferData(st.gl.ARRAY_BUFFER,new Float32Array(V),st.gl.STATIC_DRAW);
   }
@@ -5131,19 +5341,111 @@ const KG3D=(function(){
     const hpF=bucket/4;
     if(key==='tank'||key==='lvt'){
       c.fillStyle='#2e2b24'; c.fillRect(12,74,40,5); c.fillRect(12,81,40,5);
+      c.strokeStyle='rgba(150,144,130,0.55)'; c.lineWidth=1.6; // V22b: Laufrollen in den Ketten
+      for(let w2=0;w2<5;w2++){ const wx2=15+w2*8.6; c.beginPath(); c.arc(wx2,77.5,2.1,0,7); c.stroke(); c.beginPath(); c.arc(wx2,84.5,2.1,0,7); c.stroke(); }
       const hg=c.createLinearGradient(0,66,0,86); hg.addColorStop(0,pal.cloth2); hg.addColorStop(1,pal.cloth);
       c.fillStyle=hg; cRoundRect(c,14,68,36,14,4); c.fill();
-      c.fillStyle=HKIND[key]||pal.helm; c.beginPath(); c.arc(32,75,6,0,7); c.fill();
+      c.strokeStyle='rgba(255,246,214,0.30)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(14,69.5); c.lineTo(50,69.5); c.stroke(); // V22b: Lichtkante auf der Wanne
+      c.fillStyle=HKIND[key]||pal.helm; cRoundRect(c,24,65.5,15,10,3); c.fill(); // V22b: Turm mit echten Kanten
+      c.strokeStyle='rgba(0,0,0,0.35)'; c.lineWidth=1; cRoundRect(c,24,65.5,15,10,3); c.stroke();
       c.strokeStyle=pal.weapon; c.lineWidth=3; c.beginPath(); c.moveTo(36,75); c.lineTo(56,75); c.stroke();
+      c.fillStyle=pal.weapon; c.fillRect(55.5,73.4,4,3.2); // V22b: Muendungsbremsse am Rohr
+      c.strokeStyle='rgba(200,195,180,0.65)'; c.lineWidth=1; c.beginPath(); c.moveTo(18,64); c.lineTo(17,57); c.stroke(); // V22b: Antenne
+    } else if(key==='mg'){ // V22e: MG-Trupp als eigene Szene: Dreibein, Lauf mit Kuehlrippen und Endkappe, Munitionskette aus Messing, Schuetze und Lader
+      c.strokeStyle='rgba(230,220,190,0.9)'; c.lineWidth=2;
+      c.beginPath(); // Lafette mit drei Beinen
+      c.moveTo(34,68); c.lineTo(27,85);
+      c.moveTo(34,68); c.lineTo(43,84);
+      c.moveTo(34,68); c.lineTo(41,61);
+      c.stroke();
+      c.strokeStyle=pal.weapon; c.lineWidth=3;
+      c.beginPath(); c.moveTo(36,66); c.lineTo(53,59); c.stroke(); // Lauf
+      c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1;
+      for(let i22e=0;i22e<4;i22e++){ c.beginPath(); c.moveTo(38.6+i22e*3.3,67.1-i22e*1.4); c.lineTo(37.2+i22e*3.3,64.8-i22e*1.4); c.stroke(); } // Kuehlrippen
+      c.fillStyle=pal.weapon; c.fillRect(52,57.4,3.6,3.4); // Endkappe
+      c.fillStyle=pal.weapon; cRoundRect(c,28.5,63.5,9.5,6.5,1.5); c.fill(); // Gehaeuse
+      c.strokeStyle='rgba(0,0,0,0.35)'; c.lineWidth=1; cRoundRect(c,28.5,63.5,9.5,6.5,1.5); c.stroke();
+      c.strokeStyle='rgba(255,246,214,0.4)'; c.lineWidth=1;
+      c.beginPath(); c.moveTo(37,64.6); c.lineTo(52,58.4); c.stroke(); // Glanzlinie auf dem Rohr
+      c.strokeStyle='rgba(200,180,120,0.7)'; c.lineWidth=0.9;
+      c.beginPath(); c.moveTo(30,68); c.quadraticCurveTo(34,77,44,79); c.stroke(); // Munitionskette vom Gehaeuse zur Kiste
+      c.fillStyle='#c9a54a'; // Messing-Patronen
+      c.beginPath(); c.arc(31.5,71.5,1.3,0,7); c.fill();
+      c.beginPath(); c.arc(34.8,75.2,1.3,0,7); c.fill();
+      c.beginPath(); c.arc(39.2,77.4,1.3,0,7); c.fill();
+      c.beginPath(); c.arc(44,78.4,1.3,0,7); c.fill();
+      const bdG=c.createLinearGradient(16,58,30,76); bdG.addColorStop(0,pal.cloth2); bdG.addColorStop(1,pal.cloth);
+      c.fillStyle=bdG; c.beginPath(); c.arc(24,68,9,0,7); c.fill(); // Schuetze hinter dem Gehaeuse
+      c.strokeStyle='rgba(0,0,0,0.3)'; c.lineWidth=1; c.beginPath(); c.moveTo(17.5,72.5); c.lineTo(30.5,72.5); c.stroke();
+      c.fillStyle='#26221c'; c.fillRect(17,76,4.2,3); c.fillRect(25.4,76,4.2,3);
+      // V22f: die Mannschaft als echte WW2-Soldaten: Helm-Silhouette je Seite, Gesicht und Uniform-Details
+      if(side==='e'){ // Stahlhelm der Wehrmacht: hohe Kuppel mit ausgelegtem Rand
+        c.fillStyle=pal.helm;
+        c.beginPath(); c.arc(22.5,60.6,6.3,Math.PI,0); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(16.2,60.6); c.lineTo(13.8,64.9); c.lineTo(18,63.1); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(28.8,60.6); c.lineTo(31.2,64.9); c.lineTo(27,63.1); c.closePath(); c.fill();
+        c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1.1; c.beginPath(); c.arc(22.5,60.6,6.3,Math.PI,0); c.stroke();
+      } else { // Tellerhelm der Alliierten: flache Kuppel auf weitem Schirm
+        c.fillStyle=pal.helm; c.beginPath(); c.ellipse(22.5,62.6,7.9,2.6,0,0,7); c.fill();
+        c.beginPath(); c.arc(22.5,62.4,5,Math.PI,0); c.closePath(); c.fill();
+        c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1; c.beginPath(); c.ellipse(22.5,62.6,7.9,2.6,0,0,7); c.stroke();
+        c.strokeStyle='rgba(255,246,214,0.3)'; c.beginPath(); c.arc(22.5,62.4,3.6,Math.PI*1.15,Math.PI*1.7); c.stroke();
+      }
+      c.fillStyle='#c9a583'; c.beginPath(); c.ellipse(22.5,63.4,2.3,2,0,0,7); c.fill(); // Gesicht unterm Helm
+      c.fillStyle=pal.cloth2; c.fillRect(19,66.4,7,2.2); // Uniform-Schluss am Hals
+      c.fillStyle='#d8d2c0'; c.beginPath(); c.arc(22.5,68.8,0.6,0,7); c.arc(22.5,70.5,0.6,0,7); c.fill(); // Knopf-Reihe
+      c.strokeStyle='rgba(42,36,26,0.8)'; c.lineWidth=1.1; // Gurtzeug: zwei Riemen von der Schulter zum Bund
+      c.beginPath(); c.moveTo(19.4,66.2); c.lineTo(21.7,72.5); c.moveTo(25.6,66.2); c.lineTo(23.3,72.5); c.stroke();
+      c.fillStyle='#c9a583'; c.beginPath(); c.arc(27.6,69.7,1.5,0,7); c.arc(30.2,68.9,1.5,0,7); c.fill(); // Haende am Gehaeuse-Griff
+      if(side==='e'){ c.fillStyle='rgba(30,42,30,0.5)'; c.beginPath(); c.arc(20.2,69.6,1.1,0,7); c.arc(26.8,66.9,1,0,7); c.arc(23.6,73.4,0.9,0,7); c.fill(); } // Tarnpunkte auf dem Feldanzug
+      c.fillStyle='#4a3d2b'; cRoundRect(c,45,75.5,13,8.5,2); c.fill(); // Patronenkiste beim Lader
+      c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1; cRoundRect(c,45,75.5,13,8.5,2); c.stroke();
+      const bdL=c.createLinearGradient(48,58,58,76); bdL.addColorStop(0,pal.cloth2); bdL.addColorStop(1,pal.cloth);
+      c.fillStyle=bdL; c.beginPath(); c.arc(53,68,7.5,0,7); c.fill(); // Lader neben der Kiste
+      c.fillStyle='#26221c'; c.fillRect(47.4,75,4,3); c.fillRect(54,75,4,3);
+      c.fillStyle='#d8d2c0'; c.beginPath(); c.arc(53,68.6,0.55,0,7); c.arc(53,70.4,0.55,0,7); c.fill(); // Knopf-Reihe des Laders
+      c.strokeStyle='rgba(42,36,26,0.8)'; c.lineWidth=1; // Gurtzeug des Laders
+      c.beginPath(); c.moveTo(49.6,66.2); c.lineTo(51.6,71.4); c.moveTo(56.4,66.2); c.lineTo(54.4,71.4); c.stroke();
+      if(side==='e'){ // Stahlhelm der Wehrmacht: hohe Kuppel mit ausgelegtem Rand
+        c.fillStyle=pal.helm;
+        c.beginPath(); c.arc(51.5,61.4,5.8,Math.PI,0); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(45.8,61.4); c.lineTo(43.6,65.4); c.lineTo(47.4,63.8); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(57.2,61.4); c.lineTo(59.4,65.4); c.lineTo(55.6,63.8); c.closePath(); c.fill();
+        c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1.1; c.beginPath(); c.arc(51.5,61.4,5.8,Math.PI,0); c.stroke();
+        c.fillStyle='rgba(30,42,30,0.5)'; c.beginPath(); c.arc(49.4,69.4,1,0,7); c.arc(55.8,66.6,0.9,0,7); c.fill(); // Tarnpunkte auf dem Feldanzug
+      } else { // Tellerhelm der Alliierten: flache Kuppel auf weitem Schirm
+        c.fillStyle=pal.helm; c.beginPath(); c.ellipse(51.5,63,7.2,2.4,0,0,7); c.fill();
+        c.beginPath(); c.arc(51.5,62.8,4.6,Math.PI,0); c.closePath(); c.fill();
+        c.strokeStyle='rgba(0,0,0,0.4)'; c.lineWidth=1; c.beginPath(); c.ellipse(51.5,63,7.2,2.4,0,0,7); c.stroke();
+      }
+      c.fillStyle='#c9a583'; c.beginPath(); c.ellipse(51.5,64.6,2.1,1.8,0,0,7); c.fill(); // Gesicht des Laders
+      c.fillStyle='#c9a583'; c.beginPath(); c.arc(45.4,77.4,1.4,0,7); c.arc(47.9,76.6,1.4,0,7); c.fill(); // Haende fuehren die Kette in die Kiste
+      // V22g: Sandsack-Reihe vorn wie bei Company of Heroes, die Mannschaft steht dahinter
+      for(let r22g=0;r22g<2;r22g++){
+        const n22g=(r22g===0)?3:4, yc22g=(r22g===0)?82.5:86;
+        for(let i22g=0;i22g<n22g;i22g++){
+          const bx22g=(r22g===0)?(7.75+i22g*9.5):(3.25+i22g*9.5);
+          c.fillStyle=((i22g+r22g)%2)?'#8a7c5c':'#95876a';
+          cRoundRect(c,bx22g,yc22g-3,9.5,6,2); c.fill();
+          c.fillStyle='rgba(255,246,214,0.22)'; c.fillRect(bx22g+1.2,yc22g-2.1,7.1,1.1);
+          c.fillStyle='rgba(0,0,0,0.22)'; c.fillRect(bx22g+1.2,yc22g+1.2,7.1,1);
+        }
+      }
     } else {
       const bd=c.createLinearGradient(24,54,40,84); bd.addColorStop(0,pal.cloth2); bd.addColorStop(1,pal.cloth);
       c.fillStyle=bd; c.beginPath(); c.arc(32,70,11,0,7); c.fill();
+      c.strokeStyle='rgba(0,0,0,0.30)'; c.lineWidth=1; c.beginPath(); c.moveTo(23,74); c.lineTo(41,74); c.stroke(); // V22b: Guertel
+      c.fillStyle=pal.cloth; c.fillRect(27,80,3.4,6); c.fillRect(33.6,80,3.4,6); // V22b: Beine
+      c.fillStyle='#26221c'; c.fillRect(26.4,85,4.4,3); c.fillRect(33,85,4.4,3); // V22b: Stiefel
+      c.fillStyle='rgba(40,36,26,0.85)'; cRoundRect(c,21,63,6,9,2); c.fill(); // V22b: Tornister auf dem Ruecken
       c.fillStyle=(key==='medi')?'#eceada':(HKIND[key]||pal.helm); c.beginPath(); c.arc(30,56,8,0,7); c.fill();
+      c.strokeStyle='rgba(0,0,0,0.40)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(24.5,57.5); c.lineTo(35.5,56.5); c.stroke(); // V22b: Helmschild
       if(key==='medi'){ c.fillStyle='#c8413a'; c.fillRect(27,53,7,3); c.fillRect(29,50,3,8); }
       c.strokeStyle=pal.weapon; c.lineWidth=2.6;
       const lng=(key==='at'||key==='art')?26:16;
       c.beginPath(); c.moveTo(36,64); c.lineTo(40+lng,58); c.stroke();
-      if(key==='mg'){ c.strokeStyle='rgba(230,220,190,0.9)'; c.lineWidth=2; c.beginPath(); c.moveTo(22,88); c.lineTo(32,64); c.moveTo(42,88); c.lineTo(32,64); c.stroke(); }
+      c.strokeStyle='rgba(230,225,210,0.55)'; c.lineWidth=1; c.beginPath(); c.moveTo(37,63.4); c.lineTo(40+lng,57.6); c.stroke(); // V22b: Glanz auf dem Lauf
+      if(key==='art'){ c.strokeStyle='#3a3128'; c.lineWidth=2.4; c.beginPath(); c.arc(26,79,5,0,7); c.stroke(); c.beginPath(); c.arc(39,79,5,0,7); c.stroke(); } // V22b: Felgen-Raeder der Haubitze
     }
     c.strokeStyle=(side==='p')?'rgba(159,194,236,0.9)':'rgba(226,149,131,0.9)'; c.lineWidth=2.4;
     c.beginPath(); c.ellipse(32,88,17,6,0,0,7); c.stroke();
@@ -5153,8 +5455,282 @@ const KG3D=(function(){
     st.unitTex[ck2]=cvc;
     return cvc;
   }
+  function boxR(V,Q,cx,cz,w,d,y0,y1,c){ // V22h: gedrehter Quader, Licht von Nord-West wie bei boxC
+    const hw=w/2, hd=d/2, cN=mulC(c,1.14), cS=mulC(c,0.66), cW=mulC(c,1.02), cT=mulC(c,1.0);
+    const A=Q(cx-hw,cz-hd,y0), B=Q(cx+hw,cz-hd,y0), C=Q(cx+hw,cz+hd,y0), D=Q(cx-hw,cz+hd,y0);
+    const A2=Q(cx-hw,cz-hd,y1), B2=Q(cx+hw,cz-hd,y1), C2=Q(cx+hw,cz+hd,y1), D2=Q(cx-hw,cz+hd,y1);
+    quadC(V,A.concat(cN),B.concat(cN),B2.concat(cN),A2.concat(cN));
+    quadC(V,C.concat(cS),B.concat(cS),B2.concat(cS),C2.concat(cS));
+    quadC(V,D.concat(cW),A.concat(cW),A2.concat(cW),D2.concat(cW));
+    quadC(V,D.concat(cS),C.concat(cS),C2.concat(cS),D2.concat(cS));
+    quadC(V,A2.concat(cT),B2.concat(cT),C2.concat(cT),D2.concat(cT));
+  }
+  function li22j(a){ return 0.62+0.38*Math.max(0.12,Math.cos(a-2.4)); } // V22j: Licht-Faktor wie bei cone, fuer alle runden Formen dieser Runde
+  function fr22j(s){ const x=Math.sin(s*12.9898)*43758.5453; return x-Math.floor(x); } // V22j: fester Zufall pro Stellung, damit nichts flackert
+  function rodR(V,Q,ax,az,ay,bx,bz,by,r,c){ // V22j: runde Stange zwischen zwei Punkten, jede Flaeche mit eigenem Schatten
+    const A=Q(ax,az,ay), B=Q(bx,bz,by);
+    const dx=B[0]-A[0], dy=B[1]-A[1], dz=B[2]-A[2];
+    const L=Math.hypot(dx,dy,dz)||1;
+    const ux=dx/L, uy=dy/L, uz=dz/L;
+    let px,py2,pz;
+    if(Math.abs(uy)<0.99){ px=uz; py2=0; pz=-ux; } else { px=1; py2=0; pz=0; }
+    const pl=Math.hypot(px,py2,pz)||1; px/=pl; py2/=pl; pz/=pl;
+    const qx=uy*pz-uz*py2, qy=uz*px-ux*pz, qz=ux*py2-uy*px;
+    const crn=[];
+    for(let k=0;k<6;k++){ // V22m: sechs Seiten, auch Lauf und Raeder lesen sich rund
+      const a=k/6*6.2832+0.4;
+      crn.push([Math.cos(a)*px+Math.sin(a)*qx, Math.cos(a)*py2+Math.sin(a)*qy, Math.cos(a)*pz+Math.sin(a)*qz, a]);
+    }
+    const eA=crn.map(function(o){ return [A[0]+o[0]*r,A[1]+o[1]*r,A[2]+o[2]*r]; });
+    const eB=crn.map(function(o){ return [B[0]+o[0]*r,B[1]+o[1]*r,B[2]+o[2]*r]; });
+    for(let k=0;k<6;k++){
+      const k2=(k+1)%6;
+      const nx=(crn[k][0]+crn[k2][0])/2, nz=(crn[k][2]+crn[k2][2])/2;
+      const cc=mulC(c,li22j(Math.atan2(nz,nx)));
+      quadC(V,eA[k].concat(cc),eA[k2].concat(cc),eB[k2].concat(cc),eB[k].concat(cc));
+    }
+    const ccE=mulC(c,0.5);
+    for(let k=0;k<6;k++){ const k2=(k+1)%6; // V22m: rundes End-Stueck als Faecher statt Platte
+      tri(V,B[0],B[1],B[2],ccE[0],ccE[1],ccE[2], eB[k][0],eB[k][1],eB[k][2],ccE[0],ccE[1],ccE[2], eB[k2][0],eB[k2][1],eB[k2][2],ccE[0],ccE[1],ccE[2]);
+    }
+  }
+  function helmK(V,Q,cx,cz,r,y0,h,c,style){ // V22l: Helm je Armee: Wehrmacht hoch mit Rand, Briten und Kanadier flach mit weitem Schirm, US mit schmalem Rand
+    const N=8, NBand=4, a00=0.4; // V22m: der Helm als rundliche Kuppel statt Kant-Becher
+    const hE=(style==='brit')?h*0.62:h; // V22l: der Brodie der West-Alliierten ist deutlich flacher
+    let ring=[];
+    for(let i=0;i<=N;i++){ const a=i/N*6.2832+a00; ring.push(Q(cx+Math.cos(a)*r,cz+Math.sin(a)*r,y0)); }
+    for(let b2=1;b2<=NBand;b2++){
+      const t=b2/NBand, rr=r*Math.sqrt(Math.max(0.001,1-t*t)), yy=y0+hE*(t*t*0.25+t*0.75);
+      const nring=[];
+      for(let i=0;i<=N;i++){ const a=i/N*6.2832+a00; nring.push(Q(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,yy)); }
+      for(let i=0;i<N;i++){
+        const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+        const cc=mulC(c,Math.min(1.22,li22j((a0+a1)/2)*(0.82+0.24*t)));
+        quadC(V,ring[i].concat(cc),ring[i+1].concat(cc),nring[i+1].concat(cc),nring[i].concat(cc));
+      }
+      ring=nring;
+    }
+    if(style==='wm'){ // V22l: am Helm der Wehrmacht ein kleiner Kranz, der Rand steht ab
+      for(let i=0;i<N;i++){
+        const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+        const cc=mulC(c,li22j((a0+a1)/2)*0.86);
+        quadC(V,Q(cx+Math.cos(a0)*r*1.13,cz+Math.sin(a0)*r*1.13,y0+hE*0.28).concat(cc),Q(cx+Math.cos(a1)*r*1.13,cz+Math.sin(a1)*r*1.13,y0+hE*0.28).concat(cc),Q(cx+Math.cos(a1)*r,cz+Math.sin(a1)*r,y0).concat(cc),Q(cx+Math.cos(a0)*r,cz+Math.sin(a0)*r,y0).concat(cc));
+      }
+    } else if(style==='us'){ // V22l: der Helm der US-Truppen mit schmalem Rand
+      for(let i=0;i<N;i++){
+        const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+        const cc=mulC(c,li22j((a0+a1)/2)*0.82);
+        quadC(V,Q(cx+Math.cos(a0)*r*1.16,cz+Math.sin(a0)*r*1.16,y0+hE*0.1).concat(cc),Q(cx+Math.cos(a1)*r*1.16,cz+Math.sin(a1)*r*1.16,y0+hE*0.1).concat(cc),Q(cx+Math.cos(a1)*r,cz+Math.sin(a1)*r,y0+hE*0.1).concat(cc),Q(cx+Math.cos(a0)*r,cz+Math.sin(a0)*r,y0+hE*0.1).concat(cc));
+      }
+    } else { // V22l: am Helm der West-Alliierten der breite Schirm als flacher Kranz
+      for(let i=0;i<N;i++){
+        const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+        const cc=mulC(c,li22j((a0+a1)/2)*0.8);
+        quadC(V,Q(cx+Math.cos(a0)*r*1.45,cz+Math.sin(a0)*r*1.45,y0+hE*0.08).concat(cc),Q(cx+Math.cos(a1)*r*1.45,cz+Math.sin(a1)*r*1.45,y0+hE*0.08).concat(cc),Q(cx+Math.cos(a1)*r,cz+Math.sin(a1)*r,y0+hE*0.08).concat(cc),Q(cx+Math.cos(a0)*r,cz+Math.sin(a0)*r,y0+hE*0.08).concat(cc));
+      }
+    }
+  }
+  function bagTop(V,Q,cx,cz,w,d,y0,y1,c){ // V22j: gerundeter Deckel in zwei Stufen, der Sack liest sich als Kissen
+    const l=[[0.86,0.5],[0.55,1.0]];
+    let prev=[[cx-w/2,cz-d/2],[cx+w/2,cz-d/2],[cx+w/2,cz+d/2],[cx-w/2,cz+d/2]].map(function(p){ return Q(p[0],p[1],y0); });
+    for(let b2=0;b2<l.length;b2++){
+      const ins=l[b2][0], hf=l[b2][1], ny=y0+(y1-y0)*hf;
+      const cur=[[cx-w/2*ins,cz-d/2*ins],[cx+w/2*ins,cz-d/2*ins],[cx+w/2*ins,cz+d/2*ins],[cx-w/2*ins,cz+d/2*ins]].map(function(p){ return Q(p[0],p[1],ny); });
+      const fac=[1.12,0.62,0.9,0.74];
+      for(let i=0;i<4;i++){
+        const i2=(i+1)%4, f=fac[i]*(1+0.12*hf), f2=fac[i2]*(1+0.12*hf);
+        quadC(V,prev[i].concat(mulC(c,f)),prev[i2].concat(mulC(c,f2)),cur[i2].concat(mulC(c,f2)),cur[i].concat(mulC(c,f)));
+      }
+      prev=cur;
+    }
+    const ccT=mulC(c,1.14);
+    quadC(V,prev[0].concat(ccT),prev[1].concat(ccT),prev[2].concat(ccT),prev[3].concat(ccT));
+  }
+  function disc22j(V,wx,wz,y,rx,rz,c,seg,sd){ // V22j: Erdscheibe als lehmiger Faecher mit unregelmaessigem Rand
+    for(let i=0;i<seg;i++){
+      const a0=i/seg*6.2832+sd, a1=(i+1)/seg*6.2832+sd;
+      const r0=1+(fr22j(sd+i*3.1)-0.5)*0.3, r1=1+(fr22j(sd+(i+1)*3.1)-0.5)*0.3;
+      const cc=mulC(c,li22j((a0+a1)/2)*0.92+0.08);
+      tri(V,wx,y,wz,cc[0],cc[1],cc[2], wx+Math.cos(a0)*rx*r0,y,wz+Math.sin(a0)*rz*r0,cc[0],cc[1],cc[2], wx+Math.cos(a1)*rx*r1,y,wz+Math.sin(a1)*rz*r1,cc[0],cc[1],cc[2]);
+    }
+  }
+  function torsoK(V,Q,ax,az,ay,bx,bz,by,r0,r1,c){ // V22k: geformter Koerper zwischen zwei Punkten, der Radius laeuft von r0 auf r1, beide Enden rund
+    const A=Q(ax,az,ay), B=Q(bx,bz,by);
+    const dx=B[0]-A[0], dy=B[1]-A[1], dz=B[2]-A[2];
+    const L=Math.hypot(dx,dy,dz)||1;
+    const ux=dx/L, uy=dy/L, uz=dz/L;
+    let px,py2,pz;
+    if(Math.abs(uy)<0.99){ px=uz; py2=0; pz=-ux; } else { px=1; py2=0; pz=0; }
+    const pl=Math.hypot(px,py2,pz)||1; px/=pl; py2/=pl; pz/=pl;
+    const qx=uy*pz-uz*py2, qy=uz*px-ux*pz, qz=ux*py2-uy*px;
+    const N=8, NB=3, a00=0.4; // V22m: acht Radial-Segmente, der Koerper liest sich als runde Gestalt
+    const rad=[r0, (r0+r1)*0.55, r1*0.97, r1];
+    let ring0=null, ring=null;
+    for(let b2=0;b2<=NB;b2++){
+      const t=b2/NB;
+      const nring=[];
+      for(let i=0;i<=N;i++){
+        const a=i/N*6.2832+a00;
+        nring.push([A[0]+dx*t+(Math.cos(a)*px+Math.sin(a)*qx)*rad[b2], A[1]+dy*t+(Math.cos(a)*py2+Math.sin(a)*qy)*rad[b2], A[2]+dz*t+(Math.cos(a)*pz+Math.sin(a)*qz)*rad[b2]]);
+      }
+      if(!ring0) ring0=nring;
+      if(ring){
+        for(let i=0;i<N;i++){
+          const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+          const cc=mulC(c,li22j((a0+a1)/2)*(0.9+0.16*t));
+          quadC(V,ring[i].concat(cc),ring[i+1].concat(cc),nring[i+1].concat(cc),nring[i].concat(cc));
+        }
+      }
+      ring=nring;
+    }
+    const cA2=mulC(c,0.58), cB2=mulC(c,0.95);
+    for(let i=0;i<N;i++){
+      const i2=(i+1)%N;
+      tri(V,A[0],A[1],A[2],cA2[0],cA2[1],cA2[2], ring0[i][0],ring0[i][1],ring0[i][2],cA2[0],cA2[1],cA2[2], ring0[i2][0],ring0[i2][1],ring0[i2][2],cA2[0],cA2[1],cA2[2]);
+      tri(V,B[0],B[1],B[2],cB2[0],cB2[1],cB2[2], ring[i2][0],ring[i2][1],ring[i2][2],cB2[0],cB2[1],cB2[2], ring[i][0],ring[i][1],ring[i][2],cB2[0],cB2[1],cB2[2]);
+    }
+  }
+  function limbK(V,Q,ax,az,ay,bx,bz,by,r0,r1,c){ // V22k: schmale geformte Glieder wie Nacken und Wade, dunkles Ende
+    const A=Q(ax,az,ay), B=Q(bx,bz,by);
+    const dx=B[0]-A[0], dy=B[1]-A[1], dz=B[2]-A[2];
+    const L=Math.hypot(dx,dy,dz)||1;
+    const ux=dx/L, uy=dy/L, uz=dz/L;
+    let px,py2,pz;
+    if(Math.abs(uy)<0.99){ px=uz; py2=0; pz=-ux; } else { px=1; py2=0; pz=0; }
+    const pl=Math.hypot(px,py2,pz)||1; px/=pl; py2/=pl; pz/=pl;
+    const qx=uy*pz-uz*py2, qy=uz*px-ux*pz, qz=ux*py2-uy*px;
+    const N=7, a00=0.4; // V22m: schlanke Rundung, auch duenne Glieder ohne Kanten
+    const rA=[], rB=[];
+    for(let i=0;i<=N;i++){
+      const a=i/N*6.2832+a00;
+      rA.push([A[0]+(Math.cos(a)*px+Math.sin(a)*qx)*r0, A[1]+(Math.cos(a)*py2+Math.sin(a)*qy)*r0, A[2]+(Math.cos(a)*pz+Math.sin(a)*qz)*r0]);
+      rB.push([B[0]+(Math.cos(a)*px+Math.sin(a)*qx)*r1, B[1]+(Math.cos(a)*py2+Math.sin(a)*qy)*r1, B[2]+(Math.cos(a)*pz+Math.sin(a)*qz)*r1]);
+    }
+    for(let i=0;i<N;i++){
+      const a0=i/N*6.2832+a00, a1=(i+1)/N*6.2832+a00;
+      const cc=mulC(c,li22j((a0+a1)/2)*0.96);
+      quadC(V,rA[i].concat(cc),rA[i+1].concat(cc),rB[i+1].concat(cc),rB[i].concat(cc));
+    }
+    const cE=mulC(c,0.55);
+    for(let i=0;i<N;i++){
+      const i2=i+1;
+      tri(V,B[0],B[1],B[2],cE[0],cE[1],cE[2], rB[i2][0],rB[i2][1],rB[i2][2],cE[0],cE[1],cE[2], rB[i][0],rB[i][1],rB[i][2],cE[0],cE[1],cE[2]);
+    }
+  }
+  function figK(V,Q,fx,fz,pose,gy,uni,hel,skn,style,mode,sd2){ // V22l: eine ganze Figur mit Kopf, Helm, Rumpf, Armen und Beinen, jede Armee in ihren Farben
+    fx+=(fr22j(sd2)-0.5)*2.2; fz+=(fr22j(sd2+0.5)-0.5)*1.6;
+    const armSet=function(shY){ // V22l: die Arme je Haltung: Gewehr, entspannt oder nach vorn
+      if(mode==='waffe'){
+        rodR(V,Q,fx+2.2,fz+0.3,gy+shY-5.5,fx+8,fz+0.2,gy+shY+1.5,0.66,hx('#6e5230')); // V22n: der Holzschaft in der Hand
+        rodR(V,Q,fx+8,fz+0.2,gy+shY+1.5,fx+13.5,fz,gy+shY+6,0.34,hx('#33383d')); // V22n: der Metall-Lauf davor
+        limbK(V,Q,fx,fz+2.7,gy+shY,fx+5.4,fz+0.8,gy+16.6,0.75,0.55,uni);
+        limbK(V,Q,fx,fz-2.7,gy+shY,fx+6.6,fz-0.6,gy+14.5,0.75,0.55,uni); // V22l: beide Haende am Gewehr
+      } else if(mode==='vorn'){
+        limbK(V,Q,fx,fz+2.7,gy+shY-2.6,fx+7,fz+1.4,gy+shY-4,0.8,0.6,uni);
+        limbK(V,Q,fx,fz-2.7,gy+shY-2.6,fx+7,fz-1.4,gy+shY-4,0.8,0.6,uni); // V22l: beide Haende greifen nach vorn
+      } else {
+        limbK(V,Q,fx,fz+2.7,gy+shY-0.2,fx+1.2,fz+3.6,gy+shY-8.8,0.75,0.55,uni);
+        limbK(V,Q,fx,fz-2.7,gy+shY-0.2,fx+1.2,fz-3.6,gy+shY-8.8,0.75,0.55,uni); // V22l: die Arme haengen entspannt
+      }
+    };
+    if(pose==='bauch'){ // V22l: die Bauchlage, der Koerper liegt laengs zur Feuer-Richtung
+      torsoK(V,Q,fx-6,fz,gy+2.4,fx+1.5,fz,gy+2.75,1.75,1.45,uni);
+      torsoK(V,Q,fx-6,fz+1.15,gy+2.3,fx-15,fz+1.5,gy+1.0,1.1,0.6,uni);
+      torsoK(V,Q,fx-6,fz-1.15,gy+2.3,fx-15,fz-1.5,gy+1.0,1.1,0.6,uni); // V22l: beide Beine liegen nach hinten
+      torsoK(V,Q,fx+2.2,fz,gy+2.6,fx+3.4,fz,gy+3.4,0.8,0.6,skn);
+      helmK(V,Q,fx+3.7,fz,2.0,gy+3.2,1.8,hel,style);
+      if(mode==='vorn'){ // V22l: die Arme greifen nach vorn oben zur Waffe
+        limbK(V,Q,fx+1.4,fz+1.7,gy+2.8,fx+9,fz+1.1,gy+8.2,0.7,0.5,uni);
+        limbK(V,Q,fx+1.4,fz-1.7,gy+2.8,fx+9,fz-1.1,gy+8.2,0.7,0.5,uni);
+      } else {
+        limbK(V,Q,fx+1.4,fz+1.7,gy+2.8,fx+7,fz+2.2,gy+4.2,0.7,0.5,uni);
+        limbK(V,Q,fx+1.4,fz-1.7,gy+2.8,fx+7,fz-2.2,gy+4.2,0.7,0.5,uni);
+      }
+    } else if(pose==='knie'){ // V22l: der Kniestand, beide Knie am Boden
+      torsoK(V,Q,fx,fz+1.3,gy+9,fx+4.8,fz+1.3,gy+5,1.35,1.0,uni);
+      torsoK(V,Q,fx,fz-1.3,gy+9,fx+4.8,fz-1.3,gy+5,1.35,1.0,uni); // V22l: Oberschenkel im Kniestand
+      limbK(V,Q,fx+4.8,fz+1.3,gy+5,fx-1.6,fz+1.5,gy+1.1,0.95,0.6,uni);
+      limbK(V,Q,fx+4.8,fz-1.3,gy+5,fx-1.6,fz-1.5,gy+1.1,0.95,0.6,uni); // V22l: die Unterschenkel knien am Boden
+      torsoK(V,Q,fx,fz,gy+9,fx,fz,gy+18.5,1.85,2.35,uni);
+      torsoK(V,Q,fx,fz,gy+18.3,fx,fz,gy+20,0.85,0.65,skn); // V22l: der Kopf ueber den Schultern
+      helmK(V,Q,fx,fz,2.2,gy+19.7,1.95,hel,style);
+      armSet(18.2);
+    } else { // V22l: die stehende Figur, das Rueckgrat traegt die Schultern
+      torsoK(V,Q,fx,fz+1.9,gy+12,fx,fz+2.3,gy+1.0,1.15,0.75,uni);
+      torsoK(V,Q,fx,fz-1.9,gy+12,fx,fz-2.3,gy+1.0,1.15,0.75,uni); // V22l: beide Beine tragen die Figur
+      torsoK(V,Q,fx,fz,gy+12,fx,fz,gy+21.5,2.0,2.6,uni);
+      torsoK(V,Q,fx,fz,gy+21.3,fx,fz,gy+23.1,0.9,0.7,skn); // V22l: der Kopf ueber den Schultern
+      helmK(V,Q,fx,fz,2.35,gy+22.8,2.05,hel,style);
+      armSet(21.3);
+    }
+  }
+  function footBody(V,sq){ // V22l: jedes Fuss-Team als echte Figuren mit Armen und Beinen, Nation-Farben aus der Armee-Palette
+    const cr=Math.cos(sq.face), sr=Math.sin(sq.face);
+    const Q=function(lx,lz,y){ return [sq.x+lx*cr-lz*sr, y, sq.y+lx*sr+lz*cr]; };
+    const gy=hAt(sq.x,sq.y);
+    const sd=sq.x*7.31+sq.y*3.7;
+    const pal=squadPal(S,sq);
+    const uni=hx(pal.cloth), hel=hx(pal.helm), skn=hx(pal.skin);
+    const style=(sq.side==='e')?'wm':(S.fac==='usa'?'us':'brit'); // V22l: Briten und Kanadier tragen den Brodie, die US-Truppen den runden Helm
+    const hpF=sq.hp/sq.maxhp;
+    const pl=KINDS[sq.key].pl;
+    const n=Math.max(1,Math.round(pl*(0.25+0.75*hpF)));
+    const waffe=!(sq.key==='medi'||sq.key==='cmd');
+    const pose=(sq.key==='at'||sq.key==='art')?'knie':'stand';
+    // V22m: kein Boden-Rechteck mehr unter der Gruppe, die Figuren stehen direkt auf der Karte
+    for(let i=0;i<n;i++){
+      const lz=(i-(n-1)/2)*8.5;
+      figK(V,Q,0,lz,pose,gy,uni,hel,skn,style,(sq.key==='at')?'vorn':(waffe?'waffe':'frei'),sd+i*5.7); // V22n: die Panzerabwehr traegt kein Gewehr, beide Haende am Rohr
+    }
+    if(sq.key==='medi'){ // V22l: die Sanitaeter tragen das weisse Kennzeichen auf der Brust
+      for(let i=0;i<n;i++){ boxR(V,Q,3.4,(i-(n-1)/2)*8.5,3.0,1.6,gy+16.4,gy+18.6,hx('#dedad0')); }
+    }
+    if(sq.key==='at'){ // V22n: der PIAT als Rohr ueber den Schultern, die Figuren stuetzen ihn mit beiden Haenden
+      rodR(V,Q,0,-3,gy+15,21,-3,gy+17,1.15,hx('#3f4348'));
+      rodR(V,Q,0,3,gy+15,19,3,gy+17,1.15,hx('#3f4348'));
+      rodR(V,Q,9,0,gy+13.4,14,0,gy+15.6,0.5,hx('#4a3f30'));
+    }
+    if(sq.key==='art'){ // V22l: die Haubitze als kleiner Koerper mit Rohr und Raedern
+      boxR(V,Q,10,0,16,12,gy+1.5,gy+8,hx('#3f4348'));
+      rodR(V,Q,9,0,gy+9,28,0,gy+16,1.4,hx('#2c2f33'));
+      rodR(V,Q,4,7,gy+4,4,9,gy+4,2.6,hx('#2c2f33'));
+      rodR(V,Q,4,-7,gy+4,4,-9,gy+4,2.6,hx('#2c2f33'));
+    }
+  }
+  function mgBody(V,sq){ // V22h: der MG-Trupp als echter Koerper in der Raum-Ansicht (Nutzer-Wahl Stufe 3)
+    const cr=Math.cos(sq.face), sr=Math.sin(sq.face);
+    const Q=function(lx,lz,y){ return [sq.x+lx*cr-lz*sr, y, sq.y+lx*sr+lz*cr]; };
+    const gy=hAt(sq.x,sq.y);
+    const sd=sq.x*7.31+sq.y*3.7;
+    // V22m: ohne Wall und ohne Scheibe, nur die Waffe und zwei Figuren, nichts wandert mehr mit dem Trupp
+    const gun=hx('#3f4348'), gunD=hx('#2c2f33');
+    rodR(V,Q,3.5,0,gy+12.4,15,0,gy+12.4,1.7,gun); // V22n: der Verschluss als schmaler Rundkoerper, kein Kasten schiebt mehr vor dem Trupp her
+    rodR(V,Q,16,0,gy+12.4, 33,0,gy+12.4, 1.35,gun); // V22j: der Lauf als Zylinder, kein Brett mehr
+    rodR(V,Q,32,0,gy+12.4, 35.4,0,gy+12.4, 1.95,gunD); // Endstueck
+    for(let i=0;i<3;i++) rodR(V,Q,19+i*3.4,0,gy+12.4,19.5+i*3.4,0,gy+12.4,1.55,gunD); // V22n: Kuehl-Ringe als kurze Ringe
+    rodR(V,Q,4,2.8,gy+9, -5,15,gy+0.6, 0.9, hx('#4a4436')); // Stuetzbein links
+    rodR(V,Q,4,-2.8,gy+9, -5,-15,gy+0.6, 0.9, hx('#4a4436')); // Stuetzbein rechts
+    rodR(V,Q,1,0,gy+8.8, -12,0,gy+0.6, 0.9, hx('#4a4436')); // Stuetzbein hinten
+    const pal=squadPal(S,sq);
+    const uni=hx(pal.cloth), hel=hx(pal.helm), skn=hx(pal.skin);
+    const style=(sq.side==='e')?'wm':(S.fac==='usa'?'us':'brit'); // V22l: jede Armee mit eigenem Helm und eigenen Uniform-Farben
+    figK(V,Q,-19,0,'bauch',gy,uni,hel,skn,style,'vorn',sd+1); // V22m: der Schuetze als ganze Figur hinter dem Lauf
+    const b=Math.max(0,Math.min(4,Math.floor(sq.hp/sq.maxhp*4.999)));
+    if(b>=3){ // V22n: der Lader kniet an der Waffe, die Munitionskiste ist weg
+      figK(V,Q,-13,-30,'knie',gy,uni,hel,skn,style,'vorn',sd+3); // der Lader als zweite Figur an der Waffe, ohne Kiste daneben
+    }
+  }
+  function unitStamp22m(){ // V22m: Zustand-Stempel der Truppen, kleine Bewegungen bauen den Puffer nicht neu, das Ruckeln hoert auf
+    let s='';
+    for(const sq of S.squads){
+      if(sq.gone||sq.dead) continue;
+      if(sq.side==='p'||squadVisibleF(S,sq)) s+=sq.id+'|'+Math.round(sq.x*0.5)+','+Math.round(sq.y*0.5)+'|'+sq.face.toFixed(2)+'|'+Math.round(sq.hp)+';';
+    }
+    return s;
+  }
   function buildUnits(cc){
     const G={};
+    const BV=[]; // V22h: echte Koerper der MG-Trupps sammeln sich hier statt als Bild
     for(const sq of S.squads){
       if(sq.gone||sq.dead) continue;
       if(!(sq.side==='p'||squadVisibleF(S,sq))) continue;
@@ -5163,14 +5739,20 @@ const KG3D=(function(){
       const k2=fac+'|'+sq.key+'|'+b;
       let g=G[k2];
       if(!g){ g=G[k2]={verts:[],img:unitTex(sq.side,fac,sq.key,b)}; }
+      if(sq.key==='mg'){ mgBody(BV,sq); continue; }
+      if(!(KINDS[sq.key]&&KINDS[sq.key].veh)){ footBody(BV,sq); continue; } // V22l: alle Fuss-Teams als Figuren, nur Fahrzeuge bleiben flache Bilder
       const gy=hAt(sq.x,sq.y)+1;
-      const w=11, hh=16.5;
+      const w=10, hh=14; // V22a: schlichter Pylon, die Haeuser dominieren das Bild
       const x0=sq.x-cc.r[0]*w, z0=sq.y-cc.r[2]*w, x1=sq.x+cc.r[0]*w, z1=sq.y+cc.r[2]*w;
       const yb=gy, yt=gy+2*hh;
       g.verts.push(x0,yb,z0,0,0,1, x1,yb,z1,1,0,1, x1,yt,z1,1,1,1);
       g.verts.push(x0,yb,z0,0,0,1, x1,yt,z1,1,1,1, x0,yt,z0,0,1,1);
     }
     st.unitG=G;
+    st.unitBN=BV.length/7;
+    st.unitBV=BV;
+    st.unitDirty=true;
+    st.unitBld=(st.unitBld||0)+1;
   }
   function ringTex(){
     if(st.rImg) return st.rImg;
@@ -5196,12 +5778,19 @@ const KG3D=(function(){
     st.gl.bindBuffer(st.gl.ARRAY_BUFFER,st.buf.ring);
     st.gl.bufferData(st.gl.ARRAY_BUFFER,new Float32Array(R),st.gl.DYNAMIC_DRAW);
   }
+  function townStamp(){ // V22c: Besitzer-Stempel aller Orte, wechselt einer die Seite wird die Fahne neu gebaut
+    if(!S||!S.towns) return '';
+    let o='';
+    for(const t of S.towns){ o+=(t.owner==='p'?'p':(t.owner==='e'?'e':'n')); }
+    return o+'|'+S.fac;
+  }
   function syncWorld(){
     const key=(S.seed||0)+'|'+S.biome+'|'+MW+'x'+MH+'|'+(S.rot||'');
     if(st.terKey===key) return;
     st.terKey=key;
     st.unitTex={}; st.fogS=null; st.fogE=fogEStamp(); st.fogDirty=false;
     buildTerr(); buildTrees(); buildBldg();
+    st.townSt=townStamp();
     resetCam();
   }
   function skyC(){
@@ -5211,6 +5800,42 @@ const KG3D=(function(){
     if(w==='daemmerung') return [0.36,0.32,0.42];
     if(w==='herbst') return [0.62,0.55,0.45];
     return [0.58,0.68,0.80];
+  }
+  function buildFx(cc){ // V22n: Explosionen und Feuerstrahlen in der Raum-Ansicht, jedes Frame frisch gesammelt
+    const V=[];
+    const bb=function(cx,cy,cz,s,col,a){ // ein zur Kamera gedrehter Effekt-Fleck
+      const rx=cc.r[0]*s, ry=cc.r[1]*s, rz=cc.r[2]*s, ux=cc.u[0]*s, uy=cc.u[1]*s, uz=cc.u[2]*s;
+      V.push(cx-rx-ux,cy-ry-uy,cz-rz-uz,col[0],col[1],col[2],a, cx+rx-ux,cy+ry-uy,cz+rz-uz,col[0],col[1],col[2],a, cx+rx+ux,cy+ry+uy,cz+rz+uz,col[0],col[1],col[2],a);
+      V.push(cx-rx-ux,cy-ry-uy,cz-rz-uz,col[0],col[1],col[2],a, cx+rx+ux,cy+ry+uy,cz+rz+uz,col[0],col[1],col[2],a, cx-rx+ux,cy-ry+uy,cz-rz+uz,col[0],col[1],col[2],a);
+    };
+    const streak=function(x0,z0,x1,z1,y,w,col,a){ // der helle Strahl quer zur Schusslinie
+      let dx=x1-x0, dz=z1-z0; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L;
+      const px=-dz*w, pz=dx*w;
+      V.push(x0-px,y,z0-pz,col[0],col[1],col[2],a, x1-px,y,z1-pz,col[0],col[1],col[2],a, x1+px,y,z1+pz,col[0],col[1],col[2],a);
+      V.push(x0-px,y,z0-pz,col[0],col[1],col[2],a, x1+px,y,z1+pz,col[0],col[1],col[2],a, x0+px,y,z0+pz,col[0],col[1],col[2],a);
+    };
+    for(const sp of S.sparks){
+      const k=Math.max(0,Math.min(1,sp.t/sp.dur)), f=1-k;
+      if(sp.col==='hit'){
+        if(sp.x0!==undefined){ streak(sp.x0,sp.y0,sp.x1,sp.y1,hAt(sp.x0,sp.y0)+11,1.25,[1,0.86,0.44],f*0.75); bb(sp.x0,hAt(sp.x0,sp.y0)+11.5,sp.y0,2.6+2*k,[1,0.92,0.6],f*0.85); }
+        bb(sp.x1!==undefined?sp.x1:sp.x,hAt(sp.x1!==undefined?sp.x1:sp.x,sp.y1!==undefined?sp.y1:sp.y)+11,sp.y1!==undefined?sp.y1:sp.y,2.2+2.5*k,[1,0.88,0.5],f*0.9);
+      } else if(sp.col==='death'){ // die Explosion: Feuerball waechst, Rauch steigt, der Boden blitzt auf
+        const gy=hAt(sp.x,sp.y);
+        bb(sp.x,gy+9+24*k,sp.y,5+30*k,[1,0.55+0.2*f,0.15],f*0.85);
+        bb(sp.x,gy+15+30*k,sp.y,9+42*k,[0.32,0.3,0.29],f*0.5);
+        if(k<0.35) bb(sp.x,gy+2,sp.y,9+24*k,[1,0.72,0.3],(1-k/0.35)*0.7);
+      } else if(sp.col==='bonus'){
+        bb(sp.x,hAt(sp.x,sp.y)+14,sp.y,3.6,[1,0.82,0.3],f);
+      }
+    }
+    for(const ar of S.arrows){ // das Geschoss fliegt im Bogen, am Ende blitzt der Einschlag
+      const k=Math.max(0,Math.min(1,ar.t/ar.dur));
+      const ax=ar.x0+(ar.x1-ar.x0)*k, az=ar.y0+(ar.y1-ar.y0)*k;
+      const ay=hAt(ax,az)+16+30*Math.sin(Math.PI*k);
+      bb(ax,ay,az,2.4,[0.16,0.16,0.16],0.95);
+      if(k>0.82) bb(ar.x1,hAt(ar.x1,ar.y1)+10,ar.y1,4+10*k,[1,0.7,0.28],(k-0.82)/0.18*0.9);
+    }
+    st.fxBV=V; st.fxBN=V.length/7;
   }
   function frame(){
     if(!st.gl||!S||!terrC) return;
@@ -5233,7 +5858,9 @@ const KG3D=(function(){
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texFor(terrC3||terrC)); gl.uniform1i(st.uTex,0); // V21w: saubere Boden-Textur ohne die gemalten 2D-Haeuser
       updShade();
       if(st.fogDirty){ st.fogDirty=false; buildTrees(); buildBldg(); } // V21y: beim Aufdecken erscheinen Waelder, Haeuser und Bruecken sofort
+      const ts2c=townStamp(); if(ts2c!==st.townSt){ st.townSt=ts2c; buildBldg(); } // V22c: erobert ein Ort die Seite, wechselt die Fahne im selben Frame
       updHaze(cc,sk); // V21u: Nebel-Kanal jedes Frame mit der Kamera mitziehen
+      const uk22m=unitStamp22m(); if(uk22m!==st.unitKey){ st.unitKey=uk22m; buildUnits(cc); } // V22m: Truppen nur neu sammeln, wenn Stellung, Blick oder Staerke sich aendern
       gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.terr);
       att(gl,st.progT,'aP',3,20,0); att(gl,st.progT,'aT',2,20,12);
       gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.terrS);
@@ -5251,6 +5878,13 @@ const KG3D=(function(){
       gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.bldg);
       att(gl,st.progF,'aP',3,28,0); att(gl,st.progF,'aC',4,28,12);
       if(st.bldgN) gl.drawArrays(gl.TRIANGLES,0,st.bldgN);
+      // V22h: MG-Trupps als echte Koerper im selben Flachfarben-Gang wie die Haeuser
+      if(st.unitBN){
+        gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.unitB);
+        if(st.unitDirty){ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(st.unitBV),gl.DYNAMIC_DRAW); st.unitDirty=false; } // V22m: nur hochladen, wenn sich der Trupp-Stempel geaendert hat
+        att(gl,st.progF,'aP',3,28,0); att(gl,st.progF,'aC',4,28,12); // V22i: Zeiger auf den eigenen Puffer stellen, sonst liest die Karte Gebaeude-Daten und der Trupp bleibt unsichtbar
+        gl.drawArrays(gl.TRIANGLES,0,st.unitBN);
+      }
       // 3) Auswahl-Ringe flach auf dem Boden (ohne Tiefen-Schreiben)
       gl.useProgram(st.progT);
       gl.uniformMatrix4fv(st.uT,false,cc.m);
@@ -5264,7 +5898,6 @@ const KG3D=(function(){
         gl.depthMask(true);
       }
       // 4) Truppen als Billboards zur Kamera, je Klang-Textur eine Runde
-      buildUnits(cc);
       gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.unit);
       att(gl,st.progT,'aP',3,24,0); att(gl,st.progT,'aT',2,24,12); att(gl,st.progT,'aS',1,24,20);
       for(const k2 in st.unitG){
@@ -5273,6 +5906,18 @@ const KG3D=(function(){
         gl.bindTexture(gl.TEXTURE_2D,texFor(g.img));
         gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.verts),gl.DYNAMIC_DRAW);
         gl.drawArrays(gl.TRIANGLES,0,g.verts.length/6);
+      }
+      // V22n: Explosionen und Feuerstrahlen als leichter Effekt-Layer ueber dem Feld
+      buildFx(cc);
+      if(st.fxBN){
+        gl.useProgram(st.progF);
+        gl.uniformMatrix4fv(st.uF,false,cc.m);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER,st.buf.fx);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(st.fxBV),gl.DYNAMIC_DRAW);
+        att(gl,st.progF,'aP',3,28,0); att(gl,st.progF,'aC',4,28,12);
+        gl.drawArrays(gl.TRIANGLES,0,st.fxBN);
+        gl.depthMask(true);
       }
       if(st.chipTxt!==chipTxt()){ st.chipTxt=chipTxt(); if(st.chip) st.chip.textContent=st.chipTxt; }
     }catch(e){
@@ -5300,9 +5945,9 @@ const KG3D=(function(){
     syncBtn();
   }
   function battleSync(){
-    st.terKey=''; st.unitTex={}; st.fogS=null;
+    st.terKey=''; st.unitTex={}; st.fogS=null; st.unitKey=''; // V22m: Stempel mit zuruecksetzen, jede neue Schlacht baut die Koerper einmal frisch
     st.showT=S?S.time:0; // V21t: Status-Chip nach Schlachtbeginn kurz zeigen, dann ausblenden
-    resetCam(); // V21k: jede neue Schlacht startet mit der Kamera ueber der Kartenmitte
+    resetCam(); // V22b: jede neue Schlacht startet mit der Kamera ueber dem eigenen Hauptquartier
     if(st.on) init();
     syncBtn();
   }
