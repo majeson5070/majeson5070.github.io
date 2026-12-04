@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lern-Zentrale Gymnasium: Mathe, Deutsch, Erdkunde &amp; Biologie</title>
+<title>Lern-Zentrale Gymnasium: Mathe, Deutsch, Englisch, Erdkunde &amp; Biologie</title>
 <style>
   :root {
     --accent: #1f5fa0; --accent-dark: #14487e; --bg: #f1f5fb; --card: #fff;
@@ -142,6 +142,7 @@
   .start-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   .sec-e { --accent: #1f7a4d; --accent-dark: #145637; --bg: #f2f7f4; --card: #fff; --muted: #5f6b64; --border: #d9e6dd; --ok: #1e8e3e; --ok-bg: #e6f4ea; --bad: #c5221f; --bad-bg: #fce8e6; color: #232723; }
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; color: #232723; }
+  .sec-en { --accent: #c8102e; --accent-dark: #9c0b23; color: #232723; }
   .lzg-foot { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 18px 0 6px; }
   #e-printhint { display: none; background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
   @media print {
@@ -162,6 +163,16 @@
   .bio-topic { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
   .bio-topic h4 { margin: 0 0 4px; }
 
+  .sec-en { --accent: #c8102e; --accent-dark: #9c0b23; color: #232723; }
+  .en-topic { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  .en-topic h4 { margin: 0 0 4px; }
+  .env-part { margin: 6px 0 14px 0; }
+  .env-part h4 { margin: 8px 0 4px; }
+  .env-row { border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 6px 0; cursor: pointer; background: var(--card); }
+  .env-row .env-de { display: none; margin-top: 4px; color: var(--accent-dark); font-weight: 600; }
+  .env-row.open .env-de { display: block; }
+  .env-ipa { color: var(--muted); font-size: 0.9em; }
+
   .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
   .qhint { background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
@@ -179,8 +190,8 @@
   .qkan-row { display: flex; align-items: baseline; gap: 8px; margin: 7px 0; }
   .qkan-row input { flex: none; width: 18px; height: 18px; }
   @media print {
-    .sec-de.pmode-q .card, .sec-bio.pmode-q .card { display: none !important; }
-    .sec-de.pmode-q .qprint, .sec-bio.pmode-q .qprint { display: block !important; }
+    .sec-de.pmode-q .card, .sec-bio.pmode-q .card, .sec-en.pmode-q .card { display: none !important; }
+    .sec-de.pmode-q .qprint, .sec-bio.pmode-q .qprint, .sec-en.pmode-q .qprint { display: block !important; }
   }
 </style>
 </head>
@@ -188,11 +199,12 @@
 
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
-  <p>Mathe · Deutsch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
+  <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
   <nav class="lzg-nav no-print">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
     <button class="nav-btn" id="nav-de" data-sec="sec-de">📚 Deutsch</button>
+    <button class="nav-btn" id="nav-en" data-sec="sec-en">🇬🇧 Englisch</button>
     <button class="nav-btn" id="nav-e" data-sec="sec-e">🌍 Erdkunde</button>
     <button class="nav-btn" id="nav-bio" data-sec="sec-bio">🧬 Biologie</button>
   </nav>
@@ -201,6 +213,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln Unit 2 &amp; 3</h3><p>139 Wörter aus dem Englischbuch (S. 186–190): Vokabelliste zum Selbsttesten, Übersetzungs-Quiz in beide Richtungen und Lückensätze – mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -436,6 +449,141 @@
 </div>
 <div class="qhint" id="d-printhint" style="display:none"></div>
 <div class="qprint" id="d-print-area"></div>
+
+</section>
+<section class="appsec" id="sec-en">
+
+<header class="sec-head">
+  <h2 class="sec-title">🇬🇧 Englisch</h2>
+  <p>Vokabeln Unit 2 &amp; Unit 3 – nach dem Englischbuch, S. 186–190</p>
+  <p class="mini">Quiz-Version: 1 · Stand: 04.12.2026</p>
+</header>
+<div class="card" id="en-topics">
+  <h3>Sechs Übungen – jede Einheit als eigenes Quiz</h3>
+  <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar"></span></p>
+  <div class="en-topic" id="en-topic-0">
+    <h4 id="en-tname-0"></h4>
+    <p class="mini" id="en-tcount-0"></p>
+    <p><button class="btn btn-primary" id="en-tstart-0">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-0">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-0">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-0"></p>
+  </div>
+  <div class="en-topic" id="en-topic-1">
+    <h4 id="en-tname-1"></h4>
+    <p class="mini" id="en-tcount-1"></p>
+    <p><button class="btn btn-primary" id="en-tstart-1">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-1">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-1">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-1"></p>
+  </div>
+  <div class="en-topic" id="en-topic-2">
+    <h4 id="en-tname-2"></h4>
+    <p class="mini" id="en-tcount-2"></p>
+    <p><button class="btn btn-primary" id="en-tstart-2">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-2">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-2">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-2"></p>
+  </div>
+  <div class="en-topic" id="en-topic-3">
+    <h4 id="en-tname-3"></h4>
+    <p class="mini" id="en-tcount-3"></p>
+    <p><button class="btn btn-primary" id="en-tstart-3">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-3">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-3">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-3">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-3"></p>
+  </div>
+  <div class="en-topic" id="en-topic-4">
+    <h4 id="en-tname-4"></h4>
+    <p class="mini" id="en-tcount-4"></p>
+    <p><button class="btn btn-primary" id="en-tstart-4">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-4">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-4">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-4">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-4"></p>
+  </div>
+  <div class="en-topic" id="en-topic-5">
+    <h4 id="en-tname-5"></h4>
+    <p class="mini" id="en-tcount-5"></p>
+    <p><button class="btn btn-primary" id="en-tstart-5">🚀 Quizrunde starten</button>
+       <button class="btn btn-secondary" id="en-print-blatt-5">🖨️ Blatt drucken</button>
+       <button class="btn btn-secondary" id="en-print-loes-5">🧾 Lösungen drucken</button></p>
+    <p class="mini">Runde-Code: <b id="en-tcode-5">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="en-tbest-5"></p>
+  </div>
+  <p class="mini">Pro Runde kommen 10 gemischte Fragen: englisch → deutsch, deutsch → englisch und Lückensätze – jedes Mal in anderer Reihenfolge.</p>
+</div>
+<div class="card" id="en-vocab">
+  <h3>📖 Vokabelliste – erst lernen, dann üben</h3>
+  <p class="mini">139 Wörter aus dem Englischbuch. Tippe auf ein Wort, um die deutsche Bedeutung zu sehen – so kannst du dich selbst testen.</p>
+  <div class="env-part">
+    <h4 id="en-vname-0"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-0">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-0">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-0"></div>
+  </div>
+  <div class="env-part">
+    <h4 id="en-vname-1"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-1">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-1">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-1"></div>
+  </div>
+  <div class="env-part">
+    <h4 id="en-vname-2"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-2">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-2">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-2"></div>
+  </div>
+  <div class="env-part">
+    <h4 id="en-vname-3"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-3">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-3">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-3"></div>
+  </div>
+  <div class="env-part">
+    <h4 id="en-vname-4"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-4">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-4">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-4"></div>
+  </div>
+  <div class="env-part">
+    <h4 id="en-vname-5"></h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-5">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-5">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-5"></div>
+  </div>
+</div>
+<div class="card" id="en-paper">
+  <h3>📄 Auf Papier üben</h3>
+  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
+  <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
+     <input class="qcode-in" id="en-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="en-btn-code">🧾 Lösungen holen</button></p>
+  <p class="mini" id="en-code-msg"></p>
+</div>
+<div class="card" id="en-kanu">
+  <h3>📋 Was kannst du schon?</h3>
+  <p class="mini">Klick dich durch und hake ab, was du sicher kannst.</p>
+  <div id="en-kan"></div>
+</div>
+<div class="card" id="en-quiz" style="display:none">
+  <div class="d-bar"><b id="en-count"></b><span id="en-score"></span><span class="q-chip" id="en-topic-chip"></span><span class="q-chip" id="en-codechip"></span></div>
+  <div class="d-q" id="en-q"></div>
+  <div class="d-answers" id="en-answers"></div>
+  <div class="sol" id="en-info" style="display:none"></div>
+  <p><button class="btn btn-primary" id="en-next" style="display:none">Weiter ▶</button></p>
+</div>
+<div class="card" id="en-end" style="display:none">
+  <h3 id="en-end-text"></h3>
+  <p class="mini" id="en-end-best"></p>
+  <p><button class="btn btn-primary" id="en-again">🔄 Neue Runde</button>
+     <button class="btn btn-secondary" id="en-topic-btn">↩ Zur Übersicht</button></p>
+</div>
+<div class="qhint" id="en-printhint" style="display:none"></div>
+<div class="qprint" id="en-print-area"></div>
 
 </section>
 <section class="appsec" id="sec-e">
@@ -4942,6 +5090,1137 @@ window.QC = (function () {
   });
 })();
 </script>
+<script>
+(function () {
+  const QC = window.QC;
+  const EN = {
+ "topics": [
+  {
+   "name": "Unit 2 · Alltag und Tiere",
+   "words": [
+    {
+     "en": "(to) sit",
+     "ipa": "[sɪt]",
+     "de": "sitzen; sich setzen",
+     "ex": "Please ____ down."
+    },
+    {
+     "en": "rock",
+     "ipa": "[rɒk]",
+     "de": "Fels, Felsen",
+     "ex": "Look at that big ____ over there."
+    },
+    {
+     "en": "(to) text a friend",
+     "ipa": "[tekst]",
+     "de": "einem Freund / einer Freundin eine SMS schicken",
+     "ex": "I wake up, I have breakfast, and then I ____ my friends."
+    },
+    {
+     "en": "her",
+     "ipa": "[hɑː]",
+     "de": "sie; ihr",
+     "ex": "Look, there's Abby. Can you see ____?"
+    },
+    {
+     "en": "(to) go sailing",
+     "ipa": "['seɪlɪŋ]",
+     "de": "segeln; segeln gehen",
+     "ex": "Abby and Maya ____ ____ at Wembury Sailing Club."
+    },
+    {
+     "en": "into the kitchen",
+     "ipa": "['ɪntʊ]",
+     "de": "in die Küche (hinein)"
+    },
+    {
+     "en": "(to) make",
+     "ipa": "[meɪk]",
+     "de": "machen; herstellen",
+     "ex": "Can I ____ a cup of tea?"
+    },
+    {
+     "en": "a cup of ...",
+     "ipa": "[kʌp]",
+     "de": "eine Tasse ..."
+    },
+    {
+     "en": "tea",
+     "ipa": "[tiː]",
+     "de": "Tee",
+     "ex": "Do you want a cup of ____?"
+    },
+    {
+     "en": "paper",
+     "ipa": "['peɪpə]",
+     "de": "Zeitung"
+    },
+    {
+     "en": "at the weekend",
+     "ipa": "[,wiːk'end]",
+     "de": "am Wochenende"
+    },
+    {
+     "en": "at night",
+     "ipa": "[ət 'naɪt]",
+     "de": "nachts, in der Nacht",
+     "note": "in the morning/afternoon/evening – aber: at night, at the weekend"
+    },
+    {
+     "en": "(to) sleep",
+     "ipa": "[sliːp]",
+     "de": "schlafen",
+     "ex": "Our cat always ____ on the sofa."
+    },
+    {
+     "en": "(to) feed",
+     "ipa": "[fiːd]",
+     "de": "füttern",
+     "ex": "Can I ____ the rabbits?"
+    },
+    {
+     "en": "no ...",
+     "ipa": "[nəʊ]",
+     "de": "kein ..., keine ...",
+     "ex": "There's ____ school at weekends."
+    },
+    {
+     "en": "us",
+     "ipa": "[ʌs]",
+     "de": "uns",
+     "ex": "We're here. Can you see ____?"
+    },
+    {
+     "en": "of course",
+     "ipa": "[əv 'kɔːs]",
+     "de": "natürlich, selbstverständlich",
+     "ex": "____ I can help you."
+    },
+    {
+     "en": "basket",
+     "ipa": "['bɑːskɪt]",
+     "de": "Korb",
+     "ex": "My dog Ben always sleeps in his ____ on the floor."
+    },
+    {
+     "en": "floor",
+     "ipa": "[flɔː]",
+     "de": "Fußboden",
+     "ex": "The book is on the ____."
+    },
+    {
+     "en": "trophy",
+     "ipa": "['trəʊfi]",
+     "de": "Pokal; Trophäe",
+     "ex": "Our team wins the ____!",
+     "note": "Plural: trophies"
+    },
+    {
+     "en": "away",
+     "ipa": "[ə'weɪ]",
+     "de": "weg, fort"
+    },
+    {
+     "en": "mad",
+     "ipa": "[mæd]",
+     "de": "verrückt"
+    },
+    {
+     "en": "(to) think",
+     "ipa": "[θɪŋk]",
+     "de": "denken, glauben",
+     "ex": "I ____ Silky is nice."
+    },
+    {
+     "en": "so",
+     "ipa": "[səʊ]",
+     "de": "so (so cool / so nice / ...)"
+    },
+    {
+     "en": "(to) go for a walk",
+     "ipa": "[wɔːk]",
+     "de": "einen Spaziergang machen; spazieren gehen"
+    },
+    {
+     "en": "pronunciation",
+     "ipa": "[prəˌnʌnsɪ'eɪʃn]",
+     "de": "Aussprache"
+    },
+    {
+     "en": "(to) run",
+     "ipa": "[rʌn]",
+     "de": "rennen, laufen",
+     "ex": "I can ____ fast."
+    }
+   ]
+  },
+  {
+   "name": "Unit 2 · Familie",
+   "words": [
+    {
+     "en": "uncle",
+     "ipa": "['ʌŋkl]",
+     "de": "Onkel",
+     "note": "der Bruder von Vater oder Mutter"
+    },
+    {
+     "en": "aunt",
+     "ipa": "[ɑːnt]",
+     "de": "Tante",
+     "note": "die Schwester von Vater oder Mutter"
+    },
+    {
+     "en": "sport",
+     "ipa": "[spɔːt]",
+     "de": "Sport; Sportart",
+     "ex": "Plymstock is a ____ school."
+    },
+    {
+     "en": "(to) do sport",
+     "ipa": "[spɔːt]",
+     "de": "Sport treiben",
+     "ex": "On Saturdays, I always ____ ____."
+    },
+    {
+     "en": "near here",
+     "ipa": "[nɪə]",
+     "de": "(hier) in der Nähe",
+     "ex": "Is there a sports shop ____ ____?"
+    },
+    {
+     "en": "he doesn't have time",
+     "ipa": "[taɪm]",
+     "de": "er hat keine Zeit"
+    },
+    {
+     "en": "only",
+     "ipa": "['əʊnli]",
+     "de": "nur, bloß"
+    },
+    {
+     "en": "often",
+     "ipa": "['ɒfn]",
+     "de": "oft",
+     "ex": "We ____ do sport on Saturdays.",
+     "note": "auch ausgesprochen: ['ɒftən]"
+    },
+    {
+     "en": "(to) tell (about)",
+     "ipa": "[tel]",
+     "de": "erzählen (von); berichten (über)",
+     "ex": "____ me about your family."
+    },
+    {
+     "en": "all",
+     "ipa": "[ɔːl]",
+     "de": "alles; alle",
+     "ex": "I have five friends, and they ____ live near here."
+    },
+    {
+     "en": "..., you know.",
+     "ipa": "[nəʊ]",
+     "de": "..., weißt du. / ..., wissen Sie.",
+     "ex": "We're a big family, ____ ____."
+    },
+    {
+     "en": "cousin",
+     "ipa": "['kʌzn]",
+     "de": "Cousin, Cousine",
+     "note": "Betonung: ['kʌzn]"
+    },
+    {
+     "en": "person",
+     "ipa": "['pɔːsn]",
+     "de": "Person",
+     "note": "one person – two people"
+    },
+    {
+     "en": "grandma",
+     "ipa": "['grænmaː]",
+     "de": "Oma",
+     "note": "grand- = Groß- (grandfather, grandma)"
+    },
+    {
+     "en": "farm",
+     "ipa": "[fɑːm]",
+     "de": "Bauernhof, Farm",
+     "ex": "The cows live on a ____."
+    },
+    {
+     "en": "Well, ...",
+     "ipa": "[wel]",
+     "de": "Nun, ...; Also, ...; Na ja, ..."
+    },
+    {
+     "en": "till",
+     "ipa": "[tɪl]",
+     "de": "bis",
+     "ex": "On Sundays I often sleep ____ 10 o'clock."
+    },
+    {
+     "en": "family tree",
+     "ipa": "[triː]",
+     "de": "(Familien-)Stammbaum"
+    },
+    {
+     "en": "tree",
+     "ipa": "[triː]",
+     "de": "Baum"
+    },
+    {
+     "en": "dead",
+     "ipa": "[ded]",
+     "de": "tot"
+    },
+    {
+     "en": "divorced",
+     "ipa": "[dɪ'vɔːst]",
+     "de": "geschieden",
+     "ex": "My grandparents are ____."
+    },
+    {
+     "en": "married (to)",
+     "ipa": "['mærɪd]",
+     "de": "verheiratet (mit)",
+     "ex": "My aunt is ____ to Tom.",
+     "note": "Englisch: married TO · Deutsch: verheiratet MIT"
+    },
+    {
+     "en": "single",
+     "ipa": "['sɪŋgl]",
+     "de": "ledig, alleinstehend"
+    },
+    {
+     "en": "twins (pl)",
+     "ipa": "[twɪnz]",
+     "de": "Zwillinge"
+    }
+   ]
+  },
+  {
+   "name": "Unit 2 · Essen und Trinken",
+   "words": [
+    {
+     "en": "What's for lunch?",
+     "ipa": "[lʌntʃ]",
+     "de": "Was gibt es zum Mittagessen?"
+    },
+    {
+     "en": "roast beef",
+     "ipa": "[,rɑːst 'biːf]",
+     "de": "Rinderbraten"
+    },
+    {
+     "en": "potato",
+     "ipa": "[pə'teɪtəʊ]",
+     "de": "Kartoffel",
+     "ex": "We have roast ____ with our lunch.",
+     "note": "Plural: potatoes"
+    },
+    {
+     "en": "yummy",
+     "ipa": "['jʌmi]",
+     "de": "lecker",
+     "ex": "The soup is ____!",
+     "note": "umgangssprachlich"
+    },
+    {
+     "en": "vegetables (pl)",
+     "ipa": "['vedʒtəblz]",
+     "de": "Gemüse",
+     "ex": "____ are good for you.",
+     "note": "Englisch Plural: Vegetables are good for you."
+    },
+    {
+     "en": "soup",
+     "ipa": "[suːp]",
+     "de": "Suppe"
+    },
+    {
+     "en": "dessert",
+     "ipa": "[dɪ'zɔːt]",
+     "de": "Nachtisch, Nachspeise"
+    },
+    {
+     "en": "fruit salad",
+     "ipa": "[,fruːt 'sæləd]",
+     "de": "Obstsalat"
+    },
+    {
+     "en": "ice cream",
+     "ipa": "[,aɪs 'kriːm]",
+     "de": "(Speise-)Eis",
+     "ex": "There's ____ or fruit salad."
+    },
+    {
+     "en": "scone",
+     "ipa": "[skɒn]",
+     "de": "kleines rundes Milchbrötchen (leicht süß, oft mit Rosinen)",
+     "ex": "Can I have a ____, Mum?"
+    },
+    {
+     "en": "(to) take",
+     "ipa": "[teɪk]",
+     "de": "nehmen, mitnehmen; (weg-, hin)bringen",
+     "ex": "____ the chairs into the dining room, please."
+    },
+    {
+     "en": "on the radio",
+     "ipa": "['reɪdiəʊ]",
+     "de": "im Radio",
+     "note": "Englisch: on the radio"
+    },
+    {
+     "en": "in the middle",
+     "ipa": "['mɪdl]",
+     "de": "in der Mitte"
+    },
+    {
+     "en": "What would you like?",
+     "ipa": "[wʊd]",
+     "de": "Was hättest du gern? / Was möchtest du?"
+    },
+    {
+     "en": "I'd like ...",
+     "ipa": "[ˌaɪd 'laɪk]",
+     "de": "Ich hätte gern ... / Ich möchte ...",
+     "ex": "____ a scone, please.",
+     "note": "= I would like ..."
+    },
+    {
+     "en": "What would you like to eat?",
+     "ipa": "[iːt]",
+     "de": "Was möchtest du essen?"
+    },
+    {
+     "en": "hot",
+     "ipa": "[hɒt]",
+     "de": "heiß",
+     "ex": "The soup is very ____."
+    },
+    {
+     "en": "cold",
+     "ipa": "[kəʊld]",
+     "de": "kalt",
+     "ex": "The ice cream is ____."
+    },
+    {
+     "en": "drink",
+     "ipa": "[drɪŋk]",
+     "de": "trinken; Getränk",
+     "ex": "What do you ____ for breakfast?"
+    },
+    {
+     "en": "sandwich",
+     "ipa": "['sænwɪtʃ]",
+     "de": "Sandwich; (zusammengeklapptes) belegtes Brot",
+     "ex": "There are some ____ for you on the table."
+    },
+    {
+     "en": "cake",
+     "ipa": "[keɪk]",
+     "de": "Kuchen",
+     "note": "Englisch cake = Kuchen · biscuit = Keks"
+    },
+    {
+     "en": "cream",
+     "ipa": "[krɪm]",
+     "de": "Sahne"
+    },
+    {
+     "en": "jam",
+     "ipa": "[dʒæm]",
+     "de": "Marmelade"
+    },
+    {
+     "en": "food",
+     "ipa": "[fuːd]",
+     "de": "Essen; Lebensmittel; Futter"
+    },
+    {
+     "en": "biscuit",
+     "ipa": "['bɪskɪt]",
+     "de": "Keks, Plätzchen"
+    },
+    {
+     "en": "bread",
+     "ipa": "[bred]",
+     "de": "Brot"
+    },
+    {
+     "en": "cheese",
+     "ipa": "[tʃiːz]",
+     "de": "Käse"
+    },
+    {
+     "en": "meat",
+     "ipa": "[miːt]",
+     "de": "Fleisch"
+    },
+    {
+     "en": "milk",
+     "ipa": "[mɪlk]",
+     "de": "Milch"
+    },
+    {
+     "en": "water",
+     "ipa": "['wɔːtə]",
+     "de": "Wasser"
+    }
+   ]
+  },
+  {
+   "name": "Unit 2 · Saturday in Plymouth",
+   "words": [
+    {
+     "en": "(to) remember",
+     "ipa": "[rɪ'membə]",
+     "de": "sich erinnern (an)",
+     "ex": "Can you ____ the name?"
+    },
+    {
+     "en": "present",
+     "ipa": "['preznt]",
+     "de": "Geschenk",
+     "ex": "This ____ is for you."
+    },
+    {
+     "en": "café",
+     "ipa": "['kæfeɪ]",
+     "de": "Café"
+    },
+    {
+     "en": "harbour",
+     "ipa": "['hɑːbə]",
+     "de": "Hafen"
+    },
+    {
+     "en": "seagull",
+     "ipa": "['siːɡʌl]",
+     "de": "Möwe",
+     "ex": "Look, Sam. There's a ____."
+    },
+    {
+     "en": "(to) shout",
+     "ipa": "[ʃaʊt]",
+     "de": "schreien, rufen"
+    },
+    {
+     "en": "ship",
+     "ipa": "[ʃɪp]",
+     "de": "Schiff"
+    },
+    {
+     "en": "suddenly",
+     "ipa": "['sʌdnli]",
+     "de": "plötzlich, auf einmal",
+     "ex": "____, the dog runs away."
+    }
+   ]
+  },
+  {
+   "name": "Unit 3 · Menschen und Geschichten",
+   "words": [
+    {
+     "en": "down",
+     "ipa": "[daʊn]",
+     "de": "hinunter, nach unten"
+    },
+    {
+     "en": "maybe",
+     "ipa": "['meɪbi]",
+     "de": "vielleicht",
+     "ex": "____ we can go swimming."
+    },
+    {
+     "en": "its",
+     "ipa": "[ɪts]",
+     "de": "sein, ihr (Possessiv)",
+     "ex": "This is my rabbit. ____ name is Joe."
+    },
+    {
+     "en": "(to) jump",
+     "ipa": "[dʒʌmp]",
+     "de": "springen",
+     "ex": "Can you ____ onto your desk?"
+    },
+    {
+     "en": "onto",
+     "ipa": "['ɒntʊ]",
+     "de": "auf ... (hin)auf",
+     "ex": "Can you jump ____ your desk?"
+    },
+    {
+     "en": "police officer",
+     "ipa": "[pə'liːs ,ɒfɪsə]",
+     "de": "Polizist, Polizistin"
+    },
+    {
+     "en": "(to) look",
+     "ipa": "[lʊk]",
+     "de": "schauen; (aus)sehen",
+     "ex": "Your school uniform ____ great.",
+     "note": "Look! · look at ... · looks + Eigenschaft"
+    },
+    {
+     "en": "worried",
+     "ipa": "['wʌrɪd]",
+     "de": "besorgt"
+    },
+    {
+     "en": "hair",
+     "ipa": "[heə]",
+     "de": "Haar(e)",
+     "ex": "Your ____ is too long.",
+     "note": "Englisch Singular: Your hair IS too long."
+    },
+    {
+     "en": "clothes (pl)",
+     "ipa": "[kləʊðz]",
+     "de": "Kleidung",
+     "note": "Plural-Wort: All her clothes ARE red."
+    },
+    {
+     "en": "jeans (pl)",
+     "ipa": "[dʒiːnz]",
+     "de": "Jeans",
+     "ex": "My ____ are blue.",
+     "note": "Plural-Wort: My jeans ARE blue."
+    },
+    {
+     "en": "why?",
+     "ipa": "[waɪ]",
+     "de": "warum?",
+     "ex": "Lucy is sad. – ____?"
+    },
+    {
+     "en": "never",
+     "ipa": "['nevə]",
+     "de": "nie",
+     "ex": "My brother ____ feeds our dog.",
+     "note": "Gegenteil von always"
+    },
+    {
+     "en": "(to) be in trouble",
+     "ipa": "['trʌbl]",
+     "de": "Ärger haben; Schwierigkeiten haben"
+    },
+    {
+     "en": "story",
+     "ipa": "['stɔːri]",
+     "de": "Geschichte",
+     "ex": "Grandpa tells a funny ____.",
+     "note": "Plural: stories"
+    },
+    {
+     "en": "it shows that ...",
+     "ipa": "[ʃəʊz]",
+     "de": "es zeigt, dass ..."
+    }
+   ]
+  },
+  {
+   "name": "Unit 3 · Clubs und Hobbys",
+   "words": [
+    {
+     "en": "hobby",
+     "ipa": "['hɒbi]",
+     "de": "Hobby",
+     "note": "Plural: hobbies"
+    },
+    {
+     "en": "some",
+     "ipa": "[sʌm]",
+     "de": "einige, ein paar; etwas",
+     "ex": "There are ____ sandwiches for you on the table."
+    },
+    {
+     "en": "(to) join",
+     "ipa": "[dʒɔːn]",
+     "de": "in einen Klub eintreten; sich anschließen",
+     "ex": "You like basketball? ____ our basketball club!"
+    },
+    {
+     "en": "more",
+     "ipa": "[mɔː]",
+     "de": "mehr",
+     "ex": "Can you tell me ____ about the clubs?"
+    },
+    {
+     "en": "information",
+     "ipa": "[,ɪnfə'meɪʃn]",
+     "de": "Information(en)",
+     "note": "kein Plural: Here's the information about our club."
+    },
+    {
+     "en": "4 pm",
+     "ipa": "[,piː 'em]",
+     "de": "16 Uhr (4 Uhr nachmittags)",
+     "note": "pm = Nachmittag/Abend · nie mit o'clock"
+    },
+    {
+     "en": "4 am",
+     "ipa": "[,eɪ 'em]",
+     "de": "4 Uhr morgens",
+     "note": "am = Morgen/Vormittag · nie mit o'clock"
+    },
+    {
+     "en": "(to) edit",
+     "ipa": "['edɪt]",
+     "de": "bearbeiten; schneiden (Film, Video)"
+    },
+    {
+     "en": "gardening",
+     "ipa": "['ɡɑːdnɪŋ]",
+     "de": "Gärtnern, Gartenarbeit"
+    },
+    {
+     "en": "(to) grow",
+     "ipa": "[ɡrəʊ]",
+     "de": "anbauen, anpflanzen"
+    },
+    {
+     "en": "(to) sell",
+     "ipa": "[sel]",
+     "de": "verkaufen"
+    },
+    {
+     "en": "(to) have fun",
+     "ipa": "[fʌn]",
+     "de": "Spaß haben; sich amüsieren",
+     "ex": "Come to the party and ____ ____!"
+    },
+    {
+     "en": "kit",
+     "ipa": "[kɪt]",
+     "de": "Ausrüstung"
+    },
+    {
+     "en": "quiet",
+     "ipa": "['kwaɪət]",
+     "de": "ruhig, still, leise",
+     "ex": "____, please. I have lots of homework."
+    },
+    {
+     "en": "young",
+     "ipa": "[jʌŋ]",
+     "de": "jung",
+     "note": "Gegenteil: old"
+    },
+    {
+     "en": "(to) choose",
+     "ipa": "[tʃuːz]",
+     "de": "aussuchen; (aus)wählen",
+     "ex": "Then ____ one or two clubs."
+    },
+    {
+     "en": "area",
+     "ipa": "['eəriə]",
+     "de": "Bereich; Gebiet, Gegend"
+    },
+    {
+     "en": "lunchtime",
+     "ipa": "['lʌntʃtaɪm]",
+     "de": "Mittagszeit",
+     "ex": "We can meet in the canteen at ____."
+    },
+    {
+     "en": "instrument",
+     "ipa": "['ɪnstrəmənt]",
+     "de": "Instrument",
+     "note": "Betonung: INstrument"
+    },
+    {
+     "en": "(to) sing",
+     "ipa": "[sɪŋ]",
+     "de": "singen"
+    },
+    {
+     "en": "(to) dance",
+     "ipa": "[dɑːns]",
+     "de": "tanzen"
+    },
+    {
+     "en": "from ... to ...",
+     "ipa": "[frɒm]",
+     "de": "von ... bis ..."
+    },
+    {
+     "en": "(to) get angry/cold/...",
+     "ipa": "[get]",
+     "de": "wütend/kalt/... werden",
+     "ex": "My dad is great. He never ____ angry."
+    },
+    {
+     "en": "wet",
+     "ipa": "[wet]",
+     "de": "nass",
+     "ex": "With an umbrella, you can't get ____."
+    },
+    {
+     "en": "umbrella",
+     "ipa": "[ʌm'brelə]",
+     "de": "Schirm, Regenschirm",
+     "ex": "With an ____, you can't get wet."
+    },
+    {
+     "en": "funny",
+     "ipa": "['fʌni]",
+     "de": "witzig, komisch"
+    },
+    {
+     "en": "very",
+     "ipa": "['veri]",
+     "de": "sehr",
+     "ex": "Our cat is ____ funny."
+    },
+    {
+     "en": "joke",
+     "ipa": "[dʒəʊk]",
+     "de": "Witz",
+     "ex": "I know some very good ____."
+    },
+    {
+     "en": "because",
+     "ipa": "[bɪ'kɒz]",
+     "de": "weil",
+     "ex": "Why are you angry? – ____ you're late."
+    },
+    {
+     "en": "really",
+     "ipa": "['rɪəli]",
+     "de": "wirklich",
+     "ex": "Our Maths teacher is ____ nice."
+    },
+    {
+     "en": "sometimes",
+     "ipa": "['sʌmtaɪmz]",
+     "de": "manchmal",
+     "ex": "Mum ____ comes home very late.",
+     "note": "never – sometimes – always"
+    },
+    {
+     "en": "(to) have to go/work",
+     "ipa": "['hæv tə]",
+     "de": "gehen/arbeiten/... müssen",
+     "ex": "Look, it's late. We ____ ____ now."
+    },
+    {
+     "en": "What's the matter?",
+     "ipa": "['mætə]",
+     "de": "Was ist los? / Was ist denn?"
+    },
+    {
+     "en": "which",
+     "ipa": "[wɪtʃ]",
+     "de": "welche/r/s",
+     "ex": "____ clubs do you like?"
+    }
+   ]
+  }
+ ]
+};
+  const BEST_KEY = "lzg-en-best";
+  const topics = EN.topics;
+  function $(id) { return document.getElementById(id); }
+  function bare(s) { return String(s).replace(/^\(to\) /, ""); }
+  function kurzDe(s) { return String(s).split(";")[0].trim(); }
+  topics.forEach(function (t, i) {
+    const n = $("en-tname-" + i); if (n) n.textContent = t.name;
+    const c = $("en-tcount-" + i); if (c) c.textContent = t.words.length + " Wörter · " + t.words.filter(function (w) { return w.ex; }).length + " Lückensätze";
+    const vn = $("en-vname-" + i); if (vn) vn.textContent = t.name;
+  });
+  /* Vokabelliste: Tippen zeigt die deutsche Bedeutung (Selbsttest) */
+  function renderVocab() {
+    topics.forEach(function (t, ti) {
+      const box = $("en-vlist-" + ti);
+      if (!box) return;
+      t.words.forEach(function (w) {
+        const row = document.createElement("div");
+        row.className = "env-row";
+        const en = document.createElement("div");
+        en.className = "env-en";
+        en.innerHTML = "<b>" + QC.esc(w.en) + "</b>" + (w.ipa ? ' <span class="env-ipa">' + QC.esc(w.ipa) + "</span>" : "");
+        const de = document.createElement("div");
+        de.className = "env-de";
+        de.textContent = w.de + (w.note ? "  ·  " + w.note : "");
+        row.appendChild(en);
+        row.appendChild(de);
+        row.addEventListener("click", function () { row.classList.toggle("open"); });
+        box.appendChild(row);
+      });
+    });
+  }
+  renderVocab();
+  function setAll(ti, open) {
+    const box = $("en-vlist-" + ti);
+    if (!box) return;
+    for (let i = 0; i < box.children.length; i++) box.children[i].classList.toggle("open", open);
+  }
+  topics.forEach(function (t, ti) {
+    const sb = $("en-vshow-" + ti);
+    if (sb) sb.addEventListener("click", function () { setAll(ti, true); });
+    const hb = $("en-vhide-" + ti);
+    if (hb) hb.addEventListener("click", function () { setAll(ti, false); });
+  });
+  function loadBest() {
+    try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function fmt(b) { return b ? ("Bestes Ergebnis: " + b.correct + " von " + b.total) : ""; }
+  function showBestAll() {
+    const all = loadBest();
+    topics.forEach(function (t, i) {
+      const el = $("en-tbest-" + i);
+      if (el) el.textContent = fmt(all[i]);
+    });
+  }
+  showBestAll();
+  /* Stufen wie Mathe: 0 = alle, 1 = englisch->deutsch, 2 = deutsch->englisch, 3 = Lueckensaetze */
+  const DIFF_KEY = "lzg-en-diff";
+  let diff = 0;
+  try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
+  function renderDiff() {
+    const bar = $("en-diffbar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const defs = [["🎲", "Alle"], ["🌱", "Englisch → Deutsch"], ["🌤️", "Deutsch → Englisch"], ["🔥", "Lückensätze"]];
+    defs.forEach(function (d, i) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+      b.textContent = d[0] + " " + d[1];
+      b.addEventListener("click", function () {
+        diff = i;
+        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+        renderDiff();
+      });
+      bar.appendChild(b);
+    });
+  }
+  renderDiff();
+  /* Ich-kann-Checkliste wie Mathe ("Was übst du hier?") */
+  const KAN = [
+    "Ich kann die Unit-2-Wörter vom Englischen ins Deutsche übersetzen.",
+    "Ich kann die Unit-2-Wörter vom Deutschen ins Englischen übersetzen.",
+    "Ich kann die Unit-3-Wörter in beide Richtungen übersetzen.",
+    "Ich kann die Wörter in Beispielsätzen einsetzen (Lückensätze).",
+    "Ich kenne die Pluralformen: trophies, potatoes, stories, hobbies, jeans, clothes.",
+    "Ich weiß, dass information im Englischen keinen Plural hat.",
+    "Ich kann Uhrzeiten mit am und pm benutzen – nie zusammen mit o'clock.",
+    "Ich kenne: never – sometimes – always.",
+    "Ich weiß: married TO somebody (Englisch mit to).",
+    "Ich kenne Gegenwort-Paare: young ↔ old, hot ↔ cold."
+  ];
+  function renderKan() {
+    const box = $("en-kan");
+    if (!box) return;
+    box.innerHTML = "";
+    const st = QC.store("lzg-en-kan") || {};
+    KAN.forEach(function (txt, i) {
+      const lab = document.createElement("label");
+      lab.className = "qkan-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!st[i];
+      cb.addEventListener("click", function () {
+        const s = QC.store("lzg-en-kan") || {};
+        s[i] = cb.checked;
+        QC.store("lzg-en-kan", s);
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + txt));
+      box.appendChild(lab);
+    });
+  }
+  renderKan();
+  /* Fragen werden aus den Woertern erzeugt (deterministisch aus dem Runde-Code,
+     gleicher Code = gleiche Fragen, wie bei Mathe). */
+  let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "";
+  function pick3(texts, correctTxt, rng) {
+    const pool = QC.shuffledWith(texts, rng);
+    const out = [];
+    for (let i = 0; i < pool.length && out.length < 3; i++) {
+      if (pool[i] === correctTxt) continue;
+      if (out.indexOf(pool[i]) === -1) out.push(pool[i]);
+    }
+    while (out.length < 3) out.push(pool[out.length % Math.max(1, pool.length)] || "—");
+    return out;
+  }
+  function makeQ(w, type, others, rng) {
+    const disp = w.en + (w.ipa ? " " + w.ipa : "");
+    const enTexts = [], deTexts = [];
+    for (let i = 0; i < others.length; i++) {
+      enTexts.push(bare(others[i].en));
+      if (deTexts.indexOf(others[i].de) === -1) deTexts.push(others[i].de);
+    }
+    let q, answers;
+    if (type === 1) {
+      q = "Was heißt das auf Deutsch?  " + disp;
+      answers = [w.de].concat(pick3(deTexts, w.de, rng));
+    } else if (type === 2) {
+      q = "Wie heißt das auf Englisch?  " + w.de;
+      answers = [bare(w.en)].concat(pick3(enTexts, bare(w.en), rng));
+    } else {
+      q = "Setze das richtige Wort ein (" + kurzDe(w.de) + "):  " + w.ex;
+      answers = [bare(w.en)].concat(pick3(enTexts, bare(w.en), rng));
+    }
+    let info = "<b>" + QC.esc(disp) + "</b> = " + QC.esc(w.de) + (w.note ? " · " + QC.esc(w.note) : "");
+    if (type === 3 && w.ex) info += "<br>Satz: „" + QC.esc(w.ex.split("____").join(bare(w.en))) + "“";
+    return { q: q, answers: answers, correct: 0, info: info };
+  }
+  function buildRound(ti, c) {
+    const rng = QC.rngFor("en|" + ti + "|" + c);
+    const words = topics[ti].words;
+    let src = words;
+    if (diff === 3) src = words.filter(function (w) { return w.ex; });
+    const pool = QC.shuffledWith(src, rng);
+    const chosen = pool.slice(0, Math.min(10, pool.length));
+    return chosen.map(function (w) {
+      const others = [];
+      for (let i = 0; i < words.length; i++) if (words[i] !== w) others.push(words[i]);
+      let type;
+      if (diff === 1) type = 1;
+      else if (diff === 2) type = 2;
+      else if (diff === 3) type = 3;
+      else { const r = rng(); type = r < 0.35 ? 1 : (r < 0.7 ? 2 : (w.ex ? 3 : 1)); }
+      const q = makeQ(w, type, others, rng);
+      return { q: q, order: QC.shuffledWith([0, 1, 2, 3], rng) };
+    });
+  }
+  function lastOf(ti) { const m = QC.store("lzg-qlast") || {}; return m["en|" + ti] || ""; }
+  function saveLast(ti, c) {
+    const m = QC.store("lzg-qlast") || {};
+    m["en|" + ti] = c;
+    QC.store("lzg-qlast", m);
+    const el = $("en-tcode-" + ti);
+    if (el) el.textContent = c;
+  }
+  topics.forEach(function (t, i) {
+    const c = lastOf(i);
+    const el = $("en-tcode-" + i);
+    if (el && c) el.textContent = c;
+  });
+  function startRound(i) {
+    cur = i;
+    code = QC.makeCode();
+    QC.remember(code, "en", i);
+    saveLast(i, code);
+    round = buildRound(i, code);
+    pos = 0; correct = 0;
+    $("en-topics").style.display = "none";
+    $("en-vocab").style.display = "none";
+    $("en-paper").style.display = "none";
+    $("en-kanu").style.display = "none";
+    $("en-end").style.display = "none";
+    $("en-quiz").style.display = "block";
+    $("en-topic-chip").textContent = topics[i].name;
+    $("en-codechip").textContent = "Code: " + code;
+    showQuestion();
+  }
+  function showQuestion() {
+    answered = false;
+    const r = round[pos], q = r.q;
+    $("en-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
+    $("en-score").textContent = "Richtig: " + correct;
+    $("en-q").textContent = q.q;
+    const box = $("en-answers");
+    box.innerHTML = "";
+    const rightPos = r.order.indexOf(q.correct);
+    r.order.forEach(function (ai, p) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary";
+      b.textContent = q.answers[ai];
+      b.addEventListener("click", function () { answer(p, rightPos); });
+      box.appendChild(b);
+    });
+    $("en-info").style.display = "none";
+    $("en-next").style.display = "none";
+  }
+  function answer(p, rightPos) {
+    if (answered) return;
+    answered = true;
+    const q = round[pos].q;
+    const btns = $("en-answers").children;
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = true;
+    if (btns[rightPos]) btns[rightPos].classList.add("ok");
+    if (p === rightPos) { correct++; } else if (btns[p]) { btns[p].classList.add("bad"); }
+    $("en-score").textContent = "Richtig: " + correct;
+    const info = $("en-info");
+    info.innerHTML = (p === rightPos ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
+    info.style.display = "block";
+    const nx = $("en-next");
+    nx.style.display = "inline-block";
+    nx.textContent = pos + 1 >= round.length ? "Zum Ergebnis ▶" : "Weiter ▶";
+    nx.onclick = function () {
+      pos++;
+      if (pos < round.length) showQuestion(); else endRound();
+    };
+  }
+  function endRound() {
+    $("en-quiz").style.display = "none";
+    $("en-end").style.display = "block";
+    const pct = Math.round(100 * correct / round.length);
+    $("en-end-text").textContent = "Fertig: " + correct + " von " + round.length + " richtig (" + pct + " %)";
+    const all = loadBest();
+    const b = all[cur];
+    if (!b || correct > b.correct || (correct === b.correct && round.length > b.total)) {
+      all[cur] = { correct: correct, total: round.length };
+      try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { }
+    }
+    const eb = $("en-end-best");
+    if (eb) eb.textContent = fmt(loadBest()[cur]);
+  }
+  function druckeBlatt(i) {
+    let c = lastOf(i);
+    if (!c) { c = QC.makeCode(); QC.remember(c, "en", i); saveLast(i, c); }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-en", "en-printhint", function () {
+      QC.fillBlatt($("en-print-area"), r, c, "Englisch-Vokabeln", topics[i].name);
+    });
+  }
+  function druckeLoes(i) {
+    const c = lastOf(i);
+    if (!c) {
+      $("en-code-msg").textContent = "Für diese Einheit gibt es noch kein Blatt – drucke erst das Blatt.";
+      return;
+    }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-en", "en-printhint", function () {
+      QC.fillLoes($("en-print-area"), r, c, "Englisch-Vokabeln", topics[i].name);
+    });
+  }
+  topics.forEach(function (t, i) {
+    const b = $("en-tstart-" + i);
+    if (b) b.addEventListener("click", function () { startRound(i); });
+    const pb = $("en-print-blatt-" + i);
+    if (pb) pb.addEventListener("click", function () { druckeBlatt(i); });
+    const pl = $("en-print-loes-" + i);
+    if (pl) pl.addEventListener("click", function () { druckeLoes(i); });
+  });
+  $("en-btn-code").addEventListener("click", function () {
+    const c = String($("en-code-in").value || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+    const msg = $("en-code-msg");
+    if (c.length !== 4) { msg.textContent = "Bitte einen 4-stelligen Code eingeben."; return; }
+    const hit = QC.lookup(c);
+    if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
+    if (hit.s !== "en") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
+    const r = buildRound(hit.t, c);
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    QC.doPrintQ("sec-en", "en-printhint", function () {
+      QC.fillLoes($("en-print-area"), r, c, "Englisch-Vokabeln", topics[hit.t].name);
+    });
+  });
+  $("en-again").addEventListener("click", function () { startRound(cur); });
+  $("en-topic-btn").addEventListener("click", function () {
+    $("en-end").style.display = "none";
+    $("en-quiz").style.display = "none";
+    $("en-topics").style.display = "block";
+    $("en-vocab").style.display = "block";
+    $("en-paper").style.display = "block";
+    $("en-kanu").style.display = "block";
+    showBestAll();
+  });
+})();
+</script>
 <script>(function () {
 const BODYE = document.getElementById("sec-e");
 
@@ -6856,7 +8135,7 @@ init();
 })();</script>
 <script>
 (function () {
-  const SECS = ["sec-start", "sec-m", "sec-de", "sec-e", "sec-bio"];
+  const SECS = ["sec-start", "sec-m", "sec-de", "sec-en", "sec-e", "sec-bio"];
   const KEY = "lzg-sec";
   function show(sec) {
     SECS.forEach(function (id) { document.getElementById(id).classList.toggle("active", id === sec); });
@@ -6869,7 +8148,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 5 · Stand 29.11.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 6 · Stand 04.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
