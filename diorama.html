@@ -66,12 +66,12 @@ input[type=color]{ width:36px; height:30px; border:1px solid rgba(214,203,166,0.
   </div>
   <div class="drow">
     <a id="diaSpiel" class="dbtn" href="https://majeson5070.github.io/">⚔ ZUM SPIEL</a>
-    <span id="diaSub">Diorama D3 · Spiel-Stand: V22aj</span>
+    <span id="diaSub">Diorama D3 · Spiel-Stand: V22ak</span>
   </div>
 </div>
 <div id="diaErr"></div>
 <script>
-// ==== Diorama D3: Figuren-Schau, automatisch gebaut aus dem Spiel-Stand V22aj ====
+// ==== Diorama D3: Figuren-Schau, automatisch gebaut aus dem Spiel-Stand V22ak ====
 // Nur der Figuren-Zeichner und die Einheiten-Daten. Diese App ist ein eigenes
 // Programm ohne Spiel-Logik: kein Gefecht, keine Wirtschaft, kein Gegner-Computer.
 const TILE=32; // V18c: Spielfeld drehbar: MW/MH veraenderlich (Standard 88 x 50 quer, gedreht 50 x 88 hochkant)
@@ -474,7 +474,7 @@ const KG3D=(function(){
     const top=mulC(wall,1.0);
     quadC(V,[x0,y1,z0].concat(top),[x1,y1,z0].concat(top),[x1,y1,z1].concat(top),[x0,y1,z1].concat(top));
   }
-  function houseB(V,o,sc){
+  function houseB(V,o,sc,dep){ // V22ak: dep=1 macht das Nachschubhaus zum Depot wie im 3D-Betrachter: Rolltor, Firstbalken, Kisten und Fass; dep=0 laesst die Kaserne mit Fenstern und Tuer
     const wpx=hx(o.side==='p'?'#7a7263':'#6a6154'), rpx=hx(o.side==='p'?'#948a79':'#857a6d');
     const w=(52*sc), d=(30*sc), hw=15*sc, hr=9*sc; // V22a: eigene Haeuser im selben Wuchs
     const x0=o.x-w/2, x1=o.x+w/2, z0=o.y-d/2, z1=o.y+d/2;
@@ -489,9 +489,18 @@ const KG3D=(function(){
     quadC(V,[x0,y1,z1].concat(rS),[x0,yr,zm].concat(rS),[x1,yr,zm].concat(rS),[x1,y1,z1].concat(rS));
     tri(V,x0,y1,z0,rW[0],rW[1],rW[2], x0,yr,zm,rW[0],rW[1],rW[2], x0,y1,z1,rW[0],rW[1],rW[2]);
     tri(V,x1,y1,z0,rW[0],rW[1],rW[2], x1,y1,z1,rW[0],rW[1],rW[2], x1,yr,zm,rW[0],rW[1],rW[2]);
-    detailB(V,x0,x1,z0,z1,y0,y1,yr,zm,rpx); // V21q: Firstband, Fenster, Tür, Schornstein
+    if(dep){ // V22ak: das Depot des Nachschubhauses: breites Rolltor nach Sueden, Firstbalken, Kistenstapel und Fass davor
+      boxC(V,x0+2,x1-2,yr-1.2,yr+0.4,zm-1.4,zm+1.4,hx('#6e5230')); // der Firstbalken ueber dem Dach wie im Betrachter
+      const tor=hx('#4a4038'), lam=hx('#6a563f');
+      boxC(V,x0+5,x1-5,y0+0.4,y0+6.2,z1+0.15,z1+0.5,tor); // das breite Rolltor in der Kamera-Wand
+      boxC(V,x0+5,x1-5,y0+2.6,y0+3.0,z1+0.2,z1+0.55,lam); boxC(V,x0+5,x1-5,y0+4.7,y0+5.1,z1+0.2,z1+0.55,lam); // die zwei Lamellen des Rolltors
+      boxC(V,x1-13,x1-7,y0,y0+4.4,z1+2,z1+7,hx('#8a6a3f')); boxC(V,x1-11,x1-8,y0+4.4,y0+7.2,z1+2.5,z1+5.5,hx('#a5824f')); // der Kistenstapel am Tor
+      boxC(V,x0+7,x0+10,y0,y0+3.4,z1+2.5,z1+5.5,hx('#5c4a35')); // das Fass vor dem Rolltor
+    } else {
+      detailB(V,x0,x1,z0,z1,y0,y1,yr,zm,rpx); // V21q: Firstband, Fenster, Tür, Schornstein
+    }
   }
-  function townHouseB(V,x,z,w,d,rn){ // V21o: Dorfhäuser, etwas breiter als der gemalte Grundriss, damit die Farbe nie durchschaut; V21v: jede Ortschaft mischt vier Paletten und Höhen
+    function townHouseB(V,x,z,w,d,rn){ // V21o: Dorfhäuser, etwas breiter als der gemalte Grundriss, damit die Farbe nie durchschaut; V21v: jede Ortschaft mischt vier Paletten und Höhen
     const PAL=[['#7d7466','#8a5f4a'],['#8a8272','#6d5647'],['#6f6a5e','#96604a'],['#958a76','#5c5852']]; // V21v: vier Haus-Paletten, keine Zwillinge mehr
     const pv=PAL[Math.floor((rn?rn():0)*PAL.length)%PAL.length];
     const wpx=hx(pv[0]), rpx=hx(pv[1]);
@@ -565,20 +574,18 @@ const KG3D=(function(){
     for(let i=0;i<8;i++){ const a2=i/8*Math.PI*2+0.39, sx=x+Math.cos(a2)*15, sz=z+Math.sin(a2)*10.5;
       boxC(V,sx-3,sx+3,gy,gy+2.6,sz-2.3,sz+2.3,sc); }
   }
-  function werkB(V,w){ // V22d: Werkstatt als echte Halle mit Satteldach, Werkstor, Fenster, Anbau und Kran
+  function werkB(V,w){ // V22d/V22ak: Werkstatt als echte Halle mit Pultdach wie die Fabrik im 3D-Betrachter, dazu Werkstor, Fenster, Anbau und Kran
     const px=(w.side==='p'), wall=hx(px?'#7d7466':'#6d6357'), roof=hx(px?'#948a79':'#857a6d');
     const x=w.x, z=w.y, gy=hAt(x,z)-1;
-    const x0=x-17,x1=x+17,z0=z-13,z1=z+13,y1=gy+10,yr=gy+17;
+    const x0=x-17,x1=x+17,z0=z-13,z1=z+13,yw=gy+10,yb=gy+16.5; // V22ak: das Pultdach faellt nach Westen ab, die Ostwand steht hoch wie die Fabrik im Betrachter
     shadowQ(V,x,z,44,34);
     const wN=mulC(wall,1.14), wS=mulC(wall,0.66), rN=mulC(roof,1.15), rS=mulC(roof,0.58), rW=mulC(roof,0.85);
-    quadC(V,[x0,gy,z0].concat(wN),[x1,gy,z0].concat(wN),[x1,y1,z0].concat(wN),[x0,y1,z0].concat(wN));
-    quadC(V,[x0,gy,z1].concat(wS),[x0,y1,z1].concat(wS),[x1,y1,z1].concat(wS),[x1,gy,z1].concat(wS));
-    quadC(V,[x0,gy,z0].concat(wN),[x0,y1,z0].concat(wN),[x0,y1,z1].concat(wN),[x0,gy,z1].concat(wN));
-    quadC(V,[x1,gy,z0].concat(wS),[x1,gy,z1].concat(wS),[x1,y1,z1].concat(wS),[x1,y1,z0].concat(wS));
-    quadC(V,[x0,y1,z0].concat(rN),[x1,y1,z0].concat(rN),[x1,yr,z].concat(rN),[x0,yr,z].concat(rN));
-    quadC(V,[x0,y1,z1].concat(rS),[x0,yr,z].concat(rS),[x1,yr,z].concat(rS),[x1,y1,z1].concat(rS));
-    tri(V,x0,y1,z0,rW[0],rW[1],rW[2], x0,y1,z1,rW[0],rW[1],rW[2], x0,yr,z,rW[0],rW[1],rW[2]);
-    tri(V,x1,y1,z0,rW[0],rW[1],rW[2], x1,yr,z,rW[0],rW[1],rW[2], x1,y1,z1,rW[0],rW[1],rW[2]);
+    quadC(V,[x0,gy,z0].concat(wN),[x1,gy,z0].concat(wN),[x1,yb,z0].concat(wN),[x0,yw,z0].concat(wN)); // die Nordwand schliesst bis zur schraegen Dachkante
+    quadC(V,[x0,gy,z1].concat(wS),[x0,yw,z1].concat(wS),[x1,yb,z1].concat(wS),[x1,gy,z1].concat(wS)); // die Suedwand ebenfalls
+    quadC(V,[x0,gy,z0].concat(wN),[x0,yw,z0].concat(wN),[x0,yw,z1].concat(wN),[x0,gy,z1].concat(wN)); // die niedrige Westwand
+    quadC(V,[x1,gy,z0].concat(wS),[x1,gy,z1].concat(wS),[x1,yb,z1].concat(wS),[x1,yb,z0].concat(wS)); // der hohe Ost-Giebel
+    quadC(V,[x0,yw,z0].concat(rN),[x0,yw,z].concat(rN),[x1,yb,z].concat(rN),[x1,yb,z0].concat(rN)); // das Pultdach: Nord-Haelfte hell
+    quadC(V,[x0,yw,z].concat(rS),[x0,yw,z1].concat(rS),[x1,yb,z1].concat(rS),[x1,yb,z].concat(rS)); // das Pultdach: Sued-Haelfte dunkel
     const zf=z1+0.35, dk=[0.10,0.11,0.13], gl=[1.0,0.85,0.4];
     quadC(V,[x-8,gy+0.5,zf].concat(dk),[x+8,gy+0.5,zf].concat(dk),[x+8,gy+7,zf].concat(dk),[x-8,gy+7,zf].concat(dk));
     quadC(V,[x+9,gy+3,zf].concat(gl),[x+15,gy+3,zf].concat(gl),[x+15,gy+9,zf].concat(gl),[x+9,gy+9,zf].concat(gl));
@@ -587,7 +594,7 @@ const KG3D=(function(){
     boxC(V,x+17,x+19,gy+6,gy+19,z-1,z+1,kran);
     boxC(V,x+17,x+31,gy+17.5,gy+19,z-1,z+1,kran);
   }
-  function towerB(V,t){ // V22d: Holzturm mit schraegen Beinen, Streben, Plattform und Bruestung wie in der flachen Karte; V22aj: auf die Hoehe des 3D-Betrachters gebracht: Doppeltreling, Leiter, Kiste und Dach ueber der Wache
+    function towerB(V,t){ // V22d: Holzturm mit schraegen Beinen, Streben, Plattform und Bruestung wie in der flachen Karte; V22aj: auf die Hoehe des 3D-Betrachters gebracht: Doppeltreling, Leiter, Kiste und Dach ueber der Wache
     const x=t.x, z=t.y, gy=hAt(x,z), leg=hx('#6b4f33'), plt=hx('#8a6b45'), bra=hx('#a5825a');
     shadowQ(V,x,z,34,26);
     quadC(V,[x-9,gy,z-7].concat(leg),[x-5.5,gy+57,z-4].concat(leg),[x-4.1,gy+57,z-4].concat(leg),[x-7.6,gy,z-7].concat(leg));
@@ -639,20 +646,43 @@ const KG3D=(function(){
       tri(V,x,fy2,fz2,g1[0],g1[1],g1[2], x,fy2+3.4,fz2,g2[0],g2[1],g2[2], x-2.6,fy2+1.3,fz2,g1[0],g1[1],g1[2]);
     }
   }
+  function nebenB(V,nb){ // V22ak: das Nebengebaeude wie im 3D-Betrachter: kleiner Bretterschuppen mit Pultdach, Kammertuer und Feuerholz vor der Kamera-Seite
+    const wall=hx(nb.side==='p'?'#7a6f5c':'#6b6152'), roof=hx(nb.side==='p'?'#8a7a5e':'#7c6d55');
+    const x=nb.x, z=nb.y, gy=hAt(x,z)-1;
+    const x0=x-12,x1=x+12,z0=z-9,z1=z+9,yw=gy+7,yb=gy+10.5; // 24 auf 18 Welt-Einheiten, das Dach faellt nach Westen ab
+    shadowQ(V,x,z,30,22);
+    const wN=mulC(wall,1.14), wS=mulC(wall,0.66), rN=mulC(roof,1.15), rS=mulC(roof,0.58);
+    quadC(V,[x0,gy,z0].concat(wN),[x1,gy,z0].concat(wN),[x1,yb,z0].concat(wN),[x0,yw,z0].concat(wN));
+    quadC(V,[x0,gy,z1].concat(wS),[x0,yw,z1].concat(wS),[x1,yb,z1].concat(wS),[x1,gy,z1].concat(wS));
+    quadC(V,[x0,gy,z0].concat(wN),[x0,yw,z0].concat(wN),[x0,yw,z1].concat(wN),[x0,gy,z1].concat(wN));
+    quadC(V,[x1,gy,z0].concat(wS),[x1,gy,z1].concat(wS),[x1,yb,z1].concat(wS),[x1,yb,z0].concat(wS));
+    quadC(V,[x0,yw,z0].concat(rN),[x0,yw,z].concat(rN),[x1,yb,z].concat(rN),[x1,yb,z0].concat(rN));
+    quadC(V,[x0,yw,z].concat(rS),[x0,yw,z1].concat(rS),[x1,yb,z1].concat(rS),[x1,yb,z].concat(rS));
+    boxC(V,x-2.5,x+2.5,gy,gy+5.4,z1+0.1,z1+0.45,hx('#4a4038')); // die Kammertuer nach Sueden
+    boxC(V,x-6,x-3,gy,gy+2.2,z1+1.5,z1+4.5,hx('#5c4a35')); boxC(V,x-5.6,x-3.4,gy+2.2,gy+4.2,z1+1.8,z1+4.2,hx('#8a6a3f')); // die zwei Feuerholz-Lagen
+  }
+  function antennaB(V,ax,az){ // V22ak: die Funk-Antenne des HQ wie im 3D-Betrachter: Mast mit drei Querstreben und heller Spitze
+    const gy=hAt(ax,az)-1, st=hx('#4a3f2e');
+    boxC(V,ax-0.5,ax+0.5,gy,gy+56,az-0.5,az+0.5,st); // der Mast bis in gute Hoehe
+    for(const yy of [18,34,50]) boxC(V,ax-2.6,ax+2.6,gy+yy,gy+yy+0.8,az-0.35,az+0.35,mulC(st,1.35)); // die drei Querstreben
+    boxC(V,ax-0.35,ax+0.35,gy+56,gy+61,az-0.35,az+0.35,hx('#d8c89a')); // die helle Spitze
+  }
   function buildBldg(){
     const V=[];
     const vis=function(o){ if(o.side!=='e') return 1; return (tileFog(S,Math.floor(o.x/TILE),Math.floor(o.y/TILE))&2)?1:0; };
     for(const h of S.houses){ if(!vis(h)) continue; houseB(V,h,1,1); }
-    for(const k of S.kasernes){ if(!vis(k)) continue; houseB(V,k,1.3,1); }
+    for(const k of S.kasernes){ if(!vis(k)) continue; houseB(V,k,1.3,0); } // V22ak: die Kaserne behaelt Fenster und Tuer, dep=0
     for(const b of S.bunkers){ if(!vis(b)) continue; boxB(V,b.x,b.y,26,20,8,hx('#6a675a'),1); slitB(V,b.x,b.y); sandbagB(V,b.x,b.y); mgB(V,b); } // V21q: Bunker mit Schießscharte; V22a: staerker bemessen; V22d: Sandsaecke davor; V22aj: das MG steckt in der Scharte und blitzt beim Feuern
     for(const w of S.werks){ if(!vis(w)) continue; werkB(V,w); } // V22d: Halle mit Dach, Tor, Fenster, Anbau und Kran statt kahlen Kasten
     for(const t of S.towers){ if(!vis(t)) continue; towerB(V,t); wacheB(V,t); } // V21q: Wachturm mit Spitzdach; V22d: Holzbeine und Bruestung; V22aj: Betrachter-Hoehe, die Wache steht oben auf der Plattform
+    for(const nb of (S.nebens||[])){ if(!vis(nb)) continue; nebenB(V,nb); } // V22ak: die Nebengebaeude als kleine Schuppen mit Pultdach
     for(const t of S.towns){ // V21o: jeder Ort bekommt seine fünf Häuser als echte 3D-Körper
       if(!(tileFog(S,t.x,t.y)&1)) continue;
       const tcx=t.x*TILE+16, tcy=t.y*TILE+16, trnd=mulberry32(t.x*31+t.y);
       const toff=[[-58,-8],[0,-40],[58,-4],[-30,26],[24,28]]; // V22a: gleiche Stellen wie in der flachen Karte
       for(const h of toff){ townHouseB(V,tcx+h[0],tcy+h[1],34+trnd()*8,20+trnd()*6,trnd); } // V22a: groessere Grundrisse; V21v: Zufalls-Generator mitgeben für Paletten und Höhen
       flagB(V,tcx-50,tcy-26,t); // V22c: die Fahne des Besitzers weht als Koerper ueber dem Ort
+      if(t.hq) antennaB(V,tcx-34,tcy-24); // V22ak: die Funk-Antenne am Hauptquartier wie im 3D-Betrachter
     }
     let wn=0;
     { // V22d: die ausgebrannten Panzer stehen in der Raum-Ansicht als Koerper, nur auf erkundetem Boden
