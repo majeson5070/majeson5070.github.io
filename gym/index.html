@@ -173,6 +173,9 @@
   .env-row.open .env-de { display: block; }
   .env-ipa { color: var(--muted); font-size: 0.9em; }
 
+  .kl-playbox { background: var(--bg); border: 1.5px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .kl-playbox .mini { margin: 4px 0; }
+
   .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
   .qhint { background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
@@ -213,7 +216,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln Unit 2 &amp; 3</h3><p>139 Wörter aus dem Englischbuch (S. 186–190): Vokabelliste zum Selbsttesten, Übersetzungs-Quiz in beide Richtungen und Lückensätze – mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>139 Wörter aus dem Englischbuch (S. 186–190) mit Vokabelliste und Quiz – plus 🎯 Klausur-Training: Simple Present, Apostroph-Genitiv und Hörtraining mit 🔊 Vorlese-Funktion. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -455,8 +458,8 @@
 
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
-  <p>Vokabeln Unit 2 &amp; Unit 3 – nach dem Englischbuch, S. 186–190</p>
-  <p class="mini">Quiz-Version: 1 · Stand: 04.12.2026</p>
+  <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 🎯 Klausur-Training – nach dem Englischbuch Access 1 (Cornelsen)</p>
+  <p class="mini">Quiz-Version: 2 · Stand: 07.12.2026</p>
 </header>
 <div class="card" id="en-topics">
   <h3>Sechs Übungen – jede Einheit als eigenes Quiz</h3>
@@ -557,6 +560,72 @@
     <div id="en-vlist-5"></div>
   </div>
 </div>
+
+<div class="card" id="kl-topics">
+  <h3>🎯 Klausur-Training – Übungen zur Klausur</h3>
+  <p class="mini">Drei Klausur-Themen, jedes als eigenes Quiz. Schwierigkeit: <span class="qdiff" id="kl-diffbar"></span></p>
+  <div class="en-topic">
+    <h4 id="kl-tname-0"></h4>
+    <p class="mini" id="kl-tcount-0"></p>
+    <p><button class="btn btn-primary" id="kl-tstart-0">▶ Runde starten</button>
+       <button class="btn btn-secondary" id="kl-print-blatt-0">📄 Blatt drucken</button>
+       <button class="btn btn-secondary" id="kl-print-loes-0">🧾 Lösungsblatt drucken</button></p>
+    <p class="mini">Runde-Code: <b id="kl-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="kl-tbest-0"></p>
+  </div>
+  <div class="en-topic">
+    <h4 id="kl-tname-1"></h4>
+    <p class="mini" id="kl-tcount-1"></p>
+    <p><button class="btn btn-primary" id="kl-tstart-1">▶ Runde starten</button>
+       <button class="btn btn-secondary" id="kl-print-blatt-1">📄 Blatt drucken</button>
+       <button class="btn btn-secondary" id="kl-print-loes-1">🧾 Lösungsblatt drucken</button></p>
+    <p class="mini">Runde-Code: <b id="kl-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="kl-tbest-1"></p>
+  </div>
+  <div class="en-topic">
+    <h4 id="kl-tname-2"></h4>
+    <p class="mini" id="kl-tcount-2"></p>
+    <p><button class="btn btn-primary" id="kl-tstart-2">▶ Runde starten</button>
+       <button class="btn btn-secondary" id="kl-print-blatt-2">📄 Blatt drucken</button>
+       <button class="btn btn-secondary" id="kl-print-loes-2">🧾 Lösungsblatt drucken</button></p>
+    <p class="mini">Runde-Code: <b id="kl-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
+    <p class="mini" id="kl-tbest-2"></p>
+  </div>
+  <p class="mini">Nach dem Buch Access 1 (Cornelsen) und dem passenden Klassenarbeitstrainer. Weitere Klausur-Themen kommen dazu, sobald sie feststehen.</p>
+</div>
+<div class="card" id="kl-paper">
+  <h3>📄 Auf Papier üben</h3>
+  <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema. Beim Hörtraining steht auf dem Blatt ein 🎧-Satz – lies ihn vor, dein Kind hört zu und kreuzt an. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
+  <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
+     <input class="qcode-in" id="kl-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="kl-btn-code">🧾 Lösungen holen</button></p>
+  <p class="mini" id="kl-code-msg"></p>
+</div>
+<div class="card" id="kl-kanu">
+  <h3>📋 Was musst du für die Klausur können?</h3>
+  <p class="mini">Klick dich durch und hake ab, was du sicher kannst.</p>
+  <div id="kl-kan"></div>
+</div>
+<div class="card" id="kl-quiz" style="display:none">
+  <div class="d-bar"><b id="kl-count"></b><span id="kl-score"></span><span class="q-chip" id="kl-topic-chip"></span><span class="q-chip" id="kl-codechip"></span></div>
+  <div class="kl-playbox" id="kl-playbox" style="display:none">
+    <p class="mini">🎧 Hör dir den Satz an – so oft du willst:</p>
+    <p><button class="btn btn-secondary" id="kl-play">🔊 Satz nochmal vorlesen</button></p>
+    <p class="mini" id="kl-hint"></p>
+  </div>
+  <div class="d-q" id="kl-q"></div>
+  <div class="d-answers" id="kl-answers"></div>
+  <div class="sol" id="kl-info" style="display:none"></div>
+  <p><button class="btn btn-primary" id="kl-next" style="display:none">Weiter ▶</button></p>
+</div>
+<div class="card" id="kl-end" style="display:none">
+  <h3 id="kl-end-text"></h3>
+  <p class="mini" id="kl-end-best"></p>
+  <p><button class="btn btn-primary" id="kl-again">🔄 Neue Runde</button>
+     <button class="btn btn-secondary" id="kl-topic-btn">↩ Zur Übersicht</button></p>
+</div>
+<div class="qhint" id="kl-printhint" style="display:none"></div>
+<div class="qprint" id="kl-print-area"></div>
+
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
   <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
@@ -3508,6 +3577,7 @@ window.QC = (function () {
     h += '<div class="qp-nd">Name: ______________________________ Klasse: ________ Datum: ______________</div>';
     round.forEach(function (r, i) {
       h += '<div class="qp-item"><div class="qp-q">' + (i + 1) + '. ' + esc(r.q.q) + '</div>';
+      if (r.q.ptext) h += '<div class="qp-opt">🎧 „' + esc(r.q.ptext) + '“</div>';
       r.order.forEach(function (ai, p) {
         h += '<div class="qp-opt">☐ <b>' + "abcd"[p] + ')</b> ' + esc(r.q.answers[ai]) + '</div>';
       });
@@ -3521,6 +3591,7 @@ window.QC = (function () {
     round.forEach(function (r, i) {
       const p = r.order.indexOf(r.q.correct);
       h += '<div class="qp-lz"><b>' + (i + 1) + '. ' + "abcd"[p] + ') ' + esc(r.q.answers[r.q.correct]) + '</b>';
+      if (r.q.ptext) h += '<br><span class="qp-info">🎧 Satz: „' + esc(r.q.ptext) + '“</span>';
       if (r.q.info) h += '<br><span class="qp-info">' + esc(r.q.info) + '</span>';
       h += '</div>';
     });
@@ -6110,6 +6181,7 @@ window.QC = (function () {
     $("en-vocab").style.display = "none";
     $("en-paper").style.display = "none";
     $("en-kanu").style.display = "none";
+    ["kl-topics", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6217,6 +6289,385 @@ window.QC = (function () {
     $("en-vocab").style.display = "block";
     $("en-paper").style.display = "block";
     $("en-kanu").style.display = "block";
+    ["kl-topics", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "block"; });
+    showBestAll();
+  });
+})();
+</script>
+<script>
+(function () {
+  const QC = window.QC;
+  const KL = {"topics": [{"name": "Simple Present – Formen und Fragen", "desc": "Lückensätze, Verneinung, Fragen, Kurzantworten, Wortstellung – die Formen sitzen, dann klappt die Klausur."}, {"name": "Apostroph – Genitiv-s und its/it's", "desc": "Lena's bike, its oder it's, brothers oder brother's – wann kommt der Apostroph und wann nicht?"}, {"name": "Hörtraining – Sätze verstehen", "desc": "20 Hör-Sätze: 🔊 vorlesen lassen (oder selbst lesen) und die richtige Antwort wählen."}], "spVerbs": [["play", "plays", "football on Saturdays", 0], ["watch", "watches", "TV in the evenings", 1], ["study", "studies", "for her tests", 2], ["go", "goes", "to school by bike", 1], ["do", "does", "the shopping on Fridays", 1], ["make", "makes", "breakfast for the family", 0], ["feed", "feeds", "our rabbit", 0], ["sleep", "sleeps", "on the sofa", 0], ["run", "runs", "in the park", 0], ["text", "texts", "his friends after school", 0], ["sing", "sings", "in a choir", 0], ["dance", "dances", "in the school club", 0], ["sell", "sells", "old books at the flea market", 0], ["grow", "grows", "in our garden", 0], ["tell", "tells", "funny stories", 0], ["choose", "chooses", "her books carefully", 1], ["edit", "edits", "videos for the club", 0], ["jump", "jumps", "on the trampoline", 0], ["wash", "washes", "the car", 1]], "spSubj3": ["he", "she", "my brother", "Maya", "Ben", "our teacher", "my mum", "the cat", "Tom", "my grandpa", "Sue", "Grandma"], "spSubj": [["I", 0], ["you", 0], ["we", 0], ["they", 0], ["he", 1], ["she", 1], ["my brother", 1], ["Maya", 1], ["the cat", 1], ["Tom", 1], ["Grandma", 1], ["our teacher", 1]], "spAdv": ["always", "often", "sometimes", "never"], "spT5": [["he", "he"], ["she", "she"], ["my brother", "he"], ["Grandma", "she"], ["Tom", "he"], ["Maya", "she"], ["the cat", "it"]], "names": ["Lena", "Maya", "Ben", "Tom", "Sue", "Abby", "Anna", "Max", "Emma", "Paul", "Nina", "Leo"], "objs": [["Fahrrad", "bike"], ["Handy", "phone"], ["Gitarre", "guitar"], ["Ball", "ball"], ["Buch", "book"], ["Tennisschläger", "racket"], ["Uhr", "watch"], ["Rucksack", "backpack"]], "spDe": [{"q": "Übersetze: „Er spielt samstags Fußball.“", "answers": ["He plays football on Saturdays.", "He play football on Saturdays.", "He plays football at Saturdays.", "He is play football on Saturdays."], "info": "he → Verb mit -s (plays). Tagesangabe mit <b>on</b>: on Saturdays."}, {"q": "Übersetze: „Sie schaut abends fern.“", "answers": ["She watches TV in the evenings.", "She watch TV in the evenings.", "She watches TV at the evenings.", "She watching TV in the evenings."], "info": "watch → <b>watches</b> (-es). „abends“ = in the evenings."}, {"q": "Übersetze: „Sie macht die Hausaufgaben nach dem Abendessen.“", "answers": ["She does her homework after dinner.", "She do her homework after dinner.", "She does her homework behind dinner.", "She makes her homework after dinner."], "info": "Hausaufgaben machen = <b>do</b> homework (nicht: make)."}, {"q": "Übersetze: „Mein Bruder geht mit dem Fahrrad zur Schule.“", "answers": ["My brother goes to school by bike.", "My brother go to school by bike.", "My brother goes to school with the bike.", "My brother is going to school by bike."], "info": "go → <b>goes</b>; mit dem Fahrrad = <b>by bike</b> (ohne the)."}, {"q": "Übersetze: „Wir füttern unser Kaninchen jeden Tag.“", "answers": ["We feed our rabbit every day.", "We feeds our rabbit every day.", "We feeding our rabbit every day.", "We feed our rabbit all days."], "info": "we → Verb <b>ohne</b> -s (feed). „jeden Tag“ = every day."}, {"q": "Übersetze: „Meine Oma erzählt lustige Geschichten.“", "answers": ["My grandma tells funny stories.", "My grandma tell funny stories.", "My grandma says funny stories.", "My grandma tells funny storys."], "info": "erzählen = <b>tell</b>; Plural: stories (y → ies)."}, {"q": "Übersetze: „Tom lernt für den Test.“", "answers": ["Tom studies for the test.", "Tom study for the test.", "Tom learns for the test.", "Tom studys for the test."], "info": "study → <b>studies</b> (Konsonant + y → -ies)."}, {"q": "Übersetze: „Die Katze schläft nie in meinem Bett.“", "answers": ["The cat never sleeps in my bed.", "The cat sleeps never in my bed.", "Never the cat sleeps in my bed.", "The cat never sleep in my bed."], "info": "never steht <b>vor dem Verb</b>; die Katze → sleeps (mit -s)."}, {"q": "Übersetze: „Ich wasche das Auto am Samstag.“", "answers": ["I wash the car on Saturday.", "I wash the car at Saturday.", "I washes the car on Saturday.", "I am wash the car on Saturday."], "info": "I → Verb ohne -s (wash). Am Samstag = <b>on</b> Saturday."}, {"q": "Übersetze: „Wann beginnt der Film?“", "answers": ["When does the film start?", "When starts the film?", "When do the film start?", "When does the film starts?"], "info": "Frage mit does + <b>Grundform</b>: When does the film start? – kein zweites -s!"}], "ap": [{"q": "The dog wags ____ tail.", "answers": ["its", "it's", "its'", "it"], "lvl": 2, "info": "<b>its</b> = sein/ihr (gehört ihm) – ohne Apostroph. it's = it is."}, {"q": "The cat licks ____ paws.", "answers": ["its", "it's", "its'", "it"], "lvl": 2, "info": "<b>its</b> = Possessivwort, niemals mit Apostroph."}, {"q": "____ raining today. (Es regnet heute.)", "answers": ["It's", "Its", "Its'", "Is"], "lvl": 2, "info": "____ = it is → <b>It's</b> raining (Apostroph = fehlendes i)."}, {"q": "____ ten o'clock. (Es ist 10 Uhr.)", "answers": ["It's", "Its", "Its'", "Is"], "lvl": 2, "info": "Uhrzeit: <b>It's</b> ten o'clock. – it's mit Apostroph."}, {"q": "Das sind meine zwei ____ . (brother → Plural: Brüder)", "answers": ["brothers", "brother's", "brothers'", "brothers's"], "lvl": 2, "info": "Plural: nur -s, <b>KEIN</b> Apostroph. brother's wäre Genitiv („des Bruders“)."}, {"q": "He ____ cool. (look → 3. Person)", "answers": ["looks", "look's", "look", "lookes"], "lvl": 2, "info": "3. Person -s: <b>looks</b> – ganz ohne Apostroph."}, {"q": "Die zwei ____ sind rot. (car → Plural: Autos)", "answers": ["cars", "car's", "cars'", "cares"], "lvl": 2, "info": "Plural-s ohne Apostroph: two <b>cars</b>."}, {"q": "Das ist das Handy ____ Mutter. (my mother → Genitiv)", "answers": ["my mother's", "my mothers", "my mothers'", "my mother"], "lvl": 2, "info": "Genitiv einer Person: Apostroph + s → <b>my mother's</b> phone."}, {"q": "die Tür des Hauses", "answers": ["the door of the house", "the door from the house", "the house's door of", "the door of house"], "lvl": 2, "info": "Bei Sachen: <b>of-Genitiv</b> – the door of the house."}, {"q": "der Anfang des Films", "answers": ["the beginning of the film", "the beginning from the film", "the film's beginning of", "the beginning of film"], "lvl": 2, "info": "Bei Sachen: of-Genitiv – the beginning <b>of the</b> film."}, {"q": "der Name der Katze", "answers": ["the name of the cat", "the name from the cat", "the cat's name of", "the name of cat"], "lvl": 2, "info": "Bei Sachen: of-Genitiv – the name <b>of the</b> cat."}, {"q": "der Ball des Jungen (Person!)", "answers": ["the boy's ball", "the ball from the boy", "the ball of boy", "the boys ball"], "lvl": 2, "info": "Bei Personen: <b>'s-Genitiv</b> – the boy's ball."}, {"q": "das Fahrrad des Mädchens (Person!)", "answers": ["the girl's bike", "the bike from the girl", "the bike of girl", "the girls bike"], "lvl": 2, "info": "Person → 's-Genitiv: <b>the girl's</b> bike."}, {"q": "Das ist das Zimmer ____ . (the twins → Genitiv Plural: der Zwillinge)", "answers": ["the twins'", "the twins's", "the twin's", "the twins"], "lvl": 3, "info": "Plural endet auf -s → Apostroph <b>nach</b> dem s: the twins' room."}, {"q": "Das sind die Fahrräder ____ . (my uncles → Genitiv Plural: der Onkel)", "answers": ["my uncles'", "my uncle's", "my uncles's", "my uncles"], "lvl": 3, "info": "Plural-Genitiv: Apostroph nach dem s – <b>my uncles'</b> bikes."}, {"q": "Das Zimmer meiner Brüder", "answers": ["my brothers' room", "my brothers's room", "my brother's room", "my brothers room"], "lvl": 3, "info": "Brüder = brothers (Plural auf -s) → Apostroph dahinter: <b>my brothers'</b> room."}, {"q": "Die Jacke der Zwillinge", "answers": ["the twins' jacket", "the twins's jacket", "the twin's jacket", "the twins jacket"], "lvl": 3, "info": "Plural-Genitiv: <b>the twins'</b> jacket – Apostroph nach dem s."}, {"q": "Das Auto meiner Onkel", "answers": ["my uncles' car", "my uncles's car", "my uncle's car", "my uncles car"], "lvl": 3, "info": "Plural-Genitiv: <b>my uncles'</b> car."}], "hoer": [{"q": "Was machen Abby und Maya?", "answers": ["Sie segeln auf dem See.", "Sie schwimmen im See.", "Sie angeln am See.", "Sie paddeln auf dem Fluss."], "ptext": "Abby and Maya go sailing on the lake.", "lvl": 1, "info": "Satz: „Abby and Maya go sailing on the lake.“ – to go sailing = segeln gehen, the lake = der See."}, {"q": "Wo schläft die Katze?", "answers": ["Auf dem Sofa.", "Auf dem Bett.", "Unter dem Tisch.", "Im Garten."], "ptext": "Our cat always sleeps on the sofa.", "lvl": 1, "info": "Satz: „Our cat always sleeps on the sofa.“ – on the sofa = auf dem Sofa."}, {"q": "Wann trifft sich der Film-Club?", "answers": ["Von 3 bis 4 Uhr nachmittags.", "Von 2 bis 3 Uhr nachmittags.", "Von 3 bis 4 Uhr morgens.", "Von 4 bis 5 Uhr nachmittags."], "ptext": "The Film Making Club meets from three to four pm.", "lvl": 1, "info": "Satz: „The Film Making Club meets from three to four pm.“ – pm = nachmittags."}, {"q": "Wann spielt Ben Fußball?", "answers": ["An Samstagen.", "An Sonntagen.", "Nach der Schule.", "Am Montagmorgen."], "ptext": "Ben plays football on Saturdays.", "lvl": 1, "info": "Satz: „Ben plays football on Saturdays.“ – on Saturdays = an Samstagen."}, {"q": "Was macht die Mutter?", "answers": ["Sie macht das Frühstück.", "Sie macht das Abendessen.", "Sie kauft Frühstück ein.", "Sie wäscht das Auto."], "ptext": "My mum makes breakfast for the family.", "lvl": 1, "info": "Satz: „My mum makes breakfast for the family.“ – to make breakfast = Frühstück machen."}, {"q": "Was hat Toms Bruder?", "answers": ["Zwei Meerschweinchen.", "Zwei Hamster.", "Zwei Kaninchen.", "Zwei Katzen."], "ptext": "Tom's brother has two guinea pigs.", "lvl": 1, "info": "Satz: „Tom's brother has two guinea pigs.“ – guinea pigs = Meerschweinchen."}, {"q": "Was stimmt über Maya?", "answers": ["Sie kommt nie zu spät.", "Sie kommt immer zu spät.", "Sie kommt manchmal zu spät.", "Sie geht früh nach Hause."], "ptext": "Maya is never late for school.", "lvl": 1, "info": "Satz: „Maya is never late for school.“ – never late = nie zu spät."}, {"q": "Wer füttert den Hund?", "answers": ["Nur der Sprecher (ich).", "Nur der Bruder.", "Beide abwechselnd.", "Niemand."], "ptext": "My brother never feeds our dog. I always feed it.", "lvl": 2, "info": "Satz: „My brother never feeds our dog. I always feed it.“ – never = der Bruder nie, I always = ich immer."}, {"q": "Wann sieht die Familie fern?", "answers": ["Abends.", "Morgens.", "Morgens und abends.", "Nie."], "ptext": "We watch TV in the evenings, but not in the mornings.", "lvl": 2, "info": "Satz: „We watch TV in the evenings, but not in the mornings.“ – but not = aber nicht."}, {"q": "Wann macht Sue ihre Hausaufgaben?", "answers": ["Nach dem Abendessen um 7 Uhr.", "Vor dem Abendessen um 6 Uhr.", "Nach dem Mittagessen um 1 Uhr.", "Am Wochenende."], "ptext": "Sue does her homework after dinner at seven o'clock.", "lvl": 2, "info": "Satz: „Sue does her homework after dinner at seven o'clock.“ – after dinner = nach dem Abendessen."}, {"q": "Was macht der Lehrer an Freitagen?", "answers": ["Er erzählt lustige Geschichten.", "Er liest ein Buch vor.", "Er singt Lieder.", "Er spielt einen Film."], "ptext": "Our teacher tells funny stories on Fridays.", "lvl": 2, "info": "Satz: „Our teacher tells funny stories on Fridays.“ – to tell stories = Geschichten erzählen."}, {"q": "Was wächst in Opas Garten?", "answers": ["Tomaten und Bohnen.", "Tomaten und Kartoffeln.", "Äpfel und Bohnen.", "Blumen und Kräuter."], "ptext": "Grandpa grows tomatoes and beans in his garden.", "lvl": 2, "info": "Satz: „Grandpa grows tomatoes and beans in his garden.“ – to grow = anbauen/wachsen."}, {"q": "Wie kommen die Zwillinge zur Schule?", "answers": ["Mit dem Fahrrad.", "Mit dem Bus.", "Zu Fuß.", "Mit dem Auto."], "ptext": "The twins go to school by bike, not by bus.", "lvl": 2, "info": "Satz: „The twins go to school by bike, not by bus.“ – by bike = mit dem Fahrrad."}, {"q": "Wer kocht das Essen?", "answers": ["Der Vater.", "Lena.", "Beide zusammen.", "Die Mutter."], "ptext": "Lena washes the dishes, and her dad cooks the meal.", "lvl": 2, "info": "Satz: „Lena washes the dishes, and her dad cooks the meal.“ – to cook = kochen."}, {"q": "Wann beginnt der Film?", "answers": ["Um Viertel nach fünf.", "Um Viertel vor fünf.", "Um halb fünf.", "Um genau fünf."], "ptext": "The film starts at quarter past five.", "lvl": 2, "info": "Satz: „The film starts at quarter past five.“ – quarter past five = Viertel nach fünf."}, {"q": "Warum kann der Sprecher nicht schwimmen gehen?", "answers": ["Weil er zu viele Hausaufgaben hat.", "Weil es regnet.", "Weil das Becken geschlossen ist.", "Weil er krank ist."], "ptext": "I can't go swimming today because I have too much homework.", "lvl": 3, "info": "Satz: „I can't go swimming today because I have too much homework.“ – because = weil."}, {"q": "Warum nimmt Anna das rote T-Shirt?", "answers": ["Weil das blaue zu groß ist.", "Weil sie Rot lieber mag.", "Weil das blaue zu klein ist.", "Weil es billiger ist."], "ptext": "Anna chooses the red T-shirt because blue is too big for her.", "lvl": 3, "info": "Satz: „Anna chooses the red T-shirt because blue is too big for her.“ – too big = zu groß."}, {"q": "Warum isst Max keine Würstchen?", "answers": ["Weil er sie nicht mag.", "Weil er sie nicht verträgt.", "Weil es keine mehr gibt.", "Weil er satt ist."], "ptext": "Max doesn't eat sausages because he doesn't like them.", "lvl": 3, "info": "Satz: „Max doesn't eat sausages because he doesn't like them.“ – doesn't like = mag nicht."}, {"q": "Was passiert am Ende der Stunde?", "answers": ["Es werden englische Lieder gesungen.", "Es wird ein Test geschrieben.", "Alle lesen ein Buch.", "Der Lehrer erzählt eine Geschichte."], "ptext": "We always sing English songs at the end of the lesson.", "lvl": 3, "info": "Satz: „We always sing English songs at the end of the lesson.“ – at the end of = am Ende von."}, {"q": "Was passt am besten?", "answers": ["Kate trainiert mittwochs eine Stunde Judo.", "Kate trainiert dienstags Judo.", "Kate macht mittwochs von 4 bis 5 eine Judo-Prüfung.", "Kate geht freitags zum Judo."], "ptext": "Kate goes to the judo club on Wednesdays from four to five.", "lvl": 3, "info": "Satz: „Kate goes to the judo club on Wednesdays from four to five.“ – on Wednesdays = mittwochs."}], "kan": ["Ich kann die 3. Person bilden: he plays, she watches.", "Ich kenne die Schreibweisen: -s, -es (watch → watches, go → goes) und y → -ies (study → studies).", "Ich kann Sätze verneinen: he doesn't play / they don't play.", "Ich kann Fragen mit Do bzw. Does stellen (Does he play …?).", "Ich kann Kurzantworten geben: Yes, he does. / No, she doesn't.", "Ich weiß, wo always, often, sometimes und never stehen: vor dem Verb.", "Ich kann den Genitiv mit Apostroph bilden: Lena's bike.", "Ich weiß: KEIN Apostroph beim Plural (brothers) und bei der 3. Person (looks).", "Ich kenne den Unterschied zwischen its (sein) und it's (it is).", "Ich kann beim Hören Tätigkeiten, Uhrzeiten und Gründe verstehen."]};
+  const BEST_KEY = "lzg-en-kl-best";
+  const DIFF_KEY = "lzg-en-kl-diff";
+  const KAN_KEY = "lzg-en-kl-kan";
+  function $(id) { return document.getElementById(id); }
+  const topics = KL.topics;
+  topics.forEach(function (t, i) {
+    const n = $("kl-tname-" + i); if (n) n.textContent = t.name;
+    const c = $("kl-tcount-" + i); if (c) c.textContent = t.desc;
+  });
+  function loadBest() {
+    try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function fmt(b) { return b ? ("Bestes Ergebnis: " + b.correct + " von " + b.total) : ""; }
+  function showBestAll() {
+    const all = loadBest();
+    topics.forEach(function (t, i) {
+      const el = $("kl-tbest-" + i);
+      if (el) el.textContent = fmt(all[i]);
+    });
+  }
+  showBestAll();
+  let diff = 0;
+  try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
+  function renderDiff() {
+    const bar = $("kl-diffbar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const defs = [["🎲", "Alle"], ["🌱", "Leicht"], ["🌤️", "Mittel"], ["🔥", "Schwer"]];
+    defs.forEach(function (d, i) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+      b.textContent = d[0] + " " + d[1];
+      b.addEventListener("click", function () {
+        diff = i;
+        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+        renderDiff();
+      });
+      bar.appendChild(b);
+    });
+  }
+  renderDiff();
+  function renderKan() {
+    const box = $("kl-kan");
+    if (!box) return;
+    box.innerHTML = "";
+    const st = QC.store(KAN_KEY) || {};
+    KL.kan.forEach(function (txt, i) {
+      const lab = document.createElement("label");
+      lab.className = "qkan-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!st[i];
+      cb.addEventListener("click", function () {
+        const s = QC.store(KAN_KEY) || {};
+        s[i] = cb.checked;
+        QC.store(KAN_KEY, s);
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + txt));
+      box.appendChild(lab);
+    });
+  }
+  renderKan();
+  let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "", curPtext = "";
+  /* Vorlesen ueber speechSynthesis – ohne TTS: Satz zum Selber-Lesen anzeigen */
+  function playText(txt) {
+    const hint = $("kl-hint");
+    if (!hint) return;
+    let ok = false;
+    try {
+      if (typeof speechSynthesis !== "undefined" && speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "en-GB"; u.rate = 0.9;
+        let v = null;
+        const vs = speechSynthesis.getVoices();
+        for (let i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.indexOf("en-GB") === 0) { v = vs[i]; break; }
+        if (!v) for (let i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.indexOf("en") === 0) { v = vs[i]; break; }
+        if (v) u.voice = v;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (ok) hint.textContent = "🔊 Der Satz wird vorgelesen. Klick den Knopf für nochmal.";
+    else hint.textContent = "Vorlesen geht hier nicht – lies den Satz stattdessen selbst: „" + txt + "“";
+  }
+  $("kl-play").addEventListener("click", function () { if (curPtext) playText(curPtext); });
+  /* Simple Present: Fragen werden bestimmt aus dem Runde-Code erzeugt */
+  function badForm(v) { return v[0] + (v[3] === 0 ? "es" : "s"); }
+  function otherThird(v, rng) {
+    for (let t = 0; t < 40; t++) {
+      const w = KL.spVerbs[Math.floor(rng() * KL.spVerbs.length)];
+      if (w[1] !== v[1]) return w[1];
+    }
+    return "makes";
+  }
+  function distinct4(a) { return a.length === 4 && (new Set(a)).size === 4; }
+  function genSP(type, rng, used) {
+    for (let t = 0; t < 30; t++) {
+      const v = KL.spVerbs[Math.floor(rng() * KL.spVerbs.length)];
+      let q, answers, info, key;
+      if (type === 1) {
+        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
+        key = "1|" + s + "|" + v[0];
+        if (used[key]) continue;
+        q = s + " ____ " + v[2] + ".  (to " + v[0] + ")";
+        answers = [v[1], v[0], badForm(v), otherThird(v, rng)];
+        info = "3. Person (he/she/it): -s anhängen → <b>" + v[1] + "</b>. „" + s + " " + v[1] + " " + v[2] + ".“";
+      } else if (type === 2) {
+        key = "2|" + v[0];
+        if (used[key]) continue;
+        q = "Wie heißt die 3. Person von „" + v[0] + "“?";
+        answers = [v[1], badForm(v), v[0], otherThird(v, rng)];
+        info = v[3] === 1 ? "Auf s, sh, ch, x, o endet das Verb → <b>-es</b>: " + v[1] + "." : (v[3] === 2 ? "Konsonant + y → y wird zu <b>-ies</b>: " + v[1] + "." : "Regelmäßig <b>-s</b> anhängen: " + v[1] + ".");
+      } else if (type === 3) {
+        const s = KL.spSubj[Math.floor(rng() * KL.spSubj.length)];
+        key = "3|" + s[0] + "|" + v[0];
+        if (used[key]) continue;
+        q = s[0] + " ____ (not / " + v[0] + ") " + v[2] + ".";
+        if (s[1]) answers = ["doesn't " + v[0], "don't " + v[0], "doesn't " + v[1], "not " + v[0]];
+        else answers = ["don't " + v[0], "doesn't " + v[0], "don't " + v[1], "not " + v[0]];
+        info = s[1] ? "he/she/it → <b>doesn't</b> + Grundform (das Verb ohne -s)." : "I/you/we/they → <b>don't</b> + Grundform.";
+      } else if (type === 4) {
+        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
+        key = "4|" + s + "|" + v[0];
+        if (used[key]) continue;
+        q = "Welche Frage ist richtig?";
+        answers = [
+          "Does " + s + " " + v[0] + " " + v[2] + "?",
+          "Does " + s + " " + v[1] + " " + v[2] + "?",
+          "Do " + s + " " + v[0] + " " + v[2] + "?",
+          "Do " + s + " " + v[1] + " " + v[2] + "?"
+        ];
+        info = "Fragen mit he/she/it: <b>Does</b> + Person + Grundform (das -s fällt weg!): „" + answers[0] + "“";
+      } else if (type === 5) {
+        const p = KL.spT5[Math.floor(rng() * KL.spT5.length)];
+        const yes = rng() < 0.5;
+        key = "5|" + p[0] + "|" + v[0] + (yes ? "|y" : "|n");
+        if (used[key]) continue;
+        q = "Does " + p[0] + " " + v[0] + " " + v[2] + "? – " + (yes ? "Yes" : "No") + ", ____";
+        if (yes) answers = [p[1] + " does", p[1] + " " + v[1], "does " + p[1], p[1] + " doesn't"];
+        else answers = [p[1] + " doesn't", p[1] + " don't", "does " + p[1], p[1] + " does"];
+        info = "Kurzantwort: <b>" + answers[0] + "</b>. – Nach Yes/No kommt does oder doesn't, nie das volle Verb.";
+      } else {
+        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
+        const a = KL.spAdv[Math.floor(rng() * KL.spAdv.length)];
+        key = "6|" + s + "|" + v[0] + "|" + a;
+        if (used[key]) continue;
+        q = "Welcher Satz ist richtig?";
+        answers = [
+          s + " " + a + " " + v[1] + " " + v[2] + ".",
+          s + " " + v[1] + " " + a + " " + v[2] + ".",
+          s + " " + a + " " + v[0] + " " + v[2] + ".",
+          s + " " + a + " " + v[0] + "ing " + v[2] + "."
+        ];
+        info = "always, often, sometimes, never stehen <b>vor dem Verb</b> – und bei he/she/it kommt -s ans Verb: „" + answers[0] + "“";
+      }
+      if (!distinct4(answers)) continue;
+      used[key] = 1;
+      return { q: q, answers: answers, correct: 0, info: info };
+    }
+    return null;
+  }
+  function genAP(kind, rng, used) {
+    for (let t = 0; t < 30; t++) {
+      const n = KL.names[Math.floor(rng() * KL.names.length)];
+      const o = KL.objs[Math.floor(rng() * KL.objs.length)];
+      const key = kind + "|" + n + "|" + o[0];
+      if (used[key]) continue;
+      let q, info;
+      if (kind === 1) {
+        q = "Das ist ____ " + o[0] + ". (" + n + ")";
+        info = "Genitiv einer Person: Apostroph <b>vor</b> dem s → " + n + "'s " + o[1] + " (= das " + o[0] + " von " + n + ").";
+      } else {
+        q = "Wem gehört das " + o[0] + "? – Es ist ____ " + o[0] + ". (" + n + ")";
+        info = "Wessen-Frage → Genitiv mit 's: <b>" + n + "'s " + o[1] + "</b>.";
+      }
+      const answers = [n + "'s " + o[1], n + "s " + o[1], n + "s' " + o[1], n + " " + o[1]];
+      if (!distinct4(answers)) continue;
+      used[key] = 1;
+      return { q: q, answers: answers, correct: 0, info: info };
+    }
+    return null;
+  }
+  function staticPick(items, rng) {
+    const idx = QC.shuffledWith(items.map(function (x, i) { return i; }), rng);
+    return idx.map(function (i) { return items[i]; });
+  }
+  function plain(x) { return { q: x.q, answers: x.answers, correct: 0, info: x.info, ptext: x.ptext || "" }; }
+  function buildRound(ti, c) {
+    const rng = QC.rngFor("kl|" + ti + "|" + c);
+    const used = {};
+    let qs = [];
+    if (ti === 0) {
+      if (diff === 1) {
+        for (let i = 0; i < 10; i++) { const it = genSP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
+      } else if (diff === 2) {
+        for (let i = 0; i < 10; i++) { const it = genSP(3 + (i % 3), rng, used); if (it) qs.push(it); }
+      } else if (diff === 3) {
+        for (let i = 0; i < 5; i++) { const it = genSP(6, rng, used); if (it) qs.push(it); }
+        staticPick(KL.spDe, rng).slice(0, 5).forEach(function (d) { qs.push(plain(d)); });
+      } else {
+        const plan = [1, 2, 3, 4, 5, 6, 7, 1, 2, 6];
+        QC.shuffledWith(plan, rng).forEach(function (ty) {
+          if (ty === 7) {
+            const d = KL.spDe[Math.floor(rng() * KL.spDe.length)];
+            const k = "7|" + d.q;
+            if (used[k]) return;
+            used[k] = 1;
+            qs.push(plain(d));
+          } else {
+            const it = genSP(ty, rng, used);
+            if (it) qs.push(it);
+          }
+        });
+      }
+    } else if (ti === 1) {
+      if (diff === 1) {
+        for (let i = 0; i < 10; i++) { const it = genAP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
+      } else if (diff === 2) {
+        qs = staticPick(KL.ap.filter(function (a) { return a.lvl === 2; }), rng).slice(0, 10).map(plain);
+      } else if (diff === 3) {
+        qs = staticPick(KL.ap.filter(function (a) { return a.lvl === 3; }), rng).map(plain);
+      } else {
+        for (let i = 0; i < 6; i++) { const it = genAP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
+        staticPick(KL.ap, rng).slice(0, 4).forEach(function (a) { qs.push(plain(a)); });
+      }
+    } else {
+      let src = KL.hoer;
+      if (diff === 1) src = KL.hoer.filter(function (h) { return h.lvl === 1; });
+      else if (diff === 2) src = KL.hoer.filter(function (h) { return h.lvl === 2; });
+      else if (diff === 3) src = KL.hoer.filter(function (h) { return h.lvl === 3; });
+      const n = diff === 0 ? 10 : src.length;
+      qs = staticPick(src, rng).slice(0, n).map(plain);
+    }
+    return qs.map(function (q) { return { q: q, order: QC.shuffledWith([0, 1, 2, 3], rng) }; });
+  }
+  function lastOf(ti) { const m = QC.store("lzg-qlast") || {}; return m["kl|" + ti] || ""; }
+  function saveLast(ti, c) {
+    const m = QC.store("lzg-qlast") || {};
+    m["kl|" + ti] = c;
+    QC.store("lzg-qlast", m);
+    const el = $("kl-tcode-" + ti);
+    if (el) el.textContent = c;
+  }
+  topics.forEach(function (t, i) {
+    const c = lastOf(i);
+    const el = $("kl-tcode-" + i);
+    if (el && c) el.textContent = c;
+  });
+  const CARDS = ["kl-topics", "kl-paper", "kl-kanu", "en-topics", "en-vocab", "en-paper", "en-kanu"];
+  function hideAll() {
+    CARDS.forEach(function (id) { $(id).style.display = "none"; });
+    $("kl-end").style.display = "none";
+  }
+  function startRound(i) {
+    cur = i;
+    code = QC.makeCode();
+    QC.remember(code, "enkl", i);
+    saveLast(i, code);
+    round = buildRound(i, code);
+    pos = 0; correct = 0;
+    hideAll();
+    $("kl-quiz").style.display = "block";
+    $("kl-topic-chip").textContent = topics[i].name;
+    $("kl-codechip").textContent = "Code: " + code;
+    showQuestion();
+  }
+  function showQuestion() {
+    answered = false;
+    const r = round[pos], q = r.q;
+    $("kl-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
+    $("kl-score").textContent = "Richtig: " + correct;
+    $("kl-q").textContent = q.q;
+    curPtext = q.ptext || "";
+    const pb = $("kl-playbox");
+    if (q.ptext) { pb.style.display = "block"; $("kl-hint").textContent = ""; playText(q.ptext); }
+    else { pb.style.display = "none"; }
+    const box = $("kl-answers");
+    box.innerHTML = "";
+    const rightPos = r.order.indexOf(q.correct);
+    r.order.forEach(function (ai, p) {
+      const b = document.createElement("button");
+      b.className = "btn btn-secondary";
+      b.textContent = q.answers[ai];
+      b.addEventListener("click", function () { answer(p, rightPos); });
+      box.appendChild(b);
+    });
+    $("kl-info").style.display = "none";
+    $("kl-next").style.display = "none";
+  }
+  function answer(p, rightPos) {
+    if (answered) return;
+    answered = true;
+    const q = round[pos].q;
+    const btns = $("kl-answers").children;
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = true;
+    if (btns[rightPos]) btns[rightPos].classList.add("ok");
+    if (p === rightPos) { correct++; } else if (btns[p]) { btns[p].classList.add("bad"); }
+    $("kl-score").textContent = "Richtig: " + correct;
+    const info = $("kl-info");
+    info.innerHTML = (p === rightPos ? "<b>✅ Richtig!</b> " : "<b>❌ Nicht ganz.</b> Richtig ist: <b>" + q.answers[q.correct] + "</b>. ") + (q.info || "");
+    info.style.display = "block";
+    const nx = $("kl-next");
+    nx.style.display = "inline-block";
+    nx.textContent = pos + 1 >= round.length ? "Zum Ergebnis ▶" : "Weiter ▶";
+    nx.onclick = function () {
+      pos++;
+      if (pos < round.length) showQuestion(); else endRound();
+    };
+  }
+  function endRound() {
+    $("kl-quiz").style.display = "none";
+    $("kl-end").style.display = "block";
+    const pct = Math.round(100 * correct / round.length);
+    $("kl-end-text").textContent = "Fertig: " + correct + " von " + round.length + " richtig (" + pct + " %)";
+    const all = loadBest();
+    const b = all[cur];
+    if (!b || correct > b.correct || (correct === b.correct && round.length > b.total)) {
+      all[cur] = { correct: correct, total: round.length };
+      try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { }
+    }
+    const eb = $("kl-end-best");
+    if (eb) eb.textContent = fmt(loadBest()[cur]);
+  }
+  function druckeBlatt(i) {
+    let c = lastOf(i);
+    if (!c) { c = QC.makeCode(); QC.remember(c, "enkl", i); saveLast(i, c); }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-en", "kl-printhint", function () {
+      QC.fillBlatt($("kl-print-area"), r, c, "Englisch Klausur-Training", topics[i].name);
+    });
+  }
+  function druckeLoes(i) {
+    const c = lastOf(i);
+    if (!c) {
+      $("kl-code-msg").textContent = "Für dieses Thema gibt es noch kein Blatt – drucke erst das Blatt.";
+      return;
+    }
+    const r = buildRound(i, c);
+    QC.doPrintQ("sec-en", "kl-printhint", function () {
+      QC.fillLoes($("kl-print-area"), r, c, "Englisch Klausur-Training", topics[i].name);
+    });
+  }
+  topics.forEach(function (t, i) {
+    const b = $("kl-tstart-" + i);
+    if (b) b.addEventListener("click", function () { startRound(i); });
+    const pb = $("kl-print-blatt-" + i);
+    if (pb) pb.addEventListener("click", function () { druckeBlatt(i); });
+    const pl = $("kl-print-loes-" + i);
+    if (pl) pl.addEventListener("click", function () { druckeLoes(i); });
+  });
+  $("kl-btn-code").addEventListener("click", function () {
+    const c = String($("kl-code-in").value || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+    const msg = $("kl-code-msg");
+    if (c.length !== 4) { msg.textContent = "Bitte einen 4-stelligen Code eingeben."; return; }
+    const hit = QC.lookup(c);
+    if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
+    if (hit.s !== "enkl") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
+    const r = buildRound(hit.t, c);
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    QC.doPrintQ("sec-en", "kl-printhint", function () {
+      QC.fillLoes($("kl-print-area"), r, c, "Englisch Klausur-Training", topics[hit.t].name);
+    });
+  });
+  $("kl-again").addEventListener("click", function () { startRound(cur); });
+  $("kl-topic-btn").addEventListener("click", function () {
+    $("kl-end").style.display = "none";
+    $("kl-quiz").style.display = "none";
+    CARDS.forEach(function (id) { $(id).style.display = "block"; });
     showBestAll();
   });
 })();
@@ -8148,7 +8599,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 6 · Stand 04.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 7 · Stand 07.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Klausur-Training, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
