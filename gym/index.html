@@ -173,6 +173,9 @@
   .env-row.open .env-de { display: block; }
   .env-ipa { color: var(--muted); font-size: 0.9em; }
 
+  .subnav { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 14px 0; }
+  .subnav-btn { border: 1.5px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 0.92rem; cursor: pointer; }
+  .subnav-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   .kl-playbox { background: var(--bg); border: 1.5px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
   .kl-playbox .mini { margin: 4px 0; }
 
@@ -216,7 +219,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>139 Wörter aus dem Englischbuch (S. 186–190) mit Vokabelliste und Quiz – plus 🎯 Klausur-Training: Simple Present, Apostroph-Genitiv und Hörtraining mit 🔊 Vorlese-Funktion. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln Unit 2 &amp; 3 (139 Wörter) – plus 🎯 Klausur-Training je Thema ein eigener Punkt: Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -459,8 +462,16 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 🎯 Klausur-Training – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 2 · Stand: 07.12.2026</p>
+  <p class="mini">Quiz-Version: 3 · Stand: 07.12.2026</p>
 </header>
+
+<nav class="subnav no-print" id="en-subnav">
+  <button class="subnav-btn" id="en-tab-vocab" data-entab="vocab">📖 Vokabeln Unit 2 &amp; 3</button>
+  <button class="subnav-btn" id="en-tab-kl0" data-entab="kl0">🎯 Simple Present</button>
+  <button class="subnav-btn" id="en-tab-kl1" data-entab="kl1">✏️ Apostroph</button>
+  <button class="subnav-btn" id="en-tab-kl2" data-entab="kl2">🎧 Hörtraining</button>
+</nav>
+
 <div class="card" id="en-topics">
   <h3>Sechs Übungen – jede Einheit als eigenes Quiz</h3>
   <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar"></span></p>
@@ -561,38 +572,36 @@
   </div>
 </div>
 
-<div class="card" id="kl-topics">
-  <h3>🎯 Klausur-Training – Übungen zur Klausur</h3>
-  <p class="mini">Drei Klausur-Themen, jedes als eigenes Quiz. Schwierigkeit: <span class="qdiff" id="kl-diffbar"></span></p>
-  <div class="en-topic">
-    <h4 id="kl-tname-0"></h4>
+  <div class="card" id="kl-card-0">
+    <h3 id="kl-tname-0">Simple Present – Formen und Fragen</h3>
     <p class="mini" id="kl-tcount-0"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-0"></span></p>
     <p><button class="btn btn-primary" id="kl-tstart-0">▶ Runde starten</button>
        <button class="btn btn-secondary" id="kl-print-blatt-0">📄 Blatt drucken</button>
        <button class="btn btn-secondary" id="kl-print-loes-0">🧾 Lösungsblatt drucken</button></p>
     <p class="mini">Runde-Code: <b id="kl-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="kl-tbest-0"></p>
   </div>
-  <div class="en-topic">
-    <h4 id="kl-tname-1"></h4>
+  <div class="card" id="kl-card-1">
+    <h3 id="kl-tname-1">Apostroph – Genitiv-s und its/it's</h3>
     <p class="mini" id="kl-tcount-1"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-1"></span></p>
     <p><button class="btn btn-primary" id="kl-tstart-1">▶ Runde starten</button>
        <button class="btn btn-secondary" id="kl-print-blatt-1">📄 Blatt drucken</button>
        <button class="btn btn-secondary" id="kl-print-loes-1">🧾 Lösungsblatt drucken</button></p>
     <p class="mini">Runde-Code: <b id="kl-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="kl-tbest-1"></p>
   </div>
-  <div class="en-topic">
-    <h4 id="kl-tname-2"></h4>
+  <div class="card" id="kl-card-2">
+    <h3 id="kl-tname-2">Hörtraining – Sätze verstehen</h3>
     <p class="mini" id="kl-tcount-2"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-2"></span></p>
     <p><button class="btn btn-primary" id="kl-tstart-2">▶ Runde starten</button>
        <button class="btn btn-secondary" id="kl-print-blatt-2">📄 Blatt drucken</button>
        <button class="btn btn-secondary" id="kl-print-loes-2">🧾 Lösungsblatt drucken</button></p>
     <p class="mini">Runde-Code: <b id="kl-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="kl-tbest-2"></p>
   </div>
-  <p class="mini">Nach dem Buch Access 1 (Cornelsen) und dem passenden Klassenarbeitstrainer. Weitere Klausur-Themen kommen dazu, sobald sie feststehen.</p>
-</div>
 <div class="card" id="kl-paper">
   <h3>📄 Auf Papier üben</h3>
   <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema. Beim Hörtraining steht auf dem Blatt ein 🎧-Satz – lies ihn vor, dein Kind hört zu und kreuzt an. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
@@ -602,7 +611,7 @@
 </div>
 <div class="card" id="kl-kanu">
   <h3>📋 Was musst du für die Klausur können?</h3>
-  <p class="mini">Klick dich durch und hake ab, was du sicher kannst.</p>
+  <p class="mini">Klick dich durch und hake ab, was du sicher kannst. Nach dem Buch Access 1 (Cornelsen) – weitere Klausur-Themen kommen dazu, sobald sie feststehen.</p>
   <div id="kl-kan"></div>
 </div>
 <div class="card" id="kl-quiz" style="display:none">
@@ -6181,7 +6190,7 @@ window.QC = (function () {
     $("en-vocab").style.display = "none";
     $("en-paper").style.display = "none";
     $("en-kanu").style.display = "none";
-    ["kl-topics", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-card-1", "kl-card-2", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6289,7 +6298,7 @@ window.QC = (function () {
     $("en-vocab").style.display = "block";
     $("en-paper").style.display = "block";
     $("en-kanu").style.display = "block";
-    ["kl-topics", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "block"; });
+    if (typeof window.enShowTab === "function") window.enShowTab();
     showBestAll();
   });
 })();
@@ -6322,21 +6331,23 @@ window.QC = (function () {
   let diff = 0;
   try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
   function renderDiff() {
-    const bar = $("kl-diffbar");
-    if (!bar) return;
-    bar.innerHTML = "";
     const defs = [["🎲", "Alle"], ["🌱", "Leicht"], ["🌤️", "Mittel"], ["🔥", "Schwer"]];
-    defs.forEach(function (d, i) {
-      const b = document.createElement("button");
-      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
-      b.textContent = d[0] + " " + d[1];
-      b.addEventListener("click", function () {
-        diff = i;
-        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
-        renderDiff();
+    for (let bi = 0; bi < 3; bi++) {
+      const bar = $("kl-diffbar-" + bi);
+      if (!bar) continue;
+      bar.innerHTML = "";
+      defs.forEach(function (d, i) {
+        const b = document.createElement("button");
+        b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+        b.textContent = d[0] + " " + d[1];
+        b.addEventListener("click", function () {
+          diff = i;
+          try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+          renderDiff();
+        });
+        bar.appendChild(b);
       });
-      bar.appendChild(b);
-    });
+    }
   }
   renderDiff();
   function renderKan() {
@@ -6548,9 +6559,46 @@ window.QC = (function () {
     const el = $("kl-tcode-" + i);
     if (el && c) el.textContent = c;
   });
-  const CARDS = ["kl-topics", "kl-paper", "kl-kanu", "en-topics", "en-vocab", "en-paper", "en-kanu"];
+  /* Untermenü im Englisch-Bereich: Reiter Vokabeln + drei Klausur-Themen */
+  const TABS = ["vocab", "kl0", "kl1", "kl2"];
+  const TAB_CARDS = {
+    vocab: ["en-topics", "en-vocab", "en-paper", "en-kanu"],
+    kl0: ["kl-card-0", "kl-paper", "kl-kanu"],
+    kl1: ["kl-card-1", "kl-paper", "kl-kanu"],
+    kl2: ["kl-card-2", "kl-paper", "kl-kanu"]
+  };
+  const ALL_CARDS = ["en-topics", "en-vocab", "en-paper", "en-kanu", "kl-card-0", "kl-card-1", "kl-card-2", "kl-paper", "kl-kanu"];
+  const TAB_KEY = "lzg-en-tab";
+  let enTab = "vocab";
+  try {
+    enTab = localStorage.getItem(TAB_KEY) || "vocab";
+    if (TABS.indexOf(enTab) === -1) enTab = "vocab";
+  } catch (e) { enTab = "vocab"; }
+  function showTab(t) {
+    enTab = t;
+    try { localStorage.setItem(TAB_KEY, t); } catch (e) { }
+    TABS.forEach(function (x) {
+      const btn = $("en-tab-" + x);
+      if (btn) btn.classList.toggle("on", x === t);
+      TAB_CARDS[x].forEach(function (id) {
+        const el = $(id);
+        if (el) el.style.display = (x === t) ? "block" : "none";
+      });
+    });
+    ["kl-quiz", "kl-end", "en-quiz", "en-end"].forEach(function (id) {
+      const el = $(id);
+      if (el) el.style.display = "none";
+    });
+    showBestAll();
+  }
+  TABS.forEach(function (x) {
+    const b = $("en-tab-" + x);
+    if (b) b.addEventListener("click", function () { showTab(x); });
+  });
+  window.enShowTab = function () { showTab(enTab); };
+  showTab(enTab);
   function hideAll() {
-    CARDS.forEach(function (id) { $(id).style.display = "none"; });
+    ALL_CARDS.forEach(function (id) { $(id).style.display = "none"; });
     $("kl-end").style.display = "none";
   }
   function startRound(i) {
@@ -6664,12 +6712,7 @@ window.QC = (function () {
     });
   });
   $("kl-again").addEventListener("click", function () { startRound(cur); });
-  $("kl-topic-btn").addEventListener("click", function () {
-    $("kl-end").style.display = "none";
-    $("kl-quiz").style.display = "none";
-    CARDS.forEach(function (id) { $(id).style.display = "block"; });
-    showBestAll();
-  });
+  $("kl-topic-btn").addEventListener("click", function () { showTab(enTab); });
 })();
 </script>
 <script>(function () {
@@ -8599,7 +8642,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 7 · Stand 07.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Klausur-Training, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 8 · Stand 07.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Klausur-Training mit Untermenü je Thema, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
