@@ -1,0 +1,170 @@
+.tphase + dt / 14) % 1;                          // Turm dreht langsamer als er faehrt
+        dirty = true;
+      }
+      if (z.feuerT !== null && z.feuerT !== undefined) { dirty = true; }   // Schuss laeuft ab
+      if (z.stellung) { dirty = true; }                             // Schiessstellung: Muedungsfeuer blinkt
+    });
+    if (dirty) { zeichne(aktiv); }
+    if (globalThis.requestAnimationFrame) {
+      globalThis.requestAnimationFrame(tick);
+    }
+  }
+
+  function bindModel(m) {
+    var key = m.key;
+    var cv = canvasVon(key);
+    cv.width = GROESSE; cv.height = GROESSE;
+    zeichne(key);
+    document.getElementById('sl-w-' + key).addEventListener('input', function (e) {
+      zustand[key].winkel = parseFloat(e.target.value);
+      zustand[key].play = false;
+      zeichne(key);
+    });
+    document.getElementById('sl-k-' + key).addEventListener('input', function (e) {
+      zustand[key].kamera = parseFloat(e.target.value);
+      zeichne(key);
+    });
+    document.getElementById('sl-z-' + key).addEventListener('input', function (e) {
+      zustand[key].zoom = Math.max(0.45, Math.min(1, parseFloat(e.target.value) / 100));
+      e.target.value = Math.round(zustand[key].zoom * 100);
+      zeichne(key);
+    });
+    // Wischen: quer = drehen, hoch/runter = Kamera. Zwei Finger = Zoom (Pinch).
+    var zeiger = new Map();
+    var dreh0 = null, pinch0 = null;
+    function abstand() {
+      var w = Array.from(zeiger.values());
+      return Math.hypot(w[0].x - w[1].x, w[0].y - w[1].y);
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      zustand[key].play = false;
+      if (zeiger.size === 1) {
+        dreh0 = { x: e.clientX, y: e.clientY, w: zustand[key].winkel, k: zustand[key].kamera };
+      } else if (zeiger.size === 2) {
+        pinch0 = { d: abstand(), z: zustand[key].zoom };
+        dreh0 = null;
+      }
+      if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!zeiger.has(e.pointerId)) { return; }
+      zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (zeiger.size >= 2 && pinch0) {
+        var d = abstand();
+        if (d > 4) {
+          // Finger auseinander = naeher dran (kleinerer Zoom-Wert)
+          zustand[key].zoom = Math.max(0.45, Math.min(1, pinch0.z * (pinch0.d / d)));
+          var sl = document.getElementById('sl-z-' + key);
+          if (sl) { sl.value = Math.round(zustand[key].zoom * 100); }
+          zeichne(key);
+        }
+        return;
+      }
+      if (!dreh0) { return; }
+      zustand[key].winkel = dreh0.w + (e.clientX - dreh0.x) * 0.45;
+      zustand[key].kamera = Math.max(20, Math.min(75, dreh0.k - (e.clientY - dreh0.y) * 0.14));
+      zeichne(key);
+    });
+    function zeigerWeg(e) {
+      zeiger.delete(e.pointerId);
+      pinch0 = null;
+      if (zeiger.size === 1) {
+        var rest = Array.from(zeiger.values())[0];
+        dreh0 = { x: rest.x, y: rest.y, w: zustand[key].winkel, k: zustand[key].kamera };
+      } else if (zeiger.size === 0) {
+        dreh0 = null;
+      }
+    }
+    cv.addEventListener('pointerup', zeigerWeg);
+    cv.addEventListener('pointercancel', zeigerWeg);
+    // Knöpfe
+    document.querySelectorAll('.kbtn-' + key).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.getAttribute('data-d');
+        if (d !== null) {
+          zustand[key].play = false;
+          zustand[key].winkel = (zustand[key].winkel + parseFloat(d) + 360) % 360;
+          zeichne(key);
+        } else if (b.getAttribute('data-play') === '1') {
+          zustand[key].play = !zustand[key].play;
+          b.classList.toggle('an', zustand[key].play);
+        } else if (b.getAttribute('data-gehen') === '1') {
+          zustand[key].geht = !zustand[key].geht;
+          if (zustand[key].geht) { zustand[key].stellung = false; }   // Gehen schaltet die Schiessstellung aus
+          b.classList.toggle('an', zustand[key].geht);
+          document.querySelectorAll('.kbtn-' + key).forEach(function (b2) {
+            if (b2.getAttribute('data-stellung') === '1') { b2.classList.toggle('an', zustand[key].stellung); }
+          });
+        } else if (b.getAttribute('data-stellung') === '1') {
+          zustand[key].geht = false;                   // Schiessstellung schaltet das Gehen aus
+          zustand[key].stellung = !zustand[key].stellung;
+          document.querySelectorAll('.kbtn-' + key).forEach(function (b2) {
+            if (b2.getAttribute('data-gehen') === '1') { b2.classList.toggle('an', zustand[key].geht); }
+            if (b2.getAttribute('data-stellung') === '1') { b2.classList.toggle('an', zustand[key].stellung); }
+          });
+          zeichne(key);                                // tick zeichnet sonst nicht neu (kein Lauf aktiv)
+        } else if (b.getAttribute('data-feuer') === '1') {
+          zustand[key].feuerT = performance.now();                    // Schuss ausloesen
+          zeichne(key);
+        } else if (b.getAttribute('data-turm') === '1') {
+          zustand[key].turm = !zustand[key].turm;
+          b.classList.toggle('an', zustand[key].turm);
+        }
+      });
+    });
+  }
+
+  MODELLE.forEach(bindModel);
+
+  // Helligkeit gilt fuer alle Modelle gleichzeitig
+  document.querySelectorAll('.sl-h').forEach(function (sl) {
+    sl.addEventListener('input', function () {
+      DATEN.hell = Math.max(0.8, Math.min(1.8, parseFloat(sl.value) / 100));
+      document.querySelectorAll('.sl-h').forEach(function (s2) { s2.value = Math.round(DATEN.hell * 100); });
+      MODELLE.forEach(function (m) { zeichne(m.key); });
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('aktiv'); });
+      document.querySelectorAll('.panel').forEach(function (x) { x.classList.remove('aktiv'); });
+      t.classList.add('aktiv');
+      var p = t.getAttribute('data-p').substring(2);
+      document.getElementById(t.getAttribute('data-p')).classList.add('aktiv');
+      aktiv = p;
+      zeichne(p);
+    });
+  });
+
+  // Druck-Ansicht: 4 Schluesselwinkel je Modell beim Laden vorrendern
+  fahrWerk(0); turmWerk(0);                           // Panzer im Standzustand drucken
+  artillerieWerk(zustand.artillery, 0); tankFeuerWerk(zustand.tank, 0);
+  MODELLE.forEach(function (m) {
+    var d = document.getElementById('druck-' + m.key);
+    [0, 90, 180, 270].forEach(function (wg) {
+      var cv = offscreen(240);
+      var s = RENDERER.szene(DATEN, m.key, wg, 50, null);
+      var ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 240, 240);
+      var idd = ctx.createImageData(240, 240);
+      tiefenBild(s, 240, idd.data);
+      ctx.putImageData(idd, 0, 0);
+      var z = document.createElement('div');
+      z.className = 'druckz';
+      var im = document.createElement('img');
+      im.src = cv.toDataURL('image/png');
+      im.alt = m.name + ' bei ' + wg + ' Grad';
+      var sp = document.createElement('span');
+      sp.textContent = wg + '°';
+      z.appendChild(im); z.appendChild(sp);
+      d.appendChild(z);
+    });
+  });
+
+  if (globalThis.requestAnimationFrame) { globalThis.requestAnimationFrame(tick); }
+})();
+</script>
+</body>
+</html>
