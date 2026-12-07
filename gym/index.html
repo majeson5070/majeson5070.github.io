@@ -219,7 +219,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln Unit 2 &amp; 3 (139 Wörter) – plus 🎯 Klausur-Training je Thema ein eigener Punkt: Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: jede Unit 2 &amp; 3 ein eigener Punkt (139 Wörter, je Vokabelliste + Quiz) – plus 🎯 Klausur-Training je Thema: Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -462,115 +462,105 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 🎯 Klausur-Training – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 3 · Stand: 07.12.2026</p>
+  <p class="mini">Quiz-Version: 4 · Stand: 07.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
-  <button class="subnav-btn" id="en-tab-vocab" data-entab="vocab">📖 Vokabeln Unit 2 &amp; 3</button>
+  <button class="subnav-btn" id="en-tab-u0" data-entab="u0">📖 U2: Alltag &amp; Tiere</button>
+  <button class="subnav-btn" id="en-tab-u1" data-entab="u1">📖 U2: Familie</button>
+  <button class="subnav-btn" id="en-tab-u2" data-entab="u2">📖 U2: Essen &amp; Trinken</button>
+  <button class="subnav-btn" id="en-tab-u3" data-entab="u3">📖 U2: Saturday in Plymouth</button>
+  <button class="subnav-btn" id="en-tab-u4" data-entab="u4">📖 U3: Menschen &amp; Geschichten</button>
+  <button class="subnav-btn" id="en-tab-u5" data-entab="u5">📖 U3: Clubs &amp; Hobbys</button>
   <button class="subnav-btn" id="en-tab-kl0" data-entab="kl0">🎯 Simple Present</button>
   <button class="subnav-btn" id="en-tab-kl1" data-entab="kl1">✏️ Apostroph</button>
   <button class="subnav-btn" id="en-tab-kl2" data-entab="kl2">🎧 Hörtraining</button>
 </nav>
 
-<div class="card" id="en-topics">
-  <h3>Sechs Übungen – jede Einheit als eigenes Quiz</h3>
-  <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar"></span></p>
-  <div class="en-topic" id="en-topic-0">
-    <h4 id="en-tname-0"></h4>
+  <div class="card" id="en-card-0">
+    <h3 id="en-tname-0"></h3>
     <p class="mini" id="en-tcount-0"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-0"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-0">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-0">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-0">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-0"></p>
+    <h4 id="en-vname-0">📖 Vokabelliste – erst lernen, dann üben</h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-0">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-0">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-0"></div>
   </div>
-  <div class="en-topic" id="en-topic-1">
-    <h4 id="en-tname-1"></h4>
+  <div class="card" id="en-card-1">
+    <h3 id="en-tname-1"></h3>
     <p class="mini" id="en-tcount-1"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-1"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-1">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-1">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-1">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-1"></p>
+    <h4 id="en-vname-1">📖 Vokabelliste – erst lernen, dann üben</h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-1">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-1">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-1"></div>
   </div>
-  <div class="en-topic" id="en-topic-2">
-    <h4 id="en-tname-2"></h4>
+  <div class="card" id="en-card-2">
+    <h3 id="en-tname-2"></h3>
     <p class="mini" id="en-tcount-2"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-2"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-2">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-2">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-2">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-2"></p>
+    <h4 id="en-vname-2">📖 Vokabelliste – erst lernen, dann üben</h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-2">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-2">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-2"></div>
   </div>
-  <div class="en-topic" id="en-topic-3">
-    <h4 id="en-tname-3"></h4>
+  <div class="card" id="en-card-3">
+    <h3 id="en-tname-3"></h3>
     <p class="mini" id="en-tcount-3"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-3"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-3">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-3">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-3">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-3">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-3"></p>
+    <h4 id="en-vname-3">📖 Vokabelliste – erst lernen, dann üben</h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-3">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-3">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-3"></div>
   </div>
-  <div class="en-topic" id="en-topic-4">
-    <h4 id="en-tname-4"></h4>
+  <div class="card" id="en-card-4">
+    <h3 id="en-tname-4"></h3>
     <p class="mini" id="en-tcount-4"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-4"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-4">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-4">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-4">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-4">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-4"></p>
+    <h4 id="en-vname-4">📖 Vokabelliste – erst lernen, dann üben</h4>
+    <p class="mini"><button class="btn btn-secondary" id="en-vshow-4">👁 Alles anzeigen</button>
+       <button class="btn btn-secondary" id="en-vhide-4">🙈 Alles verstecken</button></p>
+    <div id="en-vlist-4"></div>
   </div>
-  <div class="en-topic" id="en-topic-5">
-    <h4 id="en-tname-5"></h4>
+  <div class="card" id="en-card-5">
+    <h3 id="en-tname-5"></h3>
     <p class="mini" id="en-tcount-5"></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-5"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-5">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-5">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-5">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-5">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-5"></p>
-  </div>
-  <p class="mini">Pro Runde kommen 10 gemischte Fragen: englisch → deutsch, deutsch → englisch und Lückensätze – jedes Mal in anderer Reihenfolge.</p>
-</div>
-<div class="card" id="en-vocab">
-  <h3>📖 Vokabelliste – erst lernen, dann üben</h3>
-  <p class="mini">139 Wörter aus dem Englischbuch. Tippe auf ein Wort, um die deutsche Bedeutung zu sehen – so kannst du dich selbst testen.</p>
-  <div class="env-part">
-    <h4 id="en-vname-0"></h4>
-    <p class="mini"><button class="btn btn-secondary" id="en-vshow-0">👁 Alles anzeigen</button>
-       <button class="btn btn-secondary" id="en-vhide-0">🙈 Alles verstecken</button></p>
-    <div id="en-vlist-0"></div>
-  </div>
-  <div class="env-part">
-    <h4 id="en-vname-1"></h4>
-    <p class="mini"><button class="btn btn-secondary" id="en-vshow-1">👁 Alles anzeigen</button>
-       <button class="btn btn-secondary" id="en-vhide-1">🙈 Alles verstecken</button></p>
-    <div id="en-vlist-1"></div>
-  </div>
-  <div class="env-part">
-    <h4 id="en-vname-2"></h4>
-    <p class="mini"><button class="btn btn-secondary" id="en-vshow-2">👁 Alles anzeigen</button>
-       <button class="btn btn-secondary" id="en-vhide-2">🙈 Alles verstecken</button></p>
-    <div id="en-vlist-2"></div>
-  </div>
-  <div class="env-part">
-    <h4 id="en-vname-3"></h4>
-    <p class="mini"><button class="btn btn-secondary" id="en-vshow-3">👁 Alles anzeigen</button>
-       <button class="btn btn-secondary" id="en-vhide-3">🙈 Alles verstecken</button></p>
-    <div id="en-vlist-3"></div>
-  </div>
-  <div class="env-part">
-    <h4 id="en-vname-4"></h4>
-    <p class="mini"><button class="btn btn-secondary" id="en-vshow-4">👁 Alles anzeigen</button>
-       <button class="btn btn-secondary" id="en-vhide-4">🙈 Alles verstecken</button></p>
-    <div id="en-vlist-4"></div>
-  </div>
-  <div class="env-part">
-    <h4 id="en-vname-5"></h4>
+    <h4 id="en-vname-5">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-5">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-5">🙈 Alles verstecken</button></p>
     <div id="en-vlist-5"></div>
   </div>
-</div>
 
   <div class="card" id="kl-card-0">
     <h3 id="kl-tname-0">Simple Present – Formen und Fragen</h3>
@@ -637,7 +627,7 @@
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
-  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
+  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit. Pro Vokabel-Runde kommen 10 gemischte Fragen: englisch → deutsch, deutsch → englisch und Lückensätze – jedes Mal in anderer Reihenfolge. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="en-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="en-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="en-code-msg"></p>
@@ -6060,21 +6050,23 @@ window.QC = (function () {
   let diff = 0;
   try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
   function renderDiff() {
-    const bar = $("en-diffbar");
-    if (!bar) return;
-    bar.innerHTML = "";
     const defs = [["🎲", "Alle"], ["🌱", "Englisch → Deutsch"], ["🌤️", "Deutsch → Englisch"], ["🔥", "Lückensätze"]];
-    defs.forEach(function (d, i) {
-      const b = document.createElement("button");
-      b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
-      b.textContent = d[0] + " " + d[1];
-      b.addEventListener("click", function () {
-        diff = i;
-        try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
-        renderDiff();
+    for (let bi = 0; bi < 6; bi++) {
+      const bar = $("en-diffbar-" + bi);
+      if (!bar) continue;
+      bar.innerHTML = "";
+      defs.forEach(function (d, i) {
+        const b = document.createElement("button");
+        b.className = "btn btn-secondary qdiff-btn" + (i === diff ? " on" : "");
+        b.textContent = d[0] + " " + d[1];
+        b.addEventListener("click", function () {
+          diff = i;
+          try { localStorage.setItem(DIFF_KEY, String(i)); } catch (e) { }
+          renderDiff();
+        });
+        bar.appendChild(b);
       });
-      bar.appendChild(b);
-    });
+    }
   }
   renderDiff();
   /* Ich-kann-Checkliste wie Mathe ("Was übst du hier?") */
@@ -6186,10 +6178,7 @@ window.QC = (function () {
     saveLast(i, code);
     round = buildRound(i, code);
     pos = 0; correct = 0;
-    $("en-topics").style.display = "none";
-    $("en-vocab").style.display = "none";
-    $("en-paper").style.display = "none";
-    $("en-kanu").style.display = "none";
+    ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     ["kl-card-0", "kl-card-1", "kl-card-2", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
@@ -6294,11 +6283,11 @@ window.QC = (function () {
   $("en-topic-btn").addEventListener("click", function () {
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "none";
-    $("en-topics").style.display = "block";
-    $("en-vocab").style.display = "block";
-    $("en-paper").style.display = "block";
-    $("en-kanu").style.display = "block";
-    if (typeof window.enShowTab === "function") window.enShowTab();
+    if (typeof window.enShowTab === "function") {
+      window.enShowTab();
+    } else {
+      ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "block"; });
+    }
     showBestAll();
   });
 })();
@@ -6559,31 +6548,40 @@ window.QC = (function () {
     const el = $("kl-tcode-" + i);
     if (el && c) el.textContent = c;
   });
-  /* Untermenü im Englisch-Bereich: Reiter Vokabeln + drei Klausur-Themen */
-  const TABS = ["vocab", "kl0", "kl1", "kl2"];
+  /* Untermenü im Englisch-Bereich: 6 Unit-Reiter + drei Klausur-Themen */
+  const TABS = ["u0", "u1", "u2", "u3", "u4", "u5", "kl0", "kl1", "kl2"];
   const TAB_CARDS = {
-    vocab: ["en-topics", "en-vocab", "en-paper", "en-kanu"],
+    u0: ["en-card-0", "en-paper", "en-kanu"],
+    u1: ["en-card-1", "en-paper", "en-kanu"],
+    u2: ["en-card-2", "en-paper", "en-kanu"],
+    u3: ["en-card-3", "en-paper", "en-kanu"],
+    u4: ["en-card-4", "en-paper", "en-kanu"],
+    u5: ["en-card-5", "en-paper", "en-kanu"],
     kl0: ["kl-card-0", "kl-paper", "kl-kanu"],
     kl1: ["kl-card-1", "kl-paper", "kl-kanu"],
     kl2: ["kl-card-2", "kl-paper", "kl-kanu"]
   };
-  const ALL_CARDS = ["en-topics", "en-vocab", "en-paper", "en-kanu", "kl-card-0", "kl-card-1", "kl-card-2", "kl-paper", "kl-kanu"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-card-1", "kl-card-2", "kl-paper", "kl-kanu"];
   const TAB_KEY = "lzg-en-tab";
-  let enTab = "vocab";
+  let enTab = "u0";
   try {
-    enTab = localStorage.getItem(TAB_KEY) || "vocab";
-    if (TABS.indexOf(enTab) === -1) enTab = "vocab";
-  } catch (e) { enTab = "vocab"; }
+    enTab = localStorage.getItem(TAB_KEY) || "u0";
+    if (TABS.indexOf(enTab) === -1) enTab = "u0";
+  } catch (e) { enTab = "u0"; }
   function showTab(t) {
     enTab = t;
     try { localStorage.setItem(TAB_KEY, t); } catch (e) { }
+    ALL_CARDS.forEach(function (id) {
+      const el = $(id);
+      if (el) el.style.display = "none";
+    });
+    TAB_CARDS[t].forEach(function (id) {
+      const el = $(id);
+      if (el) el.style.display = "block";
+    });
     TABS.forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t);
-      TAB_CARDS[x].forEach(function (id) {
-        const el = $(id);
-        if (el) el.style.display = (x === t) ? "block" : "none";
-      });
     });
     ["kl-quiz", "kl-end", "en-quiz", "en-end"].forEach(function (id) {
       const el = $(id);
@@ -8642,7 +8640,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 8 · Stand 07.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Klausur-Training mit Untermenü je Thema, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 9 · Stand 07.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü je Unit und Klausur-Thema, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
