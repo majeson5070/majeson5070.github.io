@@ -1,0 +1,36 @@
+# Runde V22bg: Live-Seite zusammensetzen (index.html an beiden Adressen, Betrachter mit Ruinen)
+name: Live-Zusammenbau
+on:
+  push:
+    paths: ['upload/fertig.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ohne Stuecke nichts zu tun
+        run: if [ ! -d upload ]; then echo "keine Stuecke, Ende"; exit 0; fi
+      - name: Dateien aus Stuecken zusammensetzen
+        run: |
+          # V22bg: nur Gruppen ersetzen, deren Stuecke wirklich da sind
+          [ -n "$(ls upload/index_* 2>/dev/null)" ] && cat upload/index_* > index.html || echo "keine index-Stuecke, index.html bleibt"
+          [ -n "$(ls upload/betrachter_* 2>/dev/null)" ] && cat upload/betrachter_* > betrachter.html || echo "keine betrachter-Stuecke, betrachter.html bleibt"
+          rm -rf upload
+          sha256sum index.html betrachter.html
+      - name: Spiel-Kopie nach kriegskunst
+        run: cp index.html kriegskunst/index.html
+      - name: Kurz pruefen
+        run: |
+          grep -q 'Spiel-Stand: V22bg' index.html
+          grep -q 'Bunker-Ruine' betrachter.html
+      - name: Ein Commit fuer alles, der Assembler entfernt sich selbst
+        run: |
+          git config user.name "majeson5070"
+          git config user.email "361875683+majeson5070@users.noreply.github.com"
+          rm -f .github/workflows/assembler.yml .github/workflows/betrachter_stuecke.yml
+          git add -A
+          git commit -m "V22bg: Klang-Varianten im Spiel, Ruinen im Betrachter (index.html an beiden Adressen, betrachter.html)"
+          git push
