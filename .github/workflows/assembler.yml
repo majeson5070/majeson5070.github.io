@@ -1,0 +1,21 @@
+name: Stuecke zusammenbauen
+on: push
+permissions:
+  contents: write
+jobs:
+  bau:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zusammenbauen
+        run: |
+          if [ -f upload/fertig.txt ]; then
+            cat upload/index_*.txt > index.html
+            cp index.html kriegskunst/index.html
+            rm -rf upload .github
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "V22be: zerstoerte Bauwerke als Ruinen (index.html und zweite Adresse)"
+            git push
+          fi
