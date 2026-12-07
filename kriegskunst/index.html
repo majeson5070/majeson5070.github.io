@@ -237,7 +237,7 @@
       </div>
       <div class="sub" style="margin-top:10px;margin-bottom:0">Feldzug = ein einzelnes Gefecht. Karriere = rundenweise Divisionen auf sieben Strategie-Karten, jedes Gefecht darin läuft wie im Feldzug ab.</div>
       <div class="seal">KRIEGSKUNST 1944 · VERSION 28.11.2026 · V21</div>
-      <div class="sub" style="margin-top:8px;margin-bottom:0;font-size:11px">Spiel-Stand: V22az · 6. Dezember 2026</div>
+      <div class="sub" style="margin-top:8px;margin-bottom:0;font-size:11px">Spiel-Stand: V22ba · 7. Dezember 2026</div>
     </div>
   </div>
 
@@ -272,6 +272,7 @@
         <li><b>Die Fuß-Soldaten als Modell:</b> Schützen, Panzerabwehr, Sanitäter und Pioniere sind jetzt die echten Soldaten aus dem 3D-Betrachter. Sie gehen mit pendelnden Armen und Beinen, und bei Verlusten gehen außen Männer ab. Der Sanitäter trägt die weiße Armbinde am Arm, der Pionier Spaten, Spitzhacke oder Axt in der Hand.<!-- V22az: die Fuß-Soldaten als Modelle in der Anleitung --></li>
         <li><b>Das MG-Team als Modell:</b> Die beiden Träger unterwegs und die Besatzung im Stand sind echte Soldaten. Das MG selbst bleibt das detaillierte Gerät aus dem Spiel, unterwegs zwischen den Männern und im Stand auf dem Feldgestell.<!-- V22az: das MG-Team als Modelle in der Anleitung --></li>
         <li><b>Der Fahrer als Modell:</b> Im Jeep sitzt ein echter Soldat am Steuer, und auch die Wache auf dem Wachturm ist jetzt ein echter Soldat aus dem 3D-Betrachter.<!-- V22az: Fahrer und Wache als Modelle in der Anleitung --></li>
+        <li><b>Die Gebäude als Modell:</b> Nachschubhaus, Kaserne, Werkstatt, Bunker und Wachturm stehen in der 3D-Ansicht als die echten Modelle aus dem 3D-Betrachter: Holzlager mit Fässern, Putzbau mit Ziegeldach und Kamin, Halle mit Anbau und Kran, Stahlbunker mit Kuppel und Schießscharte, Holzturm mit Plattform, Geländer und Spitzdach. Feindliche Gebäude zeichnen sich etwas dunkler.<!-- V22ba: die Bau-Gebäude als Betrachter-Modelle in der Anleitung --></li>
         <li><b>Echte Fahnen:</b> Manche Geraete wie das iPhone zeigen Fahnen-Emojis nur als GB, CA und US. Deshalb sind die Fahnen echte kleine Zeichnungen: Union Jack, Ahorn-Blatt und Sternenbanner.<!-- V22ap: Echte Fahnen in der Anleitung erklaert, das Panzer-Bild ist wieder raus --></li>        <li><b>Artillerie braucht Zielsicht:</b> Die <b>Feldhaubitze</b> feuert sehr weit (300 m), sieht selbst aber nur 2 Felder weit. Feuern kann sie nur auf Ziele, die eigene Truppen sehen. Schick die Infanterie als Vortrupp vor, dann feuert die Artillerie aus der Deckung. Sie folgt Feinden nicht, sondern hält ihre Stellung.</li>
         <li><b>Häufiger Fehler:</b> Die Haubitze schießt nicht? Wähle sie an: Der <b>goldene Ring</b> zeigt, was sie selbst sieht, der <b>blasse Ring</b> ihre Schussweite. Steht das Ziel außerhalb der Sicht, führe eigene Truppen nach, bis sie es sehen.</li>
         <li>Moral und Gelände entscheiden die Gefechte: Wald deckt, Wege und Straßen sorgen für Tempo, Panzer meiden Wald und Hügel.</li>
@@ -368,6 +369,7 @@
         <!-- V22ax: die Flak-Stellung aus dem Betrachter dazu, Plunder und Varsity in der Zeitleiste, Veteran leichter -->
         <!-- V22ay: Haubitze mit Bedienung, Kommandant Monty und das Hauptquartier als echte Betrachter-Modelle im Spiel -->
         <!-- V22az: alle Fuß-Einheiten, die MG-Besatzung, der Jeep-Fahrer und die Wache als echte Betrachter-Soldaten im Spiel -->
+        <!-- V22ba: Nachschubhaus, Kaserne, Werkstatt, Bunker und Wachturm als echte Betrachter-Modelle im Spiel -->
       <ul>
         <li><b>Truppe wählen:</b> antippen. Am Computer: Shift-Klick fügt hinzu, Ziehen wählt mehrere, Taste A wählt alles.</li>
         <li><b>Befehl geben:</b> Ziel antippen. Auf den Feind tippen = angreifen.</li>
@@ -481,7 +483,7 @@
         <li>Jedes Gefecht startet direkt in der echten 3D-Landschaft: Haeuser, Baeume und Bruecken stehen als Koerper im Feld. Mit zwei Fingern zoomst du ganz nah heran, mit einem Finger schiebst du die Karte.</li>
         <li>Der Knopf <b>2D</b> oben in der Leiste (direkt neben dem Ton-Knopf) wechselt auf die flache Karten-Ansicht. Der Knopf leuchtet, solange die 3D-Ansicht laeuft, und zeigt dann 2D. Tippe ihn an, um zu wechseln. Auf der Feldzug-Karte bleibt die Ansicht immer 2D.</li>
       </ul>
-      <div class="sub" style="margin-top:8px;margin-bottom:10px;font-size:11px">Spiel-Stand: V22az · 6. Dezember 2026</div>
+      <div class="sub" style="margin-top:8px;margin-bottom:10px;font-size:11px">Spiel-Stand: V22ba · 7. Dezember 2026</div>
       <button class="bigbtn" id="btnHelpClose">Weiter kämpfen</button>
     </div>
   </div>
@@ -5801,13 +5803,10 @@ const KG3D=(function(){
       tri(V,x,fy2,fz2,g1[0],g1[1],g1[2], x,fy2+2.9,fz2,g2[0],g2[1],g2[2], x-2.2,fy2+1.1,fz2,g1[0],g1[1],g1[2]);
     }
   }
-  function mgB(V,b){ // V22aj: das MG des Bunkers steckt in der Scharte und blitzt beim Feuern wie im 3D-Betrachter
-    const x=b.x, z=b.y, gy=hAt(x,z)-1, st=hx('#3f4348');
-    boxC(V,x-0.45,x+0.45,gy+3.6,gy+4.2,z+8.6,z+16.0,st); // das Rohr durch die Scharte nach Sueden
-    boxC(V,x-1.2,x+1.2,gy+3.35,gy+4.45,z+8.6,z+11.0,mulC(st,1.3)); // der Lauf-Mantel mit den Kuehlrippen hinter der Scharte
-    boxC(V,x-1.0,x+1.0,gy+1.7,gy+3.35,z+8.4,z+9.6,mulC(st,0.72)); // der Untersatz traegt das MG hinter der Wand
+  function mgB(V,b){ // V22aj: das MG des Bunkers blitzt beim Feuern wie im 3D-Betrachter; V22ba: Rohr, Scharte und Mantel bringt das Betrachter-Modell selbst mit
+    const x=b.x, z=b.y, gy=hAt(x,z)-1;
     if(b.mgF&&typeof S.time==='number'&&(S.time-b.mgF)<0.1){ // V22aj: der Muendungs-Blitz am Rohr, solange die Besatzung eben gefeuert hat
-      const fz2=z+16.6, fy2=gy+3.9, g1=hx('#ffd76a'), g2=hx('#fff3c4');
+      const fz2=z+19, fy2=gy+14.2, g1=hx('#ffd76a'), g2=hx('#fff3c4');
       tri(V,x,fy2,fz2,g1[0],g1[1],g1[2], x+2.6,fy2+1.3,fz2,g1[0],g1[1],g1[2], x,fy2+3.4,fz2,g2[0],g2[1],g2[2]);
       tri(V,x,fy2,fz2,g1[0],g1[1],g1[2], x,fy2+3.4,fz2,g2[0],g2[1],g2[2], x-2.6,fy2+1.3,fz2,g1[0],g1[1],g1[2]);
     }
@@ -5830,11 +5829,11 @@ const KG3D=(function(){
   function buildBldg(){
     const V=[];
     const vis=function(o){ if(o.side!=='e') return 1; return (tileFog(S,Math.floor(o.x/TILE),Math.floor(o.y/TILE))&2)?1:0; };
-    for(const h of S.houses){ if(!vis(h)) continue; houseB(V,h,2.7,1); } // V22as: das Nachschubhaus im echten Wuchs
-    for(const k of S.kasernes){ if(!vis(k)) continue; houseB(V,k,3.3,0); } // V22ak: die Kaserne behaelt Fenster und Tuer, dep=0; V22as: echte Baracken-Groesse
-    for(const b of S.bunkers){ if(!vis(b)) continue; if(b.flak){ flakB(V,b); continue; } boxB(V,b.x,b.y,26,20,8,hx('#6a675a'),1); slitB(V,b.x,b.y); sandbagB(V,b.x,b.y); mgB(V,b); } // V22ax: die Flak-Stellung zeichnet ihr eigenes Betrachter-Modell // V21q: Bunker mit Schießscharte; V22a: staerker bemessen; V22d: Sandsaecke davor; V22aj: das MG steckt in der Scharte und blitzt beim Feuern
-    for(const w of S.werks){ if(!vis(w)) continue; werkB(V,w); } // V22d: Halle mit Dach, Tor, Fenster, Anbau und Kran statt kahlen Kasten
-    for(const t of S.towers){ if(!vis(t)) continue; towerB(V,t); wacheB(V,t); } // V21q: Wachturm mit Spitzdach; V22d: Holzbeine und Bruestung; V22aj: Betrachter-Hoehe, die Wache steht oben auf der Plattform
+    for(const h of S.houses){ if(!vis(h)) continue; geb22ba(V,h,'depot'); } // V22as: das Nachschubhaus im echten Wuchs // V22ba: jetzt als Betrachter-Modell
+    for(const k of S.kasernes){ if(!vis(k)) continue; geb22ba(V,k,'kaserne'); } // V22ak: die Kaserne behaelt Fenster und Tuer, dep=0; V22as: echte Baracken-Groesse // V22ba: jetzt als Betrachter-Modell
+    for(const b of S.bunkers){ if(!vis(b)) continue; if(b.flak){ flakB(V,b); continue; } geb22ba(V,b,'bunker'); mgB(V,b); } // V22ax: die Flak-Stellung zeichnet ihr eigenes Betrachter-Modell // V21q: Bunker mit Schießscharte; V22a: staerker bemessen; V22d: Sandsaecke davor; V22aj: das MG steckt in der Scharte und blitzt beim Feuern // V22ba: der Bunker als Betrachter-Modell
+    for(const w of S.werks){ if(!vis(w)) continue; geb22ba(V,w,'werk'); } // V22d: Halle mit Dach, Tor, Fenster, Anbau und Kran statt kahlen Kasten // V22ba: jetzt als Betrachter-Modell
+    for(const t of S.towers){ if(!vis(t)) continue; geb22ba(V,t,'turm'); wacheB(V,t); } // V21q: Wachturm mit Spitzdach; V22d: Holzbeine und Bruestung; V22aj: Betrachter-Hoehe, die Wache steht oben auf der Plattform // V22ba: jetzt als Betrachter-Modell
     for(const nb of (S.nebens||[])){ if(!vis(nb)) continue; nebenB(V,nb); } // V22ak: die Nebengebaeude als kleine Schuppen mit Pultdach
     for(const t of S.towns){ // V21o: jeder Ort bekommt seine fünf Häuser als echte 3D-Körper
       if(!(tileFog(S,t.x,t.y)&1)) continue;
@@ -6896,6 +6895,222 @@ const PIV22az={"huftL":[-130,0,73],"knieL":[-130,0,42],"huftR":[-110,0,73],"knie
       }
     }
   }
+  // ==== V22ba: GEBAEUDE ALS BETRACHTER-MODELLE ====
+  const FARB22ba={holz:[0.431,0.322,0.188],holz_d:[0.341,0.251,0.165],putz:[0.78,0.71,0.557],dach:[0.306,0.29,0.259],sand2:[0.588,0.502,0.353],stahl:[0.29,0.302,0.314],gunmetal:[0.243,0.255,0.263],gummi:[0.118,0.118,0.102],fenster:[0.118,0.122,0.102],fass:[0.306,0.353,0.22],ziegel:[0.478,0.29,0.227],messing:[0.604,0.482,0.18]}; // V22ba: die Material-Farben der Gebaeude wie im 3D-Betrachter
+  function bldgTeile22ba(key){ // V22ba: die Bau-Helfer des 3D-Betrachters setzen jedes Gebaeude zur Laufzeit aus einfachen Koerpern zusammen, eine Einheit ist ein Meter
+    function quader(m,x0,x1,y0,y1,z0,z1){ return {m:m,t:[
+      [[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],[[x0,y0,z0],[x1,y1,z0],[x1,y0,z0]],
+      [[x0,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1]],
+      [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1]],[[x0,y0,z0],[x1,y0,z1],[x0,y0,z1]],
+      [[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],[[x0,y1,z0],[x1,y1,z1],[x1,y1,z0]],
+      [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]],[[x0,y0,z0],[x0,y1,z1],[x0,y1,z0]],
+      [[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],[[x1,y0,z0],[x1,y1,z1],[x1,y0,z1]]]}; }
+    function giebelD(m,x,pA,pB,pC,dirx){ let t=[[x,pA[0],pA[1]],[x,pB[0],pB[1]],[x,pC[0],pC[1]]];
+      const cr=(pB[0]-pA[0])*(pC[1]-pA[1])-(pB[1]-pA[1])*(pC[0]-pA[0]);
+      if(cr*dirx<0){ t=[t[0],t[2],t[1]]; } return {m:m,t:[t]}; }
+    function rahmenFuer(T){ // V22ba: um jede Scheibe einen Holz-Rand, fuenf Zentimeter breiter und vor der Scheibe eingefuegt
+      for(let i=0;i<T.length;i++){ const p=T[i]; if(p.m!=='fenster') continue;
+        const bb=[1e9,-1e9,1e9,-1e9,1e9,-1e9];
+        p.t.forEach(function(tri){ tri.forEach(function(v){ for(let a=0;a<3;a++){ if(v[a]<bb[a*2])bb[a*2]=v[a]; if(v[a]>bb[a*2+1])bb[a*2+1]=v[a]; } }); });
+        let n=0; if(bb[3]-bb[2]<bb[1]-bb[0]&&bb[3]-bb[2]<bb[5]-bb[4]){ n=1; } else if(bb[5]-bb[4]<bb[1]-bb[0]){ n=2; }
+        const q=[bb[0],bb[1],bb[2],bb[3],bb[4],bb[5]];
+        q[n*2]-=0.02; q[n*2+1]-=0.015;
+        for(let s=0;s<3;s++){ if(s!==n){ q[s*2]-=0.05; q[s*2+1]+=0.05; } }
+        T.splice(i,0,{m:'holz_d',t:[
+          [[q[0],q[2],q[4]],[q[0],q[3],q[4]],[q[1],q[3],q[4]]],[[q[0],q[2],q[4]],[q[1],q[3],q[4]],[q[1],q[2],q[4]]],
+          [[q[0],q[2],q[5]],[q[1],q[3],q[5]],[q[0],q[3],q[5]]],[[q[0],q[2],q[5]],[q[1],q[2],q[5]],[q[1],q[3],q[5]]],
+          [[q[0],q[2],q[4]],[q[1],q[2],q[4]],[q[1],q[2],q[5]]],[[q[0],q[2],q[4]],[q[1],q[2],q[5]],[q[0],q[2],q[5]]],
+          [[q[0],q[3],q[4]],[q[0],q[3],q[5]],[q[1],q[3],q[5]]],[[q[0],q[3],q[5]],[q[1],q[3],q[5]],[q[1],q[3],q[4]]],
+          [[q[0],q[2],q[4]],[q[0],q[2],q[5]],[q[0],q[3],q[5]]],[[q[0],q[2],q[4]],[q[0],q[3],q[5]],[q[0],q[3],q[4]]],
+          [[q[1],q[2],q[4]],[q[1],q[3],q[4]],[q[1],q[3],q[5]]],[[q[1],q[2],q[4]],[q[1],q[3],q[5]],[q[1],q[2],q[5]]]]});
+        i++;
+      } }
+    function prisma(m,x0,x1,P){ // V22ba: geschlossener Dach-Keil entlang x, alle Windungen nach aussen
+      let my=0,mz=0; P.forEach(function(p){ my+=p[0]; mz+=p[1]; }); my/=P.length; mz/=P.length;
+      function nrm(t){ const e1=[t[1][0]-t[0][0],t[1][1]-t[0][1],t[1][2]-t[0][2]], e2=[t[2][0]-t[0][0],t[2][1]-t[0][1],t[2][2]-t[0][2]];
+        return [e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]]; }
+      const tt=[];
+      for(let i=0;i<P.length;i++){ const a=P[i],b=P[(i+1)%P.length];
+        let q1=[[x0,a[0],a[1]],[x0,b[0],b[1]],[x1,b[0],b[1]]]; const n1=nrm(q1);
+        const zx=(a[0]+b[0])/2-my, zz=(a[1]+b[1])/2-mz;
+        const flip=(n1[1]*zx+n1[2]*zz)<0;
+        if(flip){ q1=[q1[0],q1[2],q1[1]]; } tt.push(q1);
+        let q2=[[x0,a[0],a[1]],[x1,b[0],b[1]],[x1,a[0],a[1]]]; if(flip){ q2=[q2[0],q2[2],q2[1]]; } tt.push(q2);
+      }
+      [x0,x1].forEach(function(X,seite){ for(let k=1;k<P.length-1;k++){ let t=[[X,P[0][0],P[0][1]],[X,P[k][0],P[k][1]],[X,P[k+1][0],P[k+1][1]]];
+        const n2=nrm(t); if((seite===0&&n2[0]>0)||(seite===1&&n2[0]<0)){ t=[t[0],t[2],t[1]]; } tt.push(t); } });
+      return {m:m,t:tt}; }
+    function zyl(m,cx,cy,z0,z1,r,deckel){ // V22ba: Achteck-Rohr senkrecht fuer Faesser und Säcke, deckel schliesst oben und unten
+      const E=[],tt=[];
+      for(let k=0;k<8;k++){ const th=45*k*Math.PI/180; E.push([cx+r*Math.cos(th),cy+r*Math.sin(th)]); }
+      for(let i=0;i<8;i++){ const a=E[i],e=E[(i+1)%8];
+        tt.push([[a[0],a[1],z0],[e[0],e[1],z0],[e[0],e[1],z1]]); tt.push([[a[0],a[1],z0],[e[0],e[1],z1],[a[0],a[1],z1]]); }
+      if(deckel){ for(let j=0;j<8;j++){ const a2=E[j],e2=E[(j+1)%8];
+        tt.push([[cx,cy,z1],[a2[0],a2[1],z1],[e2[0],e2[1],z1]]); tt.push([[cx,cy,z0],[e2[0],e2[1],z0],[a2[0],a2[1],z0]]); } }
+      return {m:m,t:tt}; }
+    function kuppel(m,cx,cy,z0,r){ // V22ba: Halbkugel in drei Ringen plus Polpunkt
+      const RINGE=[40,70,90],P=[],tt=[];
+      for(let ri=0;ri<RINGE.length;ri++){ const th=RINGE[ri]*Math.PI/180,row=[];
+        for(let k=0;k<8;k++){ const ph=45*k*Math.PI/180; row.push([cx+r*Math.sin(th)*Math.cos(ph),cy+r*Math.sin(th)*Math.sin(ph),z0+r*Math.cos(th)]); }
+        P.push(row); }
+      const pol=[cx,cy,z0+r];
+      for(let j=0;j<8;j++){ tt.push([pol,P[0][j],P[0][(j+1)%8]]); }
+      for(let i=0;i<2;i++){ for(let j2=0;j2<8;j2++){ const A=P[i],B=P[i+1],jn=(j2+1)%8;
+        tt.push([A[j2],B[j2],A[jn]]); tt.push([A[jn],B[j2],B[jn]]); } }
+      return {m:m,t:tt}; }
+    const D=[];
+    if(key==='depot'){ // V22ba: das Nachschubhaus ist das Holzlager des Betrachters: Waende, Keil-Dach, Scheiben mit Rand, Faesser und Kisten
+      D.push(quader('holz',-1.8,1.8,-1.2,1.2,0.18,1.35));
+      D.push(prisma('dach',-1.9,1.9,[[1.38,1.24],[0,2.15],[-1.38,1.24]]));
+      D.push(quader('holz_d',-2.05,2.05,-0.05,0.05,2.12,2.21));
+      D.push(giebelD('holz_d',1.8,[1.2,1.35],[-1.2,1.35],[0,2.15],1));
+      D.push(giebelD('holz_d',-1.8,[1.2,1.35],[-1.2,1.35],[0,2.15],-1));
+      D.push(quader('holz_d',0.45,0.95,1.13,1.28,0.30,1.0));
+      D.push(quader('fenster',-1.2,-0.6,1.13,1.28,0.55,0.95));
+      D.push(quader('fenster',-0.4,0.2,1.13,1.28,0.55,0.95));
+      D.push(zyl('fass',1.7,1.7,0.18,0.78,0.28,true));
+      D.push(zyl('fass',2.3,2.05,0.18,0.78,0.28,true));
+      D.push(quader('holz_d',-2.5,-1.9,1.3,1.9,0.18,0.66));
+      D.push(quader('holz_d',-2.7,-2.1,0.4,1.0,0.18,0.5));
+      rahmenFuer(D);
+      D.push(quader('holz',0.4,1.0,1.28,1.42,0.18,0.3));
+      D.push(zyl('fass',-2.6,-2.3,0.18,0.78,0.26,true));
+      D.push(zyl('fass',-2.6,-1.65,0.18,0.78,0.26,true));
+    } else if(key==='kaserne'){ // V22ba: die Kaserne ist der lange Putzbau des Betrachters: Ziegel-Keil, Giebel, Tuer, viele Scheiben, Kamin
+      D.push(quader('putz',-2.6,2.6,-1.3,1.0,0.18,1.6));
+      D.push(prisma('ziegel',-2.7,2.7,[[1.18,1.49],[0,2.55],[-1.48,1.49]]));
+      D.push(quader('holz_d',-2.85,2.85,-0.05,0.05,2.52,2.61));
+      D.push(giebelD('putz',2.6,[1.0,1.6],[-1.3,1.6],[0,2.55],1));
+      D.push(giebelD('putz',-2.6,[1.0,1.6],[-1.3,1.6],[0,2.55],-1));
+      D.push(quader('holz_d',-0.3,0.3,0.93,1.08,0.3,1.05));
+      D.push(quader('fenster',-2.1,-1.5,0.93,1.08,0.55,1.1));
+      D.push(quader('fenster',-1.2,-0.6,0.93,1.08,0.55,1.1));
+      D.push(quader('fenster',0.6,1.2,0.93,1.08,0.55,1.1));
+      D.push(quader('fenster',1.5,2.1,0.93,1.08,0.55,1.1));
+      D.push(quader('fenster',-1.9,-1.3,-1.38,-1.23,0.55,1.1));
+      D.push(quader('fenster',-0.3,0.3,-1.38,-1.23,0.55,1.1));
+      D.push(quader('fenster',1.3,1.9,-1.38,-1.23,0.55,1.1));
+      D.push(quader('fenster',2.63,2.73,-0.9,-0.4,0.55,1.1));
+      D.push(quader('fenster',2.63,2.73,0.1,0.6,0.55,1.1));
+      rahmenFuer(D);
+      D.push(quader('ziegel',-0.75,-0.45,-0.6,-0.3,2.0,3.2));
+      D.push(quader('holz',-0.3,0.3,1.08,1.22,0.18,0.32));
+    } else if(key==='werk'){ // V22ba: die Werkstatt ist die Halle des Betrachters: Flachdach, Tor, Oberlicht, Anbau, Faesser
+      D.push(quader('putz',-2.4,2.4,-1.7,0.9,0.18,1.7));
+      D.push(quader('dach',-2.5,2.5,-1.8,1.0,1.7,1.85));
+      D.push(quader('holz_d',-1.2,1.2,0.83,0.98,0.3,1.45));
+      D.push(quader('fenster',-1.2,1.2,0.83,0.98,1.48,1.66));
+      D.push(quader('fenster',-2.48,-2.33,-1.2,-0.7,0.55,1.1));
+      D.push(quader('fenster',2.33,2.48,-1.2,-0.7,0.55,1.1));
+      D.push(quader('holz',1.3,2.3,1.6,2.5,0.18,1.0));
+      D.push(quader('dach',1.2,2.4,1.5,2.6,1.0,1.14));
+      D.push(zyl('fass',-1.9,1.6,0.18,0.9,0.3,true));
+      D.push(zyl('gummi',-3.0,2.0,0.18,0.44,0.34,true));
+      D.push(zyl('gummi',-3.0,2.0,0.44,0.7,0.34,true));
+      rahmenFuer(D);
+    } else if(key==='bunker'){ // V22ba: der Bunker des Betrachters: Stahl-Kasten mit Kuppel, Scharte mit Rohr, Eingang, vier Säcke davor
+      D.push(quader('stahl',-1.3,1.3,-1.3,0.8,0.18,1.9));
+      D.push(kuppel('stahl',0,-0.25,1.9,0.95));
+      D.push(quader('fenster',-0.26,0.26,0.72,0.84,1.25,1.6));
+      D.push(quader('stahl',-0.34,0.34,0.7,0.88,1.18,1.68));
+      D.push(quader('gunmetal',-0.05,0.05,0.88,1.55,1.32,1.52));
+      D.push(quader('stahl',0.3,0.42,-0.55,-0.43,2.55,2.85));
+      D.push(quader('holz_d',-0.42,0.42,-1.32,-1.24,0.4,1.55));
+      D.push(quader('holz',-0.4,0.4,-1.6,-1.3,0.18,0.34));
+      D.push(quader('holz',-0.4,0.4,-1.3,-1.24,0.34,0.5));
+      D.push(zyl('sand2',-0.95,1.15,0.18,0.5,0.24,true));
+      D.push(zyl('sand2',-0.32,1.3,0.18,0.5,0.24,true));
+      D.push(zyl('sand2',0.32,1.3,0.18,0.5,0.24,true));
+      D.push(zyl('sand2',0.95,1.15,0.18,0.5,0.24,true));
+    } else if(key==='turm'){ // V22ba: der Wachturm des Betrachters: vier Beine, Streben, Plattform, Geländer, Spitze, Steigeisen
+      [[0.8,0.8],[-0.8,0.8],[0.8,-0.8],[-0.8,-0.8]].forEach(function(E){
+        D.push(quader('holz',E[0]-0.09,E[0]+0.09,E[1]-0.09,E[1]+0.09,0.18,4.1));
+      });
+      [1.3,2.7].forEach(function(Z){
+        D.push(quader('holz_d',-0.86,0.86,0.68,0.82,Z,Z+0.12));
+        D.push(quader('holz_d',-0.86,0.86,-0.82,-0.68,Z,Z+0.12));
+        D.push(quader('holz_d',0.68,0.82,-0.86,0.86,Z,Z+0.12));
+        D.push(quader('holz_d',-0.82,-0.68,-0.86,0.86,Z,Z+0.12));
+      });
+      D.push(quader('holz_d',-1.15,1.15,-1.15,1.15,4.1,4.28));
+      [[1.05,1.05],[-1.05,1.05],[1.05,-1.05],[-1.05,-1.05]].forEach(function(E){
+        D.push(quader('holz',E[0]-0.05,E[0]+0.05,E[1]-0.05,E[1]+0.05,4.28,6.55));
+      });
+      [5.05,4.65].forEach(function(Z){
+        D.push(quader('holz',-1.08,1.08,0.99,1.13,Z,Z+0.1));
+        D.push(quader('holz',-1.08,1.08,-1.13,-0.99,Z,Z+0.1));
+        D.push(quader('holz',0.99,1.13,-1.08,1.08,Z,Z+0.1));
+        D.push(quader('holz',-1.13,-0.99,-1.08,1.08,Z,Z+0.1));
+      });
+      D.push(quader('stahl',-0.05,0.05,0.85,1.05,4.85,5.15));
+      D.push(quader('gunmetal',-0.16,0.16,0.9,1.14,4.92,5.12));
+      D.push(quader('gunmetal',-0.03,0.03,1.14,1.62,4.96,5.08));
+      const RT=6.55, RS=1.32, RP=7.45;
+      D.push({m:'dach',t:[
+        [[-RS,RS,RT],[0,0,RP],[RS,RS,RT]],
+        [[-RS,-RS,RT],[RS,-RS,RT],[0,0,RP]],
+        [[RS,RS,RT],[0,0,RP],[RS,-RS,RT]],
+        [[-RS,-RS,RT],[0,0,RP],[-RS,RS,RT]]
+      ]});
+      D.push(quader('holz_d',1.15,1.23,0.25,0.33,0.18,4.1));
+      D.push(quader('holz_d',1.15,1.23,-0.08,0.0,0.18,4.1));
+      [0.6,1.2,1.8,2.4,3.0,3.6].forEach(function(z){
+        D.push(quader('holz',1.13,1.25,-0.08,0.25,z-0.03,z+0.03));
+      });
+      D.push(quader('holz_d',1.3,1.75,-1.6,-1.15,0.18,0.75));
+    }
+    return D;
+  }
+  const BMOD22ba={};
+  function bldgMod22ba(key){ // V22ba: einmal je Gebaeude: auf Spiel-Groesse stauchen, Mittelpunkt zentrieren und Flachen-Normalen nach aussen ordnen
+    if(BMOD22ba[key]) return BMOD22ba[key];
+    const SC={depot:[2.639,2.093,2.28,0],kaserne:[2.269,2.658,2.328,-0.15],werk:[1.457,1.99,2.118,0.4],bunker:[0.714,0.68,0.714,0.25],turm:[0.551,0.298,1.045,0]}[key];
+    const sx=SC[0], sz=SC[1], sh=SC[2], dy=SC[3];
+    const parts=[];
+    for(const p of bldgTeile22ba(key)){
+      const n=p.t.length, fl=new Float64Array(n*9);
+      let mx=0,my=0,mz=0;
+      for(let i=0;i<n;i++) for(let e=0;e<3;e++){ const v=p.t[i][e], a=i*9+e*3;
+        fl[a]=v[0]*sx*14; fl[a+1]=(v[1]+dy)*sz*14; fl[a+2]=(v[2]-0.18)*sh*14;
+        mx+=fl[a]; my+=fl[a+1]; mz+=fl[a+2];
+      }
+      mx/=n*3; my/=n*3; mz/=n*3;
+      const nrm=new Float64Array(n*3);
+      for(let i=0;i<n;i++){ const a=i*9;
+        const ux=fl[a+3]-fl[a],uy=fl[a+4]-fl[a+1],uz=fl[a+5]-fl[a+2];
+        const vx=fl[a+6]-fl[a],vy=fl[a+7]-fl[a+1],vz=fl[a+8]-fl[a+2];
+        let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+        const qx=(fl[a]+fl[a+3]+fl[a+6])/3-mx, qy=(fl[a+1]+fl[a+4]+fl[a+7])/3-my, qz=(fl[a+2]+fl[a+5]+fl[a+8])/3-mz;
+        if(nx*qx+ny*qy+nz*qz<0){ nx=-nx; ny=-ny; nz=-nz; }
+        const l=Math.hypot(nx,ny,nz)||1;
+        nrm[i*3]=nx/l; nrm[i*3+1]=ny/l; nrm[i*3+2]=nz/l;
+      }
+      parts.push({m:p.m,fl:fl,n:n,nrm:nrm});
+    }
+    BMOD22ba[key]=parts;
+    return parts;
+  }
+  function geb22ba(V,o,key){ // V22ba: jedes Spiel-Gebaeude zeichnet sein Modell aus dem 3D-Betrachter, die Front nach Sueden, die Fuesse auf dem Boden
+    const M=bldgMod22ba(key);
+    const x=o.x, z=o.y, gy=(key==='turm')?hAt(x,z):hAt(x,z)-1;
+    const tt=(o.side==='e')?0.85:1; // V22ba: feindliche Gebaeude zeichnen sich etwas dunkler
+    if(key==='depot') shadowQ(V,x,z,182.5,105.3);
+    else if(key==='kaserne') shadowQ(V,x,z,223.1,128.7);
+    else if(key==='werk') shadowQ(V,x,z,132,102);
+    else if(key==='turm') shadowQ(V,x,z,34,26);
+    const li=[0.42,-0.29,0.80]; const ll=Math.hypot(li[0],li[1],li[2]); li[0]/=ll; li[1]/=ll; li[2]/=ll; // V22ba: das Licht kommt wie bei allen Koerpern von Nord-West
+    for(const p of M){ const c=FARB22ba[p.m]||FARB22ba.stahl;
+      for(let i=0;i<p.n;i++){ const a=i*9;
+        const nx=p.nrm[i*3],ny=p.nrm[i*3+1],nz=p.nrm[i*3+2];
+        let f=0.62+0.52*Math.max(0,nx*li[0]+ny*li[1]+nz*li[2]); if(f>1.14) f=1.14; // V22ba: jede Flaeche traegt ihr gebackenes Licht
+        const fr=c[0]*f*tt, fg=c[1]*f*tt, fb=c[2]*f*tt;
+        V.push(x-p.fl[a],gy+p.fl[a+2],z+p.fl[a+1],fr,fg,fb,1,
+               x-p.fl[a+3],gy+p.fl[a+5],z+p.fl[a+4],fr,fg,fb,1,
+               x-p.fl[a+6],gy+p.fl[a+8],z+p.fl[a+7],fr,fg,fb,1);
+      }
+    }
+    if(key==='werk'){ const kran=hx('#4a3f2e'); boxC(V,x+51,x+57,gy+18,gy+57,z-3,z+3,kran); boxC(V,x+51,x+93,gy+52.5,gy+57,z-3,z+3,kran); } // V22ba: der Kran bleibt am Hallen-Rand
+  }
   const WA22az={ lee:{ halten:{waffeY:-21.5,waffe:-122.5,schRZ:1,schR:-2,ellR:-7}, feuer:{waffe:-88.5,schR:-15,ellR:55} },
                  thompson:{ halten:{waffeY:-17.5,waffe:-126,schRZ:2,schR:4,ellR:-29}, feuer:{waffeX:-85.5,schR:-44,ellR:-15} } }; // V22az: die Winkel-Tabelle des Betrachters fuer Gewehr (lee) und Thompson, in Grad
   function futDreh22az(x,y,z,jY,jZ,a){ // V22az: ein Gelenk dreht um die y-Achse wenn der Basis-Name auf Y endet, um die z-Achse bei Z, sonst um die x-Achse, exakt wie im Betrachter
@@ -7317,7 +7532,6 @@ render();
 // ==== V21c: Fehler-Selbstfang. Safari zeigt bei window.onerror nur "Script error.", die eigenen Faenge zeigen die echte Meldung ====
 function render(){ try{ renderCore(); }catch(err){ if(typeof errShow==='function'){ errShow(err); requestAnimationFrame(render); } else { throw err; } } }
 function gameLoop(t){ try{ gameLoopCore(t); }catch(err){ if(typeof errShow==='function'){ errShow(err); } else { throw err; } } }
-
   </script>
 </body>
 </html>
