@@ -1,3 +1,6 @@
+name: "lern-zentrale-gymnasium"
+title: "Lern-Zentrale Gymnasium: Mathe, Deutsch, Englisch, Erdkunde & Biologie (5. Klasse)"
+type: "text/html"
 
 <!doctype html>
 <html lang="de">
@@ -176,8 +179,7 @@
   .subnav { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 14px 0; }
   .subnav-btn { border: 1.5px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 0.92rem; cursor: pointer; }
   .subnav-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
-  .kl-playbox { background: var(--bg); border: 1.5px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
-  .kl-playbox .mini { margin: 4px 0; }
+  .subsub { margin: -8px 0 14px 0; padding-left: 16px; border-left: 3px solid var(--border); }
 
   .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
@@ -190,6 +192,9 @@
   .qprint .qp-opt { margin: 3px 0 3px 14px; }
   .qprint .qp-lz { page-break-inside: avoid; margin-bottom: 10px; }
   .qprint .qp-info { font-size: 0.85rem; font-style: italic; }
+  .qprint.qprev { display: block; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.10); }
+  .qprev-bar { background: var(--bg); border: 1.5px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+  .qprev-bar p { margin: 6px 0; }
   .qdiff { display: inline-flex; flex-wrap: wrap; gap: 6px; }
   .qdiff-btn { margin: 2px 4px 2px 0; padding: 5px 10px; font-size: 0.85rem; }
   .qdiff-btn.on { border-color: var(--accent); font-weight: 700; }
@@ -198,6 +203,7 @@
   @media print {
     .sec-de.pmode-q .card, .sec-bio.pmode-q .card, .sec-en.pmode-q .card { display: none !important; }
     .sec-de.pmode-q .qprint, .sec-bio.pmode-q .qprint, .sec-en.pmode-q .qprint { display: block !important; }
+    .sec-de.pmode-q .qprev-bar, .sec-bio.pmode-q .qprev-bar, .sec-en.pmode-q .qprev-bar { display: none !important; }
   }
 </style>
 </head>
@@ -219,7 +225,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Unit 2 Vokabeln (4 Karten) und 📖 Unit 3 Vokabeln (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 und 🎯 Klausur-Training (Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (82 Fragen zur Klausur). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -461,23 +467,23 @@
 
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
-  <p>Vokabeln Unit 2 &amp; 3 (S. 186–190), 🎯 Klausur-Training und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 6 · Stand: 08.12.2026</p>
+  <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
+  <p class="mini">Quiz-Version: 7 · Stand: 08.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
-  <button class="subnav-btn" id="en-tab-v2" data-entab="v2">📖 Unit 2 Vokabeln</button>
-  <button class="subnav-btn" id="en-tab-v3" data-entab="v3">📖 Unit 3 Vokabeln</button>
+  <button class="subnav-btn" id="en-tab-vok" data-entab="vok">📖 Vokabeln ▾</button>
   <button class="subnav-btn" id="en-tab-b2" data-entab="b2">📘 U2: Buch-Training</button>
-  <button class="subnav-btn" id="en-tab-kl0" data-entab="kl0">🎯 Simple Present</button>
-  <button class="subnav-btn" id="en-tab-kl1" data-entab="kl1">✏️ Apostroph</button>
-  <button class="subnav-btn" id="en-tab-kl2" data-entab="kl2">🎧 Hörtraining</button>
+</nav>
+<nav class="subnav subsub no-print" id="en-subsub">
+  <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
+  <button class="subnav-btn" id="en-tab-v3" data-entab="v3">Unit 3 Vokabeln</button>
 </nav>
 
   <div class="card" id="en-card-0">
     <h3 id="en-tname-0"></h3>
     <p class="mini" id="en-tcount-0"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-0"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-0"></span> <span id="en-diffhint-0"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-0">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-0">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-0">🧾 Lösungen drucken</button></p>
@@ -491,7 +497,7 @@
   <div class="card" id="en-card-1">
     <h3 id="en-tname-1"></h3>
     <p class="mini" id="en-tcount-1"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-1"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-1"></span> <span id="en-diffhint-1"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-1">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-1">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-1">🧾 Lösungen drucken</button></p>
@@ -505,7 +511,7 @@
   <div class="card" id="en-card-2">
     <h3 id="en-tname-2"></h3>
     <p class="mini" id="en-tcount-2"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-2"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-2"></span> <span id="en-diffhint-2"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-2">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-2">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-2">🧾 Lösungen drucken</button></p>
@@ -519,7 +525,7 @@
   <div class="card" id="en-card-3">
     <h3 id="en-tname-3"></h3>
     <p class="mini" id="en-tcount-3"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-3"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-3"></span> <span id="en-diffhint-3"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-3">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-3">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-3">🧾 Lösungen drucken</button></p>
@@ -533,7 +539,7 @@
   <div class="card" id="en-card-4">
     <h3 id="en-tname-4"></h3>
     <p class="mini" id="en-tcount-4"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-4"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-4"></span> <span id="en-diffhint-4"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-4">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-4">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-4">🧾 Lösungen drucken</button></p>
@@ -547,7 +553,7 @@
   <div class="card" id="en-card-5">
     <h3 id="en-tname-5"></h3>
     <p class="mini" id="en-tcount-5"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-5"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="en-diffbar-5"></span> <span id="en-diffhint-5"></span></p>
     <p><button class="btn btn-primary" id="en-tstart-5">🚀 Quizrunde starten</button>
        <button class="btn btn-secondary" id="en-print-blatt-5">🖨️ Blatt drucken</button>
        <button class="btn btn-secondary" id="en-print-loes-5">🧾 Lösungen drucken</button></p>
@@ -560,48 +566,18 @@
   </div>
 
   <div class="card" id="kl-card-0">
-    <h3 id="kl-tname-0">Simple Present – Formen und Fragen</h3>
+    <h3 id="kl-tname-0">Unit 2 – Buch-Training (S. 38–55)</h3>
     <p class="mini" id="kl-tcount-0"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-0"></span></p>
+    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-0"></span> <span id="kl-diffhint-0"></span></p>
     <p><button class="btn btn-primary" id="kl-tstart-0">▶ Runde starten</button>
        <button class="btn btn-secondary" id="kl-print-blatt-0">📄 Blatt drucken</button>
        <button class="btn btn-secondary" id="kl-print-loes-0">🧾 Lösungsblatt drucken</button></p>
     <p class="mini">Runde-Code: <b id="kl-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="kl-tbest-0"></p>
   </div>
-  <div class="card" id="kl-card-1">
-    <h3 id="kl-tname-1">Apostroph – Genitiv-s und its/it's</h3>
-    <p class="mini" id="kl-tcount-1"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-1"></span></p>
-    <p><button class="btn btn-primary" id="kl-tstart-1">▶ Runde starten</button>
-       <button class="btn btn-secondary" id="kl-print-blatt-1">📄 Blatt drucken</button>
-       <button class="btn btn-secondary" id="kl-print-loes-1">🧾 Lösungsblatt drucken</button></p>
-    <p class="mini">Runde-Code: <b id="kl-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
-    <p class="mini" id="kl-tbest-1"></p>
-  </div>
-  <div class="card" id="kl-card-2">
-    <h3 id="kl-tname-2">Hörtraining – Sätze verstehen</h3>
-    <p class="mini" id="kl-tcount-2"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-2"></span></p>
-    <p><button class="btn btn-primary" id="kl-tstart-2">▶ Runde starten</button>
-       <button class="btn btn-secondary" id="kl-print-blatt-2">📄 Blatt drucken</button>
-       <button class="btn btn-secondary" id="kl-print-loes-2">🧾 Lösungsblatt drucken</button></p>
-    <p class="mini">Runde-Code: <b id="kl-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
-    <p class="mini" id="kl-tbest-2"></p>
-  </div>
-  <div class="card" id="kl-card-3">
-    <h3 id="kl-tname-3">Unit 2 – Buch-Training (S. 38–55)</h3>
-    <p class="mini" id="kl-tcount-3"></p>
-    <p class="mini">Schwierigkeit: <span class="qdiff" id="kl-diffbar-3"></span></p>
-    <p><button class="btn btn-primary" id="kl-tstart-3">▶ Runde starten</button>
-       <button class="btn btn-secondary" id="kl-print-blatt-3">📄 Blatt drucken</button>
-       <button class="btn btn-secondary" id="kl-print-loes-3">🧾 Lösungsblatt drucken</button></p>
-    <p class="mini">Runde-Code: <b id="kl-tcode-3">–</b> · gleicher Code = gleiche Fragen</p>
-    <p class="mini" id="kl-tbest-3"></p>
-  </div>
 <div class="card" id="kl-paper">
   <h3>📄 Auf Papier üben</h3>
-  <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema. Beim Hörtraining steht auf dem Blatt ein 🎧-Satz – lies ihn vor, dein Kind hört zu und kreuzt an. Das 📘 Unit-2-Buch-Training mischt Text-, Grammatik- und Wörter-Fragen nach den Buchseiten. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
+  <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema – nach dem Klick erscheint erst eine 👁️ Druckvorschau, mit „🖨️ Jetzt drucken“ kommt das Druck-Fenster. Das 📘 Unit-2-Buch-Training mischt Text-, Grammatik- und Wörter-Fragen nach den Buchseiten. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="kl-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="kl-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="kl-code-msg"></p>
@@ -613,11 +589,6 @@
 </div>
 <div class="card" id="kl-quiz" style="display:none">
   <div class="d-bar"><b id="kl-count"></b><span id="kl-score"></span><span class="q-chip" id="kl-topic-chip"></span><span class="q-chip" id="kl-codechip"></span></div>
-  <div class="kl-playbox" id="kl-playbox" style="display:none">
-    <p class="mini">🎧 Hör dir den Satz an – so oft du willst:</p>
-    <p><button class="btn btn-secondary" id="kl-play">🔊 Satz nochmal vorlesen</button></p>
-    <p class="mini" id="kl-hint"></p>
-  </div>
   <div class="d-q" id="kl-q"></div>
   <div class="d-answers" id="kl-answers"></div>
   <div class="sol" id="kl-info" style="display:none"></div>
@@ -634,7 +605,7 @@
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
-  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit. Pro Vokabel-Runde kommen 10 gemischte Fragen: englisch → deutsch, deutsch → englisch und Lückensätze – jedes Mal in anderer Reihenfolge. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b> – das Lösungsblatt passt immer genau zum Blatt.</p>
+  <p class="mini">Wie bei Mathe: Die Druckknöpfe stehen bei jeder Einheit – nach dem Klick erscheint erst eine 👁️ Druckvorschau, mit „🖨️ Jetzt drucken“ kommt das Druck-Fenster. Pro Vokabel-Runde kommen 10 gemischte Fragen: englisch → deutsch, deutsch → englisch und Lückensätze – jedes Mal in anderer Reihenfolge. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="en-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="en-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="en-code-msg"></p>
@@ -3624,29 +3595,79 @@ window.QC = (function () {
   function doPrintQ(secId, hintId, fillFn) {
     const sec = document.getElementById(secId);
     if (!sec) return;
-    if (typeof window.print !== "function") {
-      showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Seite direkt in Safari oder Chrome und drucke dort.<br>Zum Schließen hier antippen.");
-      return;
-    }
-    let ua = "";
-    try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
-    const iOS = /iPad|iPhone|iPod/.test(ua);
-    let standalone = false;
-    try {
-      standalone = (iOS && window.navigator && window.navigator.standalone === true) ||
-        (iOS && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-    } catch (e) { standalone = false; }
-    if (iOS && standalone) {
-      showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Vom Home-Bildschirm aus erlaubt iOS kein Drucken.<br><button class='btn' id='" + hintId + "-open'>🌐 In Safari öffnen und drucken</button><br>Zum Schließen hier antippen.");
-      return;
-    }
     fillFn();
-    sec.classList.add("pmode-q");
-    let done = false;
-    function finish() { if (done) return; done = true; sec.classList.remove("pmode-q"); }
-    try { if (typeof window.addEventListener === "function") window.addEventListener("afterprint", finish); } catch (e) { }
-    try { window.print(); } catch (e) { }
-    try { if (typeof setTimeout === "function") setTimeout(finish, 8000); } catch (e) { finish(); }
+    const area = document.getElementById(hintId.replace("printhint", "print-area"));
+    if (!area) return;
+    /* andere offene Vorschauen in dieser Sektion schliessen */
+    try {
+      const openPrev = sec.querySelectorAll(".qprev");
+      (openPrev || []).forEach(function (el) {
+        if (el === area) return;
+        el.classList.remove("qprev");
+        if (el._prevBar) el._prevBar.style.display = "none";
+      });
+    } catch (e) { }
+    area.classList.add("qprev");
+    let bar = document.getElementById(hintId + "-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = hintId + "-bar";
+      bar.className = "qprev-bar";
+      const txt = document.createElement("p");
+      txt.innerHTML = "<b>👁️ Druckvorschau</b> – so sieht das Blatt beim Drucken aus.";
+      const row = document.createElement("p");
+      const go = document.createElement("button");
+      go.className = "btn btn-primary";
+      go.id = hintId + "-go";
+      go.textContent = "🖨️ Jetzt drucken";
+      const xc = document.createElement("button");
+      xc.className = "btn btn-secondary";
+      xc.id = hintId + "-x";
+      xc.textContent = "✖ Schließen";
+      row.appendChild(go);
+      row.appendChild(xc);
+      const tip = document.createElement("p");
+      tip.className = "mini";
+      tip.innerHTML = "Tipp: Öffnet sich kein Druck-Fenster, öffne die Seite in Safari/Chrome (iPhone: Teilen → „In Safari öffnen“) und drucke dort. Die Vorschau kannst du auch einfach abfotografieren.";
+      bar.appendChild(txt);
+      bar.appendChild(row);
+      bar.appendChild(tip);
+      area._prevBar = bar;
+      area.parentNode.appendChild(bar);
+      area.parentNode.appendChild(area);
+      function closePrev() {
+        area.classList.remove("qprev");
+        bar.style.display = "none";
+      }
+      function printNow() {
+        if (typeof window.print !== "function") {
+          showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Seite direkt in Safari oder Chrome und drucke dort.<br>Zum Schließen hier antippen.");
+          return;
+        }
+        let ua = "";
+        try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
+        const iOS = /iPad|iPhone|iPod/.test(ua);
+        let standalone = false;
+        try {
+          standalone = (iOS && window.navigator && window.navigator.standalone === true) ||
+            (iOS && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        } catch (e) { standalone = false; }
+        if (iOS && standalone) {
+          showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Vom Home-Bildschirm aus erlaubt iOS kein Drucken.<br><button class='btn' id='" + hintId + "-open'>🌐 In Safari öffnen und drucken</button><br>Zum Schließen hier antippen.");
+          return;
+        }
+        sec.classList.add("pmode-q");
+        let done = false;
+        function finish() { if (done) return; done = true; sec.classList.remove("pmode-q"); }
+        try { if (typeof window.addEventListener === "function") window.addEventListener("afterprint", finish); } catch (e) { }
+        try { window.print(); } catch (e) { }
+        try { if (typeof setTimeout === "function") setTimeout(finish, 8000); } catch (e) { finish(); }
+      }
+      go.addEventListener("click", function () { printNow(); });
+      xc.addEventListener("click", function () { closePrev(); });
+    }
+    bar.style.display = "block";
+    try { if (area.scrollIntoView) area.scrollIntoView(); } catch (e) { }
   }
   return {
     rngFor: rngFor, shuffledWith: shuffledWith, makeCode: makeCode, store: store,
@@ -4139,7 +4160,7 @@ window.QC = (function () {
     if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
     if (hit.s !== "de") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
     const r = buildRound(c);
-    msg.textContent = "Lösungsblatt zu Code " + c + " wird gedruckt.";
+    msg.textContent = "Lösungsblatt zu Code " + c + " – die Druckvorschau steht unten.";
     QC.doPrintQ("sec-de", "d-printhint", function () {
       QC.fillLoes($("d-print-area"), r, c, "Deutsch-Quiz", topic.name);
     });
@@ -5151,7 +5172,7 @@ window.QC = (function () {
     if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
     if (hit.s !== "bio") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
     const r = buildRound(hit.t, c);
-    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") – die Druckvorschau steht unten.";
     QC.doPrintQ("sec-bio", "bio-printhint", function () {
       QC.fillLoes($("bio-print-area"), r, c, "Biologie-Quiz", topics[hit.t].name);
     });
@@ -6073,6 +6094,8 @@ window.QC = (function () {
         });
         bar.appendChild(b);
       });
+      const h = $("en-diffhint-" + bi);
+      if (h) h.textContent = "→ " + defs[diff][0] + " " + defs[diff][1] + " – gilt für die nächste Runde";
     }
   }
   renderDiff();
@@ -6186,7 +6209,7 @@ window.QC = (function () {
     round = buildRound(i, code);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
-    ["kl-card-0", "kl-card-1", "kl-card-2", "kl-card-3", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6281,7 +6304,7 @@ window.QC = (function () {
     if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
     if (hit.s !== "en") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
     const r = buildRound(hit.t, c);
-    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") – die Druckvorschau steht unten.";
     QC.doPrintQ("sec-en", "en-printhint", function () {
       QC.fillLoes($("en-print-area"), r, c, "Englisch-Vokabeln", topics[hit.t].name);
     });
@@ -6302,8 +6325,8 @@ window.QC = (function () {
 <script>
 (function () {
   const QC = window.QC;
-  const KL = {"topics": [{"name": "Simple Present – Formen und Fragen", "desc": "Lückensätze, Verneinung, Fragen, Kurzantworten, Wortstellung – die Formen sitzen, dann klappt die Klausur."}, {"name": "Apostroph – Genitiv-s und its/it's", "desc": "Lena's bike, its oder it's, brothers oder brother's – wann kommt der Apostroph und wann nicht?"}, {"name": "Hörtraining – Sätze verstehen", "desc": "20 Hör-Sätze: 🔊 vorlesen lassen (oder selbst lesen) und die richtige Antwort wählen."}, {"name": "Unit 2 – Buch-Training (S. 38–55)", "desc": "82 Fragen aus den Unit-2-Seiten: Texte (Blackwells, Uncle Amar, Sunday lunch, Saturday in Plymouth), Simple Present, don't/doesn't, my/your/his, Apostroph, Aussprache, Wörter für Essen & Familie."}], "spVerbs": [["play", "plays", "football on Saturdays", 0], ["watch", "watches", "TV in the evenings", 1], ["study", "studies", "for her tests", 2], ["go", "goes", "to school by bike", 1], ["do", "does", "the shopping on Fridays", 1], ["make", "makes", "breakfast for the family", 0], ["feed", "feeds", "our rabbit", 0], ["sleep", "sleeps", "on the sofa", 0], ["run", "runs", "in the park", 0], ["text", "texts", "his friends after school", 0], ["sing", "sings", "in a choir", 0], ["dance", "dances", "in the school club", 0], ["sell", "sells", "old books at the flea market", 0], ["grow", "grows", "in our garden", 0], ["tell", "tells", "funny stories", 0], ["choose", "chooses", "her books carefully", 1], ["edit", "edits", "videos for the club", 0], ["jump", "jumps", "on the trampoline", 0], ["wash", "washes", "the car", 1]], "spSubj3": ["he", "she", "my brother", "Maya", "Ben", "our teacher", "my mum", "the cat", "Tom", "my grandpa", "Sue", "Grandma"], "spSubj": [["I", 0], ["you", 0], ["we", 0], ["they", 0], ["he", 1], ["she", 1], ["my brother", 1], ["Maya", 1], ["the cat", 1], ["Tom", 1], ["Grandma", 1], ["our teacher", 1]], "spAdv": ["always", "often", "sometimes", "never"], "spT5": [["he", "he"], ["she", "she"], ["my brother", "he"], ["Grandma", "she"], ["Tom", "he"], ["Maya", "she"], ["the cat", "it"]], "names": ["Lena", "Maya", "Ben", "Tom", "Sue", "Abby", "Anna", "Max", "Emma", "Paul", "Nina", "Leo"], "objs": [["Fahrrad", "bike"], ["Handy", "phone"], ["Gitarre", "guitar"], ["Ball", "ball"], ["Buch", "book"], ["Tennisschläger", "racket"], ["Uhr", "watch"], ["Rucksack", "backpack"]], "spDe": [{"q": "Übersetze: „Er spielt samstags Fußball.“", "answers": ["He plays football on Saturdays.", "He play football on Saturdays.", "He plays football at Saturdays.", "He is play football on Saturdays."], "info": "he → Verb mit -s (plays). Tagesangabe mit <b>on</b>: on Saturdays."}, {"q": "Übersetze: „Sie schaut abends fern.“", "answers": ["She watches TV in the evenings.", "She watch TV in the evenings.", "She watches TV at the evenings.", "She watching TV in the evenings."], "info": "watch → <b>watches</b> (-es). „abends“ = in the evenings."}, {"q": "Übersetze: „Sie macht die Hausaufgaben nach dem Abendessen.“", "answers": ["She does her homework after dinner.", "She do her homework after dinner.", "She does her homework behind dinner.", "She makes her homework after dinner."], "info": "Hausaufgaben machen = <b>do</b> homework (nicht: make)."}, {"q": "Übersetze: „Mein Bruder geht mit dem Fahrrad zur Schule.“", "answers": ["My brother goes to school by bike.", "My brother go to school by bike.", "My brother goes to school with the bike.", "My brother is going to school by bike."], "info": "go → <b>goes</b>; mit dem Fahrrad = <b>by bike</b> (ohne the)."}, {"q": "Übersetze: „Wir füttern unser Kaninchen jeden Tag.“", "answers": ["We feed our rabbit every day.", "We feeds our rabbit every day.", "We feeding our rabbit every day.", "We feed our rabbit all days."], "info": "we → Verb <b>ohne</b> -s (feed). „jeden Tag“ = every day."}, {"q": "Übersetze: „Meine Oma erzählt lustige Geschichten.“", "answers": ["My grandma tells funny stories.", "My grandma tell funny stories.", "My grandma says funny stories.", "My grandma tells funny storys."], "info": "erzählen = <b>tell</b>; Plural: stories (y → ies)."}, {"q": "Übersetze: „Tom lernt für den Test.“", "answers": ["Tom studies for the test.", "Tom study for the test.", "Tom learns for the test.", "Tom studys for the test."], "info": "study → <b>studies</b> (Konsonant + y → -ies)."}, {"q": "Übersetze: „Die Katze schläft nie in meinem Bett.“", "answers": ["The cat never sleeps in my bed.", "The cat sleeps never in my bed.", "Never the cat sleeps in my bed.", "The cat never sleep in my bed."], "info": "never steht <b>vor dem Verb</b>; die Katze → sleeps (mit -s)."}, {"q": "Übersetze: „Ich wasche das Auto am Samstag.“", "answers": ["I wash the car on Saturday.", "I wash the car at Saturday.", "I washes the car on Saturday.", "I am wash the car on Saturday."], "info": "I → Verb ohne -s (wash). Am Samstag = <b>on</b> Saturday."}, {"q": "Übersetze: „Wann beginnt der Film?“", "answers": ["When does the film start?", "When starts the film?", "When do the film start?", "When does the film starts?"], "info": "Frage mit does + <b>Grundform</b>: When does the film start? – kein zweites -s!"}], "ap": [{"q": "The dog wags ____ tail.", "answers": ["its", "it's", "its'", "it"], "lvl": 2, "info": "<b>its</b> = sein/ihr (gehört ihm) – ohne Apostroph. it's = it is."}, {"q": "The cat licks ____ paws.", "answers": ["its", "it's", "its'", "it"], "lvl": 2, "info": "<b>its</b> = Possessivwort, niemals mit Apostroph."}, {"q": "____ raining today. (Es regnet heute.)", "answers": ["It's", "Its", "Its'", "Is"], "lvl": 2, "info": "____ = it is → <b>It's</b> raining (Apostroph = fehlendes i)."}, {"q": "____ ten o'clock. (Es ist 10 Uhr.)", "answers": ["It's", "Its", "Its'", "Is"], "lvl": 2, "info": "Uhrzeit: <b>It's</b> ten o'clock. – it's mit Apostroph."}, {"q": "Das sind meine zwei ____ . (brother → Plural: Brüder)", "answers": ["brothers", "brother's", "brothers'", "brothers's"], "lvl": 2, "info": "Plural: nur -s, <b>KEIN</b> Apostroph. brother's wäre Genitiv („des Bruders“)."}, {"q": "He ____ cool. (look → 3. Person)", "answers": ["looks", "look's", "look", "lookes"], "lvl": 2, "info": "3. Person -s: <b>looks</b> – ganz ohne Apostroph."}, {"q": "Die zwei ____ sind rot. (car → Plural: Autos)", "answers": ["cars", "car's", "cars'", "cares"], "lvl": 2, "info": "Plural-s ohne Apostroph: two <b>cars</b>."}, {"q": "Das ist das Handy ____ Mutter. (my mother → Genitiv)", "answers": ["my mother's", "my mothers", "my mothers'", "my mother"], "lvl": 2, "info": "Genitiv einer Person: Apostroph + s → <b>my mother's</b> phone."}, {"q": "die Tür des Hauses", "answers": ["the door of the house", "the door from the house", "the house's door of", "the door of house"], "lvl": 2, "info": "Bei Sachen: <b>of-Genitiv</b> – the door of the house."}, {"q": "der Anfang des Films", "answers": ["the beginning of the film", "the beginning from the film", "the film's beginning of", "the beginning of film"], "lvl": 2, "info": "Bei Sachen: of-Genitiv – the beginning <b>of the</b> film."}, {"q": "der Name der Katze", "answers": ["the name of the cat", "the name from the cat", "the cat's name of", "the name of cat"], "lvl": 2, "info": "Bei Sachen: of-Genitiv – the name <b>of the</b> cat."}, {"q": "der Ball des Jungen (Person!)", "answers": ["the boy's ball", "the ball from the boy", "the ball of boy", "the boys ball"], "lvl": 2, "info": "Bei Personen: <b>'s-Genitiv</b> – the boy's ball."}, {"q": "das Fahrrad des Mädchens (Person!)", "answers": ["the girl's bike", "the bike from the girl", "the bike of girl", "the girls bike"], "lvl": 2, "info": "Person → 's-Genitiv: <b>the girl's</b> bike."}, {"q": "Das ist das Zimmer ____ . (the twins → Genitiv Plural: der Zwillinge)", "answers": ["the twins'", "the twins's", "the twin's", "the twins"], "lvl": 3, "info": "Plural endet auf -s → Apostroph <b>nach</b> dem s: the twins' room."}, {"q": "Das sind die Fahrräder ____ . (my uncles → Genitiv Plural: der Onkel)", "answers": ["my uncles'", "my uncle's", "my uncles's", "my uncles"], "lvl": 3, "info": "Plural-Genitiv: Apostroph nach dem s – <b>my uncles'</b> bikes."}, {"q": "Das Zimmer meiner Brüder", "answers": ["my brothers' room", "my brothers's room", "my brother's room", "my brothers room"], "lvl": 3, "info": "Brüder = brothers (Plural auf -s) → Apostroph dahinter: <b>my brothers'</b> room."}, {"q": "Die Jacke der Zwillinge", "answers": ["the twins' jacket", "the twins's jacket", "the twin's jacket", "the twins jacket"], "lvl": 3, "info": "Plural-Genitiv: <b>the twins'</b> jacket – Apostroph nach dem s."}, {"q": "Das Auto meiner Onkel", "answers": ["my uncles' car", "my uncles's car", "my uncle's car", "my uncles car"], "lvl": 3, "info": "Plural-Genitiv: <b>my uncles'</b> car."}], "hoer": [{"q": "Was machen Abby und Maya?", "answers": ["Sie segeln auf dem See.", "Sie schwimmen im See.", "Sie angeln am See.", "Sie paddeln auf dem Fluss."], "ptext": "Abby and Maya go sailing on the lake.", "lvl": 1, "info": "Satz: „Abby and Maya go sailing on the lake.“ – to go sailing = segeln gehen, the lake = der See."}, {"q": "Wo schläft die Katze?", "answers": ["Auf dem Sofa.", "Auf dem Bett.", "Unter dem Tisch.", "Im Garten."], "ptext": "Our cat always sleeps on the sofa.", "lvl": 1, "info": "Satz: „Our cat always sleeps on the sofa.“ – on the sofa = auf dem Sofa."}, {"q": "Wann trifft sich der Film-Club?", "answers": ["Von 3 bis 4 Uhr nachmittags.", "Von 2 bis 3 Uhr nachmittags.", "Von 3 bis 4 Uhr morgens.", "Von 4 bis 5 Uhr nachmittags."], "ptext": "The Film Making Club meets from three to four pm.", "lvl": 1, "info": "Satz: „The Film Making Club meets from three to four pm.“ – pm = nachmittags."}, {"q": "Wann spielt Ben Fußball?", "answers": ["An Samstagen.", "An Sonntagen.", "Nach der Schule.", "Am Montagmorgen."], "ptext": "Ben plays football on Saturdays.", "lvl": 1, "info": "Satz: „Ben plays football on Saturdays.“ – on Saturdays = an Samstagen."}, {"q": "Was macht die Mutter?", "answers": ["Sie macht das Frühstück.", "Sie macht das Abendessen.", "Sie kauft Frühstück ein.", "Sie wäscht das Auto."], "ptext": "My mum makes breakfast for the family.", "lvl": 1, "info": "Satz: „My mum makes breakfast for the family.“ – to make breakfast = Frühstück machen."}, {"q": "Was hat Toms Bruder?", "answers": ["Zwei Meerschweinchen.", "Zwei Hamster.", "Zwei Kaninchen.", "Zwei Katzen."], "ptext": "Tom's brother has two guinea pigs.", "lvl": 1, "info": "Satz: „Tom's brother has two guinea pigs.“ – guinea pigs = Meerschweinchen."}, {"q": "Was stimmt über Maya?", "answers": ["Sie kommt nie zu spät.", "Sie kommt immer zu spät.", "Sie kommt manchmal zu spät.", "Sie geht früh nach Hause."], "ptext": "Maya is never late for school.", "lvl": 1, "info": "Satz: „Maya is never late for school.“ – never late = nie zu spät."}, {"q": "Wer füttert den Hund?", "answers": ["Nur der Sprecher (ich).", "Nur der Bruder.", "Beide abwechselnd.", "Niemand."], "ptext": "My brother never feeds our dog. I always feed it.", "lvl": 2, "info": "Satz: „My brother never feeds our dog. I always feed it.“ – never = der Bruder nie, I always = ich immer."}, {"q": "Wann sieht die Familie fern?", "answers": ["Abends.", "Morgens.", "Morgens und abends.", "Nie."], "ptext": "We watch TV in the evenings, but not in the mornings.", "lvl": 2, "info": "Satz: „We watch TV in the evenings, but not in the mornings.“ – but not = aber nicht."}, {"q": "Wann macht Sue ihre Hausaufgaben?", "answers": ["Nach dem Abendessen um 7 Uhr.", "Vor dem Abendessen um 6 Uhr.", "Nach dem Mittagessen um 1 Uhr.", "Am Wochenende."], "ptext": "Sue does her homework after dinner at seven o'clock.", "lvl": 2, "info": "Satz: „Sue does her homework after dinner at seven o'clock.“ – after dinner = nach dem Abendessen."}, {"q": "Was macht der Lehrer an Freitagen?", "answers": ["Er erzählt lustige Geschichten.", "Er liest ein Buch vor.", "Er singt Lieder.", "Er spielt einen Film."], "ptext": "Our teacher tells funny stories on Fridays.", "lvl": 2, "info": "Satz: „Our teacher tells funny stories on Fridays.“ – to tell stories = Geschichten erzählen."}, {"q": "Was wächst in Opas Garten?", "answers": ["Tomaten und Bohnen.", "Tomaten und Kartoffeln.", "Äpfel und Bohnen.", "Blumen und Kräuter."], "ptext": "Grandpa grows tomatoes and beans in his garden.", "lvl": 2, "info": "Satz: „Grandpa grows tomatoes and beans in his garden.“ – to grow = anbauen/wachsen."}, {"q": "Wie kommen die Zwillinge zur Schule?", "answers": ["Mit dem Fahrrad.", "Mit dem Bus.", "Zu Fuß.", "Mit dem Auto."], "ptext": "The twins go to school by bike, not by bus.", "lvl": 2, "info": "Satz: „The twins go to school by bike, not by bus.“ – by bike = mit dem Fahrrad."}, {"q": "Wer kocht das Essen?", "answers": ["Der Vater.", "Lena.", "Beide zusammen.", "Die Mutter."], "ptext": "Lena washes the dishes, and her dad cooks the meal.", "lvl": 2, "info": "Satz: „Lena washes the dishes, and her dad cooks the meal.“ – to cook = kochen."}, {"q": "Wann beginnt der Film?", "answers": ["Um Viertel nach fünf.", "Um Viertel vor fünf.", "Um halb fünf.", "Um genau fünf."], "ptext": "The film starts at quarter past five.", "lvl": 2, "info": "Satz: „The film starts at quarter past five.“ – quarter past five = Viertel nach fünf."}, {"q": "Warum kann der Sprecher nicht schwimmen gehen?", "answers": ["Weil er zu viele Hausaufgaben hat.", "Weil es regnet.", "Weil das Becken geschlossen ist.", "Weil er krank ist."], "ptext": "I can't go swimming today because I have too much homework.", "lvl": 3, "info": "Satz: „I can't go swimming today because I have too much homework.“ – because = weil."}, {"q": "Warum nimmt Anna das rote T-Shirt?", "answers": ["Weil das blaue zu groß ist.", "Weil sie Rot lieber mag.", "Weil das blaue zu klein ist.", "Weil es billiger ist."], "ptext": "Anna chooses the red T-shirt because blue is too big for her.", "lvl": 3, "info": "Satz: „Anna chooses the red T-shirt because blue is too big for her.“ – too big = zu groß."}, {"q": "Warum isst Max keine Würstchen?", "answers": ["Weil er sie nicht mag.", "Weil er sie nicht verträgt.", "Weil es keine mehr gibt.", "Weil er satt ist."], "ptext": "Max doesn't eat sausages because he doesn't like them.", "lvl": 3, "info": "Satz: „Max doesn't eat sausages because he doesn't like them.“ – doesn't like = mag nicht."}, {"q": "Was passiert am Ende der Stunde?", "answers": ["Es werden englische Lieder gesungen.", "Es wird ein Test geschrieben.", "Alle lesen ein Buch.", "Der Lehrer erzählt eine Geschichte."], "ptext": "We always sing English songs at the end of the lesson.", "lvl": 3, "info": "Satz: „We always sing English songs at the end of the lesson.“ – at the end of = am Ende von."}, {"q": "Was passt am besten?", "answers": ["Kate trainiert mittwochs eine Stunde Judo.", "Kate trainiert dienstags Judo.", "Kate macht mittwochs von 4 bis 5 eine Judo-Prüfung.", "Kate geht freitags zum Judo."], "ptext": "Kate goes to the judo club on Wednesdays from four to five.", "lvl": 3, "info": "Satz: „Kate goes to the judo club on Wednesdays from four to five.“ – on Wednesdays = mittwochs."}], "buch": [{"q": "Richtig oder falsch? Abby und Maya sind alte Freundinnen.", "answers": ["Falsch – Maya ist Abbys neue Freundin vom Wembury Sailing Club.", "Richtig – sie kennen sich aus der Schule.", "Falsch – Maya ist Abbys Schwester.", "Richtig – sie wohnen zusammen."], "lvl": 1, "info": "S. 39: She knows her from Wembury Sailing Club – Maya ist eine NEUE Freundin."}, {"q": "Richtig oder falsch? Abbys Dad liest am Wochenende immer die Zeitung in der Küche.", "answers": ["Richtig – immer am Wochenende in der Küche.", "Falsch – er liest im Wohnzimmer.", "Falsch – er liest nie Zeitung.", "Richtig – aber nur sonntags."], "lvl": 1, "info": "S. 39: He always reads the paper there at the weekend – dort = in the kitchen."}, {"q": "Wo schläft Mink, die Katze?", "answers": ["Auf dem Sofa", "In Abbys Bett", "In der Küche", "Im Garten"], "lvl": 1, "info": "S. 39: She sleeps on the sofa in the morning – das ist ihr favourite place (Lieblingsplatz)."}, {"q": "Wo darf Skip laut Mum NICHT hin?", "answers": ["Ins Wohnzimmer", "In die Küche", "In den Garten", "In Abbys Zimmer"], "lvl": 1, "info": "S. 39: No dogs in the living room, Mum says. Skip soll zur Küchentür gehen."}, {"q": "Wer ist Tim – und wie ist Abby zu ihm?", "answers": ["Tim ist Abbys Bruder – sie schickt ihn weg.", "Tim ist ihr Vater – sie hilft ihm.", "Tim ist Mayas Bruder – sie mag ihn.", "Tim ist der Hund – sie füttert ihn."], "lvl": 1, "info": "S. 39: You can't come in here. Go away. – Tim ist Abbys Bruder."}, {"q": "Wer mag KEIN Kricket?", "answers": ["Mukesh", "Maya", "Uncle Amar", "Mr Sen"], "lvl": 1, "info": "S. 44: I don't like cricket, sagt Mukesh – er hat nur Zeit für Computerspiele."}, {"q": "Auf welche Schule geht Maya?", "answers": ["Coombe Dean – eine Mathe- und ICT-Schule", "Plymstock – eine Sportschule", "Eine Schule in South Africa", "Wembury Sailing School"], "lvl": 1, "info": "S. 44: Maya goes to Coombe Dean. It's a maths and ICT school."}, {"q": "Was macht Maya oft in ihrer Freizeit?", "answers": ["Sie geht oft segeln.", "Sie spielt Kricket.", "Sie spielt Computerspiele.", "Sie kocht für die Familie."], "lvl": 1, "info": "S. 44: I often go sailing, and I like … – often steht vor dem Verb."}, {"q": "Wo wohnen Uncle Dasan und Aunt Priya?", "answers": ["In South Africa", "In New York", "In Indien", "In Plymouth"], "lvl": 1, "info": "S. 44: Your Uncle Dasan and Aunt Priya live in South Africa."}, {"q": "Wo wohnt der Cousin Dilip?", "answers": ["In New York", "In South Africa", "In Boston", "In Plymouth"], "lvl": 1, "info": "S. 44: Dilip lives in New York."}, {"q": "Was ist Sams Lieblingsessen?", "answers": ["Roast beef mit Ofenkartoffeln", "Gemüsesuppe", "Fisch mit Reis", "Spaghetti mit Käse"], "lvl": 1, "info": "S. 48: My favourite? Roast beef with roast potatoes? Yummy!"}, {"q": "Warum will Sam zuerst keine Suppe?", "answers": ["Er mag keine Gemüsesuppe.", "Die Suppe ist kalt.", "Er ist nicht hungrig.", "Es gibt keine Suppe mehr."], "lvl": 1, "info": "S. 48: I don't like vegetable soup. – Erst am Ende merkt er: sie ist kalt."}, {"q": "Was gibt es bei den Bennetts zum Nachtisch (dessert)?", "answers": ["Fruchtsalat", "Eiscreme", "Scones", "Kuchen"], "lvl": 1, "info": "S. 48: Fruit salad. – Und: No, wrong. No ice cream!"}, {"q": "Was machen Sam und sein Dad nach dem Mittagessen?", "answers": ["Scones backen und um 4 Uhr Cream Tea", "Fernsehen", "Segeln gehen", "Fußball spielen"], "lvl": 1, "info": "S. 48: We can make scones after lunch. And then we can have cream tea at 4 o'clock."}, {"q": "Was ist am Ende mit der Suppe?", "answers": ["Sie ist kalt.", "Sie ist heiß.", "Sie ist alle.", "Sie ist sehr lecker."], "lvl": 1, "info": "S. 48: The soup – it isn't hot. It's cold!"}, {"q": "Was hat Justin von seinem Dad bekommen?", "answers": ["Eine neue Videokamera", "Ein Segelboot", "Ein Handy", "Einen Fotoapparat"], "lvl": 1, "info": "S. 52: Justin has a new video camera – a present from his dad in Boston."}, {"q": "Wo ist Justin mit seiner Mum?", "answers": ["Am Barbican in Plymouth", "Am Strand von Wembury", "In Boston", "Auf der Insel Sutton"], "lvl": 1, "info": "S. 52: They are at the Barbican – von dort sieht man Sutton Harbour."}, {"q": "Um welche Uhrzeit soll Justin zurück beim Café sein?", "answers": ["Um 4:45", "Um 3:45", "Um 4:47", "Um 5:45"], "lvl": 1, "info": "S. 52: It's 3:45 now. So meet me here at 4:45."}, {"q": "Was macht die Möwe (seagull)?", "answers": ["Sie nimmt dem Mädchen das Eis weg.", "Sie klaut Justins Kamera.", "Sie sitzt auf dem Segelboot.", "Sie fliegt ins Café."], "lvl": 1, "info": "S. 52: A seagull comes down and takes the big ice cream from the girl."}, {"q": "Wie heißt das alte Segelboot, auf das der kleine Junge springt?", "answers": ["Blue Bird", "Black Bird", "Blue Sky", "Sea Star"], "lvl": 1, "info": "S. 52: Justin films the old sailing boat and its name, Blue Bird."}, {"q": "Wie hilft Justin der Polizei?", "answers": ["Er zeigt das Video: Tom springt auf das Boot.", "Er schwimmt zum Boot und holt Tom.", "Er ruft die Feuerwehr.", "Er filmt die Polizistin."], "lvl": 1, "info": "S. 52: He finds the Blue Bird on his video camera. Is this Tom? – Yes!"}, {"q": "Wie heißt „Kekse“ auf Englisch?", "answers": ["biscuits", "cornflakes", "bread", "cheese"], "lvl": 1, "info": "S. 50: biscuits = Kekse."}, {"q": "Wie heißt „Suppe“ auf Englisch?", "answers": ["soup", "spaghetti", "salad", "sauce"], "lvl": 1, "info": "S. 50: soup = Suppe, vegetable soup = Gemüsesuppe."}, {"q": "Wie heißt „Joghurt“ auf Englisch?", "answers": ["yoghurt", "milk", "cream", "butter"], "lvl": 1, "info": "S. 50: yoghurt = Joghurt."}, {"q": "Wie heißt „Käse“ auf Englisch?", "answers": ["cheese", "bread", "chicken", "chocolate"], "lvl": 1, "info": "S. 50: cheese = Käse."}, {"q": "Wie heißt „belegtes Brot / Butterbrot“ auf Englisch?", "answers": ["sandwich", "biscuit", "spoon", "salad"], "lvl": 1, "info": "S. 50: sandwich."}, {"q": "Wie heißt „Fleisch“ auf Englisch?", "answers": ["meat", "meal", "meet", "eating"], "lvl": 1, "info": "S. 50: meat = Fleisch (meal = Mahlzeit, meet = treffen!)."}, {"q": "Wie heißt „Kartoffeln“ auf Englisch?", "answers": ["potatoes", "tomatoes", "porridges", "pizzas"], "lvl": 1, "info": "S. 50: potatoes = Kartoffeln (tomatoes = Tomaten!)."}, {"q": "Wie heißt „Spaghetti“ auf Englisch?", "answers": ["spaghetti", "spaghettis", "noodle soup", "soup"], "lvl": 1, "info": "S. 50: spaghetti – im Englischen ohne End-s."}, {"q": "Was ist ein „cream tea“?", "answers": ["Tee mit Scones, Sahne und Marmelade", "Tee mit Milch und Zucker", "Kalter Eistee", "Tee mit Eiswürfeln"], "lvl": 1, "info": "S. 49: With a cream tea you have scones with cream and jam – nachmittags um 4 oder 5 Uhr."}, {"q": "Wie heißt „Onkel“ auf Englisch?", "answers": ["uncle", "aunt", "cousin", "nephew"], "lvl": 1, "info": "S. 47: uncle = Onkel, aunt = Tante."}, {"q": "Was heißt „aunt“?", "answers": ["Tante", "Onkel", "Cousine", "Oma"], "lvl": 1, "info": "S. 47: aunt = Tante (Aunt Priya)."}, {"q": "Wie heißt „Cousin oder Cousine“ auf Englisch?", "answers": ["cousin", "uncle", "nephew", "grandson"], "lvl": 1, "info": "S. 47: cousin – z. B. Dilip und Sanjay."}, {"q": "Was heißt „twins“?", "answers": ["Zwillinge", "Cousins", "Geschwister", "Drillinge"], "lvl": 1, "info": "S. 47: twins = Zwillinge – Lewis und Lloyd sind Zwillinge."}, {"q": "Was heißt „divorced“?", "answers": ["geschieden", "verheiratet", "ledig", "verlobt"], "lvl": 1, "info": "S. 47: married = verheiratet, single = ledig, divorced = geschieden."}, {"q": "Was heißt „single“?", "answers": ["ledig", "geschieden", "verwitwet", "verheiratet"], "lvl": 1, "info": "S. 47: single = ledig (nicht verheiratet)."}, {"q": "Dad ... TV in the living room. (watch)", "answers": ["watches", "watch", "watchs", "watching"], "lvl": 2, "info": "S. 41: he/she/it → watches (nach ch, sh, s, x kommt -es)."}, {"q": "Mum ... in her armchair in the evenings. (sit)", "answers": ["sits", "sit", "sittes", "sitting"], "lvl": 2, "info": "S. 41: she sits – nur -s anhängen."}, {"q": "Lily ... with her rabbit in the garden. (play)", "answers": ["plays", "play", "playes", "playing"], "lvl": 2, "info": "S. 41: play endet auf Vokal + y → nur -s: plays."}, {"q": "Lily ... lots of games. (have)", "answers": ["has", "have", "haves", "having"], "lvl": 2, "info": "S. 41: have → has (Besonderheit bei he/she/it)."}, {"q": "She always ... them on the floor. (put)", "answers": ["puts", "put", "puttes", "putting"], "lvl": 2, "info": "S. 41: always vor dem Verb; she puts (-t + s)."}, {"q": "I ... my homework in my room. (do)", "answers": ["do", "does", "doing", "am do"], "lvl": 2, "info": "S. 41: I → do (kein -s bei I)."}, {"q": "Maya ... Lucy before school. (text)", "answers": ["texts", "text", "textes", "texting"], "lvl": 2, "info": "S. 41: text → texts (nur -s)."}, {"q": "Sam ... a big breakfast before school. (have)", "answers": ["has", "have", "haves", "is have"], "lvl": 2, "info": "S. 41: Sam (he) → has."}, {"q": "Justin ... to his dad on Skype before school. (talk)", "answers": ["talks", "talk", "talkes", "talking"], "lvl": 2, "info": "S. 41: he talks to his dad."}, {"q": "Sam ... TV after school. (watch)", "answers": ["watches", "watch", "watchs", "is watch"], "lvl": 2, "info": "S. 41: watch → watches."}, {"q": "Abby ... to Coombe Dean. (not go)", "answers": ["doesn't go", "don't go", "doesn't goes", "isn't go"], "lvl": 2, "info": "S. 45: Abby (she) → doesn't + Grundform."}, {"q": "The Blackwells ... in Plymouth. (not live) – sie wohnen in Wembury.", "answers": ["don't live", "doesn't live", "don't lives", "aren't live"], "lvl": 2, "info": "S. 45: Plural (the Blackwells) → don't + Grundform."}, {"q": "I ... Tim. (not know)", "answers": ["don't know", "doesn't know", "don't knows", "am not know"], "lvl": 2, "info": "S. 45: I → don't know."}, {"q": "She ... a sister, but she has a brother. (not have)", "answers": ["doesn't have", "don't have", "doesn't has", "not have"], "lvl": 2, "info": "S. 45: she doesn't have – nach doesn't kommt die Grundform."}, {"q": "Holly ... up at 6 o'clock. (not wake) – sie schläft bis 12.", "answers": ["doesn't wake", "don't wake", "doesn't wakes", "isn't wake"], "lvl": 2, "info": "S. 46: Holly (she) → doesn't wake up."}, {"q": "We ... horses on the farm – but we have dogs and rabbits. (not have)", "answers": ["don't have", "doesn't have", "don't has", "haven't"], "lvl": 2, "info": "S. 46: we → don't have."}, {"q": "The Plymstock students ... to school at weekends. (not go)", "answers": ["don't go", "doesn't go", "don't goes", "aren't go"], "lvl": 2, "info": "S. 46: They don't go to school at weekends."}, {"q": "You feed ... cat. (Reim: I feed my bird …)", "answers": ["your", "you", "yours", "you're"], "lvl": 2, "info": "S. 50: my–your–his–her–our–your–their."}, {"q": "He feeds ... snake.", "answers": ["his", "he", "him", "her"], "lvl": 2, "info": "S. 50: he → his (sein)."}, {"q": "She feeds ... rat.", "answers": ["her", "she", "hers", "his"], "lvl": 2, "info": "S. 50: she → her (ihr)."}, {"q": "We feed ... frog.", "answers": ["our", "we", "us", "ours"], "lvl": 2, "info": "S. 50: we → our (unser)."}, {"q": "They feed ... dog.", "answers": ["their", "they", "them", "theirs"], "lvl": 2, "info": "S. 50: they → their (ihre)."}, {"q": "We like ... class teacher. ... name is Miss Bell.", "answers": ["our – Her", "our – His", "our – Their", "our – She"], "lvl": 2, "info": "S. 50: our class teacher; HER name is Miss Bell (eine Lehrerin)."}, {"q": "Justin lives with ... mum. ... dad lives in Boston.", "answers": ["his – His", "his – He", "her – His", "his – Her"], "lvl": 2, "info": "S. 50: Justin → his mum, his dad."}, {"q": "I have two good friends. ... names are Justin and Lucy.", "answers": ["Their", "They", "His", "Her"], "lvl": 2, "info": "S. 50: zwei Freunde (Plural) → their names."}, {"q": "Lucy is sad. ... best friend Maya goes to a different school.", "answers": ["Her", "His", "Their", "Its"], "lvl": 2, "info": "S. 50: Lucy → her best friend."}, {"q": "Das Zimmer EINES Mädchens: the ____ room", "answers": ["girl's", "girls'", "girls", "girls's"], "lvl": 3, "info": "S. 43: Singular → Apostroph + s: the girl's room."}, {"q": "Das Zimmer ZWEIER Mädchen: the ____ room", "answers": ["girls'", "girl's", "girls", "girls's"], "lvl": 3, "info": "S. 43: Plural auf -s → Apostroph NACH dem s: the girls' room."}, {"q": "Das Haus der Blackwells: the ____ house", "answers": ["Blackwells'", "Blackwell's", "Blackwells", "Blackwells's"], "lvl": 3, "info": "S. 39/43: the Blackwells' house – Familie (Plural), Apostroph hinten."}, {"q": "Der Hund von Abbys Familie heißt Skip: The ____ name is Skip.", "answers": ["dog's", "dogs'", "dogs", "dog"], "lvl": 3, "info": "S. 43: ein Hund → the dog's name."}, {"q": "____ basket is near Abby's bed. (Skip, sein Korb)", "answers": ["His", "He's", "His'", "Him"], "lvl": 3, "info": "S. 43: His basket – Possessivbegleiter OHNE Apostroph."}, {"q": "Abby sagt: My new ____ name is Maya. (eine Freundin)", "answers": ["friend's", "friends'", "friends", "friend"], "lvl": 3, "info": "S. 43: eine Freundin → friend's."}, {"q": "____ sailing trophies are in her bedroom. (Abby)", "answers": ["Abby's", "Abbys'", "Abby", "Abby's'"], "lvl": 3, "info": "S. 43: Abby's trophies – Singular mit 's."}, {"q": "Wie klingt die Endung von „watches“?", "answers": ["[ɪz]", "[s]", "[z]", "[tʃiz]"], "lvl": 3, "info": "S. 40: nach Zischlauten (ch, sh, s, x) → extra Silbe [ɪz]."}, {"q": "Wie klingt die Endung von „plays“?", "answers": ["[z]", "[s]", "[ɪz]", "[eiz]"], "lvl": 3, "info": "S. 40: nach Vokal → stimmhaft [z]: plays, swims, comes."}, {"q": "Wie klingt die Endung von „likes“?", "answers": ["[s]", "[z]", "[ɪz]", "[kz]"], "lvl": 3, "info": "S. 40: nach hartem Konsonant (k, p, t) → stimmlos [s]."}, {"q": "Wie klingt die Endung von „catches“?", "answers": ["[ɪz]", "[s]", "[z]", "[zi]"], "lvl": 3, "info": "S. 40: catch → catches [ɪz] – wie watches."}, {"q": "Welches Verb endet auf stimmhaftes [z]?", "answers": ["comes", "sleeps", "texts", "puts"], "lvl": 3, "info": "S. 40: comes/swims → [z]; sleeps, texts, puts (nach k/p/t) → [s]."}, {"q": "Umbrella word: boy · girl · man · woman", "answers": ["people", "family", "friends", "person"], "lvl": 3, "info": "S. 42: people = Menschen (Oberbegriff)."}, {"q": "Umbrella word: blue · orange · purple · red", "answers": ["colours", "things", "paint", "food"], "lvl": 3, "info": "S. 42: colours = Farben."}, {"q": "Umbrella word: April · June · August · October", "answers": ["months", "seasons", "days", "dates"], "lvl": 3, "info": "S. 42: months = Monate."}, {"q": "Umbrella word: kitchen · bedroom · dining room · bathroom", "answers": ["rooms", "houses", "buildings", "flats"], "lvl": 3, "info": "S. 42: rooms = Zimmer/Räume."}, {"q": "Übersetze: „Er sieht abends fern.“", "answers": ["He watches TV in the evenings.", "He watch TV in the evenings.", "He watches TV at the evenings.", "He is watch TV in the evenings."], "lvl": 3, "info": "S. 39: he → watches; abends = in the evenings."}, {"q": "Übersetze: „Er mag Kricket nicht.“", "answers": ["He doesn't like cricket.", "He don't like cricket.", "He doesn't likes cricket.", "He not like cricket."], "lvl": 3, "info": "S. 44: He doesn't like cricket – doesn't + Grundform."}, {"q": "Übersetze: „Wir gehen oft segeln.“", "answers": ["We often go sailing.", "We go often sailing.", "We often goes sailing.", "We often going sailing."], "lvl": 3, "info": "S. 44: I often go sailing – often steht vor dem Verb."}, {"q": "Übersetze: „Er hat keine Zeit für Sport.“", "answers": ["He doesn't have time for sport.", "He don't have time for sport.", "He doesn't has time for sport.", "He has no time sport."], "lvl": 3, "info": "S. 44: He doesn't have time for sport, Amar."}], "kan": ["Ich kann die 3. Person bilden: he plays, she watches.", "Ich kenne die Schreibweisen: -s, -es (watch → watches, go → goes) und y → -ies (study → studies).", "Ich kann Sätze verneinen: he doesn't play / they don't play.", "Ich kann Fragen mit Do bzw. Does stellen (Does he play …?).", "Ich kann Kurzantworten geben: Yes, he does. / No, she doesn't.", "Ich weiß, wo always, often, sometimes und never stehen: vor dem Verb.", "Ich kann den Genitiv mit Apostroph bilden: Lena's bike.", "Ich weiß: KEIN Apostroph beim Plural (brothers) und bei der 3. Person (looks).", "Ich kenne den Unterschied zwischen its (sein) und it's (it is).", "Ich kann beim Hören Tätigkeiten, Uhrzeiten und Gründe verstehen.", "Ich kenne die Unit-2-Wörter für Familie (uncle, aunt, cousin, twins …) und Essen & Trinken (S. 47/50).", "Ich kann die Possessivbegleiter benutzen: my, your, his, her, our, their.", "Ich verstehe die Unit-2-Texte: Blackwells, Uncle Amar, Sunday lunch, Saturday in Plymouth."]};
-  const BEST_KEY = "lzg-en-kl-best";
+  const KL = {"topics": [{"name": "Unit 2 – Buch-Training (S. 38–55)", "desc": "82 Fragen aus den Unit-2-Seiten: Texte (Blackwells, Uncle Amar, Sunday lunch, Saturday in Plymouth), Simple Present, don't/doesn't, my/your/his, Apostroph, Aussprache, Wörter für Essen & Familie."}], "buch": [{"q": "Richtig oder falsch? Abby und Maya sind alte Freundinnen.", "answers": ["Falsch – Maya ist Abbys neue Freundin vom Wembury Sailing Club.", "Richtig – sie kennen sich aus der Schule.", "Falsch – Maya ist Abbys Schwester.", "Richtig – sie wohnen zusammen."], "lvl": 1, "info": "S. 39: She knows her from Wembury Sailing Club – Maya ist eine NEUE Freundin."}, {"q": "Richtig oder falsch? Abbys Dad liest am Wochenende immer die Zeitung in der Küche.", "answers": ["Richtig – immer am Wochenende in der Küche.", "Falsch – er liest im Wohnzimmer.", "Falsch – er liest nie Zeitung.", "Richtig – aber nur sonntags."], "lvl": 1, "info": "S. 39: He always reads the paper there at the weekend – dort = in the kitchen."}, {"q": "Wo schläft Mink, die Katze?", "answers": ["Auf dem Sofa", "In Abbys Bett", "In der Küche", "Im Garten"], "lvl": 1, "info": "S. 39: She sleeps on the sofa in the morning – das ist ihr favourite place (Lieblingsplatz)."}, {"q": "Wo darf Skip laut Mum NICHT hin?", "answers": ["Ins Wohnzimmer", "In die Küche", "In den Garten", "In Abbys Zimmer"], "lvl": 1, "info": "S. 39: No dogs in the living room, Mum says. Skip soll zur Küchentür gehen."}, {"q": "Wer ist Tim – und wie ist Abby zu ihm?", "answers": ["Tim ist Abbys Bruder – sie schickt ihn weg.", "Tim ist ihr Vater – sie hilft ihm.", "Tim ist Mayas Bruder – sie mag ihn.", "Tim ist der Hund – sie füttert ihn."], "lvl": 1, "info": "S. 39: You can't come in here. Go away. – Tim ist Abbys Bruder."}, {"q": "Wer mag KEIN Kricket?", "answers": ["Mukesh", "Maya", "Uncle Amar", "Mr Sen"], "lvl": 1, "info": "S. 44: I don't like cricket, sagt Mukesh – er hat nur Zeit für Computerspiele."}, {"q": "Auf welche Schule geht Maya?", "answers": ["Coombe Dean – eine Mathe- und ICT-Schule", "Plymstock – eine Sportschule", "Eine Schule in South Africa", "Wembury Sailing School"], "lvl": 1, "info": "S. 44: Maya goes to Coombe Dean. It's a maths and ICT school."}, {"q": "Was macht Maya oft in ihrer Freizeit?", "answers": ["Sie geht oft segeln.", "Sie spielt Kricket.", "Sie spielt Computerspiele.", "Sie kocht für die Familie."], "lvl": 1, "info": "S. 44: I often go sailing, and I like … – often steht vor dem Verb."}, {"q": "Wo wohnen Uncle Dasan und Aunt Priya?", "answers": ["In South Africa", "In New York", "In Indien", "In Plymouth"], "lvl": 1, "info": "S. 44: Your Uncle Dasan and Aunt Priya live in South Africa."}, {"q": "Wo wohnt der Cousin Dilip?", "answers": ["In New York", "In South Africa", "In Boston", "In Plymouth"], "lvl": 1, "info": "S. 44: Dilip lives in New York."}, {"q": "Was ist Sams Lieblingsessen?", "answers": ["Roast beef mit Ofenkartoffeln", "Gemüsesuppe", "Fisch mit Reis", "Spaghetti mit Käse"], "lvl": 1, "info": "S. 48: My favourite? Roast beef with roast potatoes? Yummy!"}, {"q": "Warum will Sam zuerst keine Suppe?", "answers": ["Er mag keine Gemüsesuppe.", "Die Suppe ist kalt.", "Er ist nicht hungrig.", "Es gibt keine Suppe mehr."], "lvl": 1, "info": "S. 48: I don't like vegetable soup. – Erst am Ende merkt er: sie ist kalt."}, {"q": "Was gibt es bei den Bennetts zum Nachtisch (dessert)?", "answers": ["Fruchtsalat", "Eiscreme", "Scones", "Kuchen"], "lvl": 1, "info": "S. 48: Fruit salad. – Und: No, wrong. No ice cream!"}, {"q": "Was machen Sam und sein Dad nach dem Mittagessen?", "answers": ["Scones backen und um 4 Uhr Cream Tea", "Fernsehen", "Segeln gehen", "Fußball spielen"], "lvl": 1, "info": "S. 48: We can make scones after lunch. And then we can have cream tea at 4 o'clock."}, {"q": "Was ist am Ende mit der Suppe?", "answers": ["Sie ist kalt.", "Sie ist heiß.", "Sie ist alle.", "Sie ist sehr lecker."], "lvl": 1, "info": "S. 48: The soup – it isn't hot. It's cold!"}, {"q": "Was hat Justin von seinem Dad bekommen?", "answers": ["Eine neue Videokamera", "Ein Segelboot", "Ein Handy", "Einen Fotoapparat"], "lvl": 1, "info": "S. 52: Justin has a new video camera – a present from his dad in Boston."}, {"q": "Wo ist Justin mit seiner Mum?", "answers": ["Am Barbican in Plymouth", "Am Strand von Wembury", "In Boston", "Auf der Insel Sutton"], "lvl": 1, "info": "S. 52: They are at the Barbican – von dort sieht man Sutton Harbour."}, {"q": "Um welche Uhrzeit soll Justin zurück beim Café sein?", "answers": ["Um 4:45", "Um 3:45", "Um 4:47", "Um 5:45"], "lvl": 1, "info": "S. 52: It's 3:45 now. So meet me here at 4:45."}, {"q": "Was macht die Möwe (seagull)?", "answers": ["Sie nimmt dem Mädchen das Eis weg.", "Sie klaut Justins Kamera.", "Sie sitzt auf dem Segelboot.", "Sie fliegt ins Café."], "lvl": 1, "info": "S. 52: A seagull comes down and takes the big ice cream from the girl."}, {"q": "Wie heißt das alte Segelboot, auf das der kleine Junge springt?", "answers": ["Blue Bird", "Black Bird", "Blue Sky", "Sea Star"], "lvl": 1, "info": "S. 52: Justin films the old sailing boat and its name, Blue Bird."}, {"q": "Wie hilft Justin der Polizei?", "answers": ["Er zeigt das Video: Tom springt auf das Boot.", "Er schwimmt zum Boot und holt Tom.", "Er ruft die Feuerwehr.", "Er filmt die Polizistin."], "lvl": 1, "info": "S. 52: He finds the Blue Bird on his video camera. Is this Tom? – Yes!"}, {"q": "Wie heißt „Kekse“ auf Englisch?", "answers": ["biscuits", "cornflakes", "bread", "cheese"], "lvl": 1, "info": "S. 50: biscuits = Kekse."}, {"q": "Wie heißt „Suppe“ auf Englisch?", "answers": ["soup", "spaghetti", "salad", "sauce"], "lvl": 1, "info": "S. 50: soup = Suppe, vegetable soup = Gemüsesuppe."}, {"q": "Wie heißt „Joghurt“ auf Englisch?", "answers": ["yoghurt", "milk", "cream", "butter"], "lvl": 1, "info": "S. 50: yoghurt = Joghurt."}, {"q": "Wie heißt „Käse“ auf Englisch?", "answers": ["cheese", "bread", "chicken", "chocolate"], "lvl": 1, "info": "S. 50: cheese = Käse."}, {"q": "Wie heißt „belegtes Brot / Butterbrot“ auf Englisch?", "answers": ["sandwich", "biscuit", "spoon", "salad"], "lvl": 1, "info": "S. 50: sandwich."}, {"q": "Wie heißt „Fleisch“ auf Englisch?", "answers": ["meat", "meal", "meet", "eating"], "lvl": 1, "info": "S. 50: meat = Fleisch (meal = Mahlzeit, meet = treffen!)."}, {"q": "Wie heißt „Kartoffeln“ auf Englisch?", "answers": ["potatoes", "tomatoes", "porridges", "pizzas"], "lvl": 1, "info": "S. 50: potatoes = Kartoffeln (tomatoes = Tomaten!)."}, {"q": "Wie heißt „Spaghetti“ auf Englisch?", "answers": ["spaghetti", "spaghettis", "noodle soup", "soup"], "lvl": 1, "info": "S. 50: spaghetti – im Englischen ohne End-s."}, {"q": "Was ist ein „cream tea“?", "answers": ["Tee mit Scones, Sahne und Marmelade", "Tee mit Milch und Zucker", "Kalter Eistee", "Tee mit Eiswürfeln"], "lvl": 1, "info": "S. 49: With a cream tea you have scones with cream and jam – nachmittags um 4 oder 5 Uhr."}, {"q": "Wie heißt „Onkel“ auf Englisch?", "answers": ["uncle", "aunt", "cousin", "nephew"], "lvl": 1, "info": "S. 47: uncle = Onkel, aunt = Tante."}, {"q": "Was heißt „aunt“?", "answers": ["Tante", "Onkel", "Cousine", "Oma"], "lvl": 1, "info": "S. 47: aunt = Tante (Aunt Priya)."}, {"q": "Wie heißt „Cousin oder Cousine“ auf Englisch?", "answers": ["cousin", "uncle", "nephew", "grandson"], "lvl": 1, "info": "S. 47: cousin – z. B. Dilip und Sanjay."}, {"q": "Was heißt „twins“?", "answers": ["Zwillinge", "Cousins", "Geschwister", "Drillinge"], "lvl": 1, "info": "S. 47: twins = Zwillinge – Lewis und Lloyd sind Zwillinge."}, {"q": "Was heißt „divorced“?", "answers": ["geschieden", "verheiratet", "ledig", "verlobt"], "lvl": 1, "info": "S. 47: married = verheiratet, single = ledig, divorced = geschieden."}, {"q": "Was heißt „single“?", "answers": ["ledig", "geschieden", "verwitwet", "verheiratet"], "lvl": 1, "info": "S. 47: single = ledig (nicht verheiratet)."}, {"q": "Dad ... TV in the living room. (watch)", "answers": ["watches", "watch", "watchs", "watching"], "lvl": 2, "info": "S. 41: he/she/it → watches (nach ch, sh, s, x kommt -es)."}, {"q": "Mum ... in her armchair in the evenings. (sit)", "answers": ["sits", "sit", "sittes", "sitting"], "lvl": 2, "info": "S. 41: she sits – nur -s anhängen."}, {"q": "Lily ... with her rabbit in the garden. (play)", "answers": ["plays", "play", "playes", "playing"], "lvl": 2, "info": "S. 41: play endet auf Vokal + y → nur -s: plays."}, {"q": "Lily ... lots of games. (have)", "answers": ["has", "have", "haves", "having"], "lvl": 2, "info": "S. 41: have → has (Besonderheit bei he/she/it)."}, {"q": "She always ... them on the floor. (put)", "answers": ["puts", "put", "puttes", "putting"], "lvl": 2, "info": "S. 41: always vor dem Verb; she puts (-t + s)."}, {"q": "I ... my homework in my room. (do)", "answers": ["do", "does", "doing", "am do"], "lvl": 2, "info": "S. 41: I → do (kein -s bei I)."}, {"q": "Maya ... Lucy before school. (text)", "answers": ["texts", "text", "textes", "texting"], "lvl": 2, "info": "S. 41: text → texts (nur -s)."}, {"q": "Sam ... a big breakfast before school. (have)", "answers": ["has", "have", "haves", "is have"], "lvl": 2, "info": "S. 41: Sam (he) → has."}, {"q": "Justin ... to his dad on Skype before school. (talk)", "answers": ["talks", "talk", "talkes", "talking"], "lvl": 2, "info": "S. 41: he talks to his dad."}, {"q": "Sam ... TV after school. (watch)", "answers": ["watches", "watch", "watchs", "is watch"], "lvl": 2, "info": "S. 41: watch → watches."}, {"q": "Abby ... to Coombe Dean. (not go)", "answers": ["doesn't go", "don't go", "doesn't goes", "isn't go"], "lvl": 2, "info": "S. 45: Abby (she) → doesn't + Grundform."}, {"q": "The Blackwells ... in Plymouth. (not live) – sie wohnen in Wembury.", "answers": ["don't live", "doesn't live", "don't lives", "aren't live"], "lvl": 2, "info": "S. 45: Plural (the Blackwells) → don't + Grundform."}, {"q": "I ... Tim. (not know)", "answers": ["don't know", "doesn't know", "don't knows", "am not know"], "lvl": 2, "info": "S. 45: I → don't know."}, {"q": "She ... a sister, but she has a brother. (not have)", "answers": ["doesn't have", "don't have", "doesn't has", "not have"], "lvl": 2, "info": "S. 45: she doesn't have – nach doesn't kommt die Grundform."}, {"q": "Holly ... up at 6 o'clock. (not wake) – sie schläft bis 12.", "answers": ["doesn't wake", "don't wake", "doesn't wakes", "isn't wake"], "lvl": 2, "info": "S. 46: Holly (she) → doesn't wake up."}, {"q": "We ... horses on the farm – but we have dogs and rabbits. (not have)", "answers": ["don't have", "doesn't have", "don't has", "haven't"], "lvl": 2, "info": "S. 46: we → don't have."}, {"q": "The Plymstock students ... to school at weekends. (not go)", "answers": ["don't go", "doesn't go", "don't goes", "aren't go"], "lvl": 2, "info": "S. 46: They don't go to school at weekends."}, {"q": "You feed ... cat. (Reim: I feed my bird …)", "answers": ["your", "you", "yours", "you're"], "lvl": 2, "info": "S. 50: my–your–his–her–our–your–their."}, {"q": "He feeds ... snake.", "answers": ["his", "he", "him", "her"], "lvl": 2, "info": "S. 50: he → his (sein)."}, {"q": "She feeds ... rat.", "answers": ["her", "she", "hers", "his"], "lvl": 2, "info": "S. 50: she → her (ihr)."}, {"q": "We feed ... frog.", "answers": ["our", "we", "us", "ours"], "lvl": 2, "info": "S. 50: we → our (unser)."}, {"q": "They feed ... dog.", "answers": ["their", "they", "them", "theirs"], "lvl": 2, "info": "S. 50: they → their (ihre)."}, {"q": "We like ... class teacher. ... name is Miss Bell.", "answers": ["our – Her", "our – His", "our – Their", "our – She"], "lvl": 2, "info": "S. 50: our class teacher; HER name is Miss Bell (eine Lehrerin)."}, {"q": "Justin lives with ... mum. ... dad lives in Boston.", "answers": ["his – His", "his – He", "her – His", "his – Her"], "lvl": 2, "info": "S. 50: Justin → his mum, his dad."}, {"q": "I have two good friends. ... names are Justin and Lucy.", "answers": ["Their", "They", "His", "Her"], "lvl": 2, "info": "S. 50: zwei Freunde (Plural) → their names."}, {"q": "Lucy is sad. ... best friend Maya goes to a different school.", "answers": ["Her", "His", "Their", "Its"], "lvl": 2, "info": "S. 50: Lucy → her best friend."}, {"q": "Das Zimmer EINES Mädchens: the ____ room", "answers": ["girl's", "girls'", "girls", "girls's"], "lvl": 3, "info": "S. 43: Singular → Apostroph + s: the girl's room."}, {"q": "Das Zimmer ZWEIER Mädchen: the ____ room", "answers": ["girls'", "girl's", "girls", "girls's"], "lvl": 3, "info": "S. 43: Plural auf -s → Apostroph NACH dem s: the girls' room."}, {"q": "Das Haus der Blackwells: the ____ house", "answers": ["Blackwells'", "Blackwell's", "Blackwells", "Blackwells's"], "lvl": 3, "info": "S. 39/43: the Blackwells' house – Familie (Plural), Apostroph hinten."}, {"q": "Der Hund von Abbys Familie heißt Skip: The ____ name is Skip.", "answers": ["dog's", "dogs'", "dogs", "dog"], "lvl": 3, "info": "S. 43: ein Hund → the dog's name."}, {"q": "____ basket is near Abby's bed. (Skip, sein Korb)", "answers": ["His", "He's", "His'", "Him"], "lvl": 3, "info": "S. 43: His basket – Possessivbegleiter OHNE Apostroph."}, {"q": "Abby sagt: My new ____ name is Maya. (eine Freundin)", "answers": ["friend's", "friends'", "friends", "friend"], "lvl": 3, "info": "S. 43: eine Freundin → friend's."}, {"q": "____ sailing trophies are in her bedroom. (Abby)", "answers": ["Abby's", "Abbys'", "Abby", "Abby's'"], "lvl": 3, "info": "S. 43: Abby's trophies – Singular mit 's."}, {"q": "Wie klingt die Endung von „watches“?", "answers": ["[ɪz]", "[s]", "[z]", "[tʃiz]"], "lvl": 3, "info": "S. 40: nach Zischlauten (ch, sh, s, x) → extra Silbe [ɪz]."}, {"q": "Wie klingt die Endung von „plays“?", "answers": ["[z]", "[s]", "[ɪz]", "[eiz]"], "lvl": 3, "info": "S. 40: nach Vokal → stimmhaft [z]: plays, swims, comes."}, {"q": "Wie klingt die Endung von „likes“?", "answers": ["[s]", "[z]", "[ɪz]", "[kz]"], "lvl": 3, "info": "S. 40: nach hartem Konsonant (k, p, t) → stimmlos [s]."}, {"q": "Wie klingt die Endung von „catches“?", "answers": ["[ɪz]", "[s]", "[z]", "[zi]"], "lvl": 3, "info": "S. 40: catch → catches [ɪz] – wie watches."}, {"q": "Welches Verb endet auf stimmhaftes [z]?", "answers": ["comes", "sleeps", "texts", "puts"], "lvl": 3, "info": "S. 40: comes/swims → [z]; sleeps, texts, puts (nach k/p/t) → [s]."}, {"q": "Umbrella word: boy · girl · man · woman", "answers": ["people", "family", "friends", "person"], "lvl": 3, "info": "S. 42: people = Menschen (Oberbegriff)."}, {"q": "Umbrella word: blue · orange · purple · red", "answers": ["colours", "things", "paint", "food"], "lvl": 3, "info": "S. 42: colours = Farben."}, {"q": "Umbrella word: April · June · August · October", "answers": ["months", "seasons", "days", "dates"], "lvl": 3, "info": "S. 42: months = Monate."}, {"q": "Umbrella word: kitchen · bedroom · dining room · bathroom", "answers": ["rooms", "houses", "buildings", "flats"], "lvl": 3, "info": "S. 42: rooms = Zimmer/Räume."}, {"q": "Übersetze: „Er sieht abends fern.“", "answers": ["He watches TV in the evenings.", "He watch TV in the evenings.", "He watches TV at the evenings.", "He is watch TV in the evenings."], "lvl": 3, "info": "S. 39: he → watches; abends = in the evenings."}, {"q": "Übersetze: „Er mag Kricket nicht.“", "answers": ["He doesn't like cricket.", "He don't like cricket.", "He doesn't likes cricket.", "He not like cricket."], "lvl": 3, "info": "S. 44: He doesn't like cricket – doesn't + Grundform."}, {"q": "Übersetze: „Wir gehen oft segeln.“", "answers": ["We often go sailing.", "We go often sailing.", "We often goes sailing.", "We often going sailing."], "lvl": 3, "info": "S. 44: I often go sailing – often steht vor dem Verb."}, {"q": "Übersetze: „Er hat keine Zeit für Sport.“", "answers": ["He doesn't have time for sport.", "He don't have time for sport.", "He doesn't has time for sport.", "He has no time sport."], "lvl": 3, "info": "S. 44: He doesn't have time for sport, Amar."}], "kan": ["Ich kann die 3. Person bilden: he plays, she watches.", "Ich kenne die Schreibweisen: -s, -es (watch → watches, go → goes) und y → -ies (study → studies).", "Ich kann Sätze verneinen: he doesn't play / they don't play.", "Ich kann Fragen mit Do bzw. Does stellen (Does he play …?).", "Ich kann Kurzantworten geben: Yes, he does. / No, she doesn't.", "Ich weiß, wo always, often, sometimes und never stehen: vor dem Verb.", "Ich kann den Genitiv mit Apostroph bilden: Lena's bike.", "Ich weiß: KEIN Apostroph beim Plural (brothers) und bei der 3. Person (looks).", "Ich kenne den Unterschied zwischen its (sein) und it's (it is).", "Ich kann Sätze übersetzen: He doesn't have time for sport.", "Ich kenne die Unit-2-Wörter für Familie (uncle, aunt, cousin, twins …) und Essen & Trinken (S. 47/50).", "Ich kann die Possessivbegleiter benutzen: my, your, his, her, our, their.", "Ich verstehe die Unit-2-Texte: Blackwells, Uncle Amar, Sunday lunch, Saturday in Plymouth."]};
+  const BEST_KEY = "lzg-en-bt-best";
   const DIFF_KEY = "lzg-en-kl-diff";
   const KAN_KEY = "lzg-en-kl-kan";
   function $(id) { return document.getElementById(id); }
@@ -6328,9 +6351,9 @@ window.QC = (function () {
   try { diff = parseInt(localStorage.getItem(DIFF_KEY) || "0", 10) || 0; } catch (e) { diff = 0; }
   function renderDiff() {
     const defs = [["🎲", "Alle"], ["🌱", "Leicht"], ["🌤️", "Mittel"], ["🔥", "Schwer"]];
-    for (let bi = 0; bi < 4; bi++) {
+    for (let bi = 0; ; bi++) {
       const bar = $("kl-diffbar-" + bi);
-      if (!bar) continue;
+      if (!bar) break;
       bar.innerHTML = "";
       defs.forEach(function (d, i) {
         const b = document.createElement("button");
@@ -6343,6 +6366,8 @@ window.QC = (function () {
         });
         bar.appendChild(b);
       });
+      const h = $("kl-diffhint-" + bi);
+      if (h) h.textContent = "→ " + defs[diff][0] + " " + defs[diff][1] + " – gilt für die nächste Runde";
     }
   }
   renderDiff();
@@ -6368,127 +6393,7 @@ window.QC = (function () {
     });
   }
   renderKan();
-  let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "", curPtext = "";
-  /* Vorlesen ueber speechSynthesis – ohne TTS: Satz zum Selber-Lesen anzeigen */
-  function playText(txt) {
-    const hint = $("kl-hint");
-    if (!hint) return;
-    let ok = false;
-    try {
-      if (typeof speechSynthesis !== "undefined" && speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = "en-GB"; u.rate = 0.9;
-        let v = null;
-        const vs = speechSynthesis.getVoices();
-        for (let i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.indexOf("en-GB") === 0) { v = vs[i]; break; }
-        if (!v) for (let i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.indexOf("en") === 0) { v = vs[i]; break; }
-        if (v) u.voice = v;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-        ok = true;
-      }
-    } catch (e) { ok = false; }
-    if (ok) hint.textContent = "🔊 Der Satz wird vorgelesen. Klick den Knopf für nochmal.";
-    else hint.textContent = "Vorlesen geht hier nicht – lies den Satz stattdessen selbst: „" + txt + "“";
-  }
-  $("kl-play").addEventListener("click", function () { if (curPtext) playText(curPtext); });
-  /* Simple Present: Fragen werden bestimmt aus dem Runde-Code erzeugt */
-  function badForm(v) { return v[0] + (v[3] === 0 ? "es" : "s"); }
-  function otherThird(v, rng) {
-    for (let t = 0; t < 40; t++) {
-      const w = KL.spVerbs[Math.floor(rng() * KL.spVerbs.length)];
-      if (w[1] !== v[1]) return w[1];
-    }
-    return "makes";
-  }
-  function distinct4(a) { return a.length === 4 && (new Set(a)).size === 4; }
-  function genSP(type, rng, used) {
-    for (let t = 0; t < 30; t++) {
-      const v = KL.spVerbs[Math.floor(rng() * KL.spVerbs.length)];
-      let q, answers, info, key;
-      if (type === 1) {
-        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
-        key = "1|" + s + "|" + v[0];
-        if (used[key]) continue;
-        q = s + " ____ " + v[2] + ".  (to " + v[0] + ")";
-        answers = [v[1], v[0], badForm(v), otherThird(v, rng)];
-        info = "3. Person (he/she/it): -s anhängen → <b>" + v[1] + "</b>. „" + s + " " + v[1] + " " + v[2] + ".“";
-      } else if (type === 2) {
-        key = "2|" + v[0];
-        if (used[key]) continue;
-        q = "Wie heißt die 3. Person von „" + v[0] + "“?";
-        answers = [v[1], badForm(v), v[0], otherThird(v, rng)];
-        info = v[3] === 1 ? "Auf s, sh, ch, x, o endet das Verb → <b>-es</b>: " + v[1] + "." : (v[3] === 2 ? "Konsonant + y → y wird zu <b>-ies</b>: " + v[1] + "." : "Regelmäßig <b>-s</b> anhängen: " + v[1] + ".");
-      } else if (type === 3) {
-        const s = KL.spSubj[Math.floor(rng() * KL.spSubj.length)];
-        key = "3|" + s[0] + "|" + v[0];
-        if (used[key]) continue;
-        q = s[0] + " ____ (not / " + v[0] + ") " + v[2] + ".";
-        if (s[1]) answers = ["doesn't " + v[0], "don't " + v[0], "doesn't " + v[1], "not " + v[0]];
-        else answers = ["don't " + v[0], "doesn't " + v[0], "don't " + v[1], "not " + v[0]];
-        info = s[1] ? "he/she/it → <b>doesn't</b> + Grundform (das Verb ohne -s)." : "I/you/we/they → <b>don't</b> + Grundform.";
-      } else if (type === 4) {
-        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
-        key = "4|" + s + "|" + v[0];
-        if (used[key]) continue;
-        q = "Welche Frage ist richtig?";
-        answers = [
-          "Does " + s + " " + v[0] + " " + v[2] + "?",
-          "Does " + s + " " + v[1] + " " + v[2] + "?",
-          "Do " + s + " " + v[0] + " " + v[2] + "?",
-          "Do " + s + " " + v[1] + " " + v[2] + "?"
-        ];
-        info = "Fragen mit he/she/it: <b>Does</b> + Person + Grundform (das -s fällt weg!): „" + answers[0] + "“";
-      } else if (type === 5) {
-        const p = KL.spT5[Math.floor(rng() * KL.spT5.length)];
-        const yes = rng() < 0.5;
-        key = "5|" + p[0] + "|" + v[0] + (yes ? "|y" : "|n");
-        if (used[key]) continue;
-        q = "Does " + p[0] + " " + v[0] + " " + v[2] + "? – " + (yes ? "Yes" : "No") + ", ____";
-        if (yes) answers = [p[1] + " does", p[1] + " " + v[1], "does " + p[1], p[1] + " doesn't"];
-        else answers = [p[1] + " doesn't", p[1] + " don't", "does " + p[1], p[1] + " does"];
-        info = "Kurzantwort: <b>" + answers[0] + "</b>. – Nach Yes/No kommt does oder doesn't, nie das volle Verb.";
-      } else {
-        const s = KL.spSubj3[Math.floor(rng() * KL.spSubj3.length)];
-        const a = KL.spAdv[Math.floor(rng() * KL.spAdv.length)];
-        key = "6|" + s + "|" + v[0] + "|" + a;
-        if (used[key]) continue;
-        q = "Welcher Satz ist richtig?";
-        answers = [
-          s + " " + a + " " + v[1] + " " + v[2] + ".",
-          s + " " + v[1] + " " + a + " " + v[2] + ".",
-          s + " " + a + " " + v[0] + " " + v[2] + ".",
-          s + " " + a + " " + v[0] + "ing " + v[2] + "."
-        ];
-        info = "always, often, sometimes, never stehen <b>vor dem Verb</b> – und bei he/she/it kommt -s ans Verb: „" + answers[0] + "“";
-      }
-      if (!distinct4(answers)) continue;
-      used[key] = 1;
-      return { q: q, answers: answers, correct: 0, info: info };
-    }
-    return null;
-  }
-  function genAP(kind, rng, used) {
-    for (let t = 0; t < 30; t++) {
-      const n = KL.names[Math.floor(rng() * KL.names.length)];
-      const o = KL.objs[Math.floor(rng() * KL.objs.length)];
-      const key = kind + "|" + n + "|" + o[0];
-      if (used[key]) continue;
-      let q, info;
-      if (kind === 1) {
-        q = "Das ist ____ " + o[0] + ". (" + n + ")";
-        info = "Genitiv einer Person: Apostroph <b>vor</b> dem s → " + n + "'s " + o[1] + " (= das " + o[0] + " von " + n + ").";
-      } else {
-        q = "Wem gehört das " + o[0] + "? – Es ist ____ " + o[0] + ". (" + n + ")";
-        info = "Wessen-Frage → Genitiv mit 's: <b>" + n + "'s " + o[1] + "</b>.";
-      }
-      const answers = [n + "'s " + o[1], n + "s " + o[1], n + "s' " + o[1], n + " " + o[1]];
-      if (!distinct4(answers)) continue;
-      used[key] = 1;
-      return { q: q, answers: answers, correct: 0, info: info };
-    }
-    return null;
-  }
+  let cur = 0, round = [], pos = 0, correct = 0, answered = false, code = "";
   function staticPick(items, rng) {
     const idx = QC.shuffledWith(items.map(function (x, i) { return i; }), rng);
     return idx.map(function (i) { return items[i]; });
@@ -6496,56 +6401,11 @@ window.QC = (function () {
   function plain(x) { return { q: x.q, answers: x.answers, correct: 0, info: x.info, ptext: x.ptext || "" }; }
   function buildRound(ti, c) {
     const rng = QC.rngFor("kl|" + ti + "|" + c);
-    const used = {};
-    let qs = [];
-    if (ti === 0) {
-      if (diff === 1) {
-        for (let i = 0; i < 10; i++) { const it = genSP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
-      } else if (diff === 2) {
-        for (let i = 0; i < 10; i++) { const it = genSP(3 + (i % 3), rng, used); if (it) qs.push(it); }
-      } else if (diff === 3) {
-        for (let i = 0; i < 5; i++) { const it = genSP(6, rng, used); if (it) qs.push(it); }
-        staticPick(KL.spDe, rng).slice(0, 5).forEach(function (d) { qs.push(plain(d)); });
-      } else {
-        const plan = [1, 2, 3, 4, 5, 6, 7, 1, 2, 6];
-        QC.shuffledWith(plan, rng).forEach(function (ty) {
-          if (ty === 7) {
-            const d = KL.spDe[Math.floor(rng() * KL.spDe.length)];
-            const k = "7|" + d.q;
-            if (used[k]) return;
-            used[k] = 1;
-            qs.push(plain(d));
-          } else {
-            const it = genSP(ty, rng, used);
-            if (it) qs.push(it);
-          }
-        });
-      }
-    } else if (ti === 1) {
-      if (diff === 1) {
-        for (let i = 0; i < 10; i++) { const it = genAP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
-      } else if (diff === 2) {
-        qs = staticPick(KL.ap.filter(function (a) { return a.lvl === 2; }), rng).slice(0, 10).map(plain);
-      } else if (diff === 3) {
-        qs = staticPick(KL.ap.filter(function (a) { return a.lvl === 3; }), rng).map(plain);
-      } else {
-        for (let i = 0; i < 6; i++) { const it = genAP(i % 2 === 0 ? 1 : 2, rng, used); if (it) qs.push(it); }
-        staticPick(KL.ap, rng).slice(0, 4).forEach(function (a) { qs.push(plain(a)); });
-      }
-    } else if (ti === 2) {
-      let src = KL.hoer;
-      if (diff === 1) src = KL.hoer.filter(function (h) { return h.lvl === 1; });
-      else if (diff === 2) src = KL.hoer.filter(function (h) { return h.lvl === 2; });
-      else if (diff === 3) src = KL.hoer.filter(function (h) { return h.lvl === 3; });
-      const n = diff === 0 ? 10 : src.length;
-      qs = staticPick(src, rng).slice(0, n).map(plain);
-    } else {
-      let src = KL.buch;
-      if (diff === 1) src = KL.buch.filter(function (b) { return b.lvl === 1; });
-      else if (diff === 2) src = KL.buch.filter(function (b) { return b.lvl === 2; });
-      else if (diff === 3) src = KL.buch.filter(function (b) { return b.lvl === 3; });
-      qs = staticPick(src, rng).slice(0, 10).map(plain);
-    }
+    let src = KL.buch;
+    if (diff === 1) src = KL.buch.filter(function (b) { return b.lvl === 1; });
+    else if (diff === 2) src = KL.buch.filter(function (b) { return b.lvl === 2; });
+    else if (diff === 3) src = KL.buch.filter(function (b) { return b.lvl === 3; });
+    const qs = staticPick(src, rng).slice(0, 10).map(plain);
     return qs.map(function (q) { return { q: q, order: QC.shuffledWith([0, 1, 2, 3], rng) }; });
   }
   function lastOf(ti) { const m = QC.store("lzg-qlast") || {}; return m["kl|" + ti] || ""; }
@@ -6561,28 +6421,27 @@ window.QC = (function () {
     const el = $("kl-tcode-" + i);
     if (el && c) el.textContent = c;
   });
-  /* Untermenü im Englisch-Bereich: 6 Unit-Reiter + drei Klausur-Themen */
-  const TABS = ["v2", "v3", "b2", "kl0", "kl1", "kl2"];
+  /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
+  const TABS = ["v2", "v3", "b2"];
   const TAB_CARDS = {
     v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
     v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
-    b2: ["kl-card-3", "kl-paper", "kl-kanu"],
-    kl0: ["kl-card-0", "kl-paper", "kl-kanu"],
-    kl1: ["kl-card-1", "kl-paper", "kl-kanu"],
-    kl2: ["kl-card-2", "kl-paper", "kl-kanu"]
+    b2: ["kl-card-0", "kl-paper", "kl-kanu"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-card-1", "kl-card-2", "kl-card-3", "kl-paper", "kl-kanu"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
     enTab = localStorage.getItem(TAB_KEY) || "v2";
     if (TABS.indexOf(enTab) === -1) {
-      /* Alte Werte migrieren: u0-u3/vocab -> Unit 2 Vokabeln, u4/u5 -> Unit 3 Vokabeln */
+      /* Alte Werte migrieren: u0-u3/vocab -> Unit 2 Vokabeln, u4/u5 -> Unit 3 Vokabeln, alte Klausur-Reiter -> Buch-Training */
       if (enTab === "u4" || enTab === "u5") enTab = "v3";
+      else if (enTab === "kl0" || enTab === "kl1" || enTab === "kl2") enTab = "b2";
       else enTab = "v2";
     }
   } catch (e) { enTab = "v2"; }
   function showTab(t) {
+    if (t === "vok") t = (enTab === "v2" || enTab === "v3") ? enTab : "v2";
     enTab = t;
     try { localStorage.setItem(TAB_KEY, t); } catch (e) { }
     ALL_CARDS.forEach(function (id) {
@@ -6593,17 +6452,23 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    TABS.forEach(function (x) {
+    ["vok", "b2"].forEach(function (x) {
+      const btn = $("en-tab-" + x);
+      if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3")));
+    });
+    ["v2", "v3"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t);
     });
+    const sub = $("en-subsub");
+    if (sub) sub.style.display = (t === "v2" || t === "v3") ? "flex" : "none";
     ["kl-quiz", "kl-end", "en-quiz", "en-end"].forEach(function (id) {
       const el = $(id);
       if (el) el.style.display = "none";
     });
     showBestAll();
   }
-  TABS.forEach(function (x) {
+  ["vok", "v2", "v3", "b2"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6632,10 +6497,6 @@ window.QC = (function () {
     $("kl-count").textContent = "Frage " + (pos + 1) + " von " + round.length;
     $("kl-score").textContent = "Richtig: " + correct;
     $("kl-q").textContent = q.q;
-    curPtext = q.ptext || "";
-    const pb = $("kl-playbox");
-    if (q.ptext) { pb.style.display = "block"; $("kl-hint").textContent = ""; playText(q.ptext); }
-    else { pb.style.display = "none"; }
     const box = $("kl-answers");
     box.innerHTML = "";
     const rightPos = r.order.indexOf(q.correct);
@@ -6717,8 +6578,9 @@ window.QC = (function () {
     const hit = QC.lookup(c);
     if (!hit) { msg.textContent = "Code " + c + " nicht gefunden."; return; }
     if (hit.s !== "enkl") { msg.textContent = "Dieser Code gehört zu einem anderen Fach."; return; }
+    if (!topics[hit.t]) { msg.textContent = "Dieser Code stammt von einer älteren Version der App – starte bitte eine neue Runde."; return; }
     const r = buildRound(hit.t, c);
-    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") wird gedruckt.";
+    msg.textContent = "Lösungsblatt zu Code " + c + " (" + topics[hit.t].name + ") – die Druckvorschau steht unten.";
     QC.doPrintQ("sec-en", "kl-printhint", function () {
       QC.fillLoes($("kl-print-area"), r, c, "Englisch Klausur-Training", topics[hit.t].name);
     });
@@ -8654,7 +8516,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 11 · Stand 08.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Unit-2/3-Vokabeln, Buch-Training, Klausur-Themen, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 12 · Stand 08.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3) und U2-Buch-Training, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
