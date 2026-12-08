@@ -1,0 +1,34 @@
+# Runde V22bi: 3D-Optik (index.html an beiden Adressen zusammensetzen)
+name: Live-Zusammenbau
+on:
+  push:
+    paths: ['upload/fertig.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ohne Stuecke nichts zu tun
+        run: if [ ! -d upload ]; then echo "keine Stuecke, Ende"; exit 0; fi
+      - name: index.html aus Stuecken bauen und pruefen
+        run: |
+          cat upload/index_* > index.html
+          rm -rf upload
+          grep -q 'Spiel-Stand: V22bi · 8. Dezember 2026' index.html || { echo 'FEHLER: Spiel-Stand V22bi fehlt'; exit 1; }
+          grep -q 'hinterlassen bleibende Krater' index.html || { echo 'FEHLER: Krater-Satz fehlt'; exit 1; }
+          grep -q 'rotateX(35deg)' index.html || { echo 'FEHLER: Schraeg-Ansicht fehlt'; exit 1; }
+          grep -q 'pushCrater22bi' index.html || { echo 'FEHLER: Spiel-Code nicht eingebettet'; exit 1; }
+          wc -c index.html
+      - name: An beide Adressen legen
+        run: |
+          mkdir -p kriegskunst
+          cp index.html kriegskunst/index.html
+          rm -f .github/workflows/assembler.yml
+          git config user.name "majeson5070"
+          git config user.email "361875683+majeson5070@users.noreply.github.com"
+          git add -A
+          git commit -m "V22bi: 3D-Optik (index.html an beiden Adressen)"
+          git push
