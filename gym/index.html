@@ -219,7 +219,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: jede Unit 2 &amp; 3 ein eigener Punkt (139 Wörter, je Vokabelliste + Quiz) – plus 🎯 Klausur-Training (Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion) und 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55: Texte, Grammatik und Wörter. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Unit 2 Vokabeln (4 Karten) und 📖 Unit 3 Vokabeln (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 und 🎯 Klausur-Training (Simple Present, Apostroph-Genitiv, Hörtraining mit 🔊 Vorlese-Funktion). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -462,16 +462,12 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190), 🎯 Klausur-Training und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 5 · Stand: 08.12.2026</p>
+  <p class="mini">Quiz-Version: 6 · Stand: 08.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
-  <button class="subnav-btn" id="en-tab-u0" data-entab="u0">📖 U2: Alltag &amp; Tiere</button>
-  <button class="subnav-btn" id="en-tab-u1" data-entab="u1">📖 U2: Familie</button>
-  <button class="subnav-btn" id="en-tab-u2" data-entab="u2">📖 U2: Essen &amp; Trinken</button>
-  <button class="subnav-btn" id="en-tab-u3" data-entab="u3">📖 U2: Saturday in Plymouth</button>
-  <button class="subnav-btn" id="en-tab-u4" data-entab="u4">📖 U3: Menschen &amp; Geschichten</button>
-  <button class="subnav-btn" id="en-tab-u5" data-entab="u5">📖 U3: Clubs &amp; Hobbys</button>
+  <button class="subnav-btn" id="en-tab-v2" data-entab="v2">📖 Unit 2 Vokabeln</button>
+  <button class="subnav-btn" id="en-tab-v3" data-entab="v3">📖 Unit 3 Vokabeln</button>
   <button class="subnav-btn" id="en-tab-b2" data-entab="b2">📘 U2: Buch-Training</button>
   <button class="subnav-btn" id="en-tab-kl0" data-entab="kl0">🎯 Simple Present</button>
   <button class="subnav-btn" id="en-tab-kl1" data-entab="kl1">✏️ Apostroph</button>
@@ -6566,14 +6562,10 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: 6 Unit-Reiter + drei Klausur-Themen */
-  const TABS = ["u0", "u1", "u2", "u3", "u4", "u5", "b2", "kl0", "kl1", "kl2"];
+  const TABS = ["v2", "v3", "b2", "kl0", "kl1", "kl2"];
   const TAB_CARDS = {
-    u0: ["en-card-0", "en-paper", "en-kanu"],
-    u1: ["en-card-1", "en-paper", "en-kanu"],
-    u2: ["en-card-2", "en-paper", "en-kanu"],
-    u3: ["en-card-3", "en-paper", "en-kanu"],
-    u4: ["en-card-4", "en-paper", "en-kanu"],
-    u5: ["en-card-5", "en-paper", "en-kanu"],
+    v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
+    v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
     b2: ["kl-card-3", "kl-paper", "kl-kanu"],
     kl0: ["kl-card-0", "kl-paper", "kl-kanu"],
     kl1: ["kl-card-1", "kl-paper", "kl-kanu"],
@@ -6581,11 +6573,15 @@ window.QC = (function () {
   };
   const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-card-1", "kl-card-2", "kl-card-3", "kl-paper", "kl-kanu"];
   const TAB_KEY = "lzg-en-tab";
-  let enTab = "u0";
+  let enTab = "v2";
   try {
-    enTab = localStorage.getItem(TAB_KEY) || "u0";
-    if (TABS.indexOf(enTab) === -1) enTab = "u0";
-  } catch (e) { enTab = "u0"; }
+    enTab = localStorage.getItem(TAB_KEY) || "v2";
+    if (TABS.indexOf(enTab) === -1) {
+      /* Alte Werte migrieren: u0-u3/vocab -> Unit 2 Vokabeln, u4/u5 -> Unit 3 Vokabeln */
+      if (enTab === "u4" || enTab === "u5") enTab = "v3";
+      else enTab = "v2";
+    }
+  } catch (e) { enTab = "v2"; }
   function showTab(t) {
     enTab = t;
     try { localStorage.setItem(TAB_KEY, t); } catch (e) { }
@@ -8658,7 +8654,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 10 · Stand 08.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü je Unit und Klausur-Thema, Unit-2-Buch-Training, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 11 · Stand 08.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Unit-2/3-Vokabeln, Buch-Training, Klausur-Themen, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
