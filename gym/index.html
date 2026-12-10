@@ -424,7 +424,7 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">📚 Deutsch</h2>
   <p>Wortarten – Vorbereitung auf die Deutsch-Arbeit · aus dem Lernquiz übernommen</p>
-  <p class="mini">Quiz-Version: 2 · Stand: 29.11.2026</p>
+  <p class="mini">Quiz-Version: 3 · Stand: 10.12.2026</p>
 </header>
 <div class="card" id="d-topic">
   <h3 id="d-topic-name"></h3>
@@ -470,7 +470,7 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 9 · Stand: 08.12.2026</p>
+  <p class="mini">Quiz-Version: 10 · Stand: 10.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -579,7 +579,7 @@ type: "text/html"
   </div>
 <div class="card" id="kl-paper">
   <h3>📄 Auf Papier üben</h3>
-  <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema – nach dem Klick erscheint erst eine 👁️ Druckvorschau, mit „🖨️ Jetzt drucken“ kommt das Druck-Fenster. Das 📘 Unit-2-Buch-Training mischt Text-, Grammatik- und Wörter-Fragen nach den Buchseiten – die Aufgaben sind wie im Buch auf Englisch, die Erklärungen bleiben auf Deutsch. Auf dem Blatt stehen 20 schön gemischte Fragen (im Quiz sind es 10) – jede mit 📖 Hinweis auf Text und Buchseite. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
+  <p class="mini">Wie überall: Die Druckknöpfe stehen bei jedem Thema – nach dem Klick erscheint erst eine 👁️ Druckvorschau, mit „🖨️ Jetzt drucken“ kommt das Druck-Fenster. Das 📘 Unit-2-Buch-Training mischt Text-, Grammatik- und Wörter-Fragen nach den Buchseiten – die Aufgaben sind wie im Buch auf Englisch, die Erklärungen bleiben auf Deutsch. Auf dem Blatt stehen 20 schön gemischte Fragen (im Quiz sind es 10) – jede mit 📖 Hinweis auf Text und Buchseite. Neue Runden fragen möglichst andere Aufgaben als die Runde davor. Blatt und Lösungsblatt tragen denselben <b>Runde-Code</b>.</p>
   <p class="mini">🔍 Lösungen nachträglich? Code vom Blatt eingeben:
      <input class="qcode-in" id="kl-code-in" maxlength="4" autocapitalize="characters"> <button class="btn btn-secondary" id="kl-btn-code">🧾 Lösungen holen</button></p>
   <p class="mini" id="kl-code-msg"></p>
@@ -799,7 +799,7 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🧬 Biologie</h2>
   <p>Vorbereitung auf die Lernkontrolle am 04.12.2026 · nach den Arbeitsblättern vom 29.11.2026</p>
-  <p class="mini">Quiz-Version: 1 · Stand: 29.11.2026</p>
+  <p class="mini">Quiz-Version: 2 · Stand: 10.12.2026</p>
 </header>
 <div class="card" id="bio-topics">
   <h3>Drei Themen – jedes als eigenes Quiz</h3>
@@ -3551,6 +3551,27 @@ window.QC = (function () {
     return null;
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function qText(x) { return (x && x.q && x.q.q) ? x.q.q : String((x && x.q) || x || ""); }
+  function freshCode(prevKey, sample) {
+    const prev = store(prevKey) || [];
+    const prevSet = {};
+    prev.forEach(function (t) { prevSet[t] = 1; });
+    let bestC = null, bestOv = 1e9;
+    for (let i = 0; i < 40; i++) {
+      const c = makeCode();
+      const items = sample(c);
+      let ov = 0;
+      items.forEach(function (it) { if (prevSet[qText(it)]) ov++; });
+      if (ov === 0) return c;
+      if (ov < bestOv) { bestOv = ov; bestC = c; }
+    }
+    return bestC || makeCode();
+  }
+  function savePrev(prevKey, round) {
+    const texts = [];
+    (round || []).forEach(function (it) { texts.push(qText(it)); });
+    store(prevKey, texts);
+  }
   function fillBlatt(area, round, code, titel, themaName) {
     if (!area) return;
     let h = '<div class="qp-kopf"><b>' + esc(titel) + '</b> · ' + esc(themaName) + '<br>Runde-Code: <b>' + esc(code) + '</b></div>';
@@ -3676,7 +3697,7 @@ window.QC = (function () {
   return {
     rngFor: rngFor, shuffledWith: shuffledWith, makeCode: makeCode, store: store,
     remember: remember, lookup: lookup, esc: esc,
-    fillBlatt: fillBlatt, fillLoes: fillLoes, doPrintQ: doPrintQ
+    fillBlatt: fillBlatt, fillLoes: fillLoes, doPrintQ: doPrintQ, freshCode: freshCode, savePrev: savePrev
   };
 })();
 </script>
@@ -4072,10 +4093,12 @@ window.QC = (function () {
   code = lastOf();
   if (code) $("d-code").textContent = code;
   function startRound() {
-    code = QC.makeCode();
+    const pk = "lzg-de-prev-" + diff;
+    code = QC.freshCode(pk, function (c) { return buildRound(c); });
     QC.remember(code, "de", 0);
     saveLast(code);
     round = buildRound(code);
+    QC.savePrev(pk, round);
     pos = 0; correct = 0;
     $("d-topic").style.display = "none";
     $("d-paper").style.display = "none";
@@ -5074,10 +5097,12 @@ window.QC = (function () {
   });
   function startRound(i) {
     cur = i;
-    code = QC.makeCode();
+    const pk = "lzg-bio-prev-" + i + "-" + diff;
+    code = QC.freshCode(pk, function (c) { return buildRound(i, c); });
     QC.remember(code, "bio", i);
     saveLast(i, code);
     round = buildRound(i, code);
+    QC.savePrev(pk, round);
     pos = 0; correct = 0;
     $("bio-topics").style.display = "none";
     $("bio-paper").style.display = "none";
@@ -6207,10 +6232,12 @@ window.QC = (function () {
   });
   function startRound(i) {
     cur = i;
-    code = QC.makeCode();
+    const pk = "lzg-en-prev-" + i + "-" + diff;
+    code = QC.freshCode(pk, function (c) { return buildRound(i, c); });
     QC.remember(code, "en", i);
     saveLast(i, code);
     round = buildRound(i, code);
+    QC.savePrev(pk, round);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     ["kl-card-0", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
@@ -6484,10 +6511,12 @@ window.QC = (function () {
   }
   function startRound(i) {
     cur = i;
-    code = QC.makeCode();
+    const pk = "lzg-kl-prev-" + i + "-" + diff;
+    code = QC.freshCode(pk, function (c) { return buildRound(i, c, 10); });
     QC.remember(code, "enkl", i);
     saveLast(i, code);
     round = buildRound(i, code, 10);
+    QC.savePrev(pk, round);
     pos = 0; correct = 0;
     hideAll();
     $("kl-quiz").style.display = "block";
@@ -8522,7 +8551,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 14 · Stand 08.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3) und U2-Buch-Training, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 15 · Stand 10.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3) und U2-Buch-Training, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
