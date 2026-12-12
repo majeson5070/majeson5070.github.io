@@ -152,6 +152,16 @@ type: "text/html"
     .lzg-nav, .lzg-foot, .start-cards { display: none !important; }
     .appsec { display: none !important; }
     .appsec.active { display: block !important; }
+    /* Browser-Druck der Seite: nur die Übung, kein App-Kopf, keine Karten-Beschreibungen, keine Knöpfe */
+    .lzg-head, .lzg-nav, .lzg-foot, .start-cards, .subnav, .no-print, .qhint, .qprev-bar { display: none !important; }
+    .appsec { padding: 0 !important; }
+    .appsec .card > h3, .appsec .card > p, .appsec .imp-legende, .appsec .card button, .appsec .card input { display: none !important; }
+    .appsec .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    .imp-item { display: flex !important; align-items: flex-end; gap: 6px; padding: 0 !important; margin: 0 0 6px 0 !important; border: none !important; page-break-inside: avoid; }
+    .imp-item .nr { min-width: 1.6em !important; }
+    .imp-item .cue { flex: 0 0 auto !important; }
+    .imp-item .linie { flex: 1 1 auto !important; min-width: 25% !important; border-bottom: 1px solid #000 !important; min-height: 1.05rem !important; }
+    .imp-item .erg { font-style: italic !important; }
   }
 
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; }
@@ -491,7 +501,7 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 14 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 15 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -630,7 +640,7 @@ type: "text/html"
 <div class="qprint" id="kl-print-area"></div>
 <div class="card" id="imp-card">
   <h3>✏️ Imperative – Befehle, Bitten und Verbote</h3>
-  <p class="mini">Bilde passende Sätze: ✓ Befehl · ⊙ Bitte · ✗ Verbot – nach Aufgabe 10 aus dem Englischbuch (Access 1). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Die Original-Aufgabe aus dem Buch druckst du so: erst 📖 Original-Aufgabe antippen, dann 🖨️ Übungsblatt drucken.</p>
+  <p class="mini">Bilde passende Sätze: ✓ Befehl · ⊙ Bitte · ✗ Verbot – nach Aufgabe 10 aus dem Englischbuch (Access 1). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Drucken: einfach Teilen → Drucken – es wird automatisch nur die Übung auf einer Seite gedruckt (alternativ unten 🖨️ mit Vorschau und Lösungsblatt). Die Buch-Aufgabe druckst du nach dem Antippen von 📖 Original-Aufgabe.</p>
   <div class="imp-legende">
     <div><b>✓</b> Befehl: <i>Open the door!</i></div>
     <div><b>⊙</b> Bitte: <i>Please open the door!</i></div>
@@ -8787,7 +8797,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 19 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 20 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
