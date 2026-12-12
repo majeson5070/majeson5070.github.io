@@ -265,7 +265,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 27 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 28 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -7013,13 +7013,13 @@ window.QC = (function () {
     items.forEach(function (it, i) {
       const n = (i + 1) + ".";
       h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sp-pre">' + QC.esc(it.pre) + '</span><span class="linie"></span><span class="sp-post">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
-      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b><u>' + QC.esc(it.erg) + '</u></b>' + QC.esc(it.post) + '</span></div>';
     });
     $("sp-liste").innerHTML = h;
     $("sp-loes").innerHTML = l;
     $("sp-code").textContent = code || "–";
     $("sp-loescode").textContent = code || "–";
-    $("sp-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt.</div>' + l;
+    $("sp-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt und unterstrichen.</div>' + l;
   }
   function resetSol() {
     $("sp-loes").style.display = "none";
@@ -7048,9 +7048,9 @@ window.QC = (function () {
   }
   function fillLoesSp(area) {
     if (!area) return;
-    let h = '<div class="qp-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt.</div>';
+    let h = '<div class="qp-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt und unterstrichen.</div>';
     items.forEach(function (it, i) {
-      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</div>';
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b><u>' + QC.esc(it.erg) + '</u></b>' + QC.esc(it.post) + '</div>';
     });
     h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
     area.innerHTML = h;
@@ -7090,13 +7090,13 @@ window.QC = (function () {
     items.forEach(function (it, i) {
       const n = (i + 1) + ".";
       h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sp-pre">' + QC.esc(it.pre) + '</span><span class="linie"></span><span class="sp-post">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
-      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b><u>' + QC.esc(it.erg) + '</u></b>' + QC.esc(it.post) + '</span></div>';
     });
     $("pa-liste").innerHTML = h;
     $("pa-loes").innerHTML = l;
     $("pa-code").textContent = code || "–";
     $("pa-loescode").textContent = code || "–";
-    $("pa-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Possessive – der richtige Begleiter ist fett gedruckt.</div>' + l;
+    $("pa-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Possessive – der richtige Begleiter ist fett gedruckt und unterstrichen.</div>' + l;
   }
   function resetSol() {
     $("pa-loes").style.display = "none";
@@ -7125,9 +7125,9 @@ window.QC = (function () {
   }
   function fillLoesPa(area) {
     if (!area) return;
-    let h = '<div class="qp-aufg">Lösungen: Possessivbegleiter – das richtige Wort ist fett gedruckt.</div>';
+    let h = '<div class="qp-aufg">Lösungen: Possessivbegleiter – das richtige Wort ist fett gedruckt und unterstrichen.</div>';
     items.forEach(function (it, i) {
-      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</div>';
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b><u>' + QC.esc(it.erg) + '</u></b>' + QC.esc(it.post) + '</div>';
     });
     h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
     area.innerHTML = h;
@@ -9211,11 +9211,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 27) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 28) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 27 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 28 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
