@@ -1,6 +1,3 @@
-name: "lern-zentrale-gymnasium"
-title: "Lern-Zentrale Gymnasium: Mathe, Deutsch, Englisch, Erdkunde & Biologie (5. Klasse)"
-type: "text/html"
 
 <!doctype html>
 <html lang="de">
@@ -154,6 +151,7 @@ type: "text/html"
     .appsec.active { display: block !important; }
     /* Browser-Druck der Seite: nur die Übung, kein App-Kopf, keine Karten-Beschreibungen, keine Knöpfe */
     .lzg-head, .lzg-nav, .lzg-foot, .start-cards, .subnav, .no-print, .qhint, .qprev-bar { display: none !important; }
+    .qprint { display: none !important; } /* Browser-Druck: nie die Blatt-Kopie, nur die Karte selbst */
     .appsec { padding: 0 !important; }
     .appsec .card > h3, .appsec .card > p, .appsec .imp-legende, .appsec .card button, .appsec .card input { display: none !important; }
     .appsec .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
@@ -245,6 +243,7 @@ type: "text/html"
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 21 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -8797,7 +8796,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 20 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 21 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
