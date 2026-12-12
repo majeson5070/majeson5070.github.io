@@ -180,6 +180,14 @@ type: "text/html"
   .subnav-btn { border: 1.5px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 0.92rem; cursor: pointer; }
   .subnav-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   .subsub { margin: -8px 0 14px 0; padding-left: 16px; border-left: 3px solid var(--border); }
+  .imp-legende { background: var(--bg); border-left: 4px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-size: 0.95rem; margin: 0 0 10px 0; }
+  .imp-legende b { display: inline-block; min-width: 1.4rem; }
+  .imp-item { display: flex; align-items: flex-end; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 1rem; }
+  .imp-item .nr { min-width: 1.8rem; font-weight: 700; color: var(--accent); }
+  .imp-item .sym { min-width: 1.4rem; text-align: center; font-weight: 700; }
+  .imp-item .cue { flex: 0 0 45%; }
+  .imp-item .linie { flex: 1; border-bottom: 1px solid #16213a; min-height: 1.4rem; }
+  .imp-item .erg { font-style: italic; font-weight: 600; }
 
   .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
@@ -191,6 +199,10 @@ type: "text/html"
   .qsrc { font-size: 0.85rem; font-weight: 600; color: #64748b; margin: 0 0 6px; }
   .qprint .qp-q { font-weight: 700; margin-bottom: 4px; }
   .qprint .qp-src { font-size: 0.78rem; color: #555; margin: 0 0 4px; }
+  .qprint .qp-legende { font-size: 0.82rem; border: 1px solid #bbb; border-left: 3px solid #333; padding: 4px 8px; margin: 4px 0 8px 0; }
+  .qprint .qp-sym { font-weight: 700; }
+  .qprint .qp-linie { display: inline-block; min-width: 35%; border-bottom: 1px solid #000; height: 1.1rem; }
+  .qprint .qp-cols { columns: 2; column-gap: 8mm; }
   .qprint .qp-opt { margin: 3px 0 3px 14px; }
   .qprint .qp-lz { page-break-inside: avoid; margin-bottom: 10px; }
   .qprint .qp-info { font-size: 0.85rem; font-style: italic; }
@@ -227,7 +239,7 @@ type: "text/html"
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -470,12 +482,13 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 10 · Stand: 10.12.2026</p>
+  <p class="mini">Quiz-Version: 11 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
   <button class="subnav-btn" id="en-tab-vok" data-entab="vok">📖 Vokabeln ▾</button>
   <button class="subnav-btn" id="en-tab-b2" data-entab="b2">📘 U2: Buch-Training</button>
+  <button class="subnav-btn" id="en-tab-imp" data-entab="imp">✏️ Imperative</button>
 </nav>
 <nav class="subnav subsub no-print" id="en-subsub">
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
@@ -605,6 +618,29 @@ type: "text/html"
 </div>
 <div class="qhint" id="kl-printhint" style="display:none"></div>
 <div class="qprint" id="kl-print-area"></div>
+<div class="card" id="imp-card">
+  <h3>✏️ Imperative – Befehle, Bitten und Verbote</h3>
+  <p class="mini">Bilde passende Sätze: ✓ Befehl · ⊙ Bitte · ✗ Verbot – nach Aufgabe 10 aus dem Englischbuch (Access 1). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor.</p>
+  <div class="imp-legende">
+    <div><b>✓</b> Befehl: <i>Open the door!</i></div>
+    <div><b>⊙</b> Bitte: <i>Please open the door!</i></div>
+    <div><b>✗</b> Verbot: <i>Don’t open the door!</i></div>
+  </div>
+  <p class="mini">Runde-Code: <b id="imp-code">BUCH</b> · gleicher Code = gleiche Sätze</p>
+  <p>
+    <button class="btn btn-primary" id="imp-neu">🎲 Neue Aufgaben</button>
+    <button class="btn btn-secondary" id="imp-orig">📖 Original-Aufgabe</button>
+    <button class="btn btn-secondary" id="imp-sol">💡 Lösungen zeigen</button>
+  </p>
+  <div id="imp-liste"></div>
+  <div id="imp-loes" style="display:none"></div>
+  <p>
+    <button class="btn btn-secondary" id="imp-print-blatt">🖨️ Übungsblatt drucken</button>
+    <button class="btn btn-secondary" id="imp-print-loes">🖨️ Lösungen drucken</button>
+  </p>
+</div>
+<div class="qhint" id="imp-printhint" style="display:none"></div>
+<div class="qprint" id="imp-print-area"></div>
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
@@ -6240,7 +6276,7 @@ window.QC = (function () {
     QC.savePrev(pk, round);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
-    ["kl-card-0", "kl-paper", "kl-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6453,13 +6489,14 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
-  const TABS = ["v2", "v3", "b2"];
+  const TABS = ["v2", "v3", "b2", "imp"];
   const TAB_CARDS = {
     v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
     v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
-    b2: ["kl-card-0", "kl-paper", "kl-kanu"]
+    b2: ["kl-card-0", "kl-paper", "kl-kanu"],
+    imp: ["imp-card"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
@@ -6483,7 +6520,7 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    ["vok", "b2"].forEach(function (x) {
+    ["vok", "b2", "imp"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3")));
     });
@@ -6499,7 +6536,7 @@ window.QC = (function () {
     });
     showBestAll();
   }
-  ["vok", "v2", "v3", "b2"].forEach(function (x) {
+  ["vok", "v2", "v3", "b2", "imp"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6622,6 +6659,105 @@ window.QC = (function () {
   });
   $("kl-again").addEventListener("click", function () { startRound(cur); });
   $("kl-topic-btn").addEventListener("click", function () { showTab(enTab); });
+})();
+
+(function () {
+  const QC = window.QC;
+  const IMP = {"original": [{"t": "P", "cue": "lend – ball point", "erg": "Please lend me your ball point pen!"}, {"t": "V", "cue": "stop – noise", "erg": "Don’t stop the noise."}, {"t": "V", "cue": "stop – reading", "erg": "Don’t stop reading."}, {"t": "P", "cue": "write – again", "erg": "Please write it again!"}, {"t": "V", "cue": "shut – windows", "erg": "Don’t shut the windows."}, {"t": "V", "cue": "wait – us", "erg": "Don’t wait for us."}, {"t": "P", "cue": "wait – me", "erg": "Please wait for me!"}, {"t": "V", "cue": "feed – hamster", "erg": "Don’t feed the hamster."}, {"t": "V", "cue": "clean – shoes", "erg": "Don’t clean your shoes."}, {"t": "V", "cue": "sell – car", "erg": "Don’t sell your car."}, {"t": "P", "cue": "bring – cake", "erg": "Please bring a cake!"}, {"t": "V", "cue": "go out – this boy", "erg": "Don’t go out with this boy."}, {"t": "V", "cue": "take – book – library", "erg": "Don’t take the book to the library."}, {"t": "V", "cue": "go outside – wet hair", "erg": "Don’t go outside with wet hair."}, {"t": "P", "cue": "pass – milk", "erg": "Please pass me the milk!"}, {"t": "V", "cue": "water – flowers", "erg": "Don’t water the flowers."}, {"t": "V", "cue": "drink – cold water", "erg": "Don’t drink the cold water."}, {"t": "P", "cue": "look – at me", "erg": "Please look at me!"}, {"t": "V", "cue": "look – the sun", "erg": "Don’t look at the sun."}, {"t": "V", "cue": "put on – raincoat", "erg": "Don’t put on your raincoat."}, {"t": "P", "cue": "open – door", "erg": "Please open the door!"}, {"t": "V", "cue": "lock – all doors", "erg": "Don’t lock all the doors."}, {"t": "V", "cue": "forget – money", "erg": "Don’t forget your money."}, {"t": "P", "cue": "listen – me", "erg": "Please listen to me!"}], "pool": [{"v": "open", "o": "the window", "r": "the window"}, {"v": "close", "o": "the door", "r": "the door"}, {"v": "feed", "o": "the dog", "r": "the dog"}, {"v": "water", "o": "the flowers", "r": "the flowers"}, {"v": "clean", "o": "your room", "r": "your room"}, {"v": "call", "o": "your grandma", "r": "your grandma"}, {"v": "help", "o": "your sister", "r": "your sister"}, {"v": "read", "o": "this book", "r": "this book"}, {"v": "lend", "o": "me your pen", "r": "me your pen"}, {"v": "pass", "o": "me the salt", "r": "me the salt"}, {"v": "look at", "o": "the board", "r": "the board"}, {"v": "listen to", "o": "me", "r": "me"}, {"v": "write", "o": "your homework", "r": "your homework"}, {"v": "bring", "o": "a cake", "r": "a cake"}, {"v": "shut", "o": "the windows", "r": "the windows"}, {"v": "wait for", "o": "me", "r": "me"}, {"v": "drink", "o": "cold water", "r": "the cold water"}, {"v": "eat", "o": "the cake", "r": "the cake"}, {"v": "forget", "o": "your money", "r": "your money"}, {"v": "sell", "o": "your bike", "r": "your bike"}, {"v": "stop", "o": "the car", "r": "the car"}, {"v": "take", "o": "the book to the library", "r": "the book to the library"}, {"v": "put on", "o": "your raincoat", "r": "your raincoat"}, {"v": "lock", "o": "all doors", "r": "all the doors"}, {"v": "make", "o": "noise", "r": "noise"}, {"v": "tell", "o": "me a story", "r": "me a story"}, {"v": "watch", "o": "TV", "r": "TV"}, {"v": "brush", "o": "your teeth", "r": "your teeth"}, {"v": "play", "o": "football", "r": "football"}, {"v": "go out", "o": "with this boy", "r": "with this boy"}]};
+  const $ = function (id) { return document.getElementById(id); };
+  const PREV_KEY = "lzg-imp-prev";
+  const LAST_KEY = "lzg-imp-last";
+  const SYM = { B: "✓", P: "⊙", V: "✗" };
+  let code = "BUCH";
+  let items = IMP.original.slice();
+  function satz(typ, b) {
+    if (typ === "P") return "Please " + b.v + " " + b.o + "!";
+    if (typ === "V") return "Don’t " + b.v + " " + b.r + ".";
+    return b.v.charAt(0).toUpperCase() + b.v.slice(1) + " " + b.o + "!";
+  }
+  function cueText(b) { return b.v + " – " + b.o; }
+  function genItems(c) {
+    const rng = QC.rngFor("imp|" + c);
+    const pool = QC.shuffledWith(IMP.pool, rng).slice(0, 12);
+    return pool.map(function (b) {
+      const typ = "BPV".charAt(Math.floor(rng() * 3));
+      return { t: typ, cue: cueText(b), erg: satz(typ, b) };
+    });
+  }
+  function keyOf(it) { return it.t + "|" + it.cue; }
+  function wrap(its) { return its.map(function (it) { return { q: { q: keyOf(it) } }; }); }
+  function render() {
+    let h = "", l = "";
+    items.forEach(function (it, i) {
+      const n = (i + 1) + ".";
+      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sym">' + SYM[it.t] + '</span><span class="cue">' + QC.esc(it.cue) + '</span><span class="linie"></span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sym">' + SYM[it.t] + '</span><span class="erg">' + QC.esc(it.erg) + '</span></div>';
+    });
+    $("imp-liste").innerHTML = h;
+    $("imp-loes").innerHTML = l;
+    $("imp-code").textContent = code;
+  }
+  function resetSol() {
+    $("imp-loes").style.display = "none";
+    $("imp-sol").textContent = "💡 Lösungen zeigen";
+  }
+  $("imp-neu").addEventListener("click", function () {
+    code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
+    items = genItems(code);
+    QC.savePrev(PREV_KEY, wrap(items));
+    try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+    resetSol();
+    render();
+  });
+  $("imp-orig").addEventListener("click", function () {
+    code = "BUCH";
+    items = IMP.original.slice();
+    try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+    resetSol();
+    render();
+  });
+  $("imp-sol").addEventListener("click", function () {
+    const box = $("imp-loes");
+    const open = box.style.display === "none";
+    box.style.display = open ? "block" : "none";
+    $("imp-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+  });
+  function kopf(titel) {
+    return '<div class="qp-kopf"><b>' + titel + '</b> · Imperative – Befehle, Bitten und Verbote (Aufgabe 10 aus dem Buch)<br>Runde-Code: <b>' + QC.esc(code) + '</b></div>';
+  }
+  function fillBlattImp(area) {
+    if (!area) return;
+    let h = kopf("Englisch: Imperative");
+    h += '<div class="qp-nd">Name: ______________________________ Klasse: ________ Datum: ______________</div>';
+    h += '<div class="qp-legende">✓ Befehl: <i>Open the door!</i> · ⊙ Bitte: <i>Please open the door!</i> · ✗ Verbot: <i>Don’t open the door!</i> – Schreibe den passenden Satz.</div>';
+    h += '<div class="qp-cols">';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-item"><div class="qp-q"><b>' + (i + 1) + '.</b> <span class="qp-sym">' + SYM[it.t] + '</span> ' + QC.esc(it.cue) + ' <span class="qp-linie"></span></div></div>';
+    });
+    h += '</div>';
+    area.innerHTML = h;
+  }
+  function fillLoesImp(area) {
+    if (!area) return;
+    let h = kopf("Englisch: Imperative – Lösungsblatt");
+    h += '<div class="qp-cols">';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> <span class="qp-sym">' + SYM[it.t] + '</span> <i>' + QC.esc(it.erg) + '</i></div>';
+    });
+    h += '</div>';
+    area.innerHTML = h;
+  }
+  $("imp-print-blatt").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "imp-printhint", function () { fillBlattImp($("imp-print-area")); });
+  });
+  $("imp-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "imp-printhint", function () { fillLoesImp($("imp-print-area")); });
+  });
+  try {
+    const last = localStorage.getItem(LAST_KEY);
+    if (last && last !== "BUCH" && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
+  } catch (e) { }
+  render();
 })();
 </script>
 <script>(function () {
@@ -8551,7 +8687,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 15 · Stand 10.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3) und U2-Buch-Training, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 16 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training und Imperative, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
