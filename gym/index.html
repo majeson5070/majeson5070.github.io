@@ -202,7 +202,16 @@ type: "text/html"
   .qprint .qp-legende { font-size: 0.82rem; border: 1px solid #bbb; border-left: 3px solid #333; padding: 4px 8px; margin: 4px 0 8px 0; }
   .qprint .qp-sym { font-weight: 700; }
   .qprint .qp-linie { display: inline-block; min-width: 35%; border-bottom: 1px solid #000; height: 1.1rem; }
-  .qprint .qp-cols { columns: 2; column-gap: 8mm; }
+  .qprint .qp-cols { columns: 2; column-gap: 7mm; }
+  .qprint .qp-cols .qp-item, .qprint .qp-cols .qp-lz { margin-bottom: 8px; }
+  .qprint .qp-cols .qp-q, .qprint .qp-cols .qp-lz { font-size: 0.92rem; line-height: 1.35; }
+  .qprint .qp-imp { display: flex; align-items: flex-end; gap: 6px; }
+  .qprint .qp-imp .qp-q { margin-bottom: 0; flex: 0 0 auto; }
+  .qprint .qp-imp .qp-linie { flex: 1 1 auto; min-width: 30%; height: 1.05rem; }
+  #imp-print-area .qp-kopf { font-size: 0.95rem; padding-bottom: 4px; margin-bottom: 6px; }
+  #imp-print-area .qp-nd { margin: 4px 0 8px 0; font-size: 0.85rem; }
+  #imp-print-area .qp-legende { font-size: 0.75rem; padding: 3px 8px; margin: 0 0 8px 0; }
+  @page { margin: 12mm; }
   .qprint .qp-opt { margin: 3px 0 3px 14px; }
   .qprint .qp-lz { page-break-inside: avoid; margin-bottom: 10px; }
   .qprint .qp-info { font-size: 0.85rem; font-style: italic; }
@@ -482,7 +491,7 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 11 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 12 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -6732,7 +6741,7 @@ window.QC = (function () {
     h += '<div class="qp-legende">✓ Befehl: <i>Open the door!</i> · ⊙ Bitte: <i>Please open the door!</i> · ✗ Verbot: <i>Don’t open the door!</i> – Schreibe den passenden Satz.</div>';
     h += '<div class="qp-cols">';
     items.forEach(function (it, i) {
-      h += '<div class="qp-item"><div class="qp-q"><b>' + (i + 1) + '.</b> <span class="qp-sym">' + SYM[it.t] + '</span> ' + QC.esc(it.cue) + ' <span class="qp-linie"></span></div></div>';
+      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> <span class="qp-sym">' + SYM[it.t] + '</span> ' + QC.esc(it.cue) + '</span><span class="qp-linie"></span></div>';
     });
     h += '</div>';
     area.innerHTML = h;
@@ -8687,7 +8696,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 16 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training und Imperative, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 17 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training und Imperative, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
