@@ -145,6 +145,10 @@
   .sec-en { --accent: #c8102e; --accent-dark: #9c0b23; color: #232723; }
   .lzg-foot { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 18px 0 6px; }
   #e-printhint { display: none; background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  /* ==== Druck-Vollbild (v22): JS blendet vor dem Druck alles andere aus ==== */
+  #lzg-printlayer { background: #fff; padding: 10px; }
+  .lzg-pl-tip { background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 0.95rem; }
+  .lzg-pl-sheet { max-width: 210mm; margin: 0 auto; }
   @media print {
     .lzg-nav, .lzg-foot, .start-cards { display: none !important; }
     .appsec { display: none !important; }
@@ -160,6 +164,8 @@
     .imp-item .cue { flex: 0 0 auto !important; }
     .imp-item .linie { flex: 1 1 auto !important; min-width: 25% !important; border-bottom: 1px solid #000 !important; min-height: 1.05rem !important; }
     .imp-item .erg { font-style: italic !important; }
+    .lzg-pl-tip { display: none !important; }
+    #lzg-printlayer { padding: 0 !important; }
   }
 
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; }
@@ -243,7 +249,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 21 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 22 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -257,7 +263,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: Aussagen, Verneinungen und Fragen übersetzen (nach S. 40–46). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -500,7 +506,7 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 15 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 16 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -508,6 +514,7 @@
   <button class="subnav-btn" id="en-tab-b2" data-entab="b2">📘 U2: Buch-Training</button>
   <button class="subnav-btn" id="en-tab-imp" data-entab="imp">✏️ Imperative</button>
   <button class="subnav-btn" id="en-tab-lets" data-entab="lets">✏️ Aufforderungen</button>
+  <button class="subnav-btn" id="en-tab-sp" data-entab="sp">✏️ Simple Present</button>
 </nav>
 <nav class="subnav subsub no-print" id="en-subsub">
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
@@ -639,7 +646,7 @@
 <div class="qprint" id="kl-print-area"></div>
 <div class="card" id="imp-card">
   <h3>✏️ Imperative – Befehle, Bitten und Verbote</h3>
-  <p class="mini">Bilde passende Sätze: ✓ Befehl · ⊙ Bitte · ✗ Verbot – nach Aufgabe 10 aus dem Englischbuch (Access 1). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Drucken: einfach Teilen → Drucken – es wird automatisch nur die Übung auf einer Seite gedruckt (alternativ unten 🖨️ mit Vorschau und Lösungsblatt). Die Buch-Aufgabe druckst du nach dem Antippen von 📖 Original-Aufgabe.</p>
+  <p class="mini">Bilde passende Sätze: ✓ Befehl · ⊙ Bitte · ✗ Verbot – nach Aufgabe 10 aus dem Englischbuch (Access 1). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – dann wird automatisch nur die Übung auf einer Seite gedruckt. Die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst. Die Buch-Aufgabe druckst du nach dem Antippen von 📖 Original-Aufgabe.</p>
   <div class="imp-legende">
     <div><b>✓</b> Befehl: <i>Open the door!</i></div>
     <div><b>⊙</b> Bitte: <i>Please open the door!</i></div>
@@ -662,7 +669,7 @@
 <div class="qprint" id="imp-print-area"></div>
 <div class="card" id="lets-card">
   <h3>✏️ Aufforderungen – let’s und let’s not</h3>
-  <p class="mini">Übersetze die Aufforderung ins Englische – mit <b>let’s</b> (Machen wir …!) oder <b>let’s not</b> (Machen wir nicht …!). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach der Grammatik-Seite „Imperative – Befehlsform“ aus dem Englischbuch.</p>
+  <p class="mini">Übersetze die Aufforderung ins Englische – mit <b>let’s</b> (Machen wir …!) oder <b>let’s not</b> (Machen wir nicht …!). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach der Grammatik-Seite „Imperative – Befehlsform“ aus dem Englischbuch. Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
   <div class="imp-legende">
     <div><b>let’s</b> + Grundform: <i>Let’s go to the cinema.</i></div>
     <div><b>let’s not</b> + Grundform: <i>Let’s not wait. It’s cold and dark.</i></div>
@@ -681,6 +688,28 @@
 </div>
 <div class="qhint" id="lets-printhint" style="display:none"></div>
 <div class="qprint" id="lets-print-area"></div>
+<div class="card" id="sp-card">
+  <h3>✏️ Simple Present – Aussagen, Verneinungen, Fragen</h3>
+  <p class="mini">Übersetze den Satz ins Englische. Denk an das <b>-s</b> bei he/she/it, an <b>don't / doesn't</b> und an <b>Do / Does</b> bei Fragen. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach den Simple-Present-Seiten des Englischbuchs (S. 40–46). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
+  <div class="imp-legende">
+    <div><b>he/she/it</b> + Verb mit <b>-s</b>: <i>She watches TV.</i></div>
+    <div><b>nicht</b>: <b>don't / doesn't</b> + Grundform: <i>He doesn't like cats.</i></div>
+    <div><b>Frage</b>: <b>Do / Does</b> + Grundform: <i>Does she live in Plymouth?</i></div>
+  </div>
+  <p class="mini">Runde-Code: <b id="sp-code">–</b> · gleicher Code = gleiche Sätze</p>
+  <p>
+    <button class="btn btn-primary" id="sp-neu">🎲 Neue Aufgaben</button>
+    <button class="btn btn-secondary" id="sp-sol">💡 Lösungen zeigen</button>
+  </p>
+  <div id="sp-liste"></div>
+  <div id="sp-loes" style="display:none"></div>
+  <p>
+    <button class="btn btn-secondary" id="sp-print-blatt">🖨️ Übungsblatt drucken</button>
+    <button class="btn btn-secondary" id="sp-print-loes">🖨️ Lösungen drucken</button>
+  </p>
+</div>
+<div class="qhint" id="sp-printhint" style="display:none"></div>
+<div class="qprint" id="sp-print-area"></div>
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
@@ -3741,10 +3770,6 @@ window.QC = (function () {
         bar.style.display = "none";
       }
       function printNow() {
-        if (typeof window.print !== "function") {
-          showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Seite direkt in Safari oder Chrome und drucke dort.<br>Zum Schließen hier antippen.");
-          return;
-        }
         let ua = "";
         try { ua = (window.navigator && window.navigator.userAgent) || ""; } catch (e) { ua = ""; }
         const iOS = /iPad|iPhone|iPod/.test(ua);
@@ -3757,9 +3782,22 @@ window.QC = (function () {
           showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Vom Home-Bildschirm aus erlaubt iOS kein Drucken.<br><button class='btn' id='" + hintId + "-open'>🌐 In Safari öffnen und drucken</button><br>Zum Schließen hier antippen.");
           return;
         }
+        const sheetHTML = area ? area.innerHTML : "";
+        if (typeof window.print !== "function") {
+          /* Chat-/In-App-Ansicht ohne Druck-Fenster: Druck-Vollbild zeigen.
+             Teilen -> Drucken druckt dann NUR das Blatt, nichts anderes. */
+          if (window.LZGP && typeof window.LZGP.show === "function" && sheetHTML) {
+            window.LZGP.show(sheetHTML, "Dies ist dein Blatt. Jetzt oben <b>Teilen → Drucken</b> wählen – es wird nur dieses Blatt gedruckt. Danach unten auf <b>✖ Fertig</b> tippen.");
+          } else {
+            showHint(hintId, "<b>🖨️ Drucken klappt hier nicht.</b><br>Der Browser erlaubt in dieser Ansicht kein Drucken.<br>Öffne die Seite direkt in Safari oder Chrome und drucke dort.<br>Zum Schließen hier antippen.");
+          }
+          return;
+        }
+        /* Safari/Chrome: erst alles andere ausblenden (Druck-Vollbild), dann drucken */
+        if (window.LZGP && typeof window.LZGP.show === "function" && sheetHTML) window.LZGP.show(sheetHTML, null);
         sec.classList.add("pmode-q");
         let done = false;
-        function finish() { if (done) return; done = true; sec.classList.remove("pmode-q"); }
+        function finish() { if (done) return; done = true; sec.classList.remove("pmode-q"); try { if (window.LZGP) window.LZGP.restore && window.LZGP.restore(); } catch (e) { } }
         try { if (typeof window.addEventListener === "function") window.addEventListener("afterprint", finish); } catch (e) { }
         try { window.print(); } catch (e) { }
         try { if (typeof setTimeout === "function") setTimeout(finish, 8000); } catch (e) { finish(); }
@@ -6316,7 +6354,7 @@ window.QC = (function () {
     QC.savePrev(pk, round);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
-    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6529,15 +6567,16 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
-  const TABS = ["v2", "v3", "b2", "imp", "lets"];
+  const TABS = ["v2", "v3", "b2", "imp", "lets", "sp"];
   const TAB_CARDS = {
     v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
     v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
     b2: ["kl-card-0", "kl-paper", "kl-kanu"],
     imp: ["imp-card"],
-    lets: ["lets-card"]
+    lets: ["lets-card"],
+    sp: ["sp-card"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
@@ -6561,7 +6600,7 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    ["vok", "b2", "imp", "lets"].forEach(function (x) {
+    ["vok", "b2", "imp", "lets", "sp"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3")));
     });
@@ -6577,7 +6616,7 @@ window.QC = (function () {
     });
     showBestAll();
   }
-  ["vok", "v2", "v3", "b2", "imp", "lets"].forEach(function (x) {
+  ["vok", "v2", "v3", "b2", "imp", "lets", "sp"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6860,6 +6899,80 @@ window.QC = (function () {
   });
   $("lets-print-loes").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "lets-printhint", function () { fillLoesLets($("lets-print-area")); });
+  });
+  try {
+    const last = localStorage.getItem(LAST_KEY);
+    if (last && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
+    else neueRunde();
+  } catch (e) { if (!code) neueRunde(); }
+  render();
+})();
+(function () {
+  const QC = window.QC;
+  const SP = {"saetze": [{"de": "Abby segelt am Wochenende.", "en": "Abby goes sailing at the weekend."}, {"de": "Unsere Katze schläft immer auf dem Sofa.", "en": "Our cat always sleeps on the sofa."}, {"de": "Ben füttert die Kaninchen.", "en": "Ben feeds the rabbits."}, {"de": "Sie schaut abends fern.", "en": "She watches TV in the evenings."}, {"de": "Mukesh wohnt in Indien.", "en": "Mukesh lives in India."}, {"de": "Er macht eine Tasse Tee.", "en": "He makes a cup of tea."}, {"de": "Tom spielt jeden Tag Fußball.", "en": "Tom plays football every day."}, {"de": "Emma denkt, dass Silky nett ist.", "en": "Emma thinks Silky is nice."}, {"de": "Er hilft seiner Oma in der Küche.", "en": "He helps his grandma in the kitchen."}, {"de": "Ben schläft immer in seinem Korb auf dem Fußboden.", "en": "Ben always sleeps in his basket on the floor."}, {"de": "Unsere Mannschaft gewinnt den Pokal.", "en": "Our team wins the trophy."}, {"de": "Lisa läuft schnell.", "en": "Lisa runs fast."}, {"de": "Er schreibt seinen Freunden eine SMS.", "en": "He texts his friends."}, {"de": "Morph wohnt in einer Bibliothek.", "en": "Morph lives in a library."}, {"de": "Oma geht jeden Tag spazieren.", "en": "Grandma goes for a walk every day."}, {"de": "Er hat keine Zeit für Sport.", "en": "He doesn't have time for sport."}, {"de": "Abby schaut am Wochenende nicht fern.", "en": "Abby doesn't watch TV at the weekend."}, {"de": "Ich mag Winter nicht.", "en": "I don't like winter."}, {"de": "Wir segeln nicht.", "en": "We don't go sailing."}, {"de": "Sie schläft nachts nicht.", "en": "She doesn't sleep at night."}, {"de": "Am Wochenende ist keine Schule.", "en": "There is no school at weekends."}, {"de": "Er füttert die Kaninchen nicht.", "en": "He doesn't feed the rabbits."}, {"de": "Sie macht freitags keine Hausaufgaben.", "en": "She doesn't do her homework on Fridays."}, {"de": "Tom kann nicht schwimmen.", "en": "Tom can't swim."}, {"de": "Ich schaue nicht fern.", "en": "I don't watch TV."}, {"de": "Justin kommt nicht zu spät.", "en": "Justin isn't late."}, {"de": "Wohnt ihr in Plymouth?", "en": "Do you live in Plymouth?"}, {"de": "Schaut sie abends fern?", "en": "Does she watch TV in the evenings?"}, {"de": "Spielt er Fußball?", "en": "Does he play football?"}, {"de": "Macht ihr am Samstag Scones?", "en": "Do you make scones on Saturday?"}, {"de": "Willst du eine Tasse Tee?", "en": "Do you want a cup of tea?"}, {"de": "Füttert sie die Kaninchen?", "en": "Does she feed the rabbits?"}, {"de": "Gehst du spazieren?", "en": "Do you go for a walk?"}, {"de": "Segelt Abby am Wochenende?", "en": "Does Abby go sailing at the weekend?"}, {"de": "Läuft Ben schnell?", "en": "Does Ben run fast?"}, {"de": "Ich wache auf, frühstücke und schreibe meinen Freunden.", "en": "I wake up, have breakfast and text my friends."}, {"de": "Wir machen nach dem Mittagessen Scones.", "en": "We make scones after lunch."}, {"de": "Ich sitze auf dem großen Fels.", "en": "I sit on the big rock."}, {"de": "Opa und Oma lesen abends die Zeitung.", "en": "Grandpa and Grandma read the paper in the evenings."}, {"de": "Wir haben um 4 Uhr Cream Tea.", "en": "We have cream tea at 4 o'clock."}]};
+  const $ = function (id) { return document.getElementById(id); };
+  const PREV_KEY = "lzg-sp-prev";
+  const LAST_KEY = "lzg-sp-last";
+  let code = "";
+  let items = [];
+  function genItems(c) {
+    const rng = QC.rngFor("sp|" + c);
+    return QC.shuffledWith(SP.saetze, rng).slice(0, 12);
+  }
+  function wrap(its) { return its.map(function (it) { return { q: { q: it.de } }; }); }
+  function render() {
+    let h = "", l = "";
+    items.forEach(function (it, i) {
+      const n = (i + 1) + ".";
+      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="cue">' + QC.esc(it.de) + '</span><span class="linie"></span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.en) + '</span></div>';
+    });
+    $("sp-liste").innerHTML = h;
+    $("sp-loes").innerHTML = l;
+    $("sp-code").textContent = code || "–";
+  }
+  function resetSol() {
+    $("sp-loes").style.display = "none";
+    $("sp-sol").textContent = "💡 Lösungen zeigen";
+  }
+  function neueRunde() {
+    code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
+    items = genItems(code);
+    QC.savePrev(PREV_KEY, wrap(items));
+    try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+    resetSol();
+    render();
+  }
+  $("sp-neu").addEventListener("click", neueRunde);
+  $("sp-sol").addEventListener("click", function () {
+    const box = $("sp-loes");
+    const open = box.style.display === "none";
+    box.style.display = open ? "block" : "none";
+    $("sp-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+  });
+  function fillBlattSp(area) {
+    if (!area) return;
+    let h = '<div class="qp-aufg">Übersetze ins Englische. Achte auf das -s bei he/she/it, auf don’t / doesn’t und auf Do / Does bei Fragen. – Schreibe die Lösung auf die Zeile.</div>';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> ' + QC.esc(it.de) + '</span><span class="qp-linie"></span></div>';
+    });
+    h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+    area.innerHTML = h;
+  }
+  function fillLoesSp(area) {
+    if (!area) return;
+    let h = '<div class="qp-aufg">Lösungen: Simple Present.</div>';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> <i>' + QC.esc(it.en) + '</i></div>';
+    });
+    h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+    area.innerHTML = h;
+  }
+  $("sp-print-blatt").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "sp-printhint", function () { fillBlattSp($("sp-print-area")); });
+  });
+  $("sp-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "sp-printhint", function () { fillLoesSp($("sp-print-area")); });
   });
   try {
     const last = localStorage.getItem(LAST_KEY);
@@ -8796,7 +8909,104 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 21 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  /* ===== Druck-Vollbild (v22): Vor jedem Druck wird alles andere ausgeblendet.
+     Egal wie gedruckt wird (Teilen -> Drucken, Druck-Fenster, Chat-Ansicht):
+     Nur das Blatt ist sichtbar, also wird auch nur das Blatt gedruckt. ===== */
+  window.LZGP = { active: false, restore: null, show: null, sheet: null, tip: null, xBtn: null };
+  function plHide() { if (window.LZGP.restore) window.LZGP.restore(); }
+  function plShow(contentHTML, tipp) {
+    plHide();
+    const layer = document.createElement("div");
+    layer.id = "lzg-printlayer";
+    let tip = null, xb = null;
+    if (tipp) {
+      tip = document.createElement("div");
+      tip.className = "lzg-pl-tip";
+      tip.innerHTML = tipp;
+      xb = document.createElement("button");
+      xb.className = "btn btn-secondary";
+      xb.id = "lzg-pl-x";
+      xb.type = "button";
+      xb.textContent = "✖ Fertig";
+      tip.appendChild(xb);
+      layer.appendChild(tip);
+    }
+    const sheet = document.createElement("div");
+    sheet.className = "lzg-pl-sheet";
+    sheet.innerHTML = contentHTML;
+    layer.appendChild(sheet);
+    const hidden = [];
+    const kids = document.body.children || [];
+    for (let i = 0; i < kids.length; i++) {
+      if (kids[i] === layer) continue;
+      hidden.push({ el: kids[i], d: kids[i].style.display === undefined ? "" : kids[i].style.display });
+    }
+    document.body.appendChild(layer);
+    hidden.forEach(function (h) { h.el.style.display = "none"; });
+    window.LZGP.active = true;
+    window.LZGP.sheet = sheet;
+    window.LZGP.tip = tip;
+    window.LZGP.xBtn = xb;
+    window.LZGP.restore = function () {
+      hidden.forEach(function (h) { h.el.style.display = h.d; });
+      try { document.body.removeChild(layer); } catch (e) { }
+      window.LZGP.active = false;
+      window.LZGP.restore = null; window.LZGP.sheet = null; window.LZGP.tip = null; window.LZGP.xBtn = null;
+    };
+    if (xb) xb.addEventListener("click", function () { plHide(); });
+    try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
+  }
+  window.LZGP.show = plShow;
+  function plSichtbar(el) {
+    let n = el;
+    while (n && n.tagName !== "BODY") {
+      if (n.style && n.style.display === "none") return false;
+      n = n.parentNode;
+    }
+    return true;
+  }
+  function plBeforePrint() {
+    if (window.LZGP.active) return; /* App-Druck hat den Layer schon aufgebaut */
+    /* 1) Offene App-Vorschau: genau dieses Blatt drucken */
+    let prev = null;
+    try {
+      const pv = document.querySelectorAll(".qprev");
+      for (let i = 0; i < (pv ? pv.length : 0); i++) {
+        if (pv[i].classList && pv[i].classList.contains("qprint")) { prev = pv[i]; break; }
+      }
+    } catch (e) { prev = null; }
+    if (prev && prev.innerHTML) { plShow(prev.innerHTML, null); return; }
+    /* 2) Schreib-Uebung: Liste + Loesungen, falls sichtbar (was du siehst, wird gedruckt) */
+    const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"]];
+    for (let i = 0; i < tabs.length; i++) {
+      const card = document.getElementById(tabs[i][2]);
+      if (!card || (card.style && card.style.display === "none")) continue;
+      const list = document.getElementById(tabs[i][0]);
+      if (!list || !list.innerHTML) continue;
+      const loes = document.getElementById(tabs[i][1]);
+      const loesOffen = !!(loes && loes.innerHTML && loes.style.display !== "none");
+      plShow(list.innerHTML + (loesOffen ? loes.innerHTML : ""), null);
+      return;
+    }
+    /* 3) Alle anderen Tabs: das Druck-CSS regelt es */
+  }
+  try {
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("beforeprint", plBeforePrint);
+      window.addEventListener("afterprint", function () { plHide(); });
+    }
+  } catch (e) { }
+  /* Veraltete Version selbst ersetzen: ver.txt nennt die neueste Nummer.
+     Ist sie groesser, laedt die App sich einmal neu - kein alter Cache-Stand mehr. */
+  try {
+    if (typeof fetch === "function") {
+      fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+        const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
+        if (v > 22) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+      }).catch(function () { });
+    }
+  } catch (e) { }
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 22 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck-Vollbild: Beim Drucken ist nur das Blatt sichtbar · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative, Aufforderungen (let’s) und Simple Present, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
