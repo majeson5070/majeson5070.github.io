@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="de">
 <head>
@@ -154,8 +153,9 @@
     .appsec { display: none !important; }
     .appsec.active { display: block !important; }
     /* Browser-Druck der Seite: nur die Übung, kein App-Kopf, keine Karten-Beschreibungen, keine Knöpfe */
-    .lzg-head, .lzg-nav, .lzg-foot, .start-cards, .subnav, .no-print, .qhint, .qprev-bar { display: none !important; }
+    .lzg-head, .lzg-nav, .lzg-foot, .start-cards, .subnav, .no-print, .qhint, .qprev-bar, .sec-head { display: none !important; }
     .qprint { display: none !important; } /* Browser-Druck: nie die Blatt-Kopie, nur die Karte selbst */
+    .appsec .card > p.print-code { display: block !important; font-size: 0.72rem !important; margin: 0 0 6px 0 !important; color: #666 !important; }
     .appsec { padding: 0 !important; }
     .appsec .card > h3, .appsec .card > p, .appsec .imp-legende, .appsec .card button, .appsec .card input { display: none !important; }
     .appsec .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
@@ -202,6 +202,10 @@
   .imp-item .cue { flex: 0 0 45%; }
   .imp-item .linie { flex: 1; border-bottom: 1px solid #16213a; min-height: 1.4rem; }
   .imp-item .erg { font-style: italic; font-weight: 600; }
+  .liste-aufg { font-size: 0.95rem; font-weight: 700; margin: 0 0 10px 0; }
+  .imp-item .sp-pre { flex: 0 0 auto; }
+  .imp-item .sp-post { flex: 0 0 auto; }
+  .imp-item .sp-post b { color: var(--muted); font-weight: 600; font-size: 0.9em; }
 
   .q-chip { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .qcode-in { border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1rem; width: 6.5em; text-transform: uppercase; letter-spacing: 1px; background: var(--card); color: inherit; }
@@ -249,7 +253,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 22 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 23 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -263,7 +267,7 @@
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: Aussagen, Verneinungen und Fragen übersetzen (nach S. 40–46). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: die richtige Form in die Lücke einsetzen, Sätze auf Englisch (nach S. 40–46) – plus ✏️ Possessive: Possessivbegleiter my, your, his, her, its, our, their einsetzen (nach S. 50). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -506,7 +510,7 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 16 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 17 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -515,6 +519,7 @@
   <button class="subnav-btn" id="en-tab-imp" data-entab="imp">✏️ Imperative</button>
   <button class="subnav-btn" id="en-tab-lets" data-entab="lets">✏️ Aufforderungen</button>
   <button class="subnav-btn" id="en-tab-sp" data-entab="sp">✏️ Simple Present</button>
+  <button class="subnav-btn" id="en-tab-pa" data-entab="pa">✏️ Possessive</button>
 </nav>
 <nav class="subnav subsub no-print" id="en-subsub">
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
@@ -652,7 +657,7 @@
     <div><b>⊙</b> Bitte: <i>Please open the door!</i></div>
     <div><b>✗</b> Verbot: <i>Don’t open the door!</i></div>
   </div>
-  <p class="mini">Runde-Code: <b id="imp-code">BUCH</b> · gleicher Code = gleiche Sätze</p>
+  <p class="mini print-code">Runde-Code: <b id="imp-code">BUCH</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="imp-neu">🎲 Neue Aufgaben</button>
     <button class="btn btn-secondary" id="imp-orig">📖 Original-Aufgabe</button>
@@ -674,7 +679,7 @@
     <div><b>let’s</b> + Grundform: <i>Let’s go to the cinema.</i></div>
     <div><b>let’s not</b> + Grundform: <i>Let’s not wait. It’s cold and dark.</i></div>
   </div>
-  <p class="mini">Runde-Code: <b id="lets-code">–</b> · gleicher Code = gleiche Sätze</p>
+  <p class="mini print-code">Runde-Code: <b id="lets-code">–</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="lets-neu">🎲 Neue Aufgaben</button>
     <button class="btn btn-secondary" id="lets-sol">💡 Lösungen zeigen</button>
@@ -690,13 +695,13 @@
 <div class="qprint" id="lets-print-area"></div>
 <div class="card" id="sp-card">
   <h3>✏️ Simple Present – Aussagen, Verneinungen, Fragen</h3>
-  <p class="mini">Übersetze den Satz ins Englische. Denk an das <b>-s</b> bei he/she/it, an <b>don't / doesn't</b> und an <b>Do / Does</b> bei Fragen. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach den Simple-Present-Seiten des Englischbuchs (S. 40–46). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
+  <p class="mini">Setze die richtige Simple-Present-Form in die Lücke ein – der Hinweis in Klammern nennt das Verb. Denk an das <b>-s</b> bei he/she/it, an <b>don't / doesn't</b> und an <b>Do / Does</b> bei Fragen. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach den Simple-Present-Seiten des Englischbuchs (S. 40–46). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
   <div class="imp-legende">
     <div><b>he/she/it</b> + Verb mit <b>-s</b>: <i>She watches TV.</i></div>
     <div><b>nicht</b>: <b>don't / doesn't</b> + Grundform: <i>He doesn't like cats.</i></div>
     <div><b>Frage</b>: <b>Do / Does</b> + Grundform: <i>Does she live in Plymouth?</i></div>
   </div>
-  <p class="mini">Runde-Code: <b id="sp-code">–</b> · gleicher Code = gleiche Sätze</p>
+  <p class="mini print-code">Runde-Code: <b id="sp-code">–</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="sp-neu">🎲 Neue Aufgaben</button>
     <button class="btn btn-secondary" id="sp-sol">💡 Lösungen zeigen</button>
@@ -710,6 +715,29 @@
 </div>
 <div class="qhint" id="sp-printhint" style="display:none"></div>
 <div class="qprint" id="sp-print-area"></div>
+<div class="card" id="pa-card">
+  <h3>✏️ Possessive – my, your, his, her, its, our, their</h3>
+  <p class="mini">Setze den richtigen Possessivbegleiter in die Lücke ein: my, your, his, her, its, our oder their. Der Hinweis in Klammern sagt, wem das Ding gehört. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach Seite 50 des Englischbuchs (Possessivbegleiter). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
+  <div class="imp-legende">
+    <div><b>my</b> = mein · <b>your</b> = dein (euer bei mehreren)</div>
+    <div><b>his</b> = sein (Junge/Mann) · <b>her</b> = ihr (Mädchen/Frau)</div>
+    <div><b>its</b> = sein/ihr (Tier oder Ding) · <b>their</b> = ihr (mehrere Personen)</div>
+    <div><b>our</b> = unser</div>
+  </div>
+  <p class="mini print-code">Runde-Code: <b id="pa-code">–</b> · gleicher Code = gleiche Sätze</p>
+  <p>
+    <button class="btn btn-primary" id="pa-neu">🎲 Neue Aufgaben</button>
+    <button class="btn btn-secondary" id="pa-sol">💡 Lösungen zeigen</button>
+  </p>
+  <div id="pa-liste"></div>
+  <div id="pa-loes" style="display:none"></div>
+  <p>
+    <button class="btn btn-secondary" id="pa-print-blatt">🖨️ Übungsblatt drucken</button>
+    <button class="btn btn-secondary" id="pa-print-loes">🖨️ Lösungen drucken</button>
+  </p>
+</div>
+<div class="qhint" id="pa-printhint" style="display:none"></div>
+<div class="qprint" id="pa-print-area"></div>
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
@@ -6354,7 +6382,7 @@ window.QC = (function () {
     QC.savePrev(pk, round);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
-    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card", "pa-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6567,16 +6595,17 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
-  const TABS = ["v2", "v3", "b2", "imp", "lets", "sp"];
+  const TABS = ["v2", "v3", "b2", "imp", "lets", "sp", "pa"];
   const TAB_CARDS = {
     v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
     v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
     b2: ["kl-card-0", "kl-paper", "kl-kanu"],
     imp: ["imp-card"],
     lets: ["lets-card"],
-    sp: ["sp-card"]
+    sp: ["sp-card"],
+    pa: ["pa-card"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card", "pa-card"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
@@ -6600,7 +6629,7 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    ["vok", "b2", "imp", "lets", "sp"].forEach(function (x) {
+    ["vok", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3")));
     });
@@ -6616,7 +6645,7 @@ window.QC = (function () {
     });
     showBestAll();
   }
-  ["vok", "v2", "v3", "b2", "imp", "lets", "sp"].forEach(function (x) {
+  ["vok", "v2", "v3", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6767,7 +6796,7 @@ window.QC = (function () {
   function keyOf(it) { return it.t + "|" + it.cue; }
   function wrap(its) { return its.map(function (it) { return { q: { q: keyOf(it) } }; }); }
   function render() {
-    let h = "", l = "";
+    let h = '<div class="liste-aufg">Bilde passende Befehle (✓), Bitten (⊙) oder Verbote (✗) – schreibe die Lösung auf die Zeile.</div>', l = "";
     items.forEach(function (it, i) {
       const n = (i + 1) + ".";
       h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sym">' + SYM[it.t] + '</span><span class="cue">' + QC.esc(it.cue) + '</span><span class="linie"></span></div>';
@@ -6847,7 +6876,7 @@ window.QC = (function () {
   }
   function wrap(its) { return its.map(function (it) { return { q: { q: it.de } }; }); }
   function render() {
-    let h = "", l = "";
+    let h = '<div class="liste-aufg">Übersetze ins Englische mit let’s (Machen wir …!) oder let’s not (Machen wir nicht …!) – schreibe die Lösung auf die Zeile.</div>', l = "";
     items.forEach(function (it, i) {
       const n = (i + 1) + ".";
       h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="cue">' + QC.esc(it.de) + '</span><span class="linie"></span></div>';
@@ -6909,23 +6938,24 @@ window.QC = (function () {
 })();
 (function () {
   const QC = window.QC;
-  const SP = {"saetze": [{"de": "Abby segelt am Wochenende.", "en": "Abby goes sailing at the weekend."}, {"de": "Unsere Katze schläft immer auf dem Sofa.", "en": "Our cat always sleeps on the sofa."}, {"de": "Ben füttert die Kaninchen.", "en": "Ben feeds the rabbits."}, {"de": "Sie schaut abends fern.", "en": "She watches TV in the evenings."}, {"de": "Mukesh wohnt in Indien.", "en": "Mukesh lives in India."}, {"de": "Er macht eine Tasse Tee.", "en": "He makes a cup of tea."}, {"de": "Tom spielt jeden Tag Fußball.", "en": "Tom plays football every day."}, {"de": "Emma denkt, dass Silky nett ist.", "en": "Emma thinks Silky is nice."}, {"de": "Er hilft seiner Oma in der Küche.", "en": "He helps his grandma in the kitchen."}, {"de": "Ben schläft immer in seinem Korb auf dem Fußboden.", "en": "Ben always sleeps in his basket on the floor."}, {"de": "Unsere Mannschaft gewinnt den Pokal.", "en": "Our team wins the trophy."}, {"de": "Lisa läuft schnell.", "en": "Lisa runs fast."}, {"de": "Er schreibt seinen Freunden eine SMS.", "en": "He texts his friends."}, {"de": "Morph wohnt in einer Bibliothek.", "en": "Morph lives in a library."}, {"de": "Oma geht jeden Tag spazieren.", "en": "Grandma goes for a walk every day."}, {"de": "Er hat keine Zeit für Sport.", "en": "He doesn't have time for sport."}, {"de": "Abby schaut am Wochenende nicht fern.", "en": "Abby doesn't watch TV at the weekend."}, {"de": "Ich mag Winter nicht.", "en": "I don't like winter."}, {"de": "Wir segeln nicht.", "en": "We don't go sailing."}, {"de": "Sie schläft nachts nicht.", "en": "She doesn't sleep at night."}, {"de": "Am Wochenende ist keine Schule.", "en": "There is no school at weekends."}, {"de": "Er füttert die Kaninchen nicht.", "en": "He doesn't feed the rabbits."}, {"de": "Sie macht freitags keine Hausaufgaben.", "en": "She doesn't do her homework on Fridays."}, {"de": "Tom kann nicht schwimmen.", "en": "Tom can't swim."}, {"de": "Ich schaue nicht fern.", "en": "I don't watch TV."}, {"de": "Justin kommt nicht zu spät.", "en": "Justin isn't late."}, {"de": "Wohnt ihr in Plymouth?", "en": "Do you live in Plymouth?"}, {"de": "Schaut sie abends fern?", "en": "Does she watch TV in the evenings?"}, {"de": "Spielt er Fußball?", "en": "Does he play football?"}, {"de": "Macht ihr am Samstag Scones?", "en": "Do you make scones on Saturday?"}, {"de": "Willst du eine Tasse Tee?", "en": "Do you want a cup of tea?"}, {"de": "Füttert sie die Kaninchen?", "en": "Does she feed the rabbits?"}, {"de": "Gehst du spazieren?", "en": "Do you go for a walk?"}, {"de": "Segelt Abby am Wochenende?", "en": "Does Abby go sailing at the weekend?"}, {"de": "Läuft Ben schnell?", "en": "Does Ben run fast?"}, {"de": "Ich wache auf, frühstücke und schreibe meinen Freunden.", "en": "I wake up, have breakfast and text my friends."}, {"de": "Wir machen nach dem Mittagessen Scones.", "en": "We make scones after lunch."}, {"de": "Ich sitze auf dem großen Fels.", "en": "I sit on the big rock."}, {"de": "Opa und Oma lesen abends die Zeitung.", "en": "Grandpa and Grandma read the paper in the evenings."}, {"de": "Wir haben um 4 Uhr Cream Tea.", "en": "We have cream tea at 4 o'clock."}]};
+  const SP = {"saetze": [{"pre": "Ben ", "post": " in his basket on the floor.", "hint": "sleep", "erg": "sleeps"}, {"pre": "Abby ", "post": "sailing at the weekend.", "hint": "go", "erg": "goes"}, {"pre": "She ", "post": "TV in the evenings.", "hint": "watch", "erg": "watches"}, {"pre": "Mukesh ", "post": "in India.", "hint": "live", "erg": "lives"}, {"pre": "He ", "post": "a cup of tea.", "hint": "make", "erg": "makes"}, {"pre": "Tom ", "post": "football every day.", "hint": "play", "erg": "plays"}, {"pre": "Emma ", "post": "Silky is nice.", "hint": "think", "erg": "thinks"}, {"pre": "He ", "post": "his grandma in the kitchen.", "hint": "help", "erg": "helps"}, {"pre": "Our team ", "post": "the trophy.", "hint": "win", "erg": "wins"}, {"pre": "Lisa ", "post": "fast.", "hint": "run", "erg": "runs"}, {"pre": "He ", "post": "his friends.", "hint": "text", "erg": "texts"}, {"pre": "Morph ", "post": "in a library.", "hint": "live", "erg": "lives"}, {"pre": "Grandma ", "post": "for a walk every day.", "hint": "go", "erg": "goes"}, {"pre": "I ", "post": "up, have breakfast and text my friends.", "hint": "wake", "erg": "wake"}, {"pre": "We ", "post": "scones after lunch.", "hint": "make", "erg": "make"}, {"pre": "I ", "post": "on the big rock.", "hint": "sit", "erg": "sit"}, {"pre": "Grandpa and Grandma ", "post": "the paper in the evenings.", "hint": "read", "erg": "read"}, {"pre": "We ", "post": "cream tea at 4 o'clock.", "hint": "have", "erg": "have"}, {"pre": "Our cat always ", "post": "on the sofa.", "hint": "sleep", "erg": "sleeps"}, {"pre": "Ben ", "post": "the rabbits.", "hint": "feed", "erg": "feeds"}, {"pre": "They ", "post": "in Plymouth.", "hint": "live", "erg": "live"}, {"pre": "I ", "post": "winter.", "hint": "like", "erg": "like"}, {"pre": "You ", "post": "football on Saturdays.", "hint": "play", "erg": "play"}, {"pre": "She ", "post": "the rabbits.", "hint": "feed", "erg": "feeds"}, {"pre": "He ", "post": "time for sport.", "hint": "not / have", "erg": "doesn't have"}, {"pre": "Abby ", "post": "TV at the weekend.", "hint": "not / watch", "erg": "doesn't watch"}, {"pre": "We ", "post": "sailing.", "hint": "not / go", "erg": "don't go"}, {"pre": "She ", "post": "at night.", "hint": "not / sleep", "erg": "doesn't sleep"}, {"pre": "He ", "post": "the rabbits.", "hint": "not / feed", "erg": "doesn't feed"}, {"pre": "She ", "post": "her homework on Fridays.", "hint": "not / do", "erg": "doesn't do"}, {"pre": "I ", "post": "TV.", "hint": "not / watch", "erg": "don't watch"}, {"pre": "They ", "post": "scones on Sunday.", "hint": "not / make", "erg": "don't make"}, {"pre": "", "post": " Abby go sailing at the weekend?", "hint": "Do / Does", "erg": "Does"}, {"pre": "", "post": " she watch TV in the evenings?", "hint": "Do / Does", "erg": "Does"}, {"pre": "", "post": " you live in Plymouth?", "hint": "Do / Does", "erg": "Do"}, {"pre": "", "post": " he play football?", "hint": "Do / Does", "erg": "Does"}, {"pre": "", "post": " you make scones on Saturday?", "hint": "Do / Does", "erg": "Do"}, {"pre": "", "post": " she feed the rabbits?", "hint": "Do / Does", "erg": "Does"}, {"pre": "", "post": " Ben run fast?", "hint": "Do / Does", "erg": "Does"}, {"pre": "", "post": " they live in Plymouth?", "hint": "Do / Does", "erg": "Do"}]};
   const $ = function (id) { return document.getElementById(id); };
   const PREV_KEY = "lzg-sp-prev";
   const LAST_KEY = "lzg-sp-last";
+  const AUF = "Setze die richtige Simple-Present-Form in die Lücke ein: -s bei he/she/it, don’t / doesn’t bei Verneinungen, Do / Does bei Fragen. – Schreibe die Lösung auf die Zeile.";
   let code = "";
   let items = [];
   function genItems(c) {
     const rng = QC.rngFor("sp|" + c);
     return QC.shuffledWith(SP.saetze, rng).slice(0, 12);
   }
-  function wrap(its) { return its.map(function (it) { return { q: { q: it.de } }; }); }
+  function wrap(its) { return its.map(function (it) { return { q: { q: it.pre + "|" + it.erg + "|" + it.post } }; }); }
   function render() {
-    let h = "", l = "";
+    let h = '<div class="liste-aufg">' + AUF + '</div>', l = "";
     items.forEach(function (it, i) {
       const n = (i + 1) + ".";
-      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="cue">' + QC.esc(it.de) + '</span><span class="linie"></span></div>';
-      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.en) + '</span></div>';
+      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sp-pre">' + QC.esc(it.pre) + '</span><span class="linie"></span><span class="sp-post">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</span></div>';
     });
     $("sp-liste").innerHTML = h;
     $("sp-loes").innerHTML = l;
@@ -6952,18 +6982,18 @@ window.QC = (function () {
   });
   function fillBlattSp(area) {
     if (!area) return;
-    let h = '<div class="qp-aufg">Übersetze ins Englische. Achte auf das -s bei he/she/it, auf don’t / doesn’t und auf Do / Does bei Fragen. – Schreibe die Lösung auf die Zeile.</div>';
+    let h = '<div class="qp-aufg">' + AUF + '</div>';
     items.forEach(function (it, i) {
-      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> ' + QC.esc(it.de) + '</span><span class="qp-linie"></span></div>';
+      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '</span><span class="qp-linie"></span><span class="qp-q">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
     });
     h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
     area.innerHTML = h;
   }
   function fillLoesSp(area) {
     if (!area) return;
-    let h = '<div class="qp-aufg">Lösungen: Simple Present.</div>';
+    let h = '<div class="qp-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt.</div>';
     items.forEach(function (it, i) {
-      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> <i>' + QC.esc(it.en) + '</i></div>';
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</div>';
     });
     h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
     area.innerHTML = h;
@@ -6973,6 +7003,81 @@ window.QC = (function () {
   });
   $("sp-print-loes").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "sp-printhint", function () { fillLoesSp($("sp-print-area")); });
+  });
+  try {
+    const last = localStorage.getItem(LAST_KEY);
+    if (last && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
+    else neueRunde();
+  } catch (e) { if (!code) neueRunde(); }
+  render();
+})();
+(function () {
+  const QC = window.QC;
+  const PA = {"saetze": [{"pre": "", "post": " dog is called Ben.", "hint": "I", "erg": "My"}, {"pre": "I love ", "post": " family.", "hint": "I", "erg": "my"}, {"pre": "", "post": " brother is eleven.", "hint": "I", "erg": "My"}, {"pre": "This is ", "post": " school bag.", "hint": "I", "erg": "my"}, {"pre": "", "post": " rabbit is white.", "hint": "I", "erg": "My"}, {"pre": "I like ", "post": " new bike.", "hint": "I", "erg": "my"}, {"pre": "", "post": " cat is black.", "hint": "you", "erg": "Your"}, {"pre": "Is ", "post": " brother called Tom?", "hint": "you", "erg": "your"}, {"pre": "", "post": " phone is new.", "hint": "you", "erg": "Your"}, {"pre": "Where is ", "post": " school bag?", "hint": "you", "erg": "your"}, {"pre": "", "post": " room is nice.", "hint": "you", "erg": "Your"}, {"pre": "I like ", "post": " dog.", "hint": "you", "erg": "your"}, {"pre": "Tom has a dog. ", "post": " dog is called Ben.", "hint": "Tom", "erg": "his"}, {"pre": "Mukesh lives in India. ", "post": " sister helps in the shop.", "hint": "Mukesh", "erg": "his"}, {"pre": "", "post": " sister lives in India.", "hint": "Mukesh", "erg": "His"}, {"pre": "Ben is a dog. ", "post": " basket is on the floor.", "hint": "Ben", "erg": "his"}, {"pre": "He has a sister. ", "post": " sister is nice.", "hint": "he", "erg": "his"}, {"pre": "The boy loves ", "post": " football.", "hint": "the boy", "erg": "his"}, {"pre": "Emma has a cat. ", "post": " cat is called Silky.", "hint": "Emma", "erg": "her"}, {"pre": "", "post": " cat is called Silky.", "hint": "Emma", "erg": "Her"}, {"pre": "Abby has a boat. ", "post": " boat is new.", "hint": "Abby", "erg": "her"}, {"pre": "She has a rabbit. ", "post": " rabbit is white.", "hint": "she", "erg": "her"}, {"pre": "", "post": " brother is called Tom.", "hint": "Emma", "erg": "Her"}, {"pre": "Lisa has a phone. ", "post": " phone is old.", "hint": "Lisa", "erg": "her"}, {"pre": "The dog has a basket. ", "post": " basket is on the floor.", "hint": "the dog", "erg": "its"}, {"pre": "The cat drinks ", "post": " milk.", "hint": "the cat", "erg": "its"}, {"pre": "The book is new. ", "post": " pages are white.", "hint": "the book", "erg": "its"}, {"pre": "We have a garden. ", "post": " garden is small.", "hint": "we", "erg": "our"}, {"pre": "", "post": " house is in Plymouth.", "hint": "we", "erg": "Our"}, {"pre": "We love ", "post": " school.", "hint": "we", "erg": "our"}, {"pre": "Emma and I have a teacher. ", "post": " teacher is nice.", "hint": "Emma and I", "erg": "our"}, {"pre": "Abby and Maya have a boat. ", "post": " boat is new.", "hint": "Abby and Maya", "erg": "their"}, {"pre": "", "post": " parents are teachers.", "hint": "Emma and Tom", "erg": "Their"}, {"pre": "The children have a dog. ", "post": " dog is very mad.", "hint": "the children", "erg": "their"}, {"pre": "Tom and Emma have a mum. ", "post": " mum is a teacher.", "hint": "Tom and Emma", "erg": "their"}, {"pre": "They live in Plymouth. ", "post": " house is small.", "hint": "they", "erg": "their"}]};
+  const $ = function (id) { return document.getElementById(id); };
+  const PREV_KEY = "lzg-pa-prev";
+  const LAST_KEY = "lzg-pa-last";
+  const AUF = "Setze den richtigen Possessivbegleiter in die Lücke ein: my, your, his, her, its, our oder their. – Schreibe die Lösung auf die Zeile.";
+  let code = "";
+  let items = [];
+  function genItems(c) {
+    const rng = QC.rngFor("pa|" + c);
+    return QC.shuffledWith(PA.saetze, rng).slice(0, 12);
+  }
+  function wrap(its) { return its.map(function (it) { return { q: { q: it.pre + "|" + it.erg + "|" + it.post } }; }); }
+  function render() {
+    let h = '<div class="liste-aufg">' + AUF + '</div>', l = "";
+    items.forEach(function (it, i) {
+      const n = (i + 1) + ".";
+      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="sp-pre">' + QC.esc(it.pre) + '</span><span class="linie"></span><span class="sp-post">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</span></div>';
+    });
+    $("pa-liste").innerHTML = h;
+    $("pa-loes").innerHTML = l;
+    $("pa-code").textContent = code || "–";
+  }
+  function resetSol() {
+    $("pa-loes").style.display = "none";
+    $("pa-sol").textContent = "💡 Lösungen zeigen";
+  }
+  function neueRunde() {
+    code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
+    items = genItems(code);
+    QC.savePrev(PREV_KEY, wrap(items));
+    try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+    resetSol();
+    render();
+  }
+  $("pa-neu").addEventListener("click", neueRunde);
+  $("pa-sol").addEventListener("click", function () {
+    const box = $("pa-loes");
+    const open = box.style.display === "none";
+    box.style.display = open ? "block" : "none";
+    $("pa-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+  });
+  function fillBlattPa(area) {
+    if (!area) return;
+    let h = '<div class="qp-aufg">' + AUF + '</div>';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '</span><span class="qp-linie"></span><span class="qp-q">' + QC.esc(it.post) + ' <b>(' + QC.esc(it.hint) + ')</b></span></div>';
+    });
+    h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+    area.innerHTML = h;
+  }
+  function fillLoesPa(area) {
+    if (!area) return;
+    let h = '<div class="qp-aufg">Lösungen: Possessivbegleiter – das richtige Wort ist fett gedruckt.</div>';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(it.pre) + '<b>' + QC.esc(it.erg) + '</b>' + QC.esc(it.post) + '</div>';
+    });
+    h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+    area.innerHTML = h;
+  }
+  $("pa-print-blatt").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "pa-printhint", function () { fillBlattPa($("pa-print-area")); });
+  });
+  $("pa-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "pa-printhint", function () { fillLoesPa($("pa-print-area")); });
   });
   try {
     const last = localStorage.getItem(LAST_KEY);
@@ -8977,7 +9082,7 @@ init();
     } catch (e) { prev = null; }
     if (prev && prev.innerHTML) { plShow(prev.innerHTML, null); return; }
     /* 2) Schreib-Uebung: Liste + Loesungen, falls sichtbar (was du siehst, wird gedruckt) */
-    const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"]];
+    const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"], ["pa-liste", "pa-loes", "pa-card"]];
     for (let i = 0; i < tabs.length; i++) {
       const card = document.getElementById(tabs[i][2]);
       if (!card || (card.style && card.style.display === "none")) continue;
@@ -9002,11 +9107,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 22) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 23) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 22 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck-Vollbild: Beim Drucken ist nur das Blatt sichtbar · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative, Aufforderungen (let’s) und Simple Present, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 23 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck-Vollbild: Beim Drucken ist nur das Blatt sichtbar · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
