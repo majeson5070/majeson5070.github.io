@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -143,6 +144,10 @@
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; color: #232723; }
   .sec-en { --accent: #c8102e; --accent-dark: #9c0b23; color: #232723; }
   .lzg-foot { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 18px 0 6px; }
+  .lzg-pagebar { display: flex; gap: 10px; align-items: center; margin: 12px 0 4px 0; }
+  .lzg-pagebar b { font-size: 1.05rem; }
+  .loespage { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+  .loespage .loes-kopf { font-weight: 700; margin: 0 0 10px 0; }
   #e-printhint { display: none; background: #fff8e6; border: 1.5px solid #b8860b; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
   /* ==== Druck-Vollbild (v22): JS blendet vor dem Druck alles andere aus ==== */
   #lzg-printlayer { background: #fff; padding: 10px; }
@@ -156,6 +161,7 @@
     .lzg-head, .lzg-nav, .lzg-foot, .start-cards, .subnav, .no-print, .qhint, .qprev-bar, .sec-head { display: none !important; }
     .qprint { display: none !important; } /* Browser-Druck: nie die Blatt-Kopie, nur die Karte selbst */
     .appsec .card > p.print-code { display: block !important; font-size: 0.72rem !important; margin: 0 0 6px 0 !important; color: #666 !important; }
+    .loespage { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
     .appsec { padding: 0 !important; }
     .appsec .card > h3, .appsec .card > p, .appsec .imp-legende, .appsec .card button, .appsec .card input { display: none !important; }
     .appsec .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
@@ -253,8 +259,8 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 23 · Stand: 12.12.2026</p>
-  <nav class="lzg-nav no-print">
+  <p class="no-print" id="lzg-version-top">App-Version: 24 · Stand: 12.12.2026</p>
+  <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
     <button class="nav-btn" id="nav-de" data-sec="sec-de">📚 Deutsch</button>
@@ -263,11 +269,12 @@
     <button class="nav-btn" id="nav-bio" data-sec="sec-bio">🧬 Biologie</button>
   </nav>
 </header>
+<div class="lzg-pagebar no-print" id="lzg-pagebar" style="display:none"><button class="btn btn-secondary" id="lzg-back" type="button">← Zurück</button><b id="lzg-pagetitle"></b></div>
 <section class="appsec active" id="sec-start">
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: die richtige Form in die Lücke einsetzen, Sätze auf Englisch (nach S. 40–46) – plus ✏️ Possessive: Possessivbegleiter my, your, his, her, its, our, their einsetzen (nach S. 50). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: die richtige Form in die Lücke einsetzen, Sätze auf Englisch (nach S. 40–46) – plus ✏️ Possessive: Possessivbegleiter my, your, his, her, its, our, their einsetzen (nach S. 50). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau. Jede Übung öffnet als eigene Seite mit ← Zurück-Knopf.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -510,7 +517,7 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 17 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 18 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -525,6 +532,17 @@
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
   <button class="subnav-btn" id="en-tab-v3" data-entab="v3">Unit 3 Vokabeln</button>
 </nav>
+
+
+<div class="start-cards" id="en-uebungen" style="display:none">
+  <div class="start-card" id="en-ueb-v2" data-entab="v2"><h3>📖 Vokabeln – Unit 2</h3><p>4 Übungen: Alltag und Tiere, Familie, Essen und Trinken, Saturday in Plymouth – je Quiz, Vokabelliste, Stufen, Ich-kann-Liste und Druck.</p></div>
+  <div class="start-card" id="en-ueb-v3" data-entab="v3"><h3>📖 Vokabeln – Unit 3</h3><p>2 Übungen: Menschen und Geschichten, Clubs und Hobbys – je Quiz, Vokabelliste, Stufen, Ich-kann-Liste und Druck.</p></div>
+  <div class="start-card" id="en-ueb-b2" data-entab="b2"><h3>📘 U2: Buch-Training</h3><p>91 Fragen aus den Buchseiten 38–55: Texte, Simple Present, don't/doesn't, Possessivbegleiter, Apostroph, Aussprache – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite.</p></div>
+  <div class="start-card" id="en-ueb-imp" data-entab="imp"><h3>✏️ Imperative</h3><p>Befehle, Bitten und Verbote: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden – mit Lösungen, Blatt-Druck und Lösungs-Seite.</p></div>
+  <div class="start-card" id="en-ueb-lets" data-entab="lets"><h3>✏️ Aufforderungen</h3><p>„Machen wir …!“ auf Englisch mit let’s / let’s not – übersetzen, mit Lösungen, Blatt-Druck und Lösungs-Seite.</p></div>
+  <div class="start-card" id="en-ueb-sp" data-entab="sp"><h3>✏️ Simple Present</h3><p>Sätze auf Englisch mit Lücke: die richtige Form einsetzen (-s bei he/she/it, don't / doesn't, Do / Does) – mit Lösungen, Blatt-Druck und Lösungs-Seite.</p></div>
+  <div class="start-card" id="en-ueb-pa" data-entab="pa"><h3>✏️ Possessive</h3><p>Possessivbegleiter my, your, his, her, its, our, their einsetzen (nach S. 50) – mit Lösungen, Blatt-Druck und Lösungs-Seite.</p></div>
+</div>
 
   <div class="card" id="en-card-0">
     <h3 id="en-tname-0"></h3>
@@ -661,7 +679,7 @@
   <p>
     <button class="btn btn-primary" id="imp-neu">🎲 Neue Aufgaben</button>
     <button class="btn btn-secondary" id="imp-orig">📖 Original-Aufgabe</button>
-    <button class="btn btn-secondary" id="imp-sol">💡 Lösungen zeigen</button>
+    <button class="btn btn-secondary" id="imp-sol">💡 Lösungen ansehen</button>
   </p>
   <div id="imp-liste"></div>
   <div id="imp-loes" style="display:none"></div>
@@ -672,6 +690,10 @@
 </div>
 <div class="qhint" id="imp-printhint" style="display:none"></div>
 <div class="qprint" id="imp-print-area"></div>
+<div class="loespage" id="imp-loespage" style="display:none">
+  <p class="loes-kopf no-print"><b>Lösungen · Imperative</b> · Runde-Code: <b id="imp-loescode">BUCH</b> · <button class="btn btn-secondary" id="imp-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
+  <div id="imp-loespage-list"></div>
+</div>
 <div class="card" id="lets-card">
   <h3>✏️ Aufforderungen – let’s und let’s not</h3>
   <p class="mini">Übersetze die Aufforderung ins Englische – mit <b>let’s</b> (Machen wir …!) oder <b>let’s not</b> (Machen wir nicht …!). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach der Grammatik-Seite „Imperative – Befehlsform“ aus dem Englischbuch. Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
@@ -682,7 +704,7 @@
   <p class="mini print-code">Runde-Code: <b id="lets-code">–</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="lets-neu">🎲 Neue Aufgaben</button>
-    <button class="btn btn-secondary" id="lets-sol">💡 Lösungen zeigen</button>
+    <button class="btn btn-secondary" id="lets-sol">💡 Lösungen ansehen</button>
   </p>
   <div id="lets-liste"></div>
   <div id="lets-loes" style="display:none"></div>
@@ -693,6 +715,10 @@
 </div>
 <div class="qhint" id="lets-printhint" style="display:none"></div>
 <div class="qprint" id="lets-print-area"></div>
+<div class="loespage" id="lets-loespage" style="display:none">
+  <p class="loes-kopf no-print"><b>Lösungen · Aufforderungen</b> · Runde-Code: <b id="lets-loescode">–</b> · <button class="btn btn-secondary" id="lets-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
+  <div id="lets-loespage-list"></div>
+</div>
 <div class="card" id="sp-card">
   <h3>✏️ Simple Present – Aussagen, Verneinungen, Fragen</h3>
   <p class="mini">Setze die richtige Simple-Present-Form in die Lücke ein – der Hinweis in Klammern nennt das Verb. Denk an das <b>-s</b> bei he/she/it, an <b>don't / doesn't</b> und an <b>Do / Does</b> bei Fragen. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach den Simple-Present-Seiten des Englischbuchs (S. 40–46). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
@@ -704,7 +730,7 @@
   <p class="mini print-code">Runde-Code: <b id="sp-code">–</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="sp-neu">🎲 Neue Aufgaben</button>
-    <button class="btn btn-secondary" id="sp-sol">💡 Lösungen zeigen</button>
+    <button class="btn btn-secondary" id="sp-sol">💡 Lösungen ansehen</button>
   </p>
   <div id="sp-liste"></div>
   <div id="sp-loes" style="display:none"></div>
@@ -715,6 +741,10 @@
 </div>
 <div class="qhint" id="sp-printhint" style="display:none"></div>
 <div class="qprint" id="sp-print-area"></div>
+<div class="loespage" id="sp-loespage" style="display:none">
+  <p class="loes-kopf no-print"><b>Lösungen · Simple Present</b> · Runde-Code: <b id="sp-loescode">–</b> · <button class="btn btn-secondary" id="sp-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
+  <div id="sp-loespage-list"></div>
+</div>
 <div class="card" id="pa-card">
   <h3>✏️ Possessive – my, your, his, her, its, our, their</h3>
   <p class="mini">Setze den richtigen Possessivbegleiter in die Lücke ein: my, your, his, her, its, our oder their. Der Hinweis in Klammern sagt, wem das Ding gehört. Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach Seite 50 des Englischbuchs (Possessivbegleiter). Drucken: unten 🖨️ Übungsblatt oder 🖨️ Lösungen drucken. Oder einfach Teilen → Drucken – die Lösungen kommen mit aufs Papier, wenn du vorher 💡 Lösungen zeigen antippst.</p>
@@ -727,7 +757,7 @@
   <p class="mini print-code">Runde-Code: <b id="pa-code">–</b> · gleicher Code = gleiche Sätze</p>
   <p>
     <button class="btn btn-primary" id="pa-neu">🎲 Neue Aufgaben</button>
-    <button class="btn btn-secondary" id="pa-sol">💡 Lösungen zeigen</button>
+    <button class="btn btn-secondary" id="pa-sol">💡 Lösungen ansehen</button>
   </p>
   <div id="pa-liste"></div>
   <div id="pa-loes" style="display:none"></div>
@@ -738,6 +768,10 @@
 </div>
 <div class="qhint" id="pa-printhint" style="display:none"></div>
 <div class="qprint" id="pa-print-area"></div>
+<div class="loespage" id="pa-loespage" style="display:none">
+  <p class="loes-kopf no-print"><b>Lösungen · Possessive</b> · Runde-Code: <b id="pa-loescode">–</b> · <button class="btn btn-secondary" id="pa-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
+  <div id="pa-loespage-list"></div>
+</div>
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
@@ -6619,6 +6653,9 @@ window.QC = (function () {
   } catch (e) { enTab = "v2"; }
   function showTab(t) {
     if (t === "vok") t = (enTab === "v2" || enTab === "v3") ? enTab : "v2";
+    const chz = $("en-uebungen"); if (chz) chz.style.display = "none";
+    const snav2 = $("en-subnav"); if (snav2) snav2.style.display = "flex";
+    try { document.querySelectorAll(".loespage").forEach(function (p) { p.style.display = "none"; }); } catch (e) { }
     enTab = t;
     try { localStorage.setItem(TAB_KEY, t); } catch (e) { }
     ALL_CARDS.forEach(function (id) {
@@ -6644,10 +6681,34 @@ window.QC = (function () {
       if (el) el.style.display = "none";
     });
     showBestAll();
+    try { if (typeof window.pgSet === "function") window.pgSet("🇬🇧 Englisch", function () { if (typeof window.enShowChooser === "function") window.enShowChooser(); }, "← Übersicht"); } catch (e) { }
   }
   ["vok", "v2", "v3", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
+  });
+  window.enShowTabT = function (t) { showTab(t); };
+  window.enShowChooser = function () {
+    ALL_CARDS.forEach(function (id) { const el = $(id); if (el) el.style.display = "none"; });
+    ["kl-quiz", "kl-end", "en-quiz", "en-end"].forEach(function (id) { const el = $(id); if (el) el.style.display = "none"; });
+    const snav = $("en-subnav"); if (snav) snav.style.display = "none";
+    const ss = $("en-subsub"); if (ss) ss.style.display = "none";
+    try { document.querySelectorAll(".loespage").forEach(function (p) { p.style.display = "none"; }); } catch (e) { }
+    const chz = $("en-uebungen"); if (chz) chz.style.display = "grid";
+    try { if (typeof window.pgSet === "function") window.pgSet("🇬🇧 Englisch – was übst du?", function () { if (typeof window.lzgShowSec === "function") window.lzgShowSec("sec-start"); }, "← Start"); } catch (e) { }
+  };
+  window.enShowLoesPage = function (pageId, title) {
+    ALL_CARDS.forEach(function (id) { const el = $(id); if (el) el.style.display = "none"; });
+    ["kl-quiz", "kl-end", "en-quiz", "en-end"].forEach(function (id) { const el = $(id); if (el) el.style.display = "none"; });
+    const snav = $("en-subnav"); if (snav) snav.style.display = "none";
+    const ss = $("en-subsub"); if (ss) ss.style.display = "none";
+    const chz = $("en-uebungen"); if (chz) chz.style.display = "none";
+    try { document.querySelectorAll(".loespage").forEach(function (p) { p.style.display = "none"; }); } catch (e) { }
+    const pg = document.getElementById(pageId); if (pg) pg.style.display = "block";
+    try { if (typeof window.pgSet === "function") window.pgSet(title, function () { window.enShowTabT(enTab); }, "← Zurück zur Übung"); } catch (e) { }
+  };
+  [["en-ueb-v2", "v2"], ["en-ueb-v3", "v3"], ["en-ueb-b2", "b2"], ["en-ueb-imp", "imp"], ["en-ueb-lets", "lets"], ["en-ueb-sp", "sp"], ["en-ueb-pa", "pa"]].forEach(function (p) {
+    const b = $(p[0]); if (b) b.addEventListener("click", function () { showTab(p[1]); });
   });
   window.enShowTab = function () { showTab(enTab); };
   showTab(enTab);
@@ -6805,10 +6866,12 @@ window.QC = (function () {
     $("imp-liste").innerHTML = h;
     $("imp-loes").innerHTML = l;
     $("imp-code").textContent = code;
+    $("imp-loescode").textContent = code;
+    $("imp-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: die richtigen Sätze – bitte selbst vergleichen.</div>' + l;
   }
   function resetSol() {
     $("imp-loes").style.display = "none";
-    $("imp-sol").textContent = "💡 Lösungen zeigen";
+    $("imp-sol").textContent = "💡 Lösungen ansehen";
   }
   $("imp-neu").addEventListener("click", function () {
     code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
@@ -6826,10 +6889,7 @@ window.QC = (function () {
     render();
   });
   $("imp-sol").addEventListener("click", function () {
-    const box = $("imp-loes");
-    const open = box.style.display === "none";
-    box.style.display = open ? "block" : "none";
-    $("imp-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+    window.enShowLoesPage("imp-loespage", "Lösungen · Imperative");
   });
   function fillBlattImp(area) {
     if (!area) return;
@@ -6853,6 +6913,9 @@ window.QC = (function () {
     QC.doPrintQ("sec-en", "imp-printhint", function () { fillBlattImp($("imp-print-area")); });
   });
   $("imp-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "imp-printhint", function () { fillLoesImp($("imp-print-area")); });
+  });
+  $("imp-loes-druck").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "imp-printhint", function () { fillLoesImp($("imp-print-area")); });
   });
   try {
@@ -6885,10 +6948,12 @@ window.QC = (function () {
     $("lets-liste").innerHTML = h;
     $("lets-loes").innerHTML = l;
     $("lets-code").textContent = code || "–";
+    $("lets-loescode").textContent = code || "–";
+    $("lets-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Aufforderungen mit let’s / let’s not.</div>' + l;
   }
   function resetSol() {
     $("lets-loes").style.display = "none";
-    $("lets-sol").textContent = "💡 Lösungen zeigen";
+    $("lets-sol").textContent = "💡 Lösungen ansehen";
   }
   function neueRunde() {
     code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
@@ -6900,10 +6965,7 @@ window.QC = (function () {
   }
   $("lets-neu").addEventListener("click", neueRunde);
   $("lets-sol").addEventListener("click", function () {
-    const box = $("lets-loes");
-    const open = box.style.display === "none";
-    box.style.display = open ? "block" : "none";
-    $("lets-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+    window.enShowLoesPage("lets-loespage", "Lösungen · Aufforderungen");
   });
   function fillBlattLets(area) {
     if (!area) return;
@@ -6927,6 +6989,9 @@ window.QC = (function () {
     QC.doPrintQ("sec-en", "lets-printhint", function () { fillBlattLets($("lets-print-area")); });
   });
   $("lets-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "lets-printhint", function () { fillLoesLets($("lets-print-area")); });
+  });
+  $("lets-loes-druck").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "lets-printhint", function () { fillLoesLets($("lets-print-area")); });
   });
   try {
@@ -6960,10 +7025,12 @@ window.QC = (function () {
     $("sp-liste").innerHTML = h;
     $("sp-loes").innerHTML = l;
     $("sp-code").textContent = code || "–";
+    $("sp-loescode").textContent = code || "–";
+    $("sp-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Simple Present – die richtige Form ist fett gedruckt.</div>' + l;
   }
   function resetSol() {
     $("sp-loes").style.display = "none";
-    $("sp-sol").textContent = "💡 Lösungen zeigen";
+    $("sp-sol").textContent = "💡 Lösungen ansehen";
   }
   function neueRunde() {
     code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
@@ -6975,10 +7042,7 @@ window.QC = (function () {
   }
   $("sp-neu").addEventListener("click", neueRunde);
   $("sp-sol").addEventListener("click", function () {
-    const box = $("sp-loes");
-    const open = box.style.display === "none";
-    box.style.display = open ? "block" : "none";
-    $("sp-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+    window.enShowLoesPage("sp-loespage", "Lösungen · Simple Present");
   });
   function fillBlattSp(area) {
     if (!area) return;
@@ -7002,6 +7066,9 @@ window.QC = (function () {
     QC.doPrintQ("sec-en", "sp-printhint", function () { fillBlattSp($("sp-print-area")); });
   });
   $("sp-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "sp-printhint", function () { fillLoesSp($("sp-print-area")); });
+  });
+  $("sp-loes-druck").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "sp-printhint", function () { fillLoesSp($("sp-print-area")); });
   });
   try {
@@ -7035,10 +7102,12 @@ window.QC = (function () {
     $("pa-liste").innerHTML = h;
     $("pa-loes").innerHTML = l;
     $("pa-code").textContent = code || "–";
+    $("pa-loescode").textContent = code || "–";
+    $("pa-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Possessive – der richtige Begleiter ist fett gedruckt.</div>' + l;
   }
   function resetSol() {
     $("pa-loes").style.display = "none";
-    $("pa-sol").textContent = "💡 Lösungen zeigen";
+    $("pa-sol").textContent = "💡 Lösungen ansehen";
   }
   function neueRunde() {
     code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
@@ -7050,10 +7119,7 @@ window.QC = (function () {
   }
   $("pa-neu").addEventListener("click", neueRunde);
   $("pa-sol").addEventListener("click", function () {
-    const box = $("pa-loes");
-    const open = box.style.display === "none";
-    box.style.display = open ? "block" : "none";
-    $("pa-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+    window.enShowLoesPage("pa-loespage", "Lösungen · Possessive");
   });
   function fillBlattPa(area) {
     if (!area) return;
@@ -7077,6 +7143,9 @@ window.QC = (function () {
     QC.doPrintQ("sec-en", "pa-printhint", function () { fillBlattPa($("pa-print-area")); });
   });
   $("pa-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "pa-printhint", function () { fillLoesPa($("pa-print-area")); });
+  });
+  $("pa-loes-druck").addEventListener("click", function () {
     QC.doPrintQ("sec-en", "pa-printhint", function () { fillLoesPa($("pa-print-area")); });
   });
   try {
@@ -9003,14 +9072,36 @@ init();
 (function () {
   const SECS = ["sec-start", "sec-m", "sec-de", "sec-en", "sec-e", "sec-bio"];
   const KEY = "lzg-sec";
+  const SEC_TITLES = { "sec-m": "📐 Mathe", "sec-de": "📚 Deutsch", "sec-en": "🇬🇧 Englisch", "sec-e": "🌍 Erdkunde", "sec-bio": "🧬 Biologie" };
+  window.PG = { back: null };
+  window.pgSet = function (title, fn, label) {
+    const t = document.getElementById("lzg-pagetitle"); if (t) t.textContent = title || "";
+    const b = document.getElementById("lzg-back"); if (b) b.textContent = label || "← Zurück";
+    window.PG.back = fn || null;
+  };
   function show(sec) {
     SECS.forEach(function (id) { document.getElementById(id).classList.toggle("active", id === sec); });
     document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.toggle("on", b.dataset.sec === sec); });
     try { localStorage.setItem(KEY, sec); } catch (e) { }
+    const navEl = document.getElementById("lzg-nav");
+    const pb = document.getElementById("lzg-pagebar");
+    if (sec === "sec-start") {
+      if (navEl) navEl.style.display = "";
+      if (pb) pb.style.display = "none";
+      window.pgSet("", null, "← Zurück");
+    } else {
+      if (navEl) navEl.style.display = "none";
+      if (pb) pb.style.display = "flex";
+      window.pgSet(SEC_TITLES[sec] || "", function () { show("sec-start"); }, "← Start");
+      if (sec === "sec-en" && typeof window.enShowChooser === "function") window.enShowChooser();
+    }
     try { if (typeof window.dispatchEvent === "function" && typeof Event === "function") window.dispatchEvent(new Event("resize")); } catch (e) { }
   }
   document.querySelectorAll(".nav-btn").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.sec); }); });
-  document.querySelectorAll(".start-card").forEach(function (c) { c.addEventListener("click", function () { show(c.dataset.sec); }); });
+  document.querySelectorAll(".start-card").forEach(function (c) { c.addEventListener("click", function () { if (c.dataset && c.dataset.sec) show(c.dataset.sec); }); });
+  const backBtn = document.getElementById("lzg-back");
+  if (backBtn) backBtn.addEventListener("click", function () { if (window.PG && typeof window.PG.back === "function") window.PG.back(); });
+  window.lzgShowSec = show;
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
@@ -9081,6 +9172,13 @@ init();
       }
     } catch (e) { prev = null; }
     if (prev && prev.innerHTML) { plShow(prev.innerHTML, null); return; }
+    /* 1b) Offene Loesungs-Seite: genau die Loesungen drucken */
+    const LPAGES = [["imp-loespage", "imp-loespage-list"], ["lets-loespage", "lets-loespage-list"], ["sp-loespage", "sp-loespage-list"], ["pa-loespage", "pa-loespage-list"]];
+    for (let li = 0; li < LPAGES.length; li++) {
+      const pg2 = document.getElementById(LPAGES[li][0]);
+      const ls2 = document.getElementById(LPAGES[li][1]);
+      if (pg2 && pg2.style && pg2.style.display !== "none" && ls2 && ls2.innerHTML) { plShow(ls2.innerHTML, null); return; }
+    }
     /* 2) Schreib-Uebung: Liste + Loesungen, falls sichtbar (was du siehst, wird gedruckt) */
     const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"], ["pa-liste", "pa-loes", "pa-card"]];
     for (let i = 0; i < tabs.length; i++) {
@@ -9107,11 +9205,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 23) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 24) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 23 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck-Vollbild: Beim Drucken ist nur das Blatt sichtbar · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 24 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck-Vollbild: Beim Drucken ist nur das Blatt sichtbar · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
