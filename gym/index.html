@@ -176,6 +176,8 @@
     .imp-item .erg { font-style: italic !important; }
     .lzg-pl-tip { display: none !important; }
     #lzg-printlayer { padding: 0 !important; }
+    /* v27: Layer offen = NUR das Blatt drucken. body-Klasse lzg-pl-on wird von plShow gesetzt. */
+    body.lzg-pl-on > *:not(#lzg-printlayer) { display: none !important; }
   }
 
   .sec-de { --accent: #6b3fa0; --accent-dark: #4e2c78; }
@@ -263,7 +265,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 26 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 27 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -9141,6 +9143,7 @@ init();
     document.body.appendChild(layer);
     hidden.forEach(function (h) { h.el.style.display = "none"; });
     window.LZGP.active = true;
+    try { document.body.classList.add("lzg-pl-on"); } catch (e) { }
     window.LZGP.sheet = sheet;
     window.LZGP.tip = tip;
     window.LZGP.xBtn = xb;
@@ -9149,6 +9152,7 @@ init();
       hidden.forEach(function (h) { h.el.style.display = h.d; });
       try { document.body.removeChild(layer); } catch (e) { }
       window.LZGP.active = false;
+      try { document.body.classList.remove("lzg-pl-on"); } catch (e) { }
       window.LZGP.restore = null; window.LZGP.sheet = null; window.LZGP.tip = null; window.LZGP.xBtn = null; window.LZGP.goBtn = null;
     };
     if (xb) xb.addEventListener("click", function () { plHide(); });
@@ -9207,11 +9211,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 26) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 27) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 26 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 27 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
