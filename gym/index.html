@@ -137,9 +137,10 @@
   .appsec { display: none; max-width: 900px; margin: 0 auto; }
   .appsec.active { display: block; }
   .start-cards { display: grid; gap: 12px; margin-top: 10px; }
-  #en-uebungen { gap: 8px; margin-top: 6px; }
-  #en-uebungen .start-card { padding: 10px 14px; }
-  #en-uebungen .start-card p { margin: 2px 0 0 0; font-size: 0.85rem; }
+  #en-uebungen { gap: 6px; margin-top: 6px; }
+  #en-uebungen .start-card { padding: 8px 12px; }
+  #en-uebungen .start-card h3 { display: inline; font-size: 0.95rem; margin: 0; }
+  #en-uebungen .start-card p { display: inline; margin: 0 0 0 8px; font-size: 0.82rem; }
   .start-card { text-align: left; background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
   .start-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
   .start-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
@@ -262,7 +263,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 25 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 26 · Stand: 12.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -520,7 +521,7 @@
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 19 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 20 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
@@ -560,10 +561,13 @@
        <button class="btn btn-secondary" id="en-print-loes-0">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-0">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-0"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-0">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-0" style="display:none">
     <h4 id="en-vname-0">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-0">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-0">🙈 Alles verstecken</button></p>
     <div id="en-vlist-0"></div>
+    </div>
   </div>
   <div class="card" id="en-card-1">
     <h3 id="en-tname-1"></h3>
@@ -574,10 +578,13 @@
        <button class="btn btn-secondary" id="en-print-loes-1">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-1">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-1"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-1">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-1" style="display:none">
     <h4 id="en-vname-1">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-1">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-1">🙈 Alles verstecken</button></p>
     <div id="en-vlist-1"></div>
+    </div>
   </div>
   <div class="card" id="en-card-2">
     <h3 id="en-tname-2"></h3>
@@ -588,10 +595,13 @@
        <button class="btn btn-secondary" id="en-print-loes-2">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-2">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-2"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-2">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-2" style="display:none">
     <h4 id="en-vname-2">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-2">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-2">🙈 Alles verstecken</button></p>
     <div id="en-vlist-2"></div>
+    </div>
   </div>
   <div class="card" id="en-card-3">
     <h3 id="en-tname-3"></h3>
@@ -602,10 +612,13 @@
        <button class="btn btn-secondary" id="en-print-loes-3">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-3">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-3"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-3">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-3" style="display:none">
     <h4 id="en-vname-3">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-3">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-3">🙈 Alles verstecken</button></p>
     <div id="en-vlist-3"></div>
+    </div>
   </div>
   <div class="card" id="en-card-4">
     <h3 id="en-tname-4"></h3>
@@ -616,10 +629,13 @@
        <button class="btn btn-secondary" id="en-print-loes-4">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-4">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-4"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-4">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-4" style="display:none">
     <h4 id="en-vname-4">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-4">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-4">🙈 Alles verstecken</button></p>
     <div id="en-vlist-4"></div>
+    </div>
   </div>
   <div class="card" id="en-card-5">
     <h3 id="en-tname-5"></h3>
@@ -630,10 +646,13 @@
        <button class="btn btn-secondary" id="en-print-loes-5">🧾 Lösungen drucken</button></p>
     <p class="mini">Runde-Code: <b id="en-tcode-5">–</b> · gleicher Code = gleiche Fragen</p>
     <p class="mini" id="en-tbest-5"></p>
+    <p><button class="btn btn-secondary" id="en-vtog-5">📖 Vokabelliste anzeigen</button></p>
+    <div id="en-vwrap-5" style="display:none">
     <h4 id="en-vname-5">📖 Vokabelliste – erst lernen, dann üben</h4>
     <p class="mini"><button class="btn btn-secondary" id="en-vshow-5">👁 Alles anzeigen</button>
        <button class="btn btn-secondary" id="en-vhide-5">🙈 Alles verstecken</button></p>
     <div id="en-vlist-5"></div>
+    </div>
   </div>
 
   <div class="card" id="kl-card-0">
@@ -6222,6 +6241,13 @@ window.QC = (function () {
     if (sb) sb.addEventListener("click", function () { setAll(ti, true); });
     const hb = $("en-vhide-" + ti);
     if (hb) hb.addEventListener("click", function () { setAll(ti, false); });
+    const tg = $("en-vtog-" + ti);
+    if (tg) tg.addEventListener("click", function () {
+      const w = $("en-vwrap-" + ti); if (!w) return;
+      const open = w.style.display === "none";
+      w.style.display = open ? "block" : "none";
+      tg.textContent = open ? "📖 Vokabelliste verstecken" : "📖 Vokabelliste anzeigen";
+    });
   });
   function loadBest() {
     try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
@@ -6644,6 +6670,7 @@ window.QC = (function () {
     });
     showBestAll();
     try { if (typeof window.pgSet === "function") window.pgSet("🇬🇧 Englisch", function () { if (typeof window.enShowChooser === "function") window.enShowChooser(); }, "← Übersicht"); } catch (e) { }
+    try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   }
   ["vok", "v2", "v3", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
     const b = $("en-tab-" + x);
@@ -6658,6 +6685,7 @@ window.QC = (function () {
     try { document.querySelectorAll(".loespage").forEach(function (p) { p.style.display = "none"; }); } catch (e) { }
     const chz = $("en-uebungen"); if (chz) chz.style.display = "grid";
     try { if (typeof window.pgSet === "function") window.pgSet("🇬🇧 Englisch – was übst du?", function () { if (typeof window.lzgShowSec === "function") window.lzgShowSec("sec-start"); }, "← Start"); } catch (e) { }
+    try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   };
   window.enShowLoesPage = function (pageId, title) {
     ALL_CARDS.forEach(function (id) { const el = $(id); if (el) el.style.display = "none"; });
@@ -6668,6 +6696,7 @@ window.QC = (function () {
     try { document.querySelectorAll(".loespage").forEach(function (p) { p.style.display = "none"; }); } catch (e) { }
     const pg = document.getElementById(pageId); if (pg) pg.style.display = "block";
     try { if (typeof window.pgSet === "function") window.pgSet(title, function () { window.enShowTabT(enTab); }, "← Zurück zur Übung"); } catch (e) { }
+    try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   };
   [["en-ueb-u0", "u0"], ["en-ueb-u1", "u1"], ["en-ueb-u2", "u2"], ["en-ueb-u3", "u3"], ["en-ueb-u4", "u4"], ["en-ueb-u5", "u5"], ["en-ueb-b2", "b2"], ["en-ueb-imp", "imp"], ["en-ueb-lets", "lets"], ["en-ueb-sp", "sp"], ["en-ueb-pa", "pa"]].forEach(function (p) {
     const b = $(p[0]); if (b) b.addEventListener("click", function () { showTab(p[1]); });
@@ -9058,6 +9087,7 @@ init();
       if (sec === "sec-en" && typeof window.enShowChooser === "function") window.enShowChooser();
     }
     try { if (typeof window.dispatchEvent === "function" && typeof Event === "function") window.dispatchEvent(new Event("resize")); } catch (e) { }
+    try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   }
   document.querySelectorAll(".nav-btn").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.sec); }); });
   document.querySelectorAll(".start-card").forEach(function (c) { c.addEventListener("click", function () { if (c.dataset && c.dataset.sec) show(c.dataset.sec); }); });
@@ -9177,11 +9207,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 25) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 26) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 25 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 26 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
