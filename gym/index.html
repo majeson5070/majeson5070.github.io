@@ -248,7 +248,7 @@ type: "text/html"
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
     <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
-    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
+    <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not. Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druckvorschau.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
   </div>
@@ -491,13 +491,14 @@ type: "text/html"
 <header class="sec-head">
   <h2 class="sec-title">🇬🇧 Englisch</h2>
   <p>Vokabeln Unit 2 &amp; 3 (S. 186–190) und 📘 Unit-2-Buch-Training (S. 38–55) – nach dem Englischbuch Access 1 (Cornelsen)</p>
-  <p class="mini">Quiz-Version: 12 · Stand: 12.12.2026</p>
+  <p class="mini">Quiz-Version: 13 · Stand: 12.12.2026</p>
 </header>
 
 <nav class="subnav no-print" id="en-subnav">
   <button class="subnav-btn" id="en-tab-vok" data-entab="vok">📖 Vokabeln ▾</button>
   <button class="subnav-btn" id="en-tab-b2" data-entab="b2">📘 U2: Buch-Training</button>
   <button class="subnav-btn" id="en-tab-imp" data-entab="imp">✏️ Imperative</button>
+  <button class="subnav-btn" id="en-tab-lets" data-entab="lets">✏️ Aufforderungen</button>
 </nav>
 <nav class="subnav subsub no-print" id="en-subsub">
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
@@ -650,6 +651,27 @@ type: "text/html"
 </div>
 <div class="qhint" id="imp-printhint" style="display:none"></div>
 <div class="qprint" id="imp-print-area"></div>
+<div class="card" id="lets-card">
+  <h3>✏️ Aufforderungen – let’s und let’s not</h3>
+  <p class="mini">Übersetze die Aufforderung ins Englische – mit <b>let’s</b> (Machen wir …!) oder <b>let’s not</b> (Machen wir nicht …!). Erst auf Papier schreiben, dann mit 💡 prüfen. 🎲 Neue Aufgaben mischen möglichst andere Sätze als die Runde davor. Nach der Grammatik-Seite „Imperative – Befehlsform“ aus dem Englischbuch.</p>
+  <div class="imp-legende">
+    <div><b>let’s</b> + Grundform: <i>Let’s go to the cinema.</i></div>
+    <div><b>let’s not</b> + Grundform: <i>Let’s not wait. It’s cold and dark.</i></div>
+  </div>
+  <p class="mini">Runde-Code: <b id="lets-code">–</b> · gleicher Code = gleiche Sätze</p>
+  <p>
+    <button class="btn btn-primary" id="lets-neu">🎲 Neue Aufgaben</button>
+    <button class="btn btn-secondary" id="lets-sol">💡 Lösungen zeigen</button>
+  </p>
+  <div id="lets-liste"></div>
+  <div id="lets-loes" style="display:none"></div>
+  <p>
+    <button class="btn btn-secondary" id="lets-print-blatt">🖨️ Übungsblatt drucken</button>
+    <button class="btn btn-secondary" id="lets-print-loes">🖨️ Lösungen drucken</button>
+  </p>
+</div>
+<div class="qhint" id="lets-printhint" style="display:none"></div>
+<div class="qprint" id="lets-print-area"></div>
 
 <div class="card" id="en-paper">
   <h3>📄 Auf Papier üben</h3>
@@ -6285,7 +6307,7 @@ window.QC = (function () {
     QC.savePrev(pk, round);
     pos = 0; correct = 0;
     ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
-    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    ["kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     $("en-end").style.display = "none";
     $("en-quiz").style.display = "block";
     $("en-topic-chip").textContent = topics[i].name;
@@ -6498,14 +6520,15 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
-  const TABS = ["v2", "v3", "b2", "imp"];
+  const TABS = ["v2", "v3", "b2", "imp", "lets"];
   const TAB_CARDS = {
     v2: ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-paper", "en-kanu"],
     v3: ["en-card-4", "en-card-5", "en-paper", "en-kanu"],
     b2: ["kl-card-0", "kl-paper", "kl-kanu"],
-    imp: ["imp-card"]
+    imp: ["imp-card"],
+    lets: ["lets-card"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
@@ -6529,7 +6552,7 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    ["vok", "b2", "imp"].forEach(function (x) {
+    ["vok", "b2", "imp", "lets"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3")));
     });
@@ -6545,7 +6568,7 @@ window.QC = (function () {
     });
     showBestAll();
   }
-  ["vok", "v2", "v3", "b2", "imp"].forEach(function (x) {
+  ["vok", "v2", "v3", "b2", "imp", "lets"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6766,6 +6789,88 @@ window.QC = (function () {
     const last = localStorage.getItem(LAST_KEY);
     if (last && last !== "BUCH" && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
   } catch (e) { }
+  render();
+})();
+
+(function () {
+  const QC = window.QC;
+  const LETS = {"saetze": [{"de": "Gehen wir ins Kino!", "en": "Let’s go to the cinema."}, {"de": "Machen wir ein Fenster auf!", "en": "Let’s open a window."}, {"de": "Bestellen wir Pizza und Cola!", "en": "Let’s order pizza and coke."}, {"de": "Fragen wir Fred!", "en": "Let’s ask Fred."}, {"de": "Schauen wir heute Abend nicht fern!", "en": "Let’s not watch TV tonight."}, {"de": "Warten wir nicht!", "en": "Let’s not wait."}, {"de": "Streiten wir uns nicht!", "en": "Let’s not fight."}, {"de": "Spielen wir diese CD nicht!", "en": "Let’s not play this CD."}, {"de": "Spielen wir heute nicht Fußball!", "en": "Let’s not play football today."}, {"de": "Hören wir keine laute Musik!", "en": "Let’s not listen to loud music."}, {"de": "Gehen wir nach Hause!", "en": "Let’s go home."}, {"de": "Lesen wir das Buch!", "en": "Let’s read the book."}, {"de": "Trinken wir keine kalte Milch!", "en": "Let’s not drink cold milk."}, {"de": "Essen wir einen Kuchen!", "en": "Let’s eat a cake."}, {"de": "Kaufen wir kein Eis!", "en": "Let’s not buy an ice cream."}, {"de": "Helfen wir dem Hund!", "en": "Let’s help the dog."}, {"de": "Füttern wir das Meerschweinchen nicht!", "en": "Let’s not feed the hamster."}, {"de": "Rufen wir Oma an!", "en": "Let’s call Grandma."}, {"de": "Machen wir die Tür zu!", "en": "Let’s shut the door."}, {"de": "Schließen wir die Fenster nicht!", "en": "Let’s not close the windows."}, {"de": "Singen wir ein Lied!", "en": "Let’s sing a song."}, {"de": "Warten wir nicht auf den Bus!", "en": "Let’s not wait for the bus."}, {"de": "Putzen wir uns die Zähne!", "en": "Let’s brush our teeth."}, {"de": "Vergessen wir unser Geld nicht!", "en": "Let’s not forget our money."}, {"de": "Machen wir eine Pause!", "en": "Let’s have a break."}, {"de": "Trinken wir Wasser!", "en": "Let’s drink water."}, {"de": "Gehen wir ins Schwimmbad!", "en": "Let’s go to the swimming pool."}, {"de": "Schauen wir den Film nicht an!", "en": "Let’s not watch the film."}, {"de": "Sprechen wir nicht so laut!", "en": "Let’s not talk so loudly."}, {"de": "Geben wir dem Hund Wasser!", "en": "Let’s give the dog water."}, {"de": "Machen wir das Licht an!", "en": "Let’s turn on the light."}, {"de": "Machen wir das Licht nicht an!", "en": "Let’s not turn on the light."}, {"de": "Spielen wir im Garten!", "en": "Let’s play in the garden."}, {"de": "Öffnen wir die Tür!", "en": "Let’s open the door."}, {"de": "Sitzen wir nicht in der Sonne!", "en": "Let’s not sit in the sun."}, {"de": "Fragen wir die Lehrerin!", "en": "Let’s ask the teacher."}]};
+  const $ = function (id) { return document.getElementById(id); };
+  const PREV_KEY = "lzg-lets-prev";
+  const LAST_KEY = "lzg-lets-last";
+  let code = "";
+  let items = [];
+  function genItems(c) {
+    const rng = QC.rngFor("lets|" + c);
+    return QC.shuffledWith(LETS.saetze, rng).slice(0, 12);
+  }
+  function wrap(its) { return its.map(function (it) { return { q: { q: it.de } }; }); }
+  function render() {
+    let h = "", l = "";
+    items.forEach(function (it, i) {
+      const n = (i + 1) + ".";
+      h += '<div class="imp-item"><span class="nr">' + n + '</span><span class="cue">' + QC.esc(it.de) + '</span><span class="linie"></span></div>';
+      l += '<div class="imp-item"><span class="nr">' + n + '</span><span class="erg">' + QC.esc(it.en) + '</span></div>';
+    });
+    $("lets-liste").innerHTML = h;
+    $("lets-loes").innerHTML = l;
+    $("lets-code").textContent = code || "–";
+  }
+  function resetSol() {
+    $("lets-loes").style.display = "none";
+    $("lets-sol").textContent = "💡 Lösungen zeigen";
+  }
+  function neueRunde() {
+    code = QC.freshCode(PREV_KEY, function (c) { return wrap(genItems(c)); });
+    items = genItems(code);
+    QC.savePrev(PREV_KEY, wrap(items));
+    try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+    resetSol();
+    render();
+  }
+  $("lets-neu").addEventListener("click", neueRunde);
+  $("lets-sol").addEventListener("click", function () {
+    const box = $("lets-loes");
+    const open = box.style.display === "none";
+    box.style.display = open ? "block" : "none";
+    $("lets-sol").textContent = open ? "🙈 Lösungen verbergen" : "💡 Lösungen zeigen";
+  });
+  function kopf(titel) {
+    return '<div class="qp-kopf"><b>' + titel + '</b> · Aufforderungen mit let’s / let’s not<br>Runde-Code: <b>' + QC.esc(code) + '</b></div>';
+  }
+  function fillBlattLets(area) {
+    if (!area) return;
+    let h = kopf("Englisch: Aufforderungen");
+    h += '<div class="qp-nd">Name: ______________________________ Klasse: ________ Datum: ______________</div>';
+    h += '<div class="qp-legende">Schreibe auf Englisch: <b>let’s</b> + Grundform (z. B. <i>Let’s go to the cinema.</i>) · <b>let’s not</b> + Grundform (z. B. <i>Let’s not wait.</i>)</div>';
+    h += '<div class="qp-cols">';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b> ' + QC.esc(it.de) + '</span><span class="qp-linie"></span></div>';
+    });
+    h += '</div>';
+    area.innerHTML = h;
+  }
+  function fillLoesLets(area) {
+    if (!area) return;
+    let h = kopf("Englisch: Aufforderungen – Lösungsblatt");
+    h += '<div class="qp-cols">';
+    items.forEach(function (it, i) {
+      h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> <i>' + QC.esc(it.en) + '</i></div>';
+    });
+    h += '</div>';
+    area.innerHTML = h;
+  }
+  $("lets-print-blatt").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "lets-printhint", function () { fillBlattLets($("lets-print-area")); });
+  });
+  $("lets-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "lets-printhint", function () { fillLoesLets($("lets-print-area")); });
+  });
+  try {
+    const last = localStorage.getItem(LAST_KEY);
+    if (last && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
+    else neueRunde();
+  } catch (e) { if (!code) neueRunde(); }
   render();
 })();
 </script>
@@ -8696,7 +8801,7 @@ init();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   if (saved && SECS.indexOf(saved) !== -1) show(saved);
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 17 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training und Imperative, Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 18 · Stand 12.12.2026 · enthält Mathe-App Version 7 · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Untermenü: Vokabeln (Unit 2/3), U2-Buch-Training, Imperative und Aufforderungen (let’s), Blatt-/Lösungs-Druck mit Druckvorschau und Runde-Code";
 })();
 </script>
 </body>
