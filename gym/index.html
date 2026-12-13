@@ -261,12 +261,12 @@
 </style>
 </head>
 <body>
-<script>window.addEventListener("error", function (e) { try { var b = document.getElementById("lzg-jserr"); if (!b) { b = document.createElement("div"); b.id = "lzg-jserr"; b.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#c5221f;color:#fff;padding:10px 12px;font:600 14px sans-serif;white-space:pre-wrap"); (document.body || document.documentElement).appendChild(b); } var msg = "App-Fehler: " + (e && e.message ? e.message : "unbekannt"); if (e && e.lineno) msg += " | Zeile " + e.lineno + (e.colno ? ":" + e.colno : ""); if (e && e.error && e.error.stack) { var st = String(e.error.stack).split("\n"); msg += " | " + st.slice(0, 2).join(" <= "); } var sc = document.getElementsByTagName("script"); for (var i = 0; i < sc.length; i++) { var t = sc[i].text || ""; if (!t) continue; try { new Function(t); } catch (err2) { msg += " | Skript " + (i + 1) + "/" + sc.length + " (" + t.length + " Zeichen): " + err2.message + " | Ende: " + t.slice(-80); break; } } b.textContent = msg + " – bitte Screenshot schicken"; } catch (x) { } });</script>
+<script>window.addEventListener("error", function (e) { try { var b = document.getElementById("lzg-jserr"); if (!b) { b = document.createElement("div"); b.id = "lzg-jserr"; b.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#c5221f;color:#fff;padding:12px 14px;font:600 15px sans-serif;white-space:pre-wrap"); (document.body || document.documentElement).appendChild(b); } var L = []; L.push("⚠️ DIAGNOSE – bitte Screenshot schicken"); L.push("Fehler: " + (e && e.message ? e.message : "unbekannt")); L.push("Zeile " + (e && e.lineno ? e.lineno : "?") + " Spalte " + (e && e.colno ? e.colno : "?")); try { L.push("Seite gesamt: " + document.documentElement.outerHTML.length + " Zeichen"); } catch (x2) { } var sc = document.getElementsByTagName("script"); var lens = []; for (var k = 0; k < sc.length; k++) { lens.push((sc[k].text || "").length); } L.push("Skripte: " + sc.length + " Längen: " + lens.join(",")); for (var i = 0; i < sc.length; i++) { var t = sc[i].text || ""; if (!t) continue; try { new Function(t); } catch (err2) { L.push("Betroffen: Skript " + (i + 1) + " (" + t.length + " Zeichen) " + err2.message); L.push("err2.line=" + (err2.line || err2.lineNumber || "?")); L.push("Ende: " + t.slice(-70)); break; } } b.textContent = L.join("\n"); } catch (x) { } });</script>
 
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 32 · Stand: 13.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 33 · Stand: 13.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -890,8 +890,6 @@
 <section class="sheet active" id="e-ueberblick">
   <div class="card">
     <h2>🎲 Wie die Übungen entstehen</h2>
-    <p class="lead">Jedes Mal, wenn du oben auf <b>🎲 Neue Aufgaben</b> tippst, stellt die App ein Übungsblatt aus einem Fundus von über 30 Aufgabensorten frisch zusammen:</p>
-    <ul style="font-size:0.92rem; line-height:1.6">
     solBox(t, "Eine Woche = 7 Tage. " + p.N + " geteilt durch 7: Das ergibt <b>" + p.W + " Wochen</b> und <b>" + p.R + " Tage</b> Rest (Kontrolle: " + p.W + " mal 7 + " + p.R + " = " + p.N + ").");
     return t;
   }
