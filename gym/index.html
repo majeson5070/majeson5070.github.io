@@ -261,12 +261,12 @@
 </style>
 </head>
 <body>
-<script>window.addEventListener("error", function (e) { try { var b = document.getElementById("lzg-jserr"); if (!b) { b = document.createElement("div"); b.id = "lzg-jserr"; b.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#c5221f;color:#fff;padding:10px 12px;font:600 14px sans-serif"); (document.body || document.documentElement).appendChild(b); } b.textContent = "App-Fehler: " + (e && e.message ? e.message : "unbekannt") + " – bitte Screenshot schicken"; } catch (x) { } });</script>
+<script>window.addEventListener("error", function (e) { try { var b = document.getElementById("lzg-jserr"); if (!b) { b = document.createElement("div"); b.id = "lzg-jserr"; b.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#c5221f;color:#fff;padding:10px 12px;font:600 14px sans-serif;white-space:pre-wrap"); (document.body || document.documentElement).appendChild(b); } var msg = "App-Fehler: " + (e && e.message ? e.message : "unbekannt"); if (e && e.lineno) msg += " | Zeile " + e.lineno + (e.colno ? ":" + e.colno : ""); if (e && e.error && e.error.stack) { var st = String(e.error.stack).split("\n"); msg += " | " + st.slice(0, 2).join(" <= "); } var sc = document.getElementsByTagName("script"); for (var i = 0; i < sc.length; i++) { var t = sc[i].text || ""; if (!t) continue; try { new Function(t); } catch (err2) { msg += " | Skript " + (i + 1) + "/" + sc.length + " (" + t.length + " Zeichen): " + err2.message + " | Ende: " + t.slice(-80); break; } } b.textContent = msg + " – bitte Screenshot schicken"; } catch (x) { } });</script>
 
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 31 · Stand: 13.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 32 · Stand: 13.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -892,9 +892,6 @@
     <h2>🎲 Wie die Übungen entstehen</h2>
     <p class="lead">Jedes Mal, wenn du oben auf <b>🎲 Neue Aufgaben</b> tippst, stellt die App ein Übungsblatt aus einem Fundus von über 30 Aufgabensorten frisch zusammen:</p>
     <ul style="font-size:0.92rem; line-height:1.6">
-      <li><b>Andere Fragen:</b> Pro Blatt wird aus einem großen Vorrat eine neue Auswahl getroffen - es kommen also nicht immer dieselben Aufgaben, nur anders sortiert.</li>
-      <li><b>Andere Zahlen &amp; Orte:</b> Felder im Suchraster, Maßstäbe, Strecken, Koordinaten, Szenarien und Fahrzeug-/Wegbeispiele werden jedes Mal neu ausgewürfelt.</li>
-      <li><b>Andere Antwortmöglichkeiten:</b> Auch die Auswahl bei Multiple-Choice-Aufgaben wird jedes Mal neu gemischt.</li>
     solBox(t, "Eine Woche = 7 Tage. " + p.N + " geteilt durch 7: Das ergibt <b>" + p.W + " Wochen</b> und <b>" + p.R + " Tage</b> Rest (Kontrolle: " + p.W + " mal 7 + " + p.R + " = " + p.N + ").");
     return t;
   }
