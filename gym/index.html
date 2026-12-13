@@ -261,11 +261,12 @@
 </style>
 </head>
 <body>
+<script>window.addEventListener("error", function (e) { try { var b = document.getElementById("lzg-jserr"); if (!b) { b = document.createElement("div"); b.id = "lzg-jserr"; b.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#c5221f;color:#fff;padding:10px 12px;font:600 14px sans-serif"); (document.body || document.documentElement).appendChild(b); } b.textContent = "App-Fehler: " + (e && e.message ? e.message : "unbekannt") + " – bitte Screenshot schicken"; } catch (x) { } });</script>
 
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 30 · Stand: 13.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 31 · Stand: 13.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -894,9 +895,7 @@
       <li><b>Andere Fragen:</b> Pro Blatt wird aus einem großen Vorrat eine neue Auswahl getroffen - es kommen also nicht immer dieselben Aufgaben, nur anders sortiert.</li>
       <li><b>Andere Zahlen &amp; Orte:</b> Felder im Suchraster, Maßstäbe, Strecken, Koordinaten, Szenarien und Fahrzeug-/Wegbeispiele werden jedes Mal neu ausgewürfelt.</li>
       <li><b>Andere Antwortmöglichkeiten:</b> Auch die Auswahl bei Multiple-Choice-Aufgaben wird jedes Mal neu gemischt.</li>
-      <li><b>Lösungen passen automatisch:</b> Weil die App die Lösungen aus denselben Zahlen berechnet, sind sie immer korrekt - auch wenn du 100-mal neue Aufgaben erstellst.</li>
-    </ul>
-    <p><span class="new-badge">Neu</span> Oben kannst du die <b>Schwierigkeit</b> einstellen: <b>🌱 Normal</b> übt vorwiegend ⭐-Basisaufgaben, <b>🌤️ Mittelschwer</b> ist der Standard-Mix, <b>🔥 Schwer</b> nimmt mehr ⭐⭐-Anwenden- und 🔥-Transfer-Aufgaben. Beim Umschalten gibt es sofort ein neues Blatt in der gewählten Stärke.</p>
+    solBox(t, "Eine Woche = 7 Tage. " + p.N + " geteilt durch 7: Das ergibt <b>" + p.W + " Wochen</b> und <b>" + p.R + " Tage</b> Rest (Kontrolle: " + p.W + " mal 7 + " + p.R + " = " + p.N + ").");
     return t;
   }
 });
@@ -2135,6 +2134,7 @@ addGen("F", {
     const mc = mcOptions("gs", opts);
     t.appendChild(mc.ul);
     t.dataset.mc = JSON.stringify(mc.data);
+      "Wenn die Sache schon bekannt ist oder eindeutig ist",
       "Immer, wenn ein Nomen im Satz steht",
       "Nur im Plural"
      ],
@@ -5055,7 +5055,7 @@ addGen("F", {
   }
   function fillLoesImp(area) {
     if (!area) return;
-    let h = '<div class="qp-aufg">Lösungen: Bilde passende Befehle (✓), Bitten (⊙) oder Verbote (✗).</div>';
+    });
     t.appendChild(tbl);
     t.dataset.autoc = JSON.stringify(autoc);
     solBox(t, "Breitengrade mit <b>N</b> liegen nördlich des Äquators (Nordhalbkugel), mit <b>S</b> südlich. Längengrade mit <b>O</b> liegen östlich des Nullmeridians, mit <b>W</b> westlich. Hier also: <b>" + rows[0].richtig + "</b> und <b>" + rows[1].richtig + "</b>.");
@@ -6272,4 +6272,3 @@ init();
     layer.id = "lzg-printlayer";
     let tip = null, xb = null, gb = null;
     if (tipp) {
-      tip = document.createElement("div");
