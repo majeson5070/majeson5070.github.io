@@ -265,7 +265,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 28 · Stand: 12.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 29 · Stand: 13.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -533,6 +533,7 @@
   <button class="subnav-btn" id="en-tab-lets" data-entab="lets">✏️ Aufforderungen</button>
   <button class="subnav-btn" id="en-tab-sp" data-entab="sp">✏️ Simple Present</button>
   <button class="subnav-btn" id="en-tab-pa" data-entab="pa">✏️ Possessive</button>
+  <button class="subnav-btn" id="en-tab-tst" data-entab="tst">📝 Testarbeit</button>
 </nav>
 <nav class="subnav subsub no-print" id="en-subsub">
   <button class="subnav-btn" id="en-tab-v2" data-entab="v2">Unit 2 Vokabeln</button>
@@ -552,6 +553,7 @@
   <div class="start-card" id="en-ueb-lets" data-entab="lets"><h3>✏️ Aufforderungen</h3><p>let’s / let’s not – „Machen wir …!“</p></div>
   <div class="start-card" id="en-ueb-sp" data-entab="sp"><h3>✏️ Simple Present</h3><p>Die richtige Form in die Lücke</p></div>
   <div class="start-card" id="en-ueb-pa" data-entab="pa"><h3>✏️ Possessive</h3><p>my, your, his, her, its, our, their</p></div>
+  <div class="start-card" id="en-ueb-tst" data-entab="tst"><h3>📝 Unit-2-Testarbeit</h3><p>20 Punkte · Vokabeln, Grammatik, Übersetzen</p></div>
 </div>
 
   <div class="card" id="en-card-0">
@@ -799,6 +801,26 @@
 <div class="loespage" id="pa-loespage" style="display:none">
   <p class="loes-kopf no-print"><b>Lösungen · Possessive</b> · Runde-Code: <b id="pa-loescode">–</b> · <button class="btn btn-secondary" id="pa-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
   <div id="pa-loespage-list"></div>
+</div>
+<div class="card" id="tst-card">
+  <h3>📝 Unit-2-Testarbeit (20 Punkte)</h3>
+  <p class="mini">Eine kleine Testarbeit nach dem Englischbuch Access 1, Unit 2: Teil A Vokabeln, Teil B Simple Present, Teil C Possessive, Teil D Übersetzen. Immer dieselben Aufgaben – so siehst du, ob du beim Wiederholen besser wirst. Erst auf Papier schreiben, dann mit 💡 prüfen. 🖨️ unten druckt nur das Blatt.</p>
+  <p class="mini print-code">Unit-2-Testarbeit · 20 Punkte · immer gleiche Aufgaben</p>
+  <p>
+    <button class="btn btn-secondary" id="tst-sol">💡 Lösungen ansehen</button>
+  </p>
+  <div id="tst-liste"></div>
+  <div id="tst-loes" style="display:none"></div>
+  <p>
+    <button class="btn btn-primary" id="tst-print-blatt">🖨️ Testarbeit drucken</button>
+    <button class="btn btn-secondary" id="tst-print-loes">🖨️ Lösungen drucken</button>
+  </p>
+</div>
+<div class="qhint" id="tst-printhint" style="display:none"></div>
+<div class="qprint" id="tst-print-area"></div>
+<div class="loespage" id="tst-loespage" style="display:none">
+  <p class="loes-kopf no-print"><b>Lösungen · Unit-2-Testarbeit</b> · <button class="btn btn-secondary" id="tst-loes-druck" type="button">🖨️ Lösungen drucken</button></p>
+  <div id="tst-loespage-list"></div>
 </div>
 
 <div class="card" id="en-paper">
@@ -6614,7 +6636,7 @@ window.QC = (function () {
     if (el && c) el.textContent = c;
   });
   /* Untermenü im Englisch-Bereich: Hauptpunkt Vokabeln (mit Unit-2/3-Unterpunkten) + Buch-Training */
-  const TABS = ["u0", "u1", "u2", "u3", "u4", "u5", "v2", "v3", "b2", "imp", "lets", "sp", "pa"];
+  const TABS = ["u0", "u1", "u2", "u3", "u4", "u5", "v2", "v3", "b2", "imp", "lets", "sp", "pa", "tst"];
   const TAB_CARDS = {
     u0: ["en-card-0", "en-paper", "en-kanu"],
     u1: ["en-card-1", "en-paper", "en-kanu"],
@@ -6628,9 +6650,10 @@ window.QC = (function () {
     imp: ["imp-card"],
     lets: ["lets-card"],
     sp: ["sp-card"],
-    pa: ["pa-card"]
+    pa: ["pa-card"],
+    tst: ["tst-card"]
   };
-  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card", "pa-card"];
+  const ALL_CARDS = ["en-card-0", "en-card-1", "en-card-2", "en-card-3", "en-card-4", "en-card-5", "en-paper", "en-kanu", "kl-card-0", "kl-paper", "kl-kanu", "imp-card", "lets-card", "sp-card", "pa-card", "tst-card"];
   const TAB_KEY = "lzg-en-tab";
   let enTab = "v2";
   try {
@@ -6656,7 +6679,7 @@ window.QC = (function () {
       const el = $(id);
       if (el) el.style.display = "block";
     });
-    ["vok", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
+    ["vok", "b2", "imp", "lets", "sp", "pa", "tst"].forEach(function (x) {
       const btn = $("en-tab-" + x);
       if (btn) btn.classList.toggle("on", x === t || (x === "vok" && (t === "v2" || t === "v3" || t.charAt(0) === "u")));
     });
@@ -6674,7 +6697,7 @@ window.QC = (function () {
     try { if (typeof window.pgSet === "function") window.pgSet("🇬🇧 Englisch", function () { if (typeof window.enShowChooser === "function") window.enShowChooser(); }, "← Übersicht"); } catch (e) { }
     try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   }
-  ["vok", "v2", "v3", "b2", "imp", "lets", "sp", "pa"].forEach(function (x) {
+  ["vok", "v2", "v3", "b2", "imp", "lets", "sp", "pa", "tst"].forEach(function (x) {
     const b = $("en-tab-" + x);
     if (b) b.addEventListener("click", function () { showTab(x); });
   });
@@ -6700,7 +6723,7 @@ window.QC = (function () {
     try { if (typeof window.pgSet === "function") window.pgSet(title, function () { window.enShowTabT(enTab); }, "← Zurück zur Übung"); } catch (e) { }
     try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e) { }
   };
-  [["en-ueb-u0", "u0"], ["en-ueb-u1", "u1"], ["en-ueb-u2", "u2"], ["en-ueb-u3", "u3"], ["en-ueb-u4", "u4"], ["en-ueb-u5", "u5"], ["en-ueb-b2", "b2"], ["en-ueb-imp", "imp"], ["en-ueb-lets", "lets"], ["en-ueb-sp", "sp"], ["en-ueb-pa", "pa"]].forEach(function (p) {
+  [["en-ueb-u0", "u0"], ["en-ueb-u1", "u1"], ["en-ueb-u2", "u2"], ["en-ueb-u3", "u3"], ["en-ueb-u4", "u4"], ["en-ueb-u5", "u5"], ["en-ueb-b2", "b2"], ["en-ueb-imp", "imp"], ["en-ueb-lets", "lets"], ["en-ueb-sp", "sp"], ["en-ueb-pa", "pa"], ["en-ueb-tst", "tst"]].forEach(function (p) {
     const b = $(p[0]); if (b) b.addEventListener("click", function () { showTab(p[1]); });
   });
   window.enShowTab = function () { showTab(enTab); };
@@ -7146,6 +7169,87 @@ window.QC = (function () {
     if (last && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = genItems(code); }
     else neueRunde();
   } catch (e) { if (!code) neueRunde(); }
+  render();
+})();
+(function () {
+  const QC = window.QC;
+  const $ = function (id) { return document.getElementById(id); };
+  /* Unit-2-Testarbeit (v29): FESTE Aufgaben, immer gleich, 20 Punkte */
+  const TST = [
+    { kopf: "Teil A – Vokabeln: Gib die deutsche Bedeutung. (6 Punkte)", items: [
+      { a: "basket", l: "Korb", art: "de" },
+      { a: "trophy", l: "Pokal", art: "de" },
+      { a: "aunt", l: "Tante", art: "de" },
+      { a: "Onkel", l: "uncle", art: "en" },
+      { a: "Cousin", l: "cousin", art: "en" },
+      { a: "Fußboden", l: "floor", art: "en" }
+    ] },
+    { kopf: "Teil B – Simple Present: Setze die richtige Form ein. (5 Punkte)", items: [
+      { a: "Ben ____ in his basket on the floor. (sleep)", l: "sleeps", art: "wort" },
+      { a: "She ____ TV in the evenings. (watch)", l: "watches", art: "wort" },
+      { a: "He ____ time for sport. (not / have)", l: "doesn't have", art: "wort" },
+      { a: "____ Abby go sailing at the weekend? (Do / Does)", l: "Does", art: "wort" },
+      { a: "We ____ scones after lunch. (make)", l: "make", art: "wort" }
+    ] },
+    { kopf: "Teil C – Possessive: my, your, his, her, its, our oder their. (4 Punkte)", items: [
+      { a: "Ben is a dog. ____ basket is on the floor. (Ben)", l: "His", art: "wort" },
+      { a: "Emma likes ____ cousin. (Emma)", l: "her", art: "wort" },
+      { a: "The cat drinks ____ milk. (the cat)", l: "its", art: "wort" },
+      { a: "Tom and Emma visit ____ uncle. (Tom and Emma)", l: "their", art: "wort" }
+    ] },
+    { kopf: "Teil D – Übersetze ins Englische. (5 Punkte)", items: [
+      { a: "Geben wir dem Hund Wasser!", l: "Let’s give the dog water.", art: "ueb" },
+      { a: "Machen wir das Licht nicht an!", l: "Let’s not turn on the light.", art: "ueb" },
+      { a: "Sie macht die Hausaufgaben nach dem Abendessen.", l: "She does her homework after dinner.", art: "ueb" },
+      { a: "Die Katze schläft nie in meinem Bett.", l: "The cat never sleeps in my bed.", art: "ueb" },
+      { a: "Wann beginnt der Film?", l: "When does the film start?", art: "ueb" }
+    ] }
+  ];
+  function rows() {
+    let n = 0, h = "", l = "";
+    TST.forEach(function (teil) {
+      h += '<div class="liste-aufg">' + QC.esc(teil.kopf) + '</div>';
+      l += '<div class="liste-aufg">' + QC.esc(teil.kopf) + '</div>';
+      teil.items.forEach(function (it) {
+        n++;
+        h += '<div class="imp-item"><span class="nr">' + n + '.</span><span class="cue">' + QC.esc(it.a) + '</span><span class="linie"></span></div>';
+        l += '<div class="imp-item"><span class="nr">' + n + '.</span><span class="erg">' + (it.art === "ueb" ? '<i>' + QC.esc(it.l) + '</i>' : '<b><u>' + QC.esc(it.l) + '</u></b>') + '</span></div>';
+      });
+    });
+    return { h: h, l: l, n: n };
+  }
+  function render() {
+    const r = rows();
+    $("tst-liste").innerHTML = r.h;
+    $("tst-loes").innerHTML = r.l;
+    $("tst-loespage-list").innerHTML = '<div class="liste-aufg">Lösungen: Unit-2-Testarbeit – das Lösungswort ist fett gedruckt und unterstrichen.</div>' + r.l;
+  }
+  $("tst-sol").addEventListener("click", function () {
+    window.enShowLoesPage("tst-loespage", "Lösungen · Unit-2-Testarbeit");
+  });
+  function fillBlattTst(area) {
+    if (!area) return;
+    let h = '<div class="qp-kopf"><b>Testarbeit: Unit 2</b> · nach dem Englischbuch Access 1 (Cornelsen)<br>Name: ______________________________ Klasse: ________ Datum: ______________</div>';
+    h += rows().h;
+    h += '<div class="qp-code">Unit-2-Testarbeit · 20 Punkte · immer gleiche Aufgaben</div>';
+    area.innerHTML = h;
+  }
+  function fillLoesTst(area) {
+    if (!area) return;
+    let h = '<div class="qp-kopf"><b>Testarbeit: Unit 2 – Lösungsblatt</b> · passt genau zur Testarbeit<br>Name: ______________________________ Klasse: ________ Datum: ______________</div>';
+    h += rows().l;
+    h += '<div class="qp-code">Unit-2-Testarbeit · 20 Punkte</div>';
+    area.innerHTML = h;
+  }
+  $("tst-print-blatt").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "tst-printhint", function () { fillBlattTst($("tst-print-area")); });
+  });
+  $("tst-print-loes").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "tst-printhint", function () { fillLoesTst($("tst-print-area")); });
+  });
+  $("tst-loes-druck").addEventListener("click", function () {
+    QC.doPrintQ("sec-en", "tst-printhint", function () { fillLoesTst($("tst-print-area")); });
+  });
   render();
 })();
 </script>
@@ -9179,14 +9283,14 @@ init();
     } catch (e) { prev = null; }
     if (prev && prev.innerHTML) { plShow(prev.innerHTML, null); return; }
     /* 1b) Offene Loesungs-Seite: genau die Loesungen drucken */
-    const LPAGES = [["imp-loespage", "imp-loespage-list"], ["lets-loespage", "lets-loespage-list"], ["sp-loespage", "sp-loespage-list"], ["pa-loespage", "pa-loespage-list"]];
+    const LPAGES = [["imp-loespage", "imp-loespage-list"], ["lets-loespage", "lets-loespage-list"], ["sp-loespage", "sp-loespage-list"], ["pa-loespage", "pa-loespage-list"], ["tst-loespage", "tst-loespage-list"]];
     for (let li = 0; li < LPAGES.length; li++) {
       const pg2 = document.getElementById(LPAGES[li][0]);
       const ls2 = document.getElementById(LPAGES[li][1]);
       if (pg2 && pg2.style && pg2.style.display !== "none" && ls2 && ls2.innerHTML) { plShow(ls2.innerHTML, null); return; }
     }
     /* 2) Schreib-Uebung: Liste + Loesungen, falls sichtbar (was du siehst, wird gedruckt) */
-    const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"], ["pa-liste", "pa-loes", "pa-card"]];
+    const tabs = [["imp-liste", "imp-loes", "imp-card"], ["lets-liste", "lets-loes", "lets-card"], ["sp-liste", "sp-loes", "sp-card"], ["pa-liste", "pa-loes", "pa-card"], ["tst-liste", "tst-loes", "tst-card"]];
     for (let i = 0; i < tabs.length; i++) {
       const card = document.getElementById(tabs[i][2]);
       if (!card || (card.style && card.style.display === "none")) continue;
@@ -9211,11 +9315,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 28) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 29) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 28 · Stand 12.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 29 · Stand 13.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
 })();
 </script>
 </body>
