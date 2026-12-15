@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -266,7 +267,7 @@
 <header class="lzg-head">
   <h1>🎓 Lern-Zentrale Gymnasium</h1>
   <p>Mathe · Deutsch · Englisch · Erdkunde · Biologie – eine App, alles zum Üben für die 5. Klasse (Hessen, G9)</p>
-  <p class="no-print" id="lzg-version-top">App-Version: 34 · Stand: 14.12.2026</p>
+  <p class="no-print" id="lzg-version-top">App-Version: 35 · Stand: 15.12.2026</p>
   <nav class="lzg-nav no-print" id="lzg-nav">
     <button class="nav-btn" id="nav-start" data-sec="sec-start">🏠 Start</button>
     <button class="nav-btn" id="nav-m" data-sec="sec-m">📐 Mathe</button>
@@ -280,7 +281,7 @@
 <section class="appsec active" id="sec-start">
   <div class="start-cards no-print">
     <div class="start-card" data-sec="sec-m"><h3>📐 Mathe – Größen im Alltag</h3><p>66 Aufgabensorten: Längen, Gewichte, Zeit, Geld, Runden, Maßstab + Test-Mix. Mit Arbeitsblatt-Druck, Lösungsblatt und Code-Suche.</p></div>
-    <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
+    <div class="start-card" data-sec="sec-de"><h3>📚 Deutsch – Wortarten + Diktate</h3><p>Quiz zur Deutsch-Arbeit: Nomen, Verb, Adjektiv – 24 Fragen mit Erklärungen, 10 pro Runde, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck. Plus Diktate: 🖊️ Lernwörter-Test (69 Wörter, 15 pro Runde) und 📝 Lernsätze-Test (10 Sätze, 5 pro Runde) – Vorlese-Vorlage, Diktat-Blatt und Vorlage drucken.</p></div>
     <div class="start-card" data-sec="sec-en"><h3>🇬🇧 Englisch – Vokabeln &amp; Klausur-Training</h3><p>Mit Untermenü: 📖 Vokabeln mit den Unterpunkten Unit 2 (4 Karten) und Unit 3 (2 Karten – zusammen 139 Wörter, je Karte Vokabelliste + Quiz) – plus 📘 Unit-2-Buch-Training aus den Schulbuch-Seiten 38–55 (91 Fragen zur Klausur – Aufgaben wie im Buch auf Englisch, Erklärungen auf Deutsch, jede Aufgabe nennt Text und Buchseite). Außerdem ✏️ Imperative – Befehle, Bitten und Verbote als Schreib-Übung: Original-Aufgabe aus dem Buch oder 🎲 neue gemischte Runden, mit Lösungen und Blatt-Druck – plus ✏️ Aufforderungen: „Machen wir …!“ auf Englisch mit let’s / let’s not – plus ✏️ Simple Present: die richtige Form in die Lücke einsetzen, Sätze auf Englisch (nach S. 40–46) – plus ✏️ Possessive: Possessivbegleiter my, your, his, her, its, our, their einsetzen (nach S. 50). Mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck. Jede Übung öffnet als eigene Seite mit ← Zurück-Knopf, Drucken zeigt nur das Blatt als eigenes Bild.</p></div>
     <div class="start-card" data-sec="sec-e"><h3>🌍 Erdkunde – Sich orientieren</h3><p>Terra 1, Kapitel 2: Windrose, Atlas, Maßstab, Gradnetz + Test-Training. Mit Zeichenfläche für Skizzen.</p></div>
     <div class="start-card" data-sec="sec-bio"><h3>🧬 Biologie – Lernkontrolle am 04.12.2026</h3><p>Der Hund (vom Wolf zum Partner), Körperteile, Gebiss &amp; Jagd, Wirbeltiere &amp; Lebewesen – 64 Fragen nach deinen Arbeitsblättern, mit Stufen 🌱🌤️🔥, Ich-kann-Liste und Druck.</p></div>
@@ -517,6 +518,41 @@
 </div>
 <div class="qhint" id="d-printhint" style="display:none"></div>
 <div class="qprint" id="d-print-area"></div>
+
+<div class="card" id="dw-card">
+  <h3>🖊️ Lernwörter-Test (Diktat)</h3>
+  <p class="mini">Dein Diktat-Training mit den 69 Lernwörtern aus deiner Liste: Mama oder Papa tippt auf „👁️ Vorlage zeigen“ und liest dir die Wörter vor – du schreibst auf Papier. Danach Vorlage wieder verbergen und mit derselben Liste vergleichen. Pro Runde 15 Wörter, mit 🎲 kommen andere dran. Für den großen Test: 📋 alle Wörter auf einmal. 🖨️ unten druckt nur das Blatt.</p>
+  <p class="mini print-code">Runde-Code: <b id="dw-code">–</b> · gleicher Code = gleiche Wörter · Diktat-Version: 1 · Stand: 15.12.2026</p>
+  <p>
+    <button class="btn btn-primary" id="dw-neu">🎲 Neue Runde (15 Wörter)</button>
+    <button class="btn btn-secondary" id="dw-alle">📋 Alle 69 Wörter</button>
+  </p>
+  <p><button class="btn btn-secondary" id="dw-vor">👁️ Vorlage zeigen</button></p>
+  <div id="dw-liste"></div>
+  <p>
+    <button class="btn btn-primary" id="dw-print-blatt">🖨️ Diktat-Blatt drucken</button>
+    <button class="btn btn-secondary" id="dw-print-loes">🖨️ Vorlage drucken</button>
+  </p>
+</div>
+<div class="qhint" id="dw-printhint" style="display:none"></div>
+<div class="qprint" id="dw-print-area"></div>
+<div class="card" id="ds-card">
+  <h3>📝 Lernsätze-Test (Diktat)</h3>
+  <p class="mini">Dasselbe Spiel mit den 10 Lernsätzen: Vorlage zeigen, dir vorlesen lassen, auf Papier schreiben, vergleichen. Pro Runde 5 Sätze, mit 🎲 kommen andere Kombinationen. Für den großen Test: 📋 alle 10 Sätze auf einmal. 🖨️ unten druckt nur das Blatt.</p>
+  <p class="mini print-code">Runde-Code: <b id="ds-code">–</b> · gleicher Code = gleiche Sätze · Diktat-Version: 1 · Stand: 15.12.2026</p>
+  <p>
+    <button class="btn btn-primary" id="ds-neu">🎲 Neue Runde (5 Sätze)</button>
+    <button class="btn btn-secondary" id="ds-alle">📋 Alle 10 Sätze</button>
+  </p>
+  <p><button class="btn btn-secondary" id="ds-vor">👁️ Vorlage zeigen</button></p>
+  <div id="ds-liste"></div>
+  <p>
+    <button class="btn btn-primary" id="ds-print-blatt">🖨️ Diktat-Blatt drucken</button>
+    <button class="btn btn-secondary" id="ds-print-loes">🖨️ Vorlage drucken</button>
+  </p>
+</div>
+<div class="qhint" id="ds-printhint" style="display:none"></div>
+<div class="qprint" id="ds-print-area"></div>
 
 </section>
 <section class="appsec" id="sec-en">
@@ -4375,6 +4411,184 @@ window.QC = (function () {
     $("d-paper").style.display = "block";
     $("d-kanu").style.display = "block";
     showBest($("d-best"));
+  });
+})();
+</script>
+<script>
+(function () {
+  const QC = window.QC;
+  const DT = {
+ "woerter": [
+  "Fußball",
+  "stottern",
+  "Flagge",
+  "Gitarre",
+  "Putzmittel",
+  "verbessern",
+  "selbstbewusst",
+  "knurren",
+  "prellen",
+  "scharren",
+  "Kapelle",
+  "Festmahl",
+  "Mädchen",
+  "zweimal",
+  "Lippen",
+  "Geschirr",
+  "kahl",
+  "flüssig",
+  "Zigarette",
+  "Fallschirm",
+  "Schürze",
+  "gefährlich",
+  "seit gestern",
+  "Prüfung",
+  "er marschierte",
+  "Gerümpel",
+  "Teppich",
+  "bequem",
+  "er sieht",
+  "Parkett",
+  "Wetter",
+  "Zwilling",
+  "Kaulquappen",
+  "entdecken",
+  "Stille",
+  "beginnen",
+  "Kompott",
+  "Lämmer",
+  "zurück",
+  "Hass",
+  "Eichhörnchen",
+  "Korridor",
+  "Balkon",
+  "Matratze",
+  "schlank",
+  "flink",
+  "Erde",
+  "Paket",
+  "tanzen",
+  "viele",
+  "Bahndamm",
+  "allmählich",
+  "fett",
+  "Grippe",
+  "er kramt",
+  "Kolonne",
+  "Zufall",
+  "vorsichtig",
+  "hervor",
+  "blass",
+  "Anleitung",
+  "Truppe",
+  "hässlich",
+  "er schnurrt",
+  "Schaukel",
+  "Geizkragen",
+  "trocken",
+  "Bank",
+  "lallen"
+ ],
+ "saetze": [
+  "Der Bus stoppt rückartig auf dem Schotterweg.",
+  "Der tollpatschige Zirkusclown stolpert über seine Füße.",
+  "Er sieht im Wald gefährliche Tiere.",
+  "Die junge Katze schnurrte im Körbchen.",
+  "Das flinke Eichhörnchen klaubt die Nüsse vom Baum.",
+  "Der prachtvolle Tiger schläft im Zoo.",
+  "Ein hässlicher Zwerg saß auf dem Stein.",
+  "Zwei ängstliche Mäuse kommen aus ihrem Versteck.",
+  "Ein Biologe kennt auch seltene Pflanzen.",
+  "Das Motorrad fährt blitzschnell durch den Tunnel."
+ ]
+};
+  const $ = function (id) { return document.getElementById(id); };
+  function makeDiktat(cfg) {
+    const P = cfg.pfx;
+    let code = "", items = [], alle = false, vorAuf = false;
+    const PREV_KEY = "lzg-" + P + "-prev", LAST_KEY = "lzg-" + P + "-last";
+    function gen(c, alles) {
+      const rng = QC.rngFor(P + "|" + c);
+      if (alles) return cfg.pool.slice();
+      return QC.shuffledWith(cfg.pool, rng).slice(0, cfg.runde);
+    }
+    function wrap(its) { return its.map(function (w) { return { q: { q: w } }; }); }
+    function render() {
+      const el = $(P + "-liste");
+      if (!el) return;
+      let h = "";
+      if (!vorAuf) {
+        h = '<div class="liste-aufg">' + cfg.verborgen + '</div>';
+      } else {
+        h = '<div class="liste-aufg">' + (alle ? cfg.aufgAlle : cfg.aufgRunde) + '</div>';
+        items.forEach(function (w, i) {
+          h += '<div class="imp-item"><span class="nr">' + (i + 1) + '.</span><span class="erg">' + QC.esc(w) + '</span></div>';
+        });
+      }
+      el.innerHTML = h;
+      const c = $(P + "-code"); if (c) c.textContent = code || "–";
+      const b = $(P + "-vor"); if (b) b.textContent = vorAuf ? "🙈 Vorlage verbergen" : "👁️ Vorlage zeigen";
+    }
+    function neueRunde(alles) {
+      alle = !!alles;
+      code = QC.freshCode(PREV_KEY, function (c) { return wrap(gen(c, alle)); });
+      items = gen(code, alle);
+      QC.savePrev(PREV_KEY, wrap(items));
+      try { localStorage.setItem(LAST_KEY, code); } catch (e) { }
+      vorAuf = false;
+      render();
+    }
+    function fillBlatt(area) {
+      if (!area) return;
+      let h = '<div class="qp-aufg">' + (alle ? cfg.blattAlle : cfg.blattRunde) + '</div>';
+      items.forEach(function (w, i) {
+        h += '<div class="qp-item qp-imp"><span class="qp-q"><b>' + (i + 1) + '.</b></span><span class="qp-linie"></span></div>';
+      });
+      h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+      area.innerHTML = h;
+    }
+    function fillVorlage(area) {
+      if (!area) return;
+      let h = '<div class="qp-aufg">' + cfg.loesAufg + '</div>';
+      items.forEach(function (w, i) {
+        h += '<div class="qp-lz"><b>' + (i + 1) + '.</b> ' + QC.esc(w) + '</div>';
+      });
+      h += '<div class="qp-code">Runde-Code: ' + QC.esc(code) + '</div>';
+      area.innerHTML = h;
+    }
+    const bn = $(P + "-neu"); if (bn) bn.addEventListener("click", function () { neueRunde(false); });
+    const ba = $(P + "-alle"); if (ba) ba.addEventListener("click", function () { neueRunde(true); });
+    const bv = $(P + "-vor"); if (bv) bv.addEventListener("click", function () { vorAuf = !vorAuf; render(); });
+    const pb = $(P + "-print-blatt"); if (pb) pb.addEventListener("click", function () {
+      QC.doPrintQ("sec-de", P + "-printhint", function () { fillBlatt($(P + "-print-area")); });
+    });
+    const pl = $(P + "-print-loes"); if (pl) pl.addEventListener("click", function () {
+      QC.doPrintQ("sec-de", P + "-printhint", function () { fillVorlage($(P + "-print-area")); });
+    });
+    try {
+      const last = localStorage.getItem(LAST_KEY);
+      if (last && /^[A-Z2-9]{4}$/.test(last)) { code = last; items = gen(code, false); }
+      else neueRunde(false);
+    } catch (e) { if (!code) neueRunde(false); }
+    render();
+  }
+  makeDiktat({
+    pfx: "dw", pool: DT.woerter, runde: 15,
+    verborgen: "Die Vorlage ist zu. Mama oder Papa tippt auf „Vorlage zeigen“ und liest dir die Wörter vor – du schreibst auf Papier. Danach Vorlage verbergen und zum Vergleichen wieder zeigen.",
+    aufgRunde: "Vorlese-Liste: 15 Wörter aus deiner Lernwörter-Liste. Lies jedes Wort langsam und deutlich vor.",
+    aufgAlle: "Vorlese-Liste: alle 69 Lernwörter. Nimm dir Zeit – das ist der große Test.",
+    blattRunde: "Lernwörter-Diktat – 15 Wörter. Die Vorlage steht im Handy. Schreibe jedes Wort sauber auf die Zeile.",
+    blattAlle: "Lernwörter-Groß-Diktat – alle 69 Wörter. Die Vorlage steht im Handy. Schreibe jedes Wort sauber auf die Zeile.",
+    loesAufg: "Vorlage: die Lernwörter in der Reihenfolge des Diktats. Vergleiche damit das Geschriebene."
+  });
+  makeDiktat({
+    pfx: "ds", pool: DT.saetze, runde: 5,
+    verborgen: "Die Vorlage ist zu. Mama oder Papa tippt auf „Vorlage zeigen“ und liest dir die Sätze vor – du schreibst auf Papier. Danach Vorlage verbergen und zum Vergleichen wieder zeigen.",
+    aufgRunde: "Vorlese-Liste: 5 Lernsätze. Lies jeden Satz einmal ganz langsam und einmal im Fluss vor.",
+    aufgAlle: "Vorlese-Liste: alle 10 Lernsätze. Nimm dir Zeit – das ist der große Test.",
+    blattRunde: "Lernsätze-Diktat – 5 Sätze. Die Vorlage steht im Handy. Schreibe jeden Satz sauber auf die Zeile.",
+    blattAlle: "Lernsätze-Groß-Diktat – alle 10 Sätze. Die Vorlage steht im Handy. Schreibe jeden Satz sauber auf die Zeile.",
+    loesAufg: "Vorlage: die Lernsätze in der Reihenfolge des Diktats. Vergleiche damit das Geschriebene."
   });
 })();
 </script>
@@ -9316,11 +9530,11 @@ init();
     if (typeof fetch === "function") {
       fetch("ver.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
         const v = parseInt(String(t || "").replace(/[^0-9]/g, ""), 10);
-        if (v > 34) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
+        if (v > 35) { try { window.location.replace(window.location.pathname + "?v=" + v); } catch (e) { } }
       }).catch(function () { });
     }
   } catch (e) { }
-  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 34 · Stand 14.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code";
+  document.getElementById("lzg-version").textContent = "Lern-Zentrale Gymnasium · Version 35 · Stand 15.12.2026 · enthält Mathe-App Version 7 · Druck: Klick öffnet ein eigenes Blatt-Bild, es wird nur das Blatt gedruckt · Seiten-Modus: Start → Fach → Übung → Lösungen, jede Seite mit ← Zurück · alle Fächer nach dem Mathe-Bauplan: Stufen, Ich-kann-Liste, Vokabelliste, Übungs-Liste: Vokabeln Unit 2/3 je Karte, U2-Buch-Training, Imperative, Aufforderungen (let’s), Simple Present und Possessive, Blatt-/Lösungs-Druck mit Runde-Code · Deutsch-Diktate: Lernwörter (69, Runde 15) und Lernsätze (10, Runde 5) mit Vorlese-Vorlage, Blatt- und Vorlagen-Druck";
 })();
 </script>
 </body>
